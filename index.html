@@ -227,11 +227,6 @@
       animation: slideDown var(--transition-elegant);
     }
 
-    @keyframes slideDown {
-      from { transform: translateY(-12px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
     .header-inner {
       max-width: 1100px;
       margin: 0 auto;
@@ -241,6 +236,11 @@
       justify-content: space-between;
       gap: var(--space-sm);
       row-gap: var(--space-sm);
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     .logo-area {
