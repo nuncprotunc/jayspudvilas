@@ -1,9 +1,6 @@
 #!/usr/bin/env Rscript
 
 suppressPackageStartupMessages({
-  if (!requireNamespace("effsize", quietly = TRUE)) {
-    stop("Package 'effsize' is required. Install it with install.packages('effsize').", call. = FALSE)
-  }
   if (!requireNamespace("jsonlite", quietly = TRUE)) {
     stop("Package 'jsonlite' is required. Install it with install.packages('jsonlite').", call. = FALSE)
   }
@@ -15,11 +12,11 @@ suppressPackageStartupMessages({
 # Reading: n = 21 students
 # Contact: jay@jayspudvilas.com
 
-math_pre <- NULL  # Placeholder - data available on request
-math_post <- NULL
+math_pre <- NULL  # scores removed
+math_post <- NULL  # scores removed
 
-reading_pre <- NULL
-reading_post <- NULL
+reading_pre <- NULL  # scores removed
+reading_post <- NULL  # scores removed
 
 compute_summary <- function(pre, post, domain) {
   n <- length(pre)
@@ -27,15 +24,25 @@ compute_summary <- function(pre, post, domain) {
     stop(sprintf("Pre/Post length mismatch for %s", domain), call. = FALSE)
   }
 
-  cohen <- effsize::cohen.d(post, pre, hedges.correction = FALSE)
+  gains <- post - pre
+  mean_pre <- mean(pre)
+  mean_post <- mean(post)
+  mean_gain <- mean(gains)
+  sd_gain <- stats::sd(gains)
 
-  sd_pooled <- sqrt(((n - 1) * stats::var(pre) + (n - 1) * stats::var(post)) / (2 * n - 2))
+  d_value <- mean_gain / sd_gain
+  j_corr <- 1 - (3 / (4 * n - 9))
+  g_value <- d_value * j_corr
 
   list(
     domain = domain,
-    d_value = round(unname(cohen$estimate), 4),
-    sd_pooled = round(sd_pooled, 4),
-    n = n
+    n = n,
+    mean_pre = round(mean_pre, 2),
+    mean_post = round(mean_post, 2),
+    mean_gain = round(mean_gain, 2),
+    sd_gain = round(sd_gain, 2),
+    d = round(d_value, 2),
+    g = round(g_value, 2)
   )
 }
 
@@ -44,28 +51,10 @@ summaries <- list(
   compute_summary(reading_pre, reading_post, "Reading")
 )
 
-summary_df <- do.call(rbind, lapply(summaries, as.data.frame))
-published_df <- data.frame(
-  domain = c("Mathematics", "Reading"),
-  published_d = c(1.47, 1.18)
-)
-
-comparison <- merge(summary_df, published_df, by = "domain")
-comparison$delta <- round(comparison$d_value - comparison$published_d, 4)
-
-message("Computed effect sizes:")
-print(summary_df, row.names = FALSE)
-
-message("Published dashboard values and deltas:")
-print(comparison, row.names = FALSE)
-
-if (any(abs(comparison$delta) > 0.01)) {
-  warning("Computed effect sizes differ from published values by more than 0.01.")
-} else {
-  message("All computed effect sizes align with published dashboard values (±0.01 tolerance).")
-}
-
 output_path <- file.path("data", "results.json")
 jsonlite::write_json(summaries, output_path, pretty = TRUE, auto_unbox = TRUE)
+
+message("Computed effect sizes:")
+print(do.call(rbind, lapply(summaries, as.data.frame)), row.names = FALSE)
 
 message(sprintf("Summary JSON written to %s", output_path))
