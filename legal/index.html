@@ -58,11 +58,11 @@
   }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap">
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261130e">
+  <link rel="stylesheet" href="/css/style.css?v=20261130f">
 </head>
 <body data-band="blue">
 <div id="js-header"></div>
@@ -86,7 +86,7 @@
 <li><p>Nothing here is legal advice.</p><a href="#s1">Section 1</a></li>
 <li><p>My writing is free to reuse with credit, under CC BY 4.0. The portrait, the logo, the GlassCase&reg; mark and other people&rsquo;s material are not included.</p><a href="#s4">Section 4</a></li>
 <li><p>Analytics are off unless you accept them, and you can change your mind at any time.</p><a href="#choice">Your choice</a></li>
-<li><p>Whatever you choose on the banner, GitHub (the host) and Google Fonts receive your IP address when pages load.</p><a href="#hosting">Hosting and fonts</a></li>
+<li><p>Whatever you choose on the banner, GitHub (the host) receives your IP address when pages load. Fonts and scripts come from this site, not from anyone else.</p><a href="#hosting">Hosting</a></li>
 <li><p>No advertising, no selling data, no profiling.</p><a href="#data">What is collected</a></li>
 <li><p>Education results are published for whole cohorts only, never for individual students.</p><a href="#s3">Section 3</a></li>
 <li><p>Questions, corrections or complaints go to jay@jayspudvilas.com. I reply within 30 days.</p><a href="#rights">Your rights</a></li>
@@ -186,7 +186,6 @@ For permission to use content beyond the scope described above, contact <a href=
 <tr role="row"><th scope="row" role="rowheader"><b>Google Analytics 4</b><span class="legal-tag">Only if you accept</span><span class="legal-what">Pages viewed, referring site, approximate location, device and browser. It sets cookies and uses your IP address to estimate location.</span></th><td role="cell" data-label="Why">To see which pages are read and improve them</td><td role="cell" data-label="Kept for">14 months</td><td role="cell" data-label="Who receives it">Google. I see aggregate reports</td></tr>
 <tr role="row"><th scope="row" role="rowheader"><b>Ahrefs Web Analytics</b><span class="legal-tag">Only if you accept</span><span class="legal-what">Page views, referring site, country, device and browser. Ahrefs states that it sets no cookies and does not store IP addresses with this data.</span></th><td role="cell" data-label="Why">To see which pages are read and improve them</td><td role="cell" data-label="Kept for">Set by Ahrefs&rsquo;s policy</td><td role="cell" data-label="Who receives it">Ahrefs. I see aggregate reports</td></tr>
 <tr role="row"><th scope="row" role="rowheader"><b>Hosting by GitHub Pages</b><span class="legal-tag legal-tag--always">Whatever you choose</span><span class="legal-what">Your IP address, logged by GitHub when your browser asks for a page.</span></th><td role="cell" data-label="Why">GitHub&rsquo;s own security</td><td role="cell" data-label="Kept for">Set by GitHub</td><td role="cell" data-label="Who receives it">GitHub. I cannot see these logs</td></tr>
-<tr role="row"><th scope="row" role="rowheader"><b>Google Fonts</b><span class="legal-tag legal-tag--always">Whatever you choose</span><span class="legal-what">Your IP address, the font requested and your browser details, sent when a page loads its typefaces. Google states that it sets no cookies for this.</span></th><td role="cell" data-label="Why">To deliver the typefaces</td><td role="cell" data-label="Kept for">Set by Google</td><td role="cell" data-label="Who receives it">Google</td></tr>
 <tr role="row"><th scope="row" role="rowheader"><b>Email you send</b><span class="legal-tag">Only if you write</span><span class="legal-what">Your name, email address and message.</span></th><td role="cell" data-label="Why">To reply to you</td><td role="cell" data-label="Kept for">Up to 24 months, longer if we keep working together</td><td role="cell" data-label="Who receives it">My email provider and me</td></tr>
 <tr role="row"><th scope="row" role="rowheader"><b>Settings in your browser</b><span class="legal-tag">On your device</span><span class="legal-what">Your analytics choice, theme, Relaxed reading and last Education tab.</span></th><td role="cell" data-label="Why">So the site remembers them</td><td role="cell" data-label="Kept for">Until you clear them</td><td role="cell" data-label="Who receives it">Nobody. They never leave your device</td></tr>
 </tbody>
@@ -203,12 +202,11 @@ For permission to use content beyond the scope described above, contact <a href=
 <p>Google Analytics sets cookies and processes your IP address to estimate your location. Ahrefs states that Web Analytics sets no cookies and does not store IP addresses with its analytics data. Google Analytics event data is kept for 14 months. Ahrefs keeps its data in line with its own policy.</p>
 <p>Each site I run (jayspudvilas.com, glasscase.org and lightkey.org) has its own Google Analytics property. There is no cross-site tracking, and I do not combine their data.</p>
 
-<h3 id="hosting">Hosting and fonts</h3>
-<p>Two things happen whatever you choose on the banner. This site is hosted on GitHub Pages, and GitHub logs each visitor&rsquo;s IP address for security. The site&rsquo;s typefaces load from Google Fonts, so your browser sends Google your IP address, the font requested and your browser details. Google states that it sets no cookies for font requests. I cannot see either set of logs.</p>
+<h3 id="hosting">Hosting</h3>
+<p>One thing happens whatever you choose on the banner. This site is hosted on GitHub Pages, and GitHub logs each visitor&rsquo;s IP address for security. I cannot see those logs. The typefaces, scripts and images are served from this site itself, so unless you accept analytics, opening a page contacts no other service.</p>
 <p>Google, Ahrefs and GitHub may process information outside Australia, including in the United States and the European Union. Their own policies explain what they do with it:</p>
 <ul>
 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
-<li><a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts: privacy and data collection</a></li>
 <li><a href="https://ahrefs.com/privacy-policy" target="_blank" rel="noopener">Ahrefs Privacy Policy</a></li>
 <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a></li>
 </ul>
