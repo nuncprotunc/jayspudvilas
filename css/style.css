@@ -1006,10 +1006,17 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .methods__refs li, .methods .qa dd { overflow-wrap: anywhere; }
 .methods > .cv-section:first-child { margin-top: 8px; }
 .methods .lede { margin: 0; font-size: 18px; line-height: 1.55; max-width: 66ch; }
-.methods__list { margin-top: 0; }
-.methods__list { margin: 4px 0 0; padding-left: 22px; }
-.methods__list li { margin-top: 10px; max-width: 66ch; }
+/* One text edge: labels sit above their answers, bullets hang in the gutter */
+.methods .qa, .methods .qa--wide { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 66ch; }
+.methods .qa dt { margin-top: 18px; font-size: 15px; color: var(--text); }
+.methods .qa dt:first-child { margin-top: 0; }
+.methods .qa dd { margin-top: 4px; max-width: none; }
+.methods__list { list-style: none; margin: 4px 0 0; padding: 0; max-width: 66ch; }
+.methods__list li { position: relative; margin-top: 10px; }
+.methods__list li::before { content: ""; position: absolute; left: -17px; top: 0.62em; width: 7px; height: 7px; background: var(--pink); }
 .methods__list b { font-weight: 600; }
+.methods__more { margin-top: 4px; }
+.methods__more .methods__refs { margin-top: 4px; }
 .methods__refs { list-style: none; margin: 4px 0 0; padding: 0; }
 .methods__refs li { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--rule); max-width: 78ch; padding-left: 28px; text-indent: -28px; font-size: 15px; line-height: 1.5; }
 
@@ -1669,6 +1676,7 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 :root[data-reading="relaxed"] main :is(.qa dd, .routine__steps p, .teach-feature__text > p) { line-height: 1.9; }
 :root[data-reading="relaxed"] main .qa { grid-template-columns: 160px minmax(0, 1fr); }
 :root[data-reading="relaxed"] main .qa--wide { grid-template-columns: 220px minmax(0, 1fr); }
+:root[data-reading="relaxed"] main .methods .qa { grid-template-columns: minmax(0, 1fr); }
 :root[data-reading="relaxed"] main .data-item dd { line-height: 1.9; }
 :root[data-reading="relaxed"] main .data-item dl { grid-template-columns: 150px minmax(0, 1fr); }
 
