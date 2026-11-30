@@ -1013,6 +1013,8 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 }
 .cv-section > h2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; }
 .cv-section > :not(h2) { grid-column: 2; max-width: 820px; }
+/* One wrapper per section, so a tall heading cannot stretch the first row */
+.cv-section__body { display: grid; align-content: start; row-gap: 16px; min-width: 0; }
 @media (max-width: 860px) {
   .cv-section { grid-template-columns: minmax(0, 1fr); }
   .cv-section > :not(h2) { grid-column: 1; }
@@ -1020,10 +1022,10 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .cv .lede { margin: 0; font-size: 18px; line-height: 1.55; }
 
 .pub, .entry { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.cv-section > .pub:first-of-type,
+.cv-section__body > .pub:first-of-type,
 .education-list > .entry:first-child,
 .nested > .entry:first-child,
-.cv-section > .entry:first-of-type { padding-top: 0; }
+.cv-section__body > .entry:first-of-type { padding-top: 0; }
 .pub-title, .entry-title { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.25; letter-spacing: -0.015em; }
 .ver { font-family: var(--body); font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--text-soft); }
 .pub-meta, .entry-dates { font-size: 14px; font-weight: 500; color: var(--text-soft); font-variant-numeric: tabular-nums; }
