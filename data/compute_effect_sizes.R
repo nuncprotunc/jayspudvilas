@@ -6,17 +6,20 @@ suppressPackageStartupMessages({
   }
 })
 
-# Data available on request
-# Anonymized pre/post assessment scores for 2025 cohort
-# Mathematics: n = 22 students
-# Reading: n = 21 students
-# Contact: jay@jayspudvilas.com
+# Individual student scores are not published and are not kept in this
+# repository. This script reads them from a local file that stays on my machine:
+#
+#   data/private/scores_2025.csv   (columns: domain, pre, post)
+#
+# Only the cohort summaries it writes to data/results.json are published.
 
-math_pre <- NULL  # scores removed
-math_post <- NULL  # scores removed
-
-reading_pre <- NULL  # scores removed
-reading_post <- NULL  # scores removed
+scores_path <- file.path("data", "private", "scores_2025.csv")
+if (!file.exists(scores_path)) {
+  stop("Scores file not found: data/private/scores_2025.csv. It is kept out of the repository on purpose.", call. = FALSE)
+}
+scores <- utils::read.csv(scores_path, stringsAsFactors = FALSE)
+math <- scores[scores$domain == "Mathematics", ]
+reading <- scores[scores$domain == "Reading", ]
 
 compute_summary <- function(pre, post, domain) {
   n <- length(pre)
@@ -47,8 +50,8 @@ compute_summary <- function(pre, post, domain) {
 }
 
 summaries <- list(
-  compute_summary(math_pre, math_post, "Mathematics"),
-  compute_summary(reading_pre, reading_post, "Reading")
+  compute_summary(math$pre, math$post, "Mathematics"),
+  compute_summary(reading$pre, reading$post, "Reading")
 )
 
 output_path <- file.path("data", "results.json")

@@ -17,3 +17,6 @@ Crashpad/
 jsp-portrait.JPEG
 linkedin-outreach-strategy.md
 governance/
+
+# Student-level data never goes in the repository
+data/private/
