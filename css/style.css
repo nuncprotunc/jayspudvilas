@@ -325,7 +325,7 @@ body[data-band="blue"] #js-header { background: var(--blue); }
 }
 .site-nav a { padding: 12px 0; text-decoration: none; }
 .site-nav a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 7px; }
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--line);
@@ -746,6 +746,9 @@ body[data-band="blue"] #js-header { background: var(--blue); }
 .classroom__text p { margin: 20px 0 0; }
 .classroom__text .small { margin-top: 14px; font-size: 15px; color: var(--text-soft); }
 .classroom__text a { display: inline-block; margin-top: 16px; padding: 12px 0; font-size: 16px; font-weight: 600; }
+.classroom__links { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.classroom__text .classroom__links { margin-top: 16px; }
+.classroom__links a { margin-top: 0; padding: 8px 0; }
 
 .panel { background: var(--card); border: 2px solid var(--line); padding: clamp(20px, 2.6vw, 36px); }
 figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
@@ -848,6 +851,7 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .work-cards .card > .card-link { align-self: flex-start; }
 
 .work-feature { margin-top: 26px; }
+.work-feature .work-banner + .work-banner { margin-top: 18px; }
 .work-banner {
   display: flex;
   flex-wrap: wrap;
@@ -919,30 +923,189 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .routine__links a { padding: 10px 0; font-size: 16px; font-weight: 600; }
 .routine__head p + p { margin-top: 12px; }
 
-/* Curriculum I designed and led */
-.curric { min-width: 0; border-top: 3px solid var(--line); }
-.curric__item { padding: 26px 0 30px; border-bottom: 1px solid var(--rule); }
-.curric__item h3 { margin: 0; font-family: var(--display); font-size: clamp(22px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
-.curric__meta { margin: 6px 0 0; font-size: 15px; font-weight: 600; color: var(--text-soft); }
-.curric__item > p { margin: 14px 0 0; max-width: 64ch; font-size: 17px; }
-.curric__item > .curric__meta { margin-top: 6px; font-size: 15px; }
-.curric__item > .curric__goal { margin-top: 18px; padding-left: 18px; border-left: 4px solid var(--yellow); max-width: 56ch; font-family: var(--display); font-size: 19px; font-weight: 500; line-height: 1.4; }
-.curric__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin-top: 20px; max-width: 64ch; }
-.curric__pair > div { padding-top: 12px; border-top: 4px solid var(--blue); min-width: 0; }
-.curric__pair > div + div { border-top-color: var(--pink); }
-.curric__pair h4, .curric__try h4 { margin: 0; font-family: var(--body); font-size: 15px; font-weight: 700; letter-spacing: 0; }
-.curric__pair p { margin: 6px 0 0; font-size: 16px; }
-.curric__try { max-width: 64ch; margin-top: 24px; }
-.curric__try h4 { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-.curric__try > p { margin: 6px 0 0; font-size: 15px; color: var(--text-soft); }
-.curric__try ol { margin: 14px 0 0; padding-left: 22px; }
-.curric__try li { margin-top: 8px; font-size: 16px; }
-.curric > .routine__credit { margin-top: 18px; }
-@media (max-width: 560px) { .curric__pair { grid-template-columns: minmax(0, 1fr); } }
+/* The Education section's own menu: Teaching, Curriculum, Methods */
+.subnav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 14px var(--edge) 0; font-size: 15px; font-weight: 500; }
+.subnav__label { display: inline-flex; align-items: center; gap: 12px; color: var(--text-soft); }
+.subnav__label::after { content: ""; width: 20px; height: 2px; background: var(--line); }
+.subnav a { padding: 12px 0; text-decoration: none; }
+.subnav a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.subnav a[aria-current="page"] { font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.subnav + .page-head { padding-top: 22px; }
+@media (max-width: 560px) { .subnav { gap: 0 20px; } .subnav__label { display: none; } }
+
+/* Curriculum Design page. The diagrams are drawn here in HTML and CSS; none is
+   a copy of a page from the documents they describe. */
+.cur__head { max-width: 900px; }
+.cur__head .fields { margin-bottom: 18px; }
+.cur__head .fields i { width: 22px; height: 22px; }
+.cur__head .fields--overlap i + i { margin-left: -12px; }
+.cur__lede { margin: 22px 0 0; max-width: 62ch; font-size: 19px; line-height: 1.55; }
+.cur__part { margin: 20px 0 0; max-width: 62ch; padding: 14px 18px 16px; background: var(--tint); font-size: 16px; }
+.cur__block { margin-top: clamp(44px, 5vw, 68px); }
+.cur__after { margin: 18px 0 0; max-width: 62ch; font-size: 17px; }
+.cur h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; }
+.cur__block > p, .cur-text > p { margin: 14px 0 0; max-width: 62ch; font-size: 17px; }
+.cur-credit { margin: 16px 0 0; font-size: 14px; color: var(--text-soft); }
+.cur dl.qa { margin-top: 32px; }
+
+.cur-versions { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 3px solid var(--line); }
+.cur-versions li { padding: 16px 20px 4px; border-left: 1px solid var(--rule); }
+.cur-versions li:first-child { padding-left: 0; border-left: 0; }
+.cur-versions b { display: block; font-family: var(--display); font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.cur-versions span { display: block; margin-top: 8px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.cur-versions small { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--text-soft); }
+@media (max-width: 640px) {
+  .cur-versions { grid-template-columns: minmax(0, 1fr); }
+  .cur-versions li { padding: 14px 0 12px; border-left: 0; }
+  .cur-versions li + li { border-top: 1px solid var(--rule); }
+}
+
+.cur-fig { margin-inline: 0; margin-bottom: 0; }
+.cur-fig > figcaption { max-width: 62ch; margin-bottom: 16px; font-size: 15px; color: var(--text-soft); }
+.cur-fig > figcaption b { display: block; margin-bottom: 6px; color: var(--text); font-family: var(--display); font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+
+/* Strand-by-level grids: what the suite covers, and the nine tasks */
+.cur-map { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 3px solid var(--line); }
+.cur-map th, .cur-map td { padding: 16px 20px 18px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.cur-map thead th { padding-bottom: 10px; border-bottom: 2px solid var(--line); font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.cur-map thead th span { display: block; margin-top: 3px; font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--text-soft); }
+.cur-map thead td { width: 19%; border-bottom: 2px solid var(--line); }
+.cur-map tbody th { font-size: 16px; font-weight: 700; line-height: 1.25; }
+.cur-map tbody th::before { content: ""; display: block; width: 30px; height: 12px; margin-bottom: 10px; background: var(--strand); }
+.cur-map ul { list-style: none; margin: 0; padding: 0; }
+.cur-map li { position: relative; padding-left: 17px; font-size: 16px; line-height: 1.4; }
+.cur-map li + li { margin-top: 8px; }
+.cur-map li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; background: var(--strand); }
+.cur-map td > b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.cur-map td > small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--text-soft); }
+.cur-map .s-sys { --strand: var(--blue); }
+.cur-map .s-data { --strand: var(--pink); }
+.cur-map .s-make { --strand: var(--green); }
+@media (max-width: 760px) {
+  .cur-map, .cur-map tbody, .cur-map tr, .cur-map th, .cur-map td { display: block; }
+  .cur-map thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cur-map tbody tr { padding: 18px 0 8px; border-bottom: 1px solid var(--rule); }
+  .cur-map tbody th { padding: 0 0 4px; border: 0; font-size: 19px; }
+  .cur-map td { padding: 10px 0; border: 0; }
+  .cur-map td::before { content: attr(data-level); display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+}
+
+.cur-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr); align-items: start; gap: 28px 56px; }
+.cur-split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 960px) { .cur-split, .cur-split--even { grid-template-columns: minmax(0, 1fr); } }
+
+/* One standard and its four parts */
+figure.cur-anatomy { padding: 0; }
+.cur-anatomy h4, .cur-rubric h4, .cur-pair h4, .cur-strands h4 { margin: 0 0 8px; font-family: var(--body); font-size: 13px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--text-soft); }
+.cur-anatomy__top { padding: clamp(18px, 2.4vw, 30px); border-bottom: 2px solid var(--line); }
+.cur-anatomy__tag { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 14px; font-weight: 700; }
+.cur-anatomy__tag::before { content: ""; width: 14px; height: 14px; background: var(--blue); }
+.cur-anatomy__std { margin: 0; font-family: var(--display); font-size: clamp(20px, 2vw, 25px); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+.cur-anatomy__parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cur-anatomy__parts > div { min-width: 0; padding: 18px clamp(16px, 2vw, 24px) 22px; border-left: 1px solid var(--rule); }
+.cur-anatomy__parts > div:first-child { border-left: 0; }
+.cur-anatomy__parts p { margin: 0; font-size: 16px; line-height: 1.45; }
+.cur-anatomy__parts p + p { margin-top: 10px; font-size: 14px; color: var(--text-soft); }
+.cur-anatomy__foot { padding: 16px clamp(16px, 2vw, 24px) 18px; border-top: 2px solid var(--line); background: var(--tint); }
+.cur-anatomy__foot p { margin: 0; font-size: 16px; }
+@media (max-width: 640px) {
+  .cur-anatomy__parts { grid-template-columns: minmax(0, 1fr); }
+  .cur-anatomy__parts > div { border-left: 0; border-top: 1px solid var(--rule); }
+  .cur-anatomy__parts > div:first-child { border-top: 0; }
+}
+
+.cur-points { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; max-width: 1040px; }
+.cur-points li { padding: 16px 0 24px; border-top: 3px solid var(--line); }
+.cur-points b { display: block; font-family: var(--display); font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.cur-points span { display: block; margin-top: 8px; max-width: 48ch; font-size: 16px; }
+.cur-points--stack { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+@media (max-width: 700px) { .cur-points { grid-template-columns: minmax(0, 1fr); } }
+
+/* A progression across seven years. A list on small screens; steps on wide ones. */
+.cur-ladder { --step: var(--yellow); list-style: none; margin: 24px 0 0; padding: 0; max-width: 640px; }
+.cur-ladder--tech { --step: var(--orange); }
+.cur-ladder li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 0 14px; padding-top: 14px; }
+.cur-ladder b { padding-top: 2px; font-size: 14px; font-weight: 700; color: var(--text-soft); }
+.cur-ladder span { font-size: 16px; line-height: 1.4; }
+.cur-ladder li::after { content: ""; grid-column: 1 / -1; width: calc((var(--i) + 1) * 14.2857%); height: 8px; margin-top: 10px; background: var(--step); }
+@media (min-width: 980px) {
+  :root:not([data-reading="relaxed"]) .cur-ladder { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 0 12px; max-width: none; }
+  :root:not([data-reading="relaxed"]) .cur-ladder li { display: flex; flex-direction: column; padding-top: 0; }
+  :root:not([data-reading="relaxed"]) .cur-ladder span { margin-top: 4px; font-size: 15px; }
+  :root:not([data-reading="relaxed"]) .cur-ladder li::after { width: auto; height: calc(18px + var(--i) * 18px); margin-top: 12px; }
+}
+
+/* How a rubric is built */
+.cur-rubric figcaption span { display: block; margin-top: 4px; font-family: var(--body); font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--text-soft); }
+.cur-rubric__chain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 20px 0 22px; }
+.cur-rubric__chain p { margin: 0; font-size: 16px; line-height: 1.4; }
+.cur-rubric__levels { list-style: none; counter-reset: lvl -1; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 8px; }
+.cur-rubric__levels li { counter-increment: lvl; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(96px + var(--i) * 22px); padding: 10px 10px 12px; border: 2px solid var(--line); font-size: 14px; line-height: 1.3; }
+.cur-rubric__levels li::before { content: counter(lvl); margin-bottom: auto; padding-bottom: 10px; font-family: var(--display); font-size: 28px; font-weight: 800; line-height: 1; }
+.cur-rubric__levels li:last-child { background: var(--yellow); color: var(--ink); }
+@media (max-width: 560px) {
+  .cur-rubric__chain { grid-template-columns: minmax(0, 1fr); }
+  .cur-rubric__levels { grid-template-columns: minmax(0, 1fr); }
+  .cur-rubric__levels li { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 14px; min-height: 0; }
+  .cur-rubric__levels li::before { margin: 0; padding: 0; }
+}
+
+/* Two activities to try */
+.cur-try { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 24px; margin-top: 30px; }
+.cur-try .panel h3 { font-size: clamp(22px, 2.2vw, 28px); }
+.cur-try .panel > p { margin: 10px 0 0; max-width: 60ch; font-size: 16px; }
+.cur-try .panel > p.cur-credit { margin-top: 16px; font-size: 14px; }
+.cur-try .figures { margin-top: 18px; }
+.cur-try .figures + .figures { margin-top: 0; }
+.cur-algo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 28px; margin-top: 18px; }
+.cur-grid { flex: 0 0 auto; display: grid; grid-template-columns: repeat(5, 32px); width: max-content; border: 2px solid var(--line); background: var(--card); }
+.cur-grid i { width: 32px; height: 32px; box-shadow: inset 0 0 0 0.5px var(--rule); }
+.cur-grid i.on { background: var(--text); box-shadow: none; }
+.cur-grid i.start { background: var(--yellow); }
+.cur-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.cur-key li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cur-key b, .cur-prog li { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 2px solid var(--line); background: var(--card); font-family: var(--body); font-size: 16px; font-weight: 700; line-height: 1; }
+.cur-key b.is-fill, .cur-prog li.is-fill { background: var(--text); }
+.cur-prog { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; max-width: 354px; }
+.cur-beads { display: flex; align-items: center; gap: 6px; width: max-content; max-width: 100%; height: 36px; margin: 20px 0 4px; padding: 0 10px; background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat; }
+.cur-beads i { flex: 0 0 auto; width: 26px; height: 26px; border: 2px solid var(--line); border-radius: 50%; }
+.cur-beads .b0 { background: var(--yellow); }
+.cur-beads .b1 { background: var(--blue); }
+.cur-steps { margin: 14px 0 0; padding-left: 22px; }
+.cur-steps li { margin-top: 8px; font-size: 16px; }
+@media (max-width: 900px) { .cur-try { grid-template-columns: minmax(0, 1fr); } }
+
+/* Literacy: the nine strands, and one line of the syllabus turned into classroom wording */
+.cur-strands { display: grid; gap: 18px 10px; }
+.cur-strands h4 { padding-top: 10px; border-top: 3px solid var(--line); }
+.cur-strands ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+.cur-strands li { display: flex; align-items: flex-end; min-height: 84px; padding: 10px 12px 12px; background: var(--tile); color: var(--tile-text, var(--ink)); font-size: 15px; font-weight: 600; line-height: 1.25; }
+.cur-strands__talk { --tile: var(--green); }
+.cur-strands__read { --tile: var(--yellow); }
+.cur-strands__write { --tile: var(--blue); --tile-text: #FFFFFF; }
+@media (min-width: 1000px) {
+  :root:not([data-reading="relaxed"]) .cur-strands { grid-template-columns: 1fr 5fr 3fr; }
+  :root:not([data-reading="relaxed"]) .cur-strands ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  :root:not([data-reading="relaxed"]) .cur-strands h4 { min-height: 3.8em; }
+}
+.cur-pair { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.cur-pair > div { padding: 18px 18px 22px; border: 2px solid var(--line); background: var(--card); }
+.cur-pair > .cur-pair__to { --text-soft: #4E3B42; background: var(--yellow); color: var(--ink); border-color: var(--ink); }
+.cur-pair p { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+.cur-pair figcaption { grid-column: 1 / -1; font-size: 13px; color: var(--text-soft); }
+@media (max-width: 640px) {
+  .cur-pair { grid-template-columns: minmax(0, 1fr); }
+  .cur-pair__arrow { justify-self: center; transform: rotate(90deg); }
+}
+
+.cur-about h2 { font-size: clamp(26px, 2.6vw, 36px); }
+.cur-about > p { margin: 12px 0 0; max-width: 68ch; }
+.cur-about > p.cur-credit { margin-top: 16px; }
 @media (max-width: 860px) { .routine { grid-template-columns: minmax(0, 1fr); } }
 
 .results__intro { margin: 20px 0 0; max-width: 70ch; font-size: 18px; color: var(--text-soft); }
 .classes { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--line); }
+.classes--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .classes li { border-left: 1px solid var(--rule); }
 .classes li:first-child { border-left: 0; }
 .classes a { display: flex; flex-direction: column; height: 100%; padding: 16px 20px 18px; color: var(--text); text-decoration: none; }
@@ -1695,8 +1858,10 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 /* Running text: taller lines */
 :root[data-reading="relaxed"] :is(main, .site-footer) :is(p, li, td, figcaption, .work-rows__main span, .work-item__desc, .path p, .project__desc, .project__list, .cv-identity-meta, .cv-identity-title) { line-height: 1.9; }
 :root[data-reading="relaxed"] main :is(.field-tags, .legal-section-num, .legal-updated, .stat-label, .legal-tag) { line-height: 1.3; }
-:root[data-reading="relaxed"] main :is(.data-item dt, .qa dt, .legal-glance li a, .legal-toc a, .notice-switch, .classes__meta, .cohort__meta, .curric__meta, .curric__try > p, .figures__table, .figures__body > p, .routine__credit, .methods__refs li) { font-size: 16px; }
-:root[data-reading="relaxed"] main :is(.qa dd, .routine__steps p, .teach-feature__text > p, .curric__item > p, .curric__pair p, .curric__try li) { line-height: 1.9; }
+:root[data-reading="relaxed"] main :is(.data-item dt, .qa dt, .legal-glance li a, .legal-toc a, .notice-switch, .classes__meta, .cohort__meta, .subnav, .cur-versions small, .cur-fig > figcaption, .cur-map thead th span, .cur-map td::before, .cur-anatomy h4, .cur-rubric h4, .cur-pair h4, .cur-strands h4, .cur-anatomy__tag, .cur-anatomy__parts p + p, .cur-ladder b, .cur-ladder span, .cur-rubric figcaption span, .cur-rubric__levels li, .cur-key, .cur-credit, .cur-pair figcaption, .figures__table, .figures__body > p, .routine__credit, .methods__refs li) { font-size: 16px; }
+:root[data-reading="relaxed"] main :is(.qa dd, .routine__steps p, .teach-feature__text > p, .cur__lede, .cur-map td > small, .cur-points span) { line-height: 1.9; }
+:root[data-reading="relaxed"] main :is(.cur-strands li, .cur-rubric__levels li, .cur-prog li, .cur-key li, .cur-versions span, .cur-pair p, .cur-anatomy__std) { line-height: 1.5; }
+:root[data-reading="relaxed"] main .cur-try .panel > p.cur-credit { font-size: 16px; }
 :root[data-reading="relaxed"] main .qa { grid-template-columns: 160px minmax(0, 1fr); }
 :root[data-reading="relaxed"] main .qa--wide { grid-template-columns: 220px minmax(0, 1fr); }
 :root[data-reading="relaxed"] main .methods .qa { grid-template-columns: minmax(0, 1fr); }

@@ -7,7 +7,7 @@ Personal site of Jay Spudvilas — administrative law and governance practitione
 ## What's here
 
 - `index.html` — Homepage
-- `/education/` — Education and background
+- `/education/` — Teaching Achievements; `/education/curriculum/` — Curriculum Design; `/education/methods/` — Measures, Methods and Sources
 - `/work/`, `/cv/` — Selected work and CV
 - `/css/style.css` — The "Overprint" design system: one stylesheet for every page (light and Midnight dark themes)
 - `/js/components.js` — Shared header, footer and the mark; theme and Relaxed reading toggles
@@ -19,7 +19,7 @@ Personal site of Jay Spudvilas — administrative law and governance practitione
 
 ## License
 
-Code: MIT (see [LICENSE](LICENSE)). Content: CC BY 4.0 (see [LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Personal photographs are excluded — see LICENSE-CONTENT.md.
+Code: MIT (see [LICENSE](LICENSE)). Content: CC BY 4.0 (see [LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Personal photographs and material owned by others are excluded — see LICENSE-CONTENT.md.
 
 ## Author
 
