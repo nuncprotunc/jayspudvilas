@@ -103,7 +103,7 @@ const JS_SITE = {
         </div>
         <div class="site-footer__bottom">
           <p>&copy; 2014&ndash;2026 Jay Spudvilas. Built in Australia.</p>
-          <p>Information only, not legal advice. <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>. GlassCase™ is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener">trade mark</a> of Jayden Spudvilas-Powell.</p>
+          <p>Information only, not legal advice. <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener">registered trade mark</a> of Jayden Spudvilas-Powell.</p>
         </div>
       </div>
     </footer>
