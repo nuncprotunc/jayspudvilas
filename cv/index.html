@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261130d">
+  <link rel="stylesheet" href="/css/style.css?v=20261130e">
 
 <script type="application/ld+json">
 {
@@ -193,6 +193,19 @@
   </div>
 </div>
 <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="jump-nav" aria-label="CV sections" data-jumpnav>
+  <div class="jump-nav__inner">
+    <a href="#profile">Profile</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#outputs">Outputs</a>
+    <a href="#submissions">Submissions</a>
+    <a href="#newsletter">Newsletter</a>
+    <a href="#education">Education</a>
+    <a href="#outcomes">Outcomes</a>
+    <a href="#experience">Experience</a>
+    <a href="#awards">Awards</a>
+  </div>
+</nav>
 
 <div class="cv">
 
@@ -205,35 +218,23 @@
     </div>
   </div>
 
-  <section class="cv-section">
-    <h2>Profile</h2>
+  <section class="cv-section" id="profile" aria-labelledby="profile-title">
+    <h2 id="profile-title">Profile</h2>
     <p class="lede">Governance and legal-design practitioner with 12 years&rsquo; leadership in Victorian public education and a current Juris Doctor at the University of Melbourne (2026–2028). Founder of GlassCase® and LightKey, producing open-access tools and parliamentary submissions on FOI, administrative process, record integrity and public-sector accountability. Background combines statutory compliance, governance systems and evidence design at scale — building toward work where institutional design, transparency obligations and individual rights converge.</p>
   </section>
 
-  <section class="cv-section">
-    <h2>Core Capabilities</h2>
+  <section class="cv-section" id="capabilities" aria-labelledby="capabilities-title">
+    <h2 id="capabilities-title">Core Capabilities</h2>
     <p class="lede">Administrative process &middot; FOI and information access &middot; Public-sector governance &middot; Statutory compliance &middot; Evidence systems &middot; Legal design &middot; Education improvement &middot; Civic-tech publishing</p>
   </section>
 
-  <section class="cv-section">
-    <h2>Selected Legal &amp; Governance Outputs</h2>
+  <section class="cv-section" id="outputs" aria-labelledby="outputs-title">
+    <h2 id="outputs-title">Selected Legal &amp; Governance Outputs</h2>
     <div class="pub">
       <div class="pub-title">Making an FOI Request: A LightKey Legal Pathway <span class="ver">(Alpha 0.1)</span></div>
       <div class="pub-meta">May 2026</div>
       <p class="pub-desc">Interactive, plain-language pathway for a Commonwealth FOI request under the <em>Freedom of Information Act 1982</em> (Cth).</p>
       <a class="pub-doi" href="https://doi.org/10.5281/zenodo.20302675" target="_blank" rel="noopener">DOI&nbsp;&nbsp;10.5281/zenodo.20302675</a>
-    </div>
-    <div class="pub">
-      <div class="pub-title">Making Integrity Visible: A Position Paper from GlassCase <span class="ver">(v1.0)</span></div>
-      <div class="pub-meta">Feb 2026</div>
-      <p class="pub-desc">Maps the gap between compliance and accountability in Australian administrative decision-making.</p>
-      <a class="pub-doi" href="https://doi.org/10.5281/zenodo.18814499" target="_blank" rel="noopener">DOI&nbsp;&nbsp;10.5281/zenodo.18814499</a>
-    </div>
-    <div class="pub">
-      <div class="pub-title">GlassCase Institutional Stress Mapper <span class="ver">(v0.1)</span></div>
-      <div class="pub-meta">Feb 2026</div>
-      <p class="pub-desc">Browser-based governance diagnostic; composite index grounded in OECD/JRC indicator methodology.</p>
-      <a class="pub-doi" href="https://doi.org/10.5281/zenodo.18522839" target="_blank" rel="noopener">DOI&nbsp;&nbsp;10.5281/zenodo.18522839</a>
     </div>
     <div class="pub">
       <div class="pub-title">GlassCase Consideration Matrix <span class="ver">(v0.3)</span></div>
@@ -247,11 +248,23 @@
       <p class="pub-desc">Statute-aligned analysis of exemption claims and redaction logic; mapped to OAIC FOI Guidelines (Part 6).</p>
       <a class="pub-doi" href="https://doi.org/10.5281/zenodo.18062442" target="_blank" rel="noopener">DOI&nbsp;&nbsp;10.5281/zenodo.18062442</a>
     </div>
-    <p class="pub-note">Full publication record on <a href="https://orcid.org/0009-0000-0945-0380" target="_blank" rel="noopener">ORCID 0009-0000-0945-0380</a>.</p>
+    <div class="pub">
+      <div class="pub-title">Making Integrity Visible: A Position Paper from GlassCase <span class="ver">(v1.0)</span></div>
+      <div class="pub-meta">Feb 2026</div>
+      <p class="pub-desc">Maps the gap between compliance and accountability in Australian administrative decision-making.</p>
+      <a class="pub-doi" href="https://doi.org/10.5281/zenodo.18814499" target="_blank" rel="noopener">DOI&nbsp;&nbsp;10.5281/zenodo.18814499</a>
+    </div>
+    <div class="pub">
+      <div class="pub-title">GlassCase Institutional Stress Mapper <span class="ver">(v0.1)</span></div>
+      <div class="pub-meta">Feb 2026</div>
+      <p class="pub-desc">Browser-based governance diagnostic; composite index grounded in OECD/JRC indicator methodology.</p>
+      <a class="pub-doi" href="https://doi.org/10.5281/zenodo.18522839" target="_blank" rel="noopener">DOI&nbsp;&nbsp;10.5281/zenodo.18522839</a>
+    </div>
+    <p class="pub-note">Every item, with APA 7 and AGLC4 citations, is on the <a href="/work/">Work page</a>. Full publication record on <a href="https://orcid.org/0009-0000-0945-0380" target="_blank" rel="noopener">ORCID 0009-0000-0945-0380</a>.</p>
   </section>
 
-  <section class="cv-section">
-    <h2>Parliamentary Submissions</h2>
+  <section class="cv-section" id="submissions" aria-labelledby="submissions-title">
+    <h2 id="submissions-title">Parliamentary Submissions</h2>
     <div class="pub">
       <div class="pub-title">National Emergency Declaration Act 2020 Review <span class="ver">(Submission 1)</span></div>
       <div class="pub-meta">Senate Legal and Constitutional Affairs Committee &middot; Mar 2026</div>
@@ -266,8 +279,8 @@
     </div>
   </section>
 
-  <section class="cv-section">
-    <h2>Newsletter</h2>
+  <section class="cv-section" id="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">Newsletter</h2>
     <div class="entry">
       <div class="entry-head">
         <span><span class="entry-title">Governance by Design</span> <span class="entry-org">— <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7406229724332679168" target="_blank" rel="noopener">LinkedIn newsletter</a></span></span>
@@ -277,8 +290,8 @@
     </div>
   </section>
 
-  <section class="cv-section">
-    <h2>Education</h2>
+  <section class="cv-section" id="education" aria-labelledby="education-title">
+    <h2 id="education-title">Education</h2>
     <div class="education-list">
     <div class="entry">
       <div class="entry-head">
@@ -318,8 +331,8 @@
     </div>
   </section>
 
-  <section class="cv-section">
-    <h2>Selected Outcomes</h2>
+  <section class="cv-section" id="outcomes" aria-labelledby="outcomes-title">
+    <h2 id="outcomes-title">Selected Outcomes</h2>
     <div class="og">
       <h3>Evidence &amp; learning impact</h3>
       <ul>
@@ -336,11 +349,11 @@
         <li>Attendance: cut average absences 22 → 18 days, unexplained absences 14 → 6 (2017–2018).</li>
       </ul>
     </div>
-    <p class="cv-ref">Full cohort data and within-cohort growth charts on <a href="https://jayspudvilas.com/education/" target="_blank" rel="noopener">jayspudvilas.com/education</a>.</p>
+    <p class="cv-ref">Cohort results, method and limits on <a href="https://jayspudvilas.com/education/" target="_blank" rel="noopener">jayspudvilas.com/education</a>.</p>
   </section>
 
-  <section class="cv-section">
-    <h2>Experience</h2>
+  <section class="cv-section" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
 
     <div class="employer">
       <span class="employer-name">Independent Legal-Design &amp; Governance Research Practice</span>
@@ -409,8 +422,8 @@
     </div>
   </section>
 
-  <section class="cv-section">
-    <h2>Awards, Memberships &amp; Certifications</h2>
+  <section class="cv-section" id="awards" aria-labelledby="awards-title">
+    <h2 id="awards-title">Awards, Memberships &amp; Certifications</h2>
     <div class="cred">
       <h3>Awards</h3>
       <p>ACEL Excellence in Instructional Leadership Award (2020) &middot; Dean&rsquo;s Honours List, University of Melbourne (2019) &middot; Victorian Academy of Teaching and Leadership Scholarship (2018).</p>
@@ -431,6 +444,6 @@
 
 <div id="js-footer"><noscript><nav aria-label="Site links"><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/education/">Education</a> · <a href="/cv/">CV</a> · <a href="/legal/">Use, Privacy &amp; Legal</a></nav></noscript></div>
 
-<script src="/js/components.js?v=20261130d"></script>
+<script src="/js/components.js?v=20261130e"></script>
 </body>
 </html>

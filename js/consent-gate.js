@@ -1,5 +1,5 @@
 /* consent-gate.js — jayspudvilas.com
-   Lightweight GDPR-compliant analytics consent gate.
+   Lightweight analytics consent gate.
    No scripts load before explicit consent. Default = decline. */
 (function () {
   'use strict';
@@ -11,6 +11,21 @@
   /* ── state ── */
   function get()  { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(STORE, v); }    catch (e) {} }
+
+  /* Withdrawing consent also removes the cookies Google Analytics has set. */
+  function clearGaCookies() {
+    try {
+      var host = location.hostname.replace(/^www\./, '');
+      var scopes = ['', '; domain=' + host, '; domain=.' + host];
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') !== 0 && name !== '_gid' && name !== '_gat') return;
+        scopes.forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      });
+    } catch (e) {}
+  }
 
   /* ── loaders ── */
   function loadGA() {
@@ -46,6 +61,7 @@
       'font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;' +
       'font-size:15px;line-height:1.5;padding:16px 24px;display:flex;align-items:center;' +
       'justify-content:center;gap:12px 16px;flex-wrap:wrap}' +
+      '#cg-banner a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;white-space:nowrap}' +
       '#cg-banner p{margin:0;flex:1 1 320px;max-width:760px}' +
       '.cg-btn{min-height:44px;border:2px solid #F6F6F2;border-radius:999px;padding:0 20px;' +
       'font:600 15px/1 "Public Sans","Helvetica Neue",Arial,sans-serif;cursor:pointer}' +
@@ -63,9 +79,9 @@
     var b = document.createElement('div');
     b.id = 'cg-banner';
     b.setAttribute('role', 'dialog');
-    b.setAttribute('aria-label', 'Cookie consent');
+    b.setAttribute('aria-label', 'Analytics consent');
     b.innerHTML =
-      '<p>This site uses analytics cookies to understand how it is used. You can accept or decline.</p>' +
+      '<p>This site uses Google Analytics and Ahrefs to see which pages are read, and only if you accept. Google Analytics sets cookies. <a href="/legal/#s5">What is collected</a></p>' +
       '<button class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
       '<button class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
     document.body.appendChild(b);
@@ -73,13 +89,14 @@
       set('accepted'); loadAll(); b.remove();
     });
     document.getElementById('cg-decline').addEventListener('click', function () {
-      set('declined'); b.remove();
+      set('declined'); clearGaCookies(); b.remove();
     });
   }
 
   /* ── public: footer "Cookie settings" link ── */
   window.resetAnalyticsConsent = function () {
     try { localStorage.removeItem(STORE); } catch (e) {}
+    clearGaCookies();
     location.reload();
   };
 
