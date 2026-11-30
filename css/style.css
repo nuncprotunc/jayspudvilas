@@ -305,8 +305,9 @@ body[data-band="blue"] #js-header { background: var(--blue); }
   font-size: 21px;
   letter-spacing: -0.025em;
 }
-/* On the blue band the blue bar of the mark needs a ground to sit on */
-.band--blue .brand .mark {
+/* On a field-colour header one bar of the mark matches the band (yellow on
+   the Education page, blue on the legal page), so the mark sits on a paper disc */
+.site-header.band .brand .mark {
   width: 40px;
   height: 40px;
   padding: 4px;
