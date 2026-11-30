@@ -965,29 +965,32 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .cur-fig > figcaption b { display: block; margin-bottom: 6px; color: var(--text); font-family: var(--display); font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 
 /* Strand-by-level grids: what the suite covers, and the nine tasks */
-.cur-map { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 3px solid var(--line); }
-.cur-map th, .cur-map td { padding: 16px 20px 18px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-.cur-map thead th { padding-bottom: 10px; border-bottom: 2px solid var(--line); font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
-.cur-map thead th span { display: block; margin-top: 3px; font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--text-soft); }
-.cur-map thead td { width: 19%; border-bottom: 2px solid var(--line); }
-.cur-map tbody th { font-size: 16px; font-weight: 700; line-height: 1.25; }
-.cur-map tbody th::before { content: ""; display: block; width: 30px; height: 12px; margin-bottom: 10px; background: var(--strand); }
+.cur-map { border-collapse: separate; border-spacing: 6px; margin: 0 -6px; width: calc(100% + 12px); table-layout: fixed; }
+.cur-map th, .cur-map td { padding: 16px 18px 18px; text-align: left; vertical-align: top; }
+.cur-map thead th { padding: 0 18px 14px 0; border-bottom: 3px solid var(--line); font-family: var(--display); font-size: 21px; font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; }
+.cur-map thead th span { display: block; margin-top: 3px; font-family: var(--body); font-size: 13.5px; font-weight: 600; letter-spacing: 0; color: var(--text-soft); }
+.cur-map thead td { width: 21%; padding: 0; border-bottom: 3px solid var(--line); }
+.cur-map tbody th { background: var(--strand); color: var(--strand-text, var(--ink)); font-family: var(--display); font-size: 20px; font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; }
+.cur-map tbody td { background: color-mix(in srgb, var(--strand) 11%, var(--bg)); }
 .cur-map ul { list-style: none; margin: 0; padding: 0; }
-.cur-map li { position: relative; padding-left: 17px; font-size: 16px; line-height: 1.4; }
-.cur-map li + li { margin-top: 8px; }
-.cur-map li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; background: var(--strand); }
-.cur-map td > b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
-.cur-map td > small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--text-soft); }
-.cur-map .s-sys { --strand: var(--blue); }
+.cur-map li { position: relative; padding-left: 18px; font-size: 16px; line-height: 1.4; }
+.cur-map li + li { margin-top: 10px; }
+.cur-map li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 8px; height: 8px; background: var(--strand); }
+.cur-map td > b { display: block; font-family: var(--display); font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.cur-map td > small { display: block; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--text); }
+.cur-map .s-sys { --strand: var(--blue); --strand-text: #FFFFFF; }
 .cur-map .s-data { --strand: var(--pink); }
 .cur-map .s-make { --strand: var(--green); }
 @media (max-width: 760px) {
   .cur-map, .cur-map tbody, .cur-map tr, .cur-map th, .cur-map td { display: block; }
+  .cur-map { margin: 0; width: 100%; }
   .cur-map thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .cur-map tbody tr { padding: 18px 0 8px; border-bottom: 1px solid var(--rule); }
-  .cur-map tbody th { padding: 0 0 4px; border: 0; font-size: 19px; }
-  .cur-map td { padding: 10px 0; border: 0; }
-  .cur-map td::before { content: attr(data-level); display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+  /* Each strand becomes a card: its colour band, then the three levels in order */
+  .cur-map tbody tr { margin-bottom: 16px; background: color-mix(in srgb, var(--strand) 11%, var(--bg)); }
+  .cur-map tbody th { padding: 14px 18px 15px; font-size: 22px; }
+  .cur-map tbody td { padding: 16px 18px 18px; background: none; }
+  .cur-map tbody td + td { border-top: 1px solid color-mix(in srgb, var(--strand) 45%, transparent); }
+  .cur-map td::before { content: attr(data-level); display: inline-block; margin-bottom: 10px; padding: 3px 11px 4px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 700; line-height: 1.3; }
 }
 
 .cur-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr); align-items: start; gap: 28px 56px; }
@@ -1076,17 +1079,21 @@ figure.cur-anatomy { padding: 0; }
 @media (max-width: 900px) { .cur-try { grid-template-columns: minmax(0, 1fr); } }
 
 /* Literacy: the nine strands, and one line of the syllabus turned into classroom wording */
-.cur-strands { display: grid; gap: 18px 10px; }
-.cur-strands h4 { padding-top: 10px; border-top: 3px solid var(--line); }
-.cur-strands ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
-.cur-strands li { display: flex; align-items: flex-end; min-height: 84px; padding: 10px 12px 12px; background: var(--tile); color: var(--tile-text, var(--ink)); font-size: 15px; font-weight: 600; line-height: 1.25; }
+.cur-strands { display: grid; gap: 22px 10px; }
+.cur-strands h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 3px solid var(--line); }
+:root .cur-strands h4 { font-family: var(--display); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.cur-strands h4::after { content: attr(data-count); font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--text-soft); white-space: nowrap; }
+.cur-strands ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cur-strands li { flex: 1 1 auto; display: flex; align-items: center; min-height: 60px; padding: 12px 16px; background: var(--tile); color: var(--tile-text, var(--ink)); font-family: var(--display); font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 .cur-strands__talk { --tile: var(--green); }
 .cur-strands__read { --tile: var(--yellow); }
 .cur-strands__write { --tile: var(--blue); --tile-text: #FFFFFF; }
 @media (min-width: 1000px) {
   :root:not([data-reading="relaxed"]) .cur-strands { grid-template-columns: 1fr 5fr 3fr; }
-  :root:not([data-reading="relaxed"]) .cur-strands ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  :root:not([data-reading="relaxed"]) .cur-strands h4 { min-height: 3.8em; }
+  :root:not([data-reading="relaxed"]) .cur-strands ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  :root:not([data-reading="relaxed"]) .cur-strands li { min-height: 96px; align-items: flex-end; padding: 12px 13px 13px; font-size: 15.5px; hyphens: auto; }
+  :root:not([data-reading="relaxed"]) .cur-strands h4 { display: block; min-height: 3.6em; }
+  :root:not([data-reading="relaxed"]) .cur-strands h4::after { display: block; margin-top: 3px; }
 }
 .cur-pair { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; }
 .cur-pair > div { padding: 18px 18px 22px; border: 2px solid var(--line); background: var(--card); }
