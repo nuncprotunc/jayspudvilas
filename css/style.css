@@ -1911,3 +1911,8 @@ figure.cur-anatomy { padding: 0; }
   details.data-toggle > summary { display: none; }
   a { text-decoration-thickness: 1px; }
 }
+
+/* Phones: the header already carries the mark, so the hero drops its large copy */
+@media (max-width: 760px) {
+  .home-hero .mark, .nf-main .mark { display: none; }
+}
