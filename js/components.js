@@ -35,7 +35,7 @@ const JS_SITE = {
 
   header: `
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
+    <header class="site-header" id="top">
       <div class="site-header__inner">
         <a href="/" class="brand" aria-label="Jay Spudvilas home">
           ${jsMark()}
@@ -103,6 +103,7 @@ const JS_SITE = {
         <div class="site-footer__bottom">
           <p>&copy; 2014&ndash;2026 Jay Spudvilas. Built in Australia.</p>
           <p>Information only, not legal advice. <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener">registered trade mark</a> of Jayden Spudvilas-Powell.</p>
+          <a class="site-footer__totop" href="#top">Back to top<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 9 V1.5 M1.5 5 L5 1.5 L8.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </div>
     </footer>
@@ -201,10 +202,45 @@ function jsInitThemeToggle() {
   });
 }
 
+/* A page's section menu (<nav data-jumpnav>): marks the section being read and
+   keeps that link in view when the menu scrolls sideways on small screens. */
+function jsInitJumpNav() {
+  const nav = document.querySelector('[data-jumpnav]');
+  if (!nav) return;
+  const row = nav.firstElementChild;
+  const pairs = [...nav.querySelectorAll('a[href^="#"]')]
+    .map((a) => [a, document.getElementById(a.getAttribute('href').slice(1))])
+    .filter(([, t]) => t);
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = null;
+  let queued = false;
+  function mark() {
+    queued = false;
+    const line = nav.getBoundingClientRect().bottom + 40;
+    let pick = null;
+    for (const [a, t] of pairs) if (t.getBoundingClientRect().top <= line) pick = a;
+    const de = document.documentElement;
+    if (de.scrollTop + window.innerHeight >= de.scrollHeight - 4 && pairs.length) pick = pairs[pairs.length - 1][0];
+    if (pick === current) return;
+    if (current) current.removeAttribute('aria-current');
+    current = pick;
+    if (!pick) return;
+    pick.setAttribute('aria-current', 'true');
+    const r = row.getBoundingClientRect(), p = pick.getBoundingClientRect();
+    if (p.left < r.left + 16 || p.right > r.right - 40) {
+      row.scrollBy({ left: p.left - r.left - 24, behavior: calm ? 'auto' : 'smooth' });
+    }
+  }
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
+}
+
 function jsInit() {
   jsInjectComponents();
   jsInitReadingToggle();
   jsInitThemeToggle();
+  jsInitJumpNav();
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeMobileMenu();
   });

@@ -6,33 +6,20 @@ suppressPackageStartupMessages({
   }
 })
 
-# Data available on request
-# Anonymized pre/post assessment scores for 2025 cohort
-# Mathematics: n = 22 students
-# Reading: n = 21 students
-# Contact: jay@jayspudvilas.com
+# Individual student scores are not published and are not kept in this
+# repository. This script reads them from a local file that stays on my machine:
+#
+#   data/private/scores_2025.csv   (columns: domain, pre, post)
+#
+# Only the cohort summaries it writes to data/results.json are published.
 
-math_pre <- c(
-  136.1, 124.8, 119.5, 120.4, 110.8, 121.2, 117.8, 120.4, 113.9, 115.7,
-  91.5, 114.9, 116.3, 116.2, 114.0, 109.8, 113.4, 96.8, 107.5, 96.6,
-  96.6, 104.3,
-  96.8   # Student N+1 (new)
-)
-math_post <- c(
-  155.5, 136.2, 135.5, 127.9, 127.3, 127.1, 126.9, 125.5, 124.5, 124.3,
-  124.3, 124.1, 123.4, 122.9, 122.9, 122.5, 121.2, 120.2, 116.5, 110.2,
-  104.7, 104.3,
-  107.0  # Student N+1 (new)
-)
-
-reading_pre <- c(
-  115.5, 129.5, 125.1, 116.7, 120.7, 128.9, 119.4, 111.1, 124.1, 118.9,
-  120.9, 116.9, 111.9, 86.6, 115.5, 108.2, 88.6, 101.9, 92.6, 102.3, 99.1
-)
-reading_post <- c(
-  138.3, 135.5, 134.7, 131.7, 131.4, 129.8, 128.9, 127.1, 125.1, 124.3,
-  123.9, 118.8, 118.5, 118.5, 116.8, 114.8, 111.6, 110.2, 107.2, 105.1, 103.5
-)
+scores_path <- file.path("data", "private", "scores_2025.csv")
+if (!file.exists(scores_path)) {
+  stop("Scores file not found: data/private/scores_2025.csv. It is kept out of the repository on purpose.", call. = FALSE)
+}
+scores <- utils::read.csv(scores_path, stringsAsFactors = FALSE)
+math <- scores[scores$domain == "Mathematics", ]
+reading <- scores[scores$domain == "Reading", ]
 
 compute_summary <- function(pre, post, domain) {
   n <- length(pre)
@@ -63,8 +50,8 @@ compute_summary <- function(pre, post, domain) {
 }
 
 summaries <- list(
-  compute_summary(math_pre, math_post, "Mathematics"),
-  compute_summary(reading_pre, reading_post, "Reading")
+  compute_summary(math$pre, math$post, "Mathematics"),
+  compute_summary(reading$pre, reading$post, "Reading")
 )
 
 output_path <- file.path("data", "results.json")
