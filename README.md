@@ -2,7 +2,7 @@
 
 **Fairness by Design.**
 
-Personal site of Jay Spudvilas — administrative law and governance practitioner, founder of [GlassCase](https://glasscase.org) and [Law & Learning](https://lawandlearning.com), ANU JD (2026–2028). This repository contains the source for [jayspudvilas.com](https://jayspudvilas.com).
+Personal site of Jay Spudvilas — administrative law and governance practitioner, founder of [GlassCase](https://glasscase.org) and [Law & Learning](https://lawandlearning.com), University of Melbourne JD (2026–2028). This repository contains the source for [jayspudvilas.com](https://jayspudvilas.com).
 
 ## What's here
 
