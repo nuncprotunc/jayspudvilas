@@ -735,7 +735,7 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
   .work-entry__meta { grid-row: auto; margin: 0; }
 }
 
-.work-cards { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; }
+.work-cards { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; }
 .work-cards .card {
   display: flex;
   flex-direction: column;
