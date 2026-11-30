@@ -1387,20 +1387,36 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 
 /* What is collected */
 .legal-section h3 { scroll-margin-top: 16px; }
-.legal-table-wrap { margin: 4px 0 8px; scroll-margin-top: 16px; }
-.legal-table { display: block; width: 100%; font-size: 15px; line-height: 1.5; }
-.legal-table caption { display: block; padding-bottom: 10px; text-align: left; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
-.legal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.legal-table tbody { display: block; border-top: 3px solid var(--line); }
-.legal-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; padding: 16px 0 18px; border-bottom: 1px solid var(--rule); }
-.legal-table th, .legal-table td { display: block; padding: 0; border: 0; text-align: left; font-weight: 400; }
-.legal-table tbody th { grid-column: 1 / -1; }
-.legal-table td { text-wrap: balance; }
-.legal-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 13px; font-weight: 600; color: var(--text-soft); }
-.legal-table tbody th b { margin-right: 10px; font-size: 16px; font-weight: 600; }
-.legal-tag { display: inline-block; margin: 0; padding: 1px 10px; vertical-align: 1px; white-space: nowrap; border: 2px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.data-list { margin: 26px 0 8px; scroll-margin-top: 16px; }
+.legal-section .data-list > h3 { margin: 0 0 12px; }
+.data-item { padding: 16px 0 18px; border-top: 1px solid var(--rule); }
+.data-list > h3 + .data-item { border-top: 3px solid var(--line); }
+.data-list .data-item:last-child { border-bottom: 1px solid var(--rule); }
+.data-item h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+/* Labels on the left, answers on one shared edge */
+.data-item dl {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 7px 22px;
+  margin: 0;
+}
+.data-item dt { font-size: 14px; font-weight: 600; color: var(--text-soft); }
+.data-item dd { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.5; }
+@media (max-width: 520px) {
+  .data-item dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .data-item dt { margin-top: 10px; }
+  .data-item dt:first-child { margin-top: 0; }
+}
+.legal-tag { display: inline-block; margin: 0; padding: 1px 10px; white-space: nowrap; font-family: var(--body); letter-spacing: 0; border: 2px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.5; }
 .legal-tag--always { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
-.legal-what { display: block; margin-top: 6px; max-width: 62ch; text-wrap: pretty; }
 .legal-cookie-btn {
   display: inline-block;
   margin: -4px 1px;      /* keeps the pill from pushing the lines apart */
@@ -1417,9 +1433,6 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
   cursor: pointer;
 }
 .legal-cookie-btn:hover { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
-@media (max-width: 600px) {
-  .legal-table tbody tr { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-}
 .legal-section {
   margin-top: 36px;
   padding-top: 36px;
@@ -1493,8 +1506,9 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 /* Running text: taller lines */
 :root[data-reading="relaxed"] :is(main, .site-footer) :is(p, li, td, figcaption, .work-rows__main span, .work-item__desc, .path p, .project__desc, .project__list, .cv-identity-meta, .cv-identity-title) { line-height: 1.9; }
 :root[data-reading="relaxed"] main :is(.field-tags, .legal-section-num, .legal-updated, .stat-label, .legal-tag) { line-height: 1.3; }
-:root[data-reading="relaxed"] main :is(.legal-table, .legal-glance li a, .legal-toc a, .notice-switch) { font-size: 16px; }
-:root[data-reading="relaxed"] main .legal-table td::before { font-size: 15px; }
+:root[data-reading="relaxed"] main :is(.data-item dt, .legal-glance li a, .legal-toc a, .notice-switch) { font-size: 16px; }
+:root[data-reading="relaxed"] main .data-item dd { line-height: 1.9; }
+:root[data-reading="relaxed"] main .data-item dl { grid-template-columns: 150px minmax(0, 1fr); }
 
 /* Nothing in running text below 16px */
 :root[data-reading="relaxed"] main :is(.stat-desc, .note, .pub-desc, .pub-meta, .pub-note, .cv-ref, .entry-context, .entry-detail, .entry-dates, .cv-identity-meta, .pivot-body, .insight-footnote, .insight-summary, .cohort-note__subtitle, .chart-note, .chart-caveat, .card-eyebrow, .work-entry__meta, .work-entry__link, .card-link, .pub-doi, .work-rows__date, .work-rows__kind, .work-rows__link, .work-rows__main span, .work-item__date, .work-item__kind, .work-item__links a, .path a, .work-tools__label, .work-tools__count, .work-index__note, .cite summary, .cite__style, .cite__text, .classroom__text .small, .nf-note, .data-table th, .ver) { font-size: 16px; }
