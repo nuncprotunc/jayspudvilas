@@ -864,8 +864,9 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .teach-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; gap: 44px 72px; }
 .teach-feature__text > p { margin: 20px 0 0; max-width: 60ch; font-size: 19px; line-height: 1.55; }
 .teach-feature__text > h2 + p { margin-top: 26px; }
-.teach-feature__links { display: flex; flex-wrap: wrap; gap: 0 26px; }
-.teach-feature__links a { padding: 10px 0; font-size: 16px; font-weight: 600; }
+.teach-feature__links, .page-head__links { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.teach-feature__links a, .page-head__links a { padding: 10px 0; font-size: 16px; font-weight: 600; }
+.page-head__links { margin: 12px 0 0; }
 .week { margin: 0; }
 .week__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin-top: 20px; }
 .week h3 { margin: 0 0 4px; font-family: var(--body); font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--text-soft); }
@@ -916,6 +917,28 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .routine__credit { margin: 20px 0 0; max-width: 70ch; font-size: 15px; color: var(--text-soft); }
 .routine__links { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 6px 0 0; }
 .routine__links a { padding: 10px 0; font-size: 16px; font-weight: 600; }
+.routine__head p + p { margin-top: 12px; }
+
+/* Curriculum I designed and led */
+.curric { min-width: 0; border-top: 3px solid var(--line); }
+.curric__item { padding: 26px 0 30px; border-bottom: 1px solid var(--rule); }
+.curric__item h3 { margin: 0; font-family: var(--display); font-size: clamp(22px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.curric__meta { margin: 6px 0 0; font-size: 15px; font-weight: 600; color: var(--text-soft); }
+.curric__item > p { margin: 14px 0 0; max-width: 64ch; font-size: 17px; }
+.curric__item > .curric__meta { margin-top: 6px; font-size: 15px; }
+.curric__item > .curric__goal { margin-top: 18px; padding-left: 18px; border-left: 4px solid var(--yellow); max-width: 56ch; font-family: var(--display); font-size: 19px; font-weight: 500; line-height: 1.4; }
+.curric__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin-top: 20px; max-width: 64ch; }
+.curric__pair > div { padding-top: 12px; border-top: 4px solid var(--blue); min-width: 0; }
+.curric__pair > div + div { border-top-color: var(--pink); }
+.curric__pair h4, .curric__try h4 { margin: 0; font-family: var(--body); font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.curric__pair p { margin: 6px 0 0; font-size: 16px; }
+.curric__try { max-width: 64ch; margin-top: 24px; }
+.curric__try h4 { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.curric__try > p { margin: 6px 0 0; font-size: 15px; color: var(--text-soft); }
+.curric__try ol { margin: 14px 0 0; padding-left: 22px; }
+.curric__try li { margin-top: 8px; font-size: 16px; }
+.curric > .routine__credit { margin-top: 18px; }
+@media (max-width: 560px) { .curric__pair { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .routine { grid-template-columns: minmax(0, 1fr); } }
 
 .results__intro { margin: 20px 0 0; max-width: 70ch; font-size: 18px; color: var(--text-soft); }
@@ -1672,8 +1695,8 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 /* Running text: taller lines */
 :root[data-reading="relaxed"] :is(main, .site-footer) :is(p, li, td, figcaption, .work-rows__main span, .work-item__desc, .path p, .project__desc, .project__list, .cv-identity-meta, .cv-identity-title) { line-height: 1.9; }
 :root[data-reading="relaxed"] main :is(.field-tags, .legal-section-num, .legal-updated, .stat-label, .legal-tag) { line-height: 1.3; }
-:root[data-reading="relaxed"] main :is(.data-item dt, .qa dt, .legal-glance li a, .legal-toc a, .notice-switch, .classes__meta, .cohort__meta, .figures__table, .figures__body > p, .routine__credit, .methods__refs li) { font-size: 16px; }
-:root[data-reading="relaxed"] main :is(.qa dd, .routine__steps p, .teach-feature__text > p) { line-height: 1.9; }
+:root[data-reading="relaxed"] main :is(.data-item dt, .qa dt, .legal-glance li a, .legal-toc a, .notice-switch, .classes__meta, .cohort__meta, .curric__meta, .curric__try > p, .figures__table, .figures__body > p, .routine__credit, .methods__refs li) { font-size: 16px; }
+:root[data-reading="relaxed"] main :is(.qa dd, .routine__steps p, .teach-feature__text > p, .curric__item > p, .curric__pair p, .curric__try li) { line-height: 1.9; }
 :root[data-reading="relaxed"] main .qa { grid-template-columns: 160px minmax(0, 1fr); }
 :root[data-reading="relaxed"] main .qa--wide { grid-template-columns: 220px minmax(0, 1fr); }
 :root[data-reading="relaxed"] main .methods .qa { grid-template-columns: minmax(0, 1fr); }
