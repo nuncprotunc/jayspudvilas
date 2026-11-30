@@ -8,9 +8,12 @@ Personal site of Jay Spudvilas — administrative law and governance practitione
 
 - `index.html` — Homepage
 - `/education/` — Education and background
-- `/css/`, `/js/`, `/data/` — Stylesheets, scripts and data
+- `/work/`, `/cv/` — Selected work and CV
+- `/css/style.css` — The "Overprint" design system: one stylesheet for every page (light and Midnight dark themes)
+- `/js/components.js` — Shared header, footer and the mark; theme and Relaxed reading toggles
+- `/js/consent-gate.js`, `/data/` — Analytics consent gate and data
 - `/legal/` — Use & Privacy
-- `portrait.png`, `favicon.svg` — Identity assets
+- `portrait.jpg`, `portrait.png`, `favicon.svg`, `og-image.png` — Identity assets
 - `404.html`, `sitemap.xml`, `robots.txt` — Site infrastructure
 - `WORKFLOW.md` — Internal build notes
 
