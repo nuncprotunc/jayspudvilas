@@ -1,184 +1,202 @@
 /**
  * Jay Spudvilas — Shared Component System
  *
- * Injects header, mobile menu, and footer into every page automatically.
+ * Injects the header and footer into every page automatically.
  * New pages only need:
- *   &lt;div id="js-header"&gt;&lt;/div&gt;
- *   &lt;div id="js-footer"&gt;&lt;/div&gt;
- *   &lt;script src="/js/components.js"&gt;&lt;/script&gt;
+ *   <div id="js-header"></div>
+ *   <div id="js-footer"></div>
+ *   <script src="/js/components.js"></script>
  *
- * Nav links, footer text, and branding are maintained here — one place only.
+ * Nav links, footer text and the mark are maintained here — one place only.
+ *
+ * A page can put its header on a field colour by setting
+ *   <body data-band="yellow">   (Education)
+ *   <body data-band="blue">     (Use, Privacy & Legal)
+ * Styles are in /css/style.css.
  */
+
+/* The mark: three bars (Education yellow, Law blue, Technology pink) crossing
+   at one point. Where two bars overlap they overprint to a third colour. */
+function jsMark(extraClass) {
+  return `<svg class="mark${extraClass ? ' ' + extraClass : ''}" viewBox="-24 -24 48 48" aria-hidden="true" focusable="false">
+    <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#2F5DF5"/>
+    <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#FFC933" transform="rotate(60)"/>
+    <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#F9477E" transform="rotate(120)"/>
+    <path d="M11 0 L5.5 3.175 L5.5 -3.175 Z M-11 0 L-5.5 3.175 L-5.5 -3.175 Z" fill="#FF7A2F"/>
+    <path d="M5.5 9.526 L5.5 3.175 L0 6.351 Z M-5.5 -9.526 L-5.5 -3.175 L0 -6.351 Z" fill="#8B3DEB"/>
+    <path d="M-5.5 9.526 L0 6.351 L-5.5 3.175 Z M5.5 -9.526 L0 -6.351 L5.5 -3.175 Z" fill="#1DB86A"/>
+    <path class="mark-core" d="M5.5 3.175 L0 6.351 L-5.5 3.175 L-5.5 -3.175 L0 -6.351 L5.5 -3.175 Z"/>
+  </svg>`;
+}
+
+const JS_EXT_ICON = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 8 L8 2 M3.5 2 H8 V6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
 const JS_SITE = {
 
   header: `
-    <header class="header">
-      <div class="header-inner">
-        <div class="logo-area">
-          <a href="https://jayspudvilas.com" class="logo-link" aria-label="Jay Spudvilas home">
-            <svg viewBox="14 20 56 56" aria-hidden="true">
-              <path d="M 20 55 Q 40 35, 60 55" stroke="#1e40af" stroke-width="3.5" fill="none" opacity="0.7" />
-              <circle cx="40" cy="43" r="8" fill="#6b21a8" />
-              <circle cx="60" cy="55" r="6" fill="#3E5BE8" />
-            </svg>
-            <span class="logo-text">Jay Spudvilas</span>
-          </a>
-        </div>
-        <nav class="global-nav" aria-label="Primary">
-          <a class="global-nav__link" href="https://glasscase.org" target="_blank" rel="noopener">GlassCase</a>
-          <a class="global-nav__link" href="https://lightkey.org" target="_blank" rel="noopener">LightKey</a>
-          <a class="global-nav__link" href="https://lawandlearning.com" target="_blank" rel="noopener">Law &amp; Learning</a>
-          <a class="global-nav__link" href="https://jayspudvilas.com/work/">Work</a>
-          <a class="global-nav__link" href="https://jayspudvilas.com/education/">Education</a>
-          <a class="global-nav__link" href="https://jayspudvilas.com/cv/">CV</a>
-          <a class="global-nav__link" href="mailto:jay@jayspudvilas.com">Contact</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="/" class="brand" aria-label="Jay Spudvilas home">
+          ${jsMark()}
+          <span class="brand__name">Jay Spudvilas</span>
+        </a>
+        <button type="button" class="toggle menu-button" aria-expanded="false" aria-controls="siteNav" onclick="toggleMobileMenu()">Menu</button>
+        <nav class="site-nav" id="siteNav" aria-label="Primary">
+          <a href="/work/">Work</a>
+          <a href="/education/">Education</a>
+          <a href="/cv/">CV</a>
+          <a href="mailto:jay@jayspudvilas.com">Contact</a>
+          <span class="site-nav__rule" aria-hidden="true"></span>
+          <a class="ext" href="https://glasscase.org" target="_blank" rel="noopener">GlassCase${JS_EXT_ICON}</a>
+          <a class="ext" href="https://lightkey.org" target="_blank" rel="noopener">LightKey${JS_EXT_ICON}</a>
+          <span class="site-nav__tools">
+            <button type="button" class="toggle" id="jsReadingToggle"
+                    aria-pressed="false"
+                    title="Wider line spacing for easier reading">
+              <b aria-hidden="true">Aa</b> Relaxed reading
+            </button>
+            <button type="button" class="toggle" id="jsThemeToggle"
+                    aria-pressed="false"
+                    title="Switch between the light and dark themes">
+              Dark
+            </button>
+          </span>
         </nav>
-        <button class="js-reading-toggle" id="jsReadingToggle"
-                aria-pressed="false"
-                aria-label="Toggle relaxed reading spacing"
-                title="Wider line spacing for easier reading">
-          <span class="toggle-icon" aria-hidden="true">Aa</span>
-          <span>Relaxed reading</span>
-        </button>
-        <button class="mobile-menu-button" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
       </div>
     </header>
   `,
 
-  mobileMenu: `
-    <div class="mobile-menu" id="mobileMenu">
-      <div class="mobile-menu-header">
-        <h2 class="mobile-menu-title">Jay Spudvilas</h2>
-        <p class="mobile-menu-subtitle">Fairness by Design</p>
-      </div>
-      <nav>
-        <a href="https://glasscase.org" onclick="closeMobileMenu()" target="_blank" rel="noopener">GlassCase</a>
-        <a href="https://lightkey.org" onclick="closeMobileMenu()" target="_blank" rel="noopener">LightKey</a>
-        <a href="https://lawandlearning.com" onclick="closeMobileMenu()" target="_blank" rel="noopener">Law &amp; Learning</a>
-        <a href="https://jayspudvilas.com/work/" onclick="closeMobileMenu()">Work</a>
-        <a href="https://jayspudvilas.com/education/" onclick="closeMobileMenu()">Education</a>
-        <a href="https://jayspudvilas.com/cv/" onclick="closeMobileMenu()">CV</a>
-        <a href="mailto:jay@jayspudvilas.com" onclick="closeMobileMenu()">Contact</a>
-      </nav>
-    </div>
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
-  `,
-
   footer: `
-    <footer class="footer">
-      <div class="footer-layout">
-        <section class="footer-brand">
-          <a href="https://jayspudvilas.com" class="footer-logo" aria-label="Jay Spudvilas home">
-            <svg viewBox="14 20 56 56" aria-hidden="true">
-              <path d="M 20 55 Q 40 35, 60 55" stroke="#1e40af" stroke-width="3.5" fill="none" opacity="0.7" />
-              <circle cx="40" cy="43" r="8" fill="#6b21a8" />
-              <circle cx="60" cy="55" r="6" fill="#3E5BE8" />
-            </svg>
-            <div>
-              <span class="logo-text">Jay Spudvilas</span>
-              <div class="hero-tagline hero-tagline-footer">FAIRNESS BY DESIGN</div>
+    <footer class="site-footer" id="contact">
+      <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="site-footer__inner">
+        <div class="site-footer__top">
+          <div>
+            ${jsMark()}
+            <p class="site-footer__title">Get in touch</p>
+            <a class="site-footer__email" href="mailto:jay@jayspudvilas.com">jay@jayspudvilas.com</a>
+            <p class="site-footer__tagline">Jay Spudvilas. Fairness by design.</p>
+          </div>
+          <nav class="site-footer__cols" aria-label="Site and project links">
+            <div class="site-footer__col">
+              <h2>Site</h2>
+              <a href="/">Home</a>
+              <a href="/work/">Work</a>
+              <a href="/education/">Education</a>
+              <a href="/cv/">CV</a>
+              <a href="/legal/">Use, Privacy &amp; Legal</a>
             </div>
-          </a>
-          <p>Evidence systems across education and civic-tech, designed for fairness.</p>
-        </section>
-
-        <nav class="footer-links-group" aria-label="Site and project links">
-          <div class="footer-column">
-            <h2 class="footer-heading">Site</h2>
-            <a href="/">Home</a>
-            <a href="/work/">Work</a>
-            <a href="/education/">Education</a>
-            <a href="/cv/">CV</a>
-            <a href="/legal/">Use &amp; Privacy</a>
-          </div>
-          <div class="footer-column">
-            <h2 class="footer-heading">Projects</h2>
-            <a href="https://glasscase.org">GlassCase</a>
-            <a href="https://lightkey.org" target="_blank" rel="noopener">LightKey</a>
-            <a href="https://lawandlearning.com">Law &amp; Learning</a>
-          </div>
-        </nav>
-
-        <section class="footer-cta" aria-label="Join the community">
-          <h2 class="footer-heading">Join the community</h2>
-          <p>Updates on evidence systems and civic-tech.</p>
-          <a href="https://linkedin.com/in/jayspudvilas/" class="footer-cta-button">Follow on LinkedIn</a>
-        </section>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-attribution">&copy; 2014&ndash;2026 Jay Spudvilas &middot; Built in Australia</p>
-        <p class="footer-meta"><span class="footer-meta-muted">Information only, not legal advice</span> &middot; <a href="#" class="footer-meta-muted" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a> &middot; <span class="footer-meta-muted">GlassCase™ is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" class="footer-meta-muted" target="_blank" rel="noopener">trade mark</a> of Jayden Spudvilas-Powell.</span></p>
+            <div class="site-footer__col">
+              <h2>Projects</h2>
+              <a href="https://glasscase.org" target="_blank" rel="noopener">GlassCase</a>
+              <a href="https://lightkey.org" target="_blank" rel="noopener">LightKey</a>
+              <a href="https://lawandlearning.com" target="_blank" rel="noopener">Law &amp; Learning</a>
+            </div>
+            <div class="site-footer__col">
+              <h2>Elsewhere</h2>
+              <a href="https://linkedin.com/in/jayspudvilas/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://orcid.org/0009-0000-0945-0380" target="_blank" rel="noopener">ORCID</a>
+              <a href="https://glasscase.substack.com/" target="_blank" rel="noopener">Substack</a>
+            </div>
+          </nav>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2014&ndash;2026 Jay Spudvilas. Built in Australia.</p>
+          <p>Information only, not legal advice. <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>. GlassCase™ is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener">trade mark</a> of Jayden Spudvilas-Powell.</p>
+        </div>
       </div>
     </footer>
   `
 };
 
+function jsStore(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, value);
+  } catch (e) { /* storage blocked: preferences just won't persist */ }
+  return null;
+}
+
 function jsInjectComponents() {
   const headerEl = document.getElementById('js-header');
   const footerEl = document.getElementById('js-footer');
 
-  if (headerEl) headerEl.outerHTML = JS_SITE.header + JS_SITE.mobileMenu;
+  if (headerEl) headerEl.outerHTML = JS_SITE.header;
   if (footerEl) footerEl.outerHTML = JS_SITE.footer;
+
+  // Field-colour header, when the page asks for one
+  const band = document.body.getAttribute('data-band');
+  const header = document.querySelector('.site-header');
+  if (band && header) header.classList.add('band', 'band--' + band);
+
+  // Mark the current page in the nav
+  const here = location.pathname.replace(/index\.html$/, '');
+  document.querySelectorAll('.site-nav a[href^="/"]').forEach((a) => {
+    if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+  });
 }
 
 function toggleMobileMenu() {
-  const menu = document.getElementById('mobileMenu');
-  const overlay = document.getElementById('mobileMenuOverlay');
-  const button = document.querySelector('.mobile-menu-button');
-  if (!menu || !overlay || !button) return;
-  const isOpen = menu.classList.contains('active');
-  if (isOpen) {
-    closeMobileMenu();
-  } else {
-    menu.classList.add('active');
-    overlay.classList.add('active');
-    button.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  }
+  const nav = document.getElementById('siteNav');
+  const button = document.querySelector('.menu-button');
+  if (!nav || !button) return;
+  const open = !nav.classList.contains('is-open');
+  nav.classList.toggle('is-open', open);
+  button.setAttribute('aria-expanded', String(open));
+  button.textContent = open ? 'Close' : 'Menu';
 }
 
 function closeMobileMenu() {
-  const menu = document.getElementById('mobileMenu');
-  const overlay = document.getElementById('mobileMenuOverlay');
-  const button = document.querySelector('.mobile-menu-button');
-  if (!menu || !overlay || !button) return;
-  menu.classList.remove('active');
-  overlay.classList.remove('active');
+  const nav = document.getElementById('siteNav');
+  const button = document.querySelector('.menu-button');
+  if (!nav || !button || !nav.classList.contains('is-open')) return;
+  nav.classList.remove('is-open');
   button.setAttribute('aria-expanded', 'false');
-  document.body.style.overflow = '';
+  button.textContent = 'Menu';
 }
 
 function jsInitReadingToggle() {
   const btn = document.getElementById('jsReadingToggle');
   if (!btn) return;
 
-  function shouldShow() {
-    const isMobile = window.matchMedia('(max-width: 720px)').matches;
-    // Show on all pages for desktop / larger viewports.
-    return !isMobile;
+  function apply(on) {
+    btn.setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('reading-relaxed', on);
   }
 
-  function syncVisibility() {
-    btn.style.display = shouldShow() ? '' : 'none';
+  apply(jsStore('js-reading') === 'relaxed');
+  btn.addEventListener('click', function () {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    apply(on);
+    jsStore('js-reading', on ? 'relaxed' : 'standard');
+  });
+}
+
+function jsInitThemeToggle() {
+  const btn = document.getElementById('jsThemeToggle');
+  if (!btn) return;
+  const root = document.documentElement;
+
+  function apply(dark) {
+    if (dark) root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    btn.setAttribute('aria-pressed', String(dark));
   }
 
-  syncVisibility();
-  window.addEventListener('resize', syncVisibility);
-
-  btn.addEventListener('click', function() {
-    const pressed = btn.getAttribute('aria-pressed') === 'true';
-    btn.setAttribute('aria-pressed', String(!pressed));
-    document.body.classList.toggle('reading-relaxed', !pressed);
+  // The <head> of each page sets data-theme before first paint; mirror it here.
+  apply(root.getAttribute('data-theme') === 'dark');
+  btn.addEventListener('click', function () {
+    const dark = root.getAttribute('data-theme') !== 'dark';
+    apply(dark);
+    jsStore('js-theme', dark ? 'dark' : 'light');
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   jsInjectComponents();
   jsInitReadingToggle();
+  jsInitThemeToggle();
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeMobileMenu();
   });

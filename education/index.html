@@ -57,1728 +57,24 @@
   }
   </script>
   
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@1,600;1,700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@1,600;1,700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@1,600;1,700&display=swap"></noscript>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&display=swap"></noscript>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v=2026-03-02">
-  <style>
-    :root {
-      color-scheme: dark;
-      
-      /* Premium colour palette */
-      --purple-deep: #6b21a8;
-      --purple-medium: #8b5cf6;
-      --purple-light: #a78bfa;
-      --purple-muted: #c4b5fd;
-      --purple-glow: rgba(139, 92, 246, 0.24);
-      
-      --blue-deep: #1e40af;
-      --blue-medium: #3b82f6;
-      --blue-bright: #7EA8FF;
-      --blue-light: #A8C0FF;
-      --blue-glow: rgba(59, 130, 246, 0.18);
-
-      /* Soft serif for the display heading — matches the homepage */
-      --font-display: 'Crimson Pro', Georgia, 'Times New Roman', serif;
-
-      --bg-base: #0a0e17;
-      --bg-elevated: #0f1419;
-      --bg-card: #111621;
-      --bg-glass: rgba(17, 22, 33, 0.6);
-      
-      --text-primary: #f8fafc;
-      --text-secondary: #e2e8f0;
-      --text-tertiary: #cbd5e1;
-      --text-muted: #94a3b8;
-      
-      --gradient-primary: linear-gradient(135deg, #6b21a8 0%, #3b82f6 100%);
-      --gradient-mesh: radial-gradient(ellipse at 20% 20%, rgba(107, 33, 168, 0.15) 0%, transparent 50%),
-                       radial-gradient(ellipse at 80% 80%, rgba(59, 130, 246, 0.12) 0%, transparent 50%);
-      
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
-      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.16);
-      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.24);
-      --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.32);
-      --shadow-glow: 0 0 24px var(--purple-glow);
-      
-      --transition-swift: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-      --transition-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-      --transition-elegant: 400ms cubic-bezier(0.4, 0, 0.2, 1);
-      
-      --space-xs: 0.5rem;
-      --space-sm: 0.75rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2rem;
-      --space-2xl: 3rem;
-      --space-3xl: 4rem;
-      
-      /* Reading mode variables (match homepage) */
-      --lh-body: 1.6;
-      --ls-body: 0.01em;
-      --ws-body: 0.03em;
-
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
-      --radius-xl: 24px;
-      --radius-full: 9999px;
-      
-      --border-subtle: 1px solid #2a2d42;
-      --border-medium: 1px solid #2a2d42;
-      --border-glow: 1px solid #2a2d42;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-base);
-      color: var(--text-primary);
-      line-height: var(--lh-body);
-      letter-spacing: var(--ls-body);
-      word-spacing: var(--ws-body);
-      font-size: 16px;
-      position: relative;
-      overflow-x: hidden;
-      transition: line-height 0.3s ease, letter-spacing 0.3s ease, word-spacing 0.3s ease;
-    }
-
-    body.reading-relaxed {
-      --lh-body: 2.2;
-      --ls-body: 0.08em;
-      --ws-body: 0.12em;
-    }
-
-    /* Static gradient mesh background — calm, no motion */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--gradient-mesh);
-      opacity: 0.4;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    a {
-      color: var(--blue-bright);
-      text-decoration: underline;
-      text-decoration-color: transparent;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-      transition: all var(--transition-smooth);
-      text-decoration-skip-ink: auto;
-    }
-
-    a:hover {
-      color: var(--blue-light);
-      text-decoration-color: var(--blue-bright);
-    }
-
-    .header {
-      padding: var(--space-sm) var(--space-lg);
-      background: rgba(17, 22, 33, 0.75);
-      backdrop-filter: blur(12px) saturate(110%);
-      -webkit-backdrop-filter: blur(12px) saturate(110%);
-      border-bottom: var(--border-medium);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
-    }
-
-    .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      row-gap: var(--space-sm);
-    }
-
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      animation: fadeInLeft var(--transition-elegant) 0.2s;
-    }
-
-    .logo-link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      text-decoration: none;
-      color: inherit;
-    }
-
-    @keyframes fadeInLeft {
-      from { transform: translateX(-20px); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-
-    .logo-area svg {
-      width: 40px;
-      height: 40px;
-      filter: drop-shadow(0 2px 8px var(--purple-glow));
-      transition: transform var(--transition-smooth);
-    }
-
-    .logo-area:hover svg {
-      transform: scale(1.05) rotate(5deg);
-    }
-
-    .logo-text {
-      font-family: 'Spectral SC', 'Spectral', Georgia, serif;
-      font-size: 1.375rem;
-      font-style: normal;
-      font-weight: 600;
-      font-size-adjust: from-font;
-      color: #7EA8FF;
-      letter-spacing: -0.02em;
-    }
-
-    .global-nav {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: clamp(0.5rem, 2vw, 1.25rem);
-      font-size: clamp(0.72rem, 2.8vw, 0.875rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .global-nav__link {
-      position: relative;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.35rem 0.65rem;
-      font-size: 0.7rem;
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-swift);
-      white-space: nowrap;
-    }
-
-    .global-nav__link:hover {
-      color: var(--text-secondary);
-      background: rgba(59, 130, 246, 0.08);
-      text-decoration: none;
-    }
-
-    .global-nav__link[aria-current="page"],
-    .global-nav__link--active {
-      color: var(--text-primary);
-      background: rgba(59, 130, 246, 0.12);
-      border-bottom: 2px solid var(--blue-medium);
-      padding-bottom: 0.25rem;
-    }
-
-    /* Relaxed reading toggle button (match homepage) */
-    .js-reading-toggle {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: rgba(17, 22, 33, 0.6);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: 6px;
-      padding: 5px 10px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .js-reading-toggle:hover {
-      border-color: var(--blue-medium);
-      color: var(--blue-bright);
-      background: rgba(59, 130, 246, 0.1);
-    }
-
-    .js-reading-toggle:focus-visible {
-      outline: 2px solid var(--blue-medium);
-      outline-offset: 2px;
-    }
-
-    .js-reading-toggle[aria-pressed="true"] {
-      background: rgba(59, 130, 246, 0.15);
-      border-color: var(--blue-medium);
-      color: var(--blue-light);
-    }
-
-    .js-reading-toggle .toggle-icon {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    /* Mobile hamburger menu */
-    .mobile-menu-button {
-      display: none;
-    }
-
-    @media (max-width: 720px) {
-      .header {
-        padding: var(--space-sm) var(--space-md);
-      }
-
-      .header-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-sm);
-      }
-
-      .logo-area {
-        justify-content: flex-start;
-      }
-
-      .mobile-menu-button {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-around;
-        width: 24px;
-        height: 24px;
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        z-index: 101;
-      }
-
-      .mobile-menu-button span {
-        width: 24px;
-        height: 2px;
-        background: #7B8A9E;
-        border-radius: 2px;
-        transition: all 0.3s ease;
-        transform-origin: center;
-      }
-
-      .mobile-menu-button[aria-expanded="true"] span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
-      }
-
-      .mobile-menu-button[aria-expanded="true"] span:nth-child(2) {
-        opacity: 0;
-      }
-
-      .mobile-menu-button[aria-expanded="true"] span:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -6px);
-      }
-
-      .global-nav {
-        display: none !important;
-      }
-
-      .mobile-menu {
-        position: fixed;
-        top: 0;
-        left: -320px;
-        width: 300px;
-        height: 100vh;
-        background: #0f172a;
-        border-right: 1px solid rgba(59, 130, 246, 0.25);
-        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.4);
-        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        z-index: 100;
-        padding: 80px 32px 32px;
-        overflow-y: auto;
-      }
-
-      .mobile-menu::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(135deg, rgba(107, 33, 168, 0.06) 0%, transparent 50%, rgba(59, 130, 246, 0.04) 100%);
-        pointer-events: none;
-      }
-
-      .mobile-menu::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 1px;
-        height: 100%;
-        background: linear-gradient(180deg, #7EA8FF 0%, transparent 50%, #7EA8FF 100%);
-        opacity: 0.3;
-      }
-
-      .mobile-menu.active {
-        left: 0;
-      }
-
-      .mobile-menu-header {
-        margin-bottom: 2rem;
-        padding-bottom: 1.5rem;
-        text-align: center;
-      }
-
-      .mobile-menu-title {
-        font-family: 'Spectral SC', 'Spectral', Georgia, serif;
-        font-size: 1.75rem;
-        color: #8093FF;
-        margin: 0 0 0.5rem 0;
-        text-shadow: 0 2px 8px rgba(96, 165, 250, 0.3);
-        text-align: center;
-      }
-
-      .mobile-menu-subtitle {
-        font-family: 'Spectral SC', 'Spectral', Georgia, serif;
-        font-size: 0.75rem;
-        color: #B3B9C9;
-        font-weight: 500;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        margin: 0;
-        text-align: center;
-      }
-
-      .mobile-menu nav {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-
-      .mobile-menu a {
-        color: #E8F4F8;
-        text-decoration: none;
-        font-size: 1rem;
-        font-weight: 500;
-        padding: 1rem 1.25rem 1rem 2.25rem;
-        border-radius: 12px;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        position: relative;
-        overflow: hidden;
-        border: 1px solid transparent;
-      }
-
-      .mobile-menu a:hover {
-        color: #7EA8FF;
-        background: rgba(59, 130, 246, 0.12);
-        transform: translateX(8px);
-        border-color: rgba(59, 130, 246, 0.3);
-        box-shadow: 0 4px 12px rgba(96, 165, 250, 0.2);
-      }
-
-      .mobile-menu a.active {
-        background: transparent;
-        color: #7EA8FF;
-        border-color: transparent;
-        box-shadow: none;
-      }
-
-      .mobile-menu a.active::after {
-        content: '▶';
-        position: absolute;
-        left: 0.9rem;
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 0.75rem;
-        color: #7EA8FF;
-        opacity: 0.9;
-      }
-
-      .mobile-menu-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: rgba(0, 0, 0, 0.6);
-        -webkit-backdrop-filter: blur(4px);
-        backdrop-filter: blur(4px);
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;
-        z-index: 99;
-      }
-
-      .mobile-menu-overlay.active {
-        opacity: 1;
-        visibility: visible;
-      }
-    }
-
-    @media (min-width: 721px) {
-      .mobile-menu-button { display: none !important; }
-      .mobile-menu, .mobile-menu-overlay { display: none !important; }
-    }
-
-    @media (max-width: 720px) {
-      .year-tabs {
-        display: inline-flex;
-        align-items: center;
-        flex-wrap: nowrap !important;
-        justify-content: flex-start;
-        gap: 0.3rem;
-        margin: var(--space-sm) auto var(--space-xl);
-        padding: 0.4rem 0.4rem;
-        border-radius: 9999px;
-        width: min(100%, 22rem);
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        white-space: nowrap;
-      }
-
-      .year-tabs::-webkit-scrollbar {
-        display: none;
-      }
-
-      .year-label {
-        display: none;
-      }
-
-      .year-tab {
-        flex: 0 0 auto;
-        padding: 0.38rem 0.8rem;
-        font-size: 0.78rem;
-      }
-
-      #tab-references {
-        margin-left: 0;
-      }
-    }
-
-    .page {
-      padding-bottom: var(--space-3xl);
-    }
-
-    .hero {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4.5rem var(--space-xl) var(--space-2xl);
-      text-align: center;
-      position: relative;
-    }
-
-    .hero-logo {
-      margin: 0 auto 2.5rem;
-      max-width: 320px;
-      display: block;
-      filter: drop-shadow(0 8px 24px var(--purple-glow));
-      animation: fadeIn var(--transition-elegant);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .hero-name {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 6vw, 3.75rem);
-      font-style: normal;
-      font-weight: 600;
-      color: #7EA8FF;
-      margin-bottom: var(--space-md);
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      animation: fadeInUp var(--transition-elegant) 0.4s;
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-tagline {
-      font-family: 'Spectral SC', 'Spectral', Georgia, serif;
-      font-size: 0.9375rem;
-      color: #B3B9C9;
-      opacity: 0.85;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-weight: 500;
-      font-size-adjust: from-font;
-      margin-bottom: var(--space-xl);
-      animation: fadeInUp var(--transition-elegant) 0.5s;
-    }
-
-    .hero-subtitle {
-      font-size: 1.25rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin-bottom: var(--space-xl);
-      letter-spacing: -0.02em;
-      animation: fadeInUp var(--transition-elegant) 0.6s;
-    }
-
-    .hero-description {
-      font-size: 1.0625rem;
-      color: var(--text-tertiary);
-      line-height: 1.75;
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-      animation: fadeInUp var(--transition-elegant) 0.7s;
-    }
-
-    .page-section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 var(--space-xl) var(--space-2xl);
-      animation: fadeInUp var(--transition-elegant);
-    }
-
-    .page-section--tight {
-      padding-bottom: var(--space-lg);
-    }
-
-    .page-section--flush {
-      padding-top: var(--space-sm);
-      padding-bottom: var(--space-xl);
-    }
-
-    .page-section--flush .note:first-child {
-      margin-top: 0 !important;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: var(--space-xl);
-      margin-bottom: var(--space-2xl);
-    }
-
-    .effect-chart {
-      margin-top: var(--space-md);
-    }
-    .effect-chart svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    /* Quiet line icon atop each Overview stat card */
-    .stat-icon {
-      display: block;
-      width: 30px;
-      height: 30px;
-      margin: 0 auto var(--space-md);
-      color: var(--text-muted);
-    }
-    .stat-icon svg { width: 100%; height: 100%; display: block; }
-
-    /* Mini number-line inside the Effect size range card */
-    .range-line {
-      width: 100%;
-      max-width: 220px;
-      margin: var(--space-sm) auto var(--space-xs);
-    }
-    .range-line svg { width: 100%; height: auto; display: block; }
-
-    /* Collapsible student-level data tables */
-    .data-toggle { margin-top: var(--space-md); }
-    .data-toggle > summary {
-      cursor: pointer;
-      list-style: none;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      padding: var(--space-sm) 0;
-      transition: color var(--transition-smooth);
-    }
-    .data-toggle > summary::-webkit-details-marker { display: none; }
-    .data-toggle > summary::before { content: '▸  '; }
-    .data-toggle[open] > summary::before { content: '▾  '; }
-    .data-toggle > summary:hover { color: var(--blue-bright); }
-
-    /* Quiet caption tying the cohort caveat to the chart it belongs to */
-    .chart-caveat {
-      margin: var(--space-lg) auto 0;
-      max-width: 64ch;
-      padding-top: var(--space-md);
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
-      font-size: 0.8rem;
-      line-height: 1.6;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    .card {
-      background: var(--bg-glass);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: var(--border-medium);
-      border-radius: var(--radius-lg);
-      padding: var(--space-xl);
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-      transition: all var(--transition-smooth);
-    }
-
-    .card:hover {
-      border-color: rgba(126, 168, 255, 0.28);
-    }
-
-    .card-title {
-      font-size: 1.625rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: var(--space-lg);
-      line-height: 1.3;
-    }
-
-    .summary-card {
-      background: rgba(17, 22, 33, 0.8);
-      border: var(--border-glow);
-      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    }
-
-    .summary-intro {
-      font-size: 1.0625rem;
-      line-height: 1.75;
-      color: var(--text-secondary);
-      margin-bottom: var(--space-xl);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.5rem var(--space-md);
-      border-radius: var(--radius-sm);
-      font-size: 0.6875rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      background: rgba(126, 168, 255, 0.15);
-      color: #7EA8FF;
-      margin-bottom: var(--space-md);
-    }
-
-    .stat-card {
-      text-align: center;
-      padding: var(--space-2xl) var(--space-xl);
-      position: relative;
-    }
-
-    .stat-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius-lg);
-      background: radial-gradient(circle at center, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .stat-value {
-      font-size: clamp(2.25rem, 5vw, 3rem);
-      font-weight: 900;
-      color: #D8D2EC;
-      margin-bottom: var(--space-sm);
-      line-height: 1.1;
-      letter-spacing: -0.04em;
-      animation: countUp var(--transition-elegant);
-    }
-
-    @keyframes countUp {
-      from { opacity: 0; transform: scale(0.5); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: var(--space-sm);
-    }
-
-    .stat-desc {
-      font-size: 0.9375rem;
-      color: var(--text-tertiary);
-      margin-bottom: var(--space-lg);
-      line-height: 1.65;
-    }
-
-    .effect-badge {
-      display: inline-block;
-      padding: var(--space-xs) var(--space-lg);
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #10b981;
-      text-transform: uppercase;
-    }
-
-    .stat-caption {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      color: var(--text-muted);
-      font-size: 0.9375rem;
-      margin-bottom: var(--space-2xl);
-    }
-
-    .info-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: var(--radius-full);
-      background: rgba(59, 130, 246, 0.2);
-      color: var(--purple-light);
-      font-size: 0.625rem;
-      font-weight: 700;
-      cursor: help;
-      transition: all var(--transition-smooth);
-      border: 1px solid #2a2d42;
-    }
-
-    .info-icon:hover {
-      background: rgba(59, 130, 246, 0.3);
-      transform: scale(1.15) rotate(15deg);
-      box-shadow: 0 0 16px var(--blue-glow);
-    }
-
-    .card.insight-card {
-      background: rgba(17, 22, 33, 0.9);
-      border: var(--border-glow);
-      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-
-    .insight-stack {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-      margin-top: var(--space-xl);
-    }
-
-    .insight-item {
-      background: rgba(26, 31, 46, 0.6);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      border-radius: var(--radius-md);
-      padding: var(--space-xl);
-      border: var(--border-medium);
-      transition: all var(--transition-smooth);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card > .insight-item {
-      margin-top: var(--space-2xl);
-    }
-
-    .insight-item:hover {
-      border-color: rgba(126, 168, 255, 0.28);
-    }
-
-    .insight-title {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: #B8B5D9;
-      margin-bottom: var(--space-md);
-      letter-spacing: -0.02em;
-      line-height: 1.4;
-    }
-
-    .insight-item p {
-      color: var(--text-secondary);
-      font-size: 0.9375rem;
-      line-height: 1.75;
-      margin-bottom: var(--space-md);
-    }
-
-    .insight-item p:last-child {
-      margin-bottom: 0;
-    }
-
-    .insight-summary,
-    .insight-footnote {
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      margin-top: var(--space-xl);
-      line-height: 1.7;
-      padding: var(--space-md);
-      background: rgba(148, 163, 184, 0.05);
-      border-radius: var(--radius-sm);
-      border-left: 3px solid #2a2d42;
-    }
-
-    .insight-footnote {
-      font-size: 0.8125rem;
-    }
-
-    .card.tables-card {
-      padding: var(--space-xl);
-    }
-
-    .note {
-      color: var(--text-muted);
-      margin-bottom: var(--space-lg);
-      font-size: 0.875rem;
-      line-height: 1.7;
-      padding: var(--space-md);
-      background: rgba(148, 163, 184, 0.05);
-      border-radius: var(--radius-sm);
-      border-left: 2px solid #2a2d42;
-    }
-
-    .tables-wrapper {
-      transition: all var(--transition-elegant);
-      max-height: 9999px;
-    }
-
-    .data-table-container {
-      overflow-x: auto;
-      border-radius: var(--radius-md);
-      border: var(--border-medium);
-      margin-top: var(--space-lg);
-      background: rgba(15, 23, 42, 0.4);
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9375rem;
-      min-width: 640px;
-    }
-
-    .summary-card .data-table th,
-    .summary-card .data-table td {
-      padding: var(--space-md) var(--space-lg);
-    }
-
-    .data-table thead {
-      background: rgba(59, 130, 246, 0.1);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-    }
-
-    .data-table th {
-      padding: var(--space-md) var(--space-lg);
-      text-align: center;
-      font-size: 0.6875rem;
-      letter-spacing: 2px;
-      color: var(--text-tertiary);
-      text-transform: uppercase;
-      font-weight: 700;
-      position: relative;
-    }
-    
-    .data-table th:first-child {
-      text-align: left;
-    }
-
-    .data-table th::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
-    }
-
-    .data-table th[data-right] {
-      text-align: right;
-    }
-
-    .data-table td[data-right] {
-      text-align: right;
-    }
-
-    .data-table th[data-centre] {
-      text-align: center;
-    }
-
-    .data-table td[data-centre] {
-      text-align: center;
-    }
-
-    .data-table td {
-      padding: var(--space-md) var(--space-lg);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-      color: var(--text-secondary);
-      transition: all var(--transition-swift);
-    }
-
-    .data-table tbody tr {
-      transition: all var(--transition-swift);
-    }
-
-    .data-table tbody tr:hover {
-      background: rgba(139, 92, 246, 0.08);
-    }
-
-    .data-table tbody tr:hover td {
-      color: var(--text-primary);
-    }
-
-    .data-table thead th {
-      position: sticky;
-      top: 0;
-      background: rgba(59, 130, 246, 0.15);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      z-index: 10;
-    }
-
-    .gain-positive {
-      color: #10b981;
-      font-weight: 700;
-      text-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
-    }
-
-    .gain-neutral {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .gain-bar {
-      height: 8px;
-      background: rgba(59, 130, 246, 0.15);
-      border-radius: var(--radius-full);
-      overflow: hidden;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
-    }
-
-    .gain-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--purple-medium), var(--blue-medium));
-      transition: width var(--transition-elegant);
-      box-shadow: 0 0 12px rgba(139, 92, 246, 0.6);
-      animation: fillBar var(--transition-elegant);
-    }
-
-    @keyframes fillBar {
-      from { width: 0 !important; opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .footer {
-      padding: var(--space-3xl) var(--space-xl) var(--space-2xl);
-      text-align: center;
-      background: var(--bg-elevated);
-      margin-top: var(--space-3xl);
-      position: relative;
-    }
-
-    /* footer top-edge glow removed — calmer divider */
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: var(--space-xl);
-      flex-wrap: wrap;
-      margin-bottom: var(--space-lg);
-    }
-
-    .footer-links a {
-      color: var(--blue-bright);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      transition: all var(--transition-smooth);
-    }
-
-    .footer-links a:hover {
-      color: var(--blue-light);
-      transform: translateY(-2px);
-      text-decoration-color: var(--blue-light);
-    }
-
-    .footer-attribution {
-      color: var(--text-secondary);
-      font-size: 0.9375rem;
-      margin-bottom: var(--space-sm);
-      letter-spacing: 0.02em;
-    }
-
-    .footer-meta {
-      color: var(--text-muted);
-      font-size: 0.832rem;
-      margin-bottom: var(--space-sm);
-      letter-spacing: 0.02em;      
-    }
-
-    .footer-abn {
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.5px;
-      opacity: 0.7;
-    }
-
-    .footer-layout {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1.5fr);
-      gap: var(--space-2xl);
-      text-align: left;
-      align-items: flex-start;
-    }
-
-    .footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .footer-brand p {
-      font-size: 0.9375rem;
-      color: var(--text-tertiary);
-      line-height: 1.7;
-      max-width: 28rem;
-      opacity: 0.92;
-    }
-
-    .footer-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .footer-logo svg {
-      width: 44px;
-      height: 44px;
-      filter: drop-shadow(0 3px 12px var(--purple-glow));
-      transition: transform var(--transition-smooth), filter var(--transition-smooth);
-    }
-
-    .footer-logo:hover svg {
-      transform: scale(1.05) rotate(3deg);
-      filter: drop-shadow(0 4px 16px var(--purple-glow));
-    }
-
-    .footer-links-group {
-      display: flex;
-      gap: clamp(2rem, 4vw, 3.5rem);
-      justify-content: flex-start;
-    }
-
-    .footer-column {
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-    }
-
-    .footer-heading {
-      font-size: 0.6875rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--text-muted);
-      margin-bottom: 0;
-      opacity: 0.75;
-    }
-
-    .footer-column a {
-      color: var(--text-secondary);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all var(--transition-smooth);
-      position: relative;
-      display: inline-block;
-      width: fit-content;
-    }
-
-    .footer-column a::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--blue-bright);
-      transition: width var(--transition-smooth);
-    }
-
-    .footer-column a:hover {
-      color: var(--blue-bright);
-      transform: translateX(2px);
-    }
-
-    .footer-column a:hover::after {
-      width: 100%;
-    }
-
-    .footer-cta {
-      font-size: 0.875rem;
-      color: var(--text-tertiary);
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-      text-align: left;
-    }
-
-    .footer-cta > p {
-      line-height: 1.65;
-      font-size: 0.9375rem;
-      opacity: 0.9;
-      margin: 0;
-    }
-
-    .footer-cta-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.45rem 1.25rem;
-      border-radius: 10px;
-      background: transparent;
-      border: 1px solid rgba(126, 168, 255, 0.4);
-      color: #7EA8FF;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: border-color var(--transition-smooth), background var(--transition-smooth);
-      width: fit-content;
-    }
-
-    .footer-cta-button:hover {
-      border-color: #7EA8FF;
-      background: rgba(126, 168, 255, 0.08);
-    }
-
-    .footer-legal-note {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 28rem;
-      opacity: 0.75;
-    }
-
-    .footer-bottom {
-      max-width: 1100px;
-      margin: var(--space-2xl) auto 0;
-      padding-top: var(--space-md);
-      border-top: 1px solid rgba(148, 163, 184, 0.15);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      justify-content: space-between;
-      align-items: center;
-      text-align: left;
-    }
-
-    .footer-bottom .footer-attribution {
-      margin-bottom: 0;
-    }
-
-    .footer-bottom .footer-meta {
-      margin-bottom: 0;
-      opacity: 0.7;
-    }
-
-    @media (max-width: 960px) {
-      .footer-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-2xl);
-      }
-
-      .footer-links-group {
-        justify-content: flex-start;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    .cohort-note {
-      max-width: 100%;
-      margin: var(--space-2xl) auto 0;
-      text-align: left;
-      padding: var(--space-xl);
-      background: rgba(17, 22, 33, 0.6);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      border-radius: var(--radius-lg);
-      border: var(--border-glow);
-      box-shadow: var(--shadow-md);
-      animation: fadeInUp var(--transition-elegant) 0.8s;
-      position: relative;
-      overflow: hidden;
-      transition: all var(--transition-smooth);
-    }
-
-    .cohort-note::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--gradient-primary);
-      opacity: 0;
-      transition: opacity var(--transition-smooth);
-    }
-
-    .cohort-note:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-xl), 0 0 40px rgba(139, 92, 246, 0.2);
-      border-color: rgba(139, 92, 246, 0.4);
-    }
-
-    .cohort-note:hover::before {
-      opacity: 1;
-    }
-
-    .cohort-note__title {
-      font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
-      font-weight: 700;
-      font-variant: small-caps;
-      letter-spacing: 0.05em;
-      color: #B8B5D9;
-      margin-bottom: var(--space-md);
-    }
-
-    .cohort-note__title--soft {
-      font-variant: normal;
-      letter-spacing: 0.01em;
-      text-transform: none;
-    }
-
-    .cohort-note__subtitle {
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      margin: -0.35rem 0 var(--space-sm);
-      text-align: left;
-    }
-
-    .cohort-note__rule {
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--purple-glow), transparent);
-      margin-bottom: var(--space-lg);
-    }
-
-    .cohort-note__body p {
-      margin-block: var(--space-md) 0;
-      line-height: 1.75;
-      color: var(--text-secondary);
-    }
-
-    .cohort-note__body p + p {
-      margin-top: var(--space-md);
-    }
-
-    .cohort-note__body--constrained {
-      max-width: 70ch;
-      margin: 0 auto;
-      line-height: 1.7;
-    }
-
-    .cohort-note__hook {
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .pivot-content {
-      max-width: 72ch;
-      margin: 0 auto;
-      text-align: left;
-    }
-
-    .pivot-inner {
-      max-width: 100%;
-      margin: 0;
-      text-align: left;
-    }
-
-    .pivot-hero {
-      margin-bottom: 1.25rem;
-      font-weight: 400;
-    }
-
-    .pivot-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .metrics-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-    }
-
-    .metrics-row + .metrics-row {
-      margin-top: 0.5rem;
-    }
-
-    .pivot-body p + p {
-      margin-top: 0.75rem;
-    }
-
-    .pivot-metrics .chip {
-      font-size: 0.8rem;
-      padding: 0.35rem 0.85rem;
-      opacity: 0.9;
-      background: rgba(59, 130, 246, 0.14);
-      border-color: rgba(59, 130, 246, 0.28);
-    }
-
-    .chip--primary {
-      background: var(--gradient-primary);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(107, 33, 168, 0.35), 0 0 24px rgba(120, 90, 255, 0.4);
-      border-color: transparent;
-      font-size: 0.8rem;
-      padding: 0.35rem 0.85rem;
-      opacity: 1;
-      font-weight: 600;
-    }
-
-    .chip--secondary {
-      color: var(--blue-light);
-      opacity: 0.9;
-    }
-
-    .cohort-note code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.875em;
-      padding: 0.25rem 0.5rem;
-      border-radius: var(--radius-sm);
-      background: rgba(59, 130, 246, 0.15);
-      color: var(--purple-light);
-      font-weight: 600;
-      border: 1px solid rgba(59, 130, 246, 0.2);
-    }
-
-    .chip {
-      display: inline-block;
-      font-size: 0.8125em;
-      font-weight: 700;
-      padding: 0.375rem var(--space-md);
-      margin: 0 0.375rem;
-      border-radius: var(--radius-full);
-      background: rgba(59, 130, 246, 0.15);
-      color: var(--blue-light);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      vertical-align: baseline;
-      white-space: nowrap;
-      transition: all var(--transition-smooth);
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
-    }
-
-    .chip:hover {
-      background: rgba(59, 130, 246, 0.25);
-      color: var(--text-primary);
-    }
-
-    .year-tabs {
-      display: flex;
-      justify-content: flex-start;
-      gap: var(--space-md);
-      margin: var(--space-md) auto var(--space-2xl);
-      max-width: 1100px;
-      flex-wrap: wrap;
-      padding: var(--space-sm) var(--space-md);
-      background: rgba(17, 22, 33, 0.4);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      border-radius: var(--radius-xl);
-      border: var(--border-subtle);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .year-label {
-      align-self: center;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      opacity: 0.7;
-      margin-right: var(--space-md);
-      font-variant: small-caps;
-    }
-
-    .year-tab {
-      background: transparent;
-      color: var(--text-secondary);
-      border: 1px solid rgba(42, 45, 66, 0.8);
-      border-radius: 9999px;
-      padding: var(--space-xs) var(--space-md);
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all var(--transition-smooth);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .year-tab::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: none;
-      opacity: 0;
-      transition: opacity var(--transition-smooth);
-    }
-
-    .year-tab span {
-      position: relative;
-      z-index: 1;
-    }
-
-    .year-tab:hover {
-      background: rgba(59, 130, 246, 0.10);
-      transform: none;
-      box-shadow: none;
-    }
-
-    .year-tab.is-active {
-      background: rgba(59, 130, 246, 0.18) !important;
-      border-color: rgba(59, 130, 246, 0.4) !important;
-      color: white !important;
-      border-radius: 9999px !important;
-      box-shadow: none !important;
-    }
-
-    .year-tab.is-active::before {
-      opacity: 0;
-    }
-
-    /* Section header above year tabs */
-    .section-header {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: var(--space-xl) var(--space-xl) var(--space-xs);
-    }
-
-    .section-title {
-      font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: var(--space-xs);
-    }
-
-    .section-subtitle {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      font-weight: 400;
-      margin-top: var(--space-xs);
-    }
-
-    /* Visually separate References from years */
-    #tab-references {
-      margin-left: auto;
-      background: transparent;
-      border: var(--border-medium);
-    }
-
-    #tab-references:hover {
-      background: rgba(59, 130, 246, 0.08);
-      border-color: rgba(59, 130, 246, 0.3);
-    }
-
-    #tab-references.is-active {
-      background: rgba(59, 130, 246, 0.12);
-      border-color: var(--blue-medium);
-      color: var(--text-primary);
-    }
-
-    .year-tab:focus-visible,
-    a:focus-visible {
-      outline: 2px solid var(--blue-bright);
-      outline-offset: 3px;
-    }
-
-    .year-view { 
-      display: none;
-    }
-
-    .year-view.is-active { 
-      display: block;
-      animation: fadeInContent var(--transition-elegant);
-    }
-
-    @keyframes fadeInContent {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Scroll-triggered animations */
-    .observe-animate {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all var(--transition-elegant);
-    }
-
-    .observe-animate.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Loading state for stats */
-    @keyframes numberShimmer {
-      0% { opacity: 0.5; }
-      50% { opacity: 1; }
-      100% { opacity: 0.5; }
-    }
-
-    @media (max-width: 900px) {
-      .summary-grid {
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: var(--space-lg);
-      }
-    }
-
-    @media (max-width: 768px) {
-      :root {
-        --space-xl: 1.5rem;
-        --space-2xl: 2rem;
-        --space-3xl: 2.5rem;
-      }
-
-      .header {
-        flex-direction: column;
-        gap: var(--space-md);
-        align-items: flex-start;
-      }
-
-      .global-nav {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: var(--space-sm);
-        text-align: center;
-      }
-
-      .global-nav__link {
-        font-size: 0.75rem;
-        letter-spacing: 0.06em;
-      }
-
-      .hero {
-        padding: var(--space-2xl) var(--space-lg) var(--space-xl);
-      }
-
-      .summary-grid {
-        gap: var(--space-md);
-      }
-
-      .card {
-        padding: var(--space-lg);
-      }
-
-      .data-table {
-        font-size: 0.875rem;
-      }
-
-      .data-table th,
-      .data-table td {
-        padding: var(--space-sm) var(--space-md);
-      }
-
-      .view-toggle {
-        flex-direction: column;
-      }
-
-      .year-tabs {
-        gap: var(--space-sm);
-      }
-
-      .footer-links {
-        gap: var(--space-lg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-
-      .card:hover {
-        transform: none;
-      }
-
-      body::before,
-      body::after {
-        animation: none;
-      }
-    }
-
-    /* Print styles */
-    @media print {
-      body::before,
-      body::after {
-        display: none;
-      }
-
-      .header,
-      .year-tabs,
-      .footer {
-        display: none;
-      }
-
-      .card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap">
+  <script>try{if(localStorage.getItem('js-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+  <link rel="stylesheet" href="/css/style.css?v=20261130">
 </head>
-<body>
+<body data-band="yellow">
 <div id="js-header"></div>
 
-  <main class="page">
+  <main class="page" id="main">
 
     <!-- Overview Section (default landing) -->
     <section id="year-overview" class="year-view is-active" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
-    <section class="hero">
-      <svg class="hero-logo" viewBox="0 0 400 180" aria-hidden="true">
-        <path d="M 100 130 Q 200 50, 300 130" stroke="#1e40af" stroke-width="7" fill="none" opacity="0.7" />
-        <circle cx="200" cy="83" r="24" fill="#6b21a8" />
-        <circle cx="300" cy="130" r="18" fill="#3E5BE8" />
-      </svg>
+    <section class="hero band band--yellow">
       <h1 class="hero-name">Education</h1>
-      <div class="hero-tagline">FAIRNESS BY DESIGN</div>
-
       <p class="hero-description">Evidence of classroom impact from four Grade 5/6 cohorts I taught between 2022 and 2025, documenting sustained within-cohort growth in literacy and numeracy across PAT and DIBELS measures. Choose a year to read in detail, or scan the cross-cohort comparison below.</p>
 
-    <nav class="year-tabs" role="tablist" aria-label="Years" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">
+    <nav class="year-tabs" role="tablist" aria-label="Years">
       <span class="year-label">Year</span>
       <button id="tab-overview" class="year-tab is-active" role="tab" aria-selected="true" aria-controls="year-overview" data-year="overview"><span>Overview</span></button>
       <button id="tab-2025" class="year-tab" role="tab" aria-selected="false" aria-controls="year-2025" tabindex="-1" data-year="2025"><span>2025</span></button>
@@ -1793,58 +89,26 @@
 
       <div class="summary-grid">
         <div class="card stat-card observe-animate">
-          <span class="stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="14" y="12" width="36" height="8" rx="2.5"/>
-              <rect x="14" y="24" width="36" height="8" rx="2.5"/>
-              <rect x="14" y="36" width="36" height="8" rx="2.5"/>
-              <rect x="14" y="48" width="36" height="8" rx="2.5"/>
-            </svg>
-          </span>
           <span class="badge">Cohorts</span>
           <div class="stat-value">4</div>
           <p class="stat-label">Years documented</p>
           <p class="stat-desc">2022, 2023, 2024 and 2025 &mdash; consecutive Grade 5/6 cohorts.</p>
         </div>
         <div class="card stat-card observe-animate">
-          <span class="stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="10" y1="54" x2="54" y2="54"/>
-              <line x1="19" y1="54" x2="19" y2="43"/>
-              <line x1="32" y1="54" x2="32" y2="31"/>
-              <line x1="45" y1="54" x2="45" y2="17"/>
-            </svg>
-          </span>
           <span class="badge">Effect size range</span>
           <div class="stat-value">0.80&ndash;2.48</div>
           <p class="stat-label">Cohen&rsquo;s d &middot; all measures</p>
           <div class="range-line" aria-hidden="true">
             <svg viewBox="0 0 240 40">
-              <defs>
-                <linearGradient id="rangeGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#8b5cf6"/>
-                  <stop offset="1" stop-color="#3b82f6"/>
-                </linearGradient>
-              </defs>
-              <rect x="12" y="21" width="216" height="8" rx="4" fill="rgba(59,130,246,0.12)"/>
-              <rect x="78.5" y="21" width="139.5" height="8" rx="4" fill="url(#rangeGrad)"/>
-              <line x1="45.2" y1="15" x2="45.2" y2="35" stroke="rgba(216,210,236,0.45)" stroke-width="1.5" stroke-dasharray="3,3"/>
-              <text x="45.2" y="11" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="rgba(216,210,236,0.6)">0.40</text>
+              <rect class="c-track" x="12" y="27" width="216" height="2"/>
+              <rect class="c-bar" x="78.5" y="19" width="139.5" height="18"/>
+              <line class="c-hinge" x1="45.2" y1="12" x2="45.2" y2="40" stroke-width="2.5"/>
+              <text x="50" y="13" font-size="11" font-weight="600">0.40</text>
             </svg>
           </div>
           <p class="stat-desc">Every effect clears Hattie&rsquo;s hinge.</p>
         </div>
         <div class="card stat-card observe-animate">
-          <span class="stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="32" cy="23" r="9"/>
-              <path d="M17 50 C17 39 24 35 32 35 C40 35 47 39 47 50"/>
-              <circle cx="13" cy="30" r="6"/>
-              <path d="M4 49 C4 41 8 38 13 38"/>
-              <circle cx="51" cy="30" r="6"/>
-              <path d="M60 49 C60 41 56 38 51 38"/>
-            </svg>
-          </span>
           <span class="badge">Students</span>
           <div class="stat-value">&asymp;100</div>
           <p class="stat-label">Whole-class samples</p>
@@ -1853,85 +117,41 @@
       </div>
 
       <div class="card observe-animate">
-        <h2 class="card-title" style="text-align: center; margin-bottom: var(--space-md);">Effect sizes across cohorts</h2>
-        <p style="text-align: center; max-width: 56ch; margin: 0 auto var(--space-lg); font-size: 0.9rem; line-height: 1.6; color: var(--text-muted);">Cohen&rsquo;s d for each measure &mdash; standardised within-cohort gain &mdash; read against Hattie&rsquo;s growth benchmarks.</p>
+        <h2 class="card-title">Effect sizes across cohorts</h2>
+        <p>Cohen&rsquo;s d for each measure &mdash; standardised within-cohort gain &mdash; read against Hattie&rsquo;s growth benchmarks.</p>
 
         <div class="effect-chart" role="img" aria-label="Bar chart of effect sizes across six measures. 2025 PAT-M d = 1.65; 2025 PAT-R d = 1.15; 2024 PAT-M d = 1.05; 2024 PAT-R d = 0.80; 2024 DIBELS ORF d = 2.48; 2023 DIBELS MAZE d = 1.16.">
-          <svg viewBox="0 0 800 340" aria-hidden="true">
-            <defs>
-              <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#8b5cf6" />
-                <stop offset="1" stop-color="#3b82f6" />
-              </linearGradient>
-              <filter id="barGlow" x="-20%" y="-220%" width="140%" height="540%">
-                <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#8b5cf6" flood-opacity="0.45" />
-              </filter>
-            </defs>
-
-            <rect x="160" y="63" width="610" height="10" rx="5" fill="rgba(59,130,246,0.12)" />
-            <rect x="160" y="107" width="610" height="10" rx="5" fill="rgba(59,130,246,0.12)" />
-            <rect x="160" y="151" width="610" height="10" rx="5" fill="rgba(59,130,246,0.12)" />
-            <rect x="160" y="195" width="610" height="10" rx="5" fill="rgba(59,130,246,0.12)" />
-            <rect x="160" y="239" width="610" height="10" rx="5" fill="rgba(59,130,246,0.12)" />
-            <rect x="160" y="283" width="610" height="10" rx="5" fill="rgba(59,130,246,0.12)" />
-
-            <rect id="chart-bar-patm" x="160" y="63" width="387.1" height="10" rx="5" fill="url(#barGrad)" filter="url(#barGlow)" />
-            <rect id="chart-bar-patr" x="160" y="107" width="269.8" height="10" rx="5" fill="url(#barGrad)" filter="url(#barGlow)" />
-            <rect x="160" y="151" width="246.3" height="10" rx="5" fill="url(#barGrad)" filter="url(#barGlow)" />
-            <rect x="160" y="195" width="187.7" height="10" rx="5" fill="url(#barGrad)" filter="url(#barGlow)" />
-            <rect x="160" y="239" width="581.8" height="10" rx="5" fill="url(#barGrad)" filter="url(#barGlow)" />
-            <rect x="160" y="283" width="272.2" height="10" rx="5" fill="url(#barGrad)" filter="url(#barGlow)" />
-
-            <line x1="160" y1="42" x2="160" y2="308" stroke="rgba(216,210,236,0.18)" stroke-width="1" />
-            <line x1="253.8" y1="42" x2="253.8" y2="308" stroke="rgba(216,210,236,0.22)" stroke-width="1" stroke-dasharray="4,4" />
-            <line x1="347.7" y1="42" x2="347.7" y2="308" stroke="rgba(216,210,236,0.22)" stroke-width="1" stroke-dasharray="4,4" />
-            <line x1="441.5" y1="42" x2="441.5" y2="308" stroke="rgba(216,210,236,0.22)" stroke-width="1" stroke-dasharray="4,4" />
-
-            <text x="253.8" y="20" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="rgba(216,210,236,0.5)">0.4</text>
-            <text x="253.8" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="rgba(216,210,236,0.34)">&asymp; 1 yr</text>
-            <text x="347.7" y="20" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="rgba(216,210,236,0.5)">0.8</text>
-            <text x="347.7" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="rgba(216,210,236,0.34)">&asymp; 2 yrs</text>
-            <text x="441.5" y="20" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="rgba(216,210,236,0.5)">1.2</text>
-            <text x="441.5" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="rgba(216,210,236,0.34)">&asymp; 3 yrs</text>
-
-            <text x="148" y="72" text-anchor="end" font-family="Inter, sans-serif" font-size="14" fill="#D8D2EC">2025 PAT-M</text>
-            <text id="chart-d-patm" x="555.1" y="72" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#E8E4F5">1.65</text>
-
-            <text x="148" y="116" text-anchor="end" font-family="Inter, sans-serif" font-size="14" fill="#D8D2EC">2025 PAT-R</text>
-            <text id="chart-d-patr" x="437.8" y="116" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#E8E4F5">1.15</text>
-
-            <text x="148" y="160" text-anchor="end" font-family="Inter, sans-serif" font-size="14" fill="#D8D2EC">2024 PAT-M</text>
-            <text x="414.3" y="160" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#E8E4F5">1.05</text>
-
-            <text x="148" y="204" text-anchor="end" font-family="Inter, sans-serif" font-size="14" fill="#D8D2EC">2024 PAT-R</text>
-            <text x="355.7" y="204" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#E8E4F5">0.80</text>
-
-            <text x="148" y="248" text-anchor="end" font-family="Inter, sans-serif" font-size="14" fill="#D8D2EC">2024 DIBELS ORF</text>
-            <text x="749.8" y="248" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#E8E4F5">2.48</text>
-
-            <text x="148" y="292" text-anchor="end" font-family="Inter, sans-serif" font-size="14" fill="#D8D2EC">2023 DIBELS MAZE</text>
-            <text x="440.2" y="292" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#E8E4F5">1.16</text>
-          </svg>
+          <div class="bars bars--lg" aria-hidden="true">
+          <div class="bars__labels"><span>2025 PAT-M</span><span>2025 PAT-R</span><span>2024 PAT-M</span><span>2024 PAT-R</span><span>2024 DIBELS ORF</span><span>2023 DIBELS MAZE</span></div>
+          <div class="bars__plot">
+            <div><i id="chart-bar-patm" style="width: 63.46%"></i></div>
+            <div><i id="chart-bar-patr" style="width: 44.23%"></i></div>
+            <div><i style="width: 40.38%"></i></div>
+            <div><i style="width: 30.77%"></i></div>
+            <div><i style="width: 95.38%"></i></div>
+            <div><i style="width: 44.62%"></i></div>
+            <span class="bars__hinge"></span>
+            <span class="bars__grid" style="left: 30.77%"></span>
+            <span class="bars__grid" style="left: 46.15%"></span>
+            <span class="bars__tick bars__tick--hinge"><b>0.4</b><span class="bm"> &asymp; 1 yr</span></span>
+            <span class="bars__tick" style="left: 30.77%"><b>0.8</b><span class="bm"> &asymp; 2 yrs</span></span>
+            <span class="bars__tick" style="left: 46.15%"><b>1.2</b><span class="bm"> &asymp; 3 yrs</span></span>
+          </div>
+          <div class="bars__values"><span id="chart-d-patm">1.65</span><span id="chart-d-patr">1.15</span><span>1.05</span><span>0.80</span><span>2.48</span><span>1.16</span></div>
+          </div>
         </div>
         <p class="chart-caveat">Within-cohort outcomes from four consecutive classes taught by one teacher in a single school &mdash; not a controlled trial. Effect sizes are standardised pre&ndash;post gains benchmarked against published norms: they describe the size of each change, not its cause.</p>
       </div>
 
-      <p class="note" style="text-align: center; margin-top: var(--space-2xl);">Select a year above to read cohort-specific results, or view <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">full references</a>.</p>
+      <p class="note">Select a year above to read cohort-specific results, or view <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">full references</a>.</p>
     </section>
     </section>
 
     <!-- Year 2025 Section -->
     <section id="year-2025" class="year-view" role="tabpanel" aria-labelledby="tab-2025" hidden tabindex="0">
-    <section class="hero">
-      <svg class="hero-logo" viewBox="0 0 400 180" aria-hidden="true">
-        <path d="M 100 130 Q 200 50, 300 130" stroke="#1e40af" stroke-width="7" fill="none" opacity="0.7" />
-        <circle cx="200" cy="83" r="24" fill="#6b21a8" />
-        <circle cx="300" cy="130" r="18" fill="#3E5BE8" />
-      </svg>
+    <section class="hero band band--yellow">
       <h2 class="hero-name">Education</h2>
-      <div class="hero-tagline">FAIRNESS BY DESIGN</div>
-
-    <nav class="year-tabs" role="tablist" aria-label="Years" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">
+    <nav class="year-tabs" role="tablist" aria-label="Years">
       <span class="year-label">Year</span>
       <button id="tab-overview" class="year-tab" role="tab" aria-selected="false" aria-controls="year-overview" tabindex="-1" data-year="overview"><span>Overview</span></button>
       <button id="tab-2025" class="year-tab is-active" role="tab" aria-selected="true" aria-controls="year-2025" data-year="2025"><span>2025</span></button>
@@ -1940,6 +160,8 @@
       <button id="tab-2022" class="year-tab" role="tab" aria-selected="false" aria-controls="year-2022" tabindex="-1" data-year="2022"><span>2022</span></button>
       <button id="tab-references" class="year-tab" role="tab" aria-selected="false" aria-controls="year-references" tabindex="-1" data-year="references"><span>References</span></button>
     </nav>
+    </section>
+
       
       <section class="cohort-note">
         <div class="pivot-inner">
@@ -1964,12 +186,10 @@
           </div>
         </div>
       </section>
-    </section>
 
     <section class="page-section">
       <div class="summary-grid">
         <div class="card stat-card observe-animate">
-          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="10" width="28" height="44" rx="4"/><line x1="25" y1="21" x2="39" y2="21"/><line x1="25" y1="33" x2="25" y2="33"/><line x1="32" y1="33" x2="32" y2="33"/><line x1="39" y1="33" x2="39" y2="33"/><line x1="25" y1="43" x2="25" y2="43"/><line x1="32" y1="43" x2="32" y2="43"/><line x1="39" y1="43" x2="39" y2="43"/></svg></span>
           <span class="badge">Mathematics</span>
           <div class="stat-value" data-value="1.58">d = 1.58</div>
           <p class="stat-label">Cohen's d (effect size)</p>
@@ -1977,7 +197,6 @@
           <span class="effect-badge">Observed Growth</span>
         </div>
         <div class="card stat-card observe-animate">
-          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 19 C26 15 19 14 13 15 L13 47 C19 46 26 47 32 51"/><path d="M32 19 C38 15 45 14 51 15 L51 47 C45 46 38 47 32 51"/><line x1="32" y1="19" x2="32" y2="51"/></svg></span>
           <span class="badge">Reading</span>
           <div class="stat-value" data-value="1.18">d = 1.18</div>
           <p class="stat-label">Cohen's d (effect size)</p>
@@ -1985,7 +204,6 @@
           <span class="effect-badge">Large Observed Growth</span>
         </div>
         <div class="card stat-card observe-animate">
-          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="23" r="9"/><path d="M17 50 C17 39 24 35 32 35 C40 35 47 39 47 50"/><circle cx="13" cy="30" r="6"/><path d="M4 49 C4 41 8 38 13 38"/><circle cx="51" cy="30" r="6"/><path d="M60 49 C60 41 56 38 51 38"/></svg></span>
           <span class="badge">Cohort</span>
           <div class="stat-value">n = 22 / 21</div>
           <p class="stat-label">Whole-Class Samples</p>
@@ -2132,7 +350,6 @@
 
     <section class="page-section">
       <div class="card stat-card observe-animate">
-        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="12" width="36" height="8" rx="2.5"/><rect x="14" y="24" width="36" height="8" rx="2.5"/><rect x="14" y="36" width="36" height="8" rx="2.5"/><rect x="14" y="48" width="36" height="8" rx="2.5"/></svg></span>
         <span class="badge">Cross-Cohort Consistency</span>
         <div class="stat-value">d = 0.80 – 2.48</div>
         <p class="stat-label">Consistent Effect Sizes</p>
@@ -2145,21 +362,14 @@
       <p class="note"><strong>Study Limitations:</strong> Single-school cohort design without a randomised control group. Effect sizes are benchmarked against national norms, but causal attribution would require controlled comparison. Results reflect within-cohort growth and may be influenced by cohort-specific factors.</p>
       <p class="note"><strong>Implementation Note:</strong> These outcomes were achieved with standard class sizes (21–22 students), regular curriculum time blocks (90 min/day literacy + numeracy), and no additional staffing or funding. Evidence-based routines included daily explicit instruction (<a href="https://eric.ed.gov/?id=EJ971753" target="_blank" rel="noopener">Rosenshine's Principles of Instruction (2012)</a>), Partner Reading &amp; Paragraph Shrinking (<a href="https://doi.org/10.3102/00028312034001174" target="_blank" rel="noopener">Fuchs et al. (1997) Peer-Assisted Learning Strategies</a>; <a href="https://psycnet.apa.org/record/2015-40806-010" target="_blank" rel="noopener">Burns et al. (2016) Tier 1 Reading Framework</a>) and weekly progress monitoring with targeted intervention grouping.</p>
       <p class="note" style="margin-bottom: 0;"><strong>Methodology Transparency:</strong> Analysis code, simulation protocols, and methodological documentation available in repository. Contact for access to anonymized data extracts and pre-post matching protocols.</p>
-      <p class="note" style="font-size: 0.8rem; opacity: 0.8; margin-top: 1rem;"><strong>Research notes:</strong> Explicit instruction and daily review informed by <a href="https://eric.ed.gov/?id=EJ971753" target="_blank" rel="noopener">Rosenshine (2012)</a> and <a href="https://www.taylorfrancis.com/books/mono/10.4324/9780203887332/visible-learning-john-hattie" target="_blank" rel="noopener">Hattie (2009)</a>; peer-assisted learning draws on <a href="https://doi.org/10.3102/00028312034001174" target="_blank" rel="noopener">Fuchs et al. (1997)</a> and <a href="https://psycnet.apa.org/record/2015-40806-010" target="_blank" rel="noopener">Burns et al. (2016)</a>. <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">Full references →</a></p>
+      <p class="note"><strong>Research notes:</strong> Explicit instruction and daily review informed by <a href="https://eric.ed.gov/?id=EJ971753" target="_blank" rel="noopener">Rosenshine (2012)</a> and <a href="https://www.taylorfrancis.com/books/mono/10.4324/9780203887332/visible-learning-john-hattie" target="_blank" rel="noopener">Hattie (2009)</a>; peer-assisted learning draws on <a href="https://doi.org/10.3102/00028312034001174" target="_blank" rel="noopener">Fuchs et al. (1997)</a> and <a href="https://psycnet.apa.org/record/2015-40806-010" target="_blank" rel="noopener">Burns et al. (2016)</a>. <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">Full references</a></p>
     </section>
     </section>
 
     <section id="year-2024" class="year-view" role="tabpanel" aria-labelledby="tab-2024" hidden tabindex="0">
-      <section class="hero">
-        <svg class="hero-logo" viewBox="0 0 400 180" aria-hidden="true">
-          <path d="M 100 130 Q 200 50, 300 130" stroke="#1e40af" stroke-width="7" fill="none" opacity="0.7" />
-          <circle cx="200" cy="83" r="24" fill="#6b21a8" />
-          <circle cx="300" cy="130" r="18" fill="#3E5BE8" />
-        </svg>
+      <section class="hero band band--yellow">
         <h2 class="hero-name">Education</h2>
-        <div class="hero-tagline">FAIRNESS BY DESIGN</div>
-    
-    <nav class="year-tabs" role="tablist" aria-label="Years" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">
+    <nav class="year-tabs" role="tablist" aria-label="Years">
       <span class="year-label">Year</span>
       <button id="tab-overview" class="year-tab" role="tab" aria-selected="false" aria-controls="year-overview" tabindex="-1" data-year="overview"><span>Overview</span></button>
       <button id="tab-2025" class="year-tab" role="tab" aria-selected="false" aria-controls="year-2025" tabindex="-1" data-year="2025"><span>2025</span></button>
@@ -2168,6 +378,8 @@
       <button id="tab-2022" class="year-tab" role="tab" aria-selected="false" aria-controls="year-2022" tabindex="-1" data-year="2022"><span>2022</span></button>
       <button id="tab-references" class="year-tab" role="tab" aria-selected="false" aria-controls="year-references" tabindex="-1" data-year="references"><span>References</span></button>
     </nav>
+    </section>
+
 
         <section class="cohort-note">
           <div class="pivot-inner">
@@ -2191,12 +403,10 @@
             </div>
           </div>
         </section>
-      </section>
 
       <section class="page-section page-section--flush">
         <div class="summary-grid">
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="10" width="28" height="44" rx="4"/><line x1="25" y1="21" x2="39" y2="21"/><line x1="25" y1="33" x2="25" y2="33"/><line x1="32" y1="33" x2="32" y2="33"/><line x1="39" y1="33" x2="39" y2="33"/><line x1="25" y1="43" x2="25" y2="43"/><line x1="32" y1="43" x2="32" y2="43"/><line x1="39" y1="43" x2="39" y2="43"/></svg></span>
             <span class="badge">Mathematics (2024)</span>
             <div class="stat-value">d = 1.05</div>
             <p class="stat-label">Cohen's d (effect size)</p>
@@ -2204,7 +414,6 @@
             <span class="effect-badge">High Growth</span>
           </div>
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 19 C26 15 19 14 13 15 L13 47 C19 46 26 47 32 51"/><path d="M32 19 C38 15 45 14 51 15 L51 47 C45 46 38 47 32 51"/><line x1="32" y1="19" x2="32" y2="51"/></svg></span>
             <span class="badge">Reading (2024)</span>
             <div class="stat-value">d = 0.80</div>
             <p class="stat-label">Cohen's d (effect size)</p>
@@ -2212,7 +421,6 @@
             <span class="effect-badge">Strong Growth</span>
           </div>
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="23" r="9"/><path d="M17 50 C17 39 24 35 32 35 C40 35 47 39 47 50"/><circle cx="13" cy="30" r="6"/><path d="M4 49 C4 41 8 38 13 38"/><circle cx="51" cy="30" r="6"/><path d="M60 49 C60 41 56 38 51 38"/></svg></span>
             <span class="badge">Cohort</span>
             <div class="stat-value">n = 28 / 27</div>
             <p class="stat-label">Whole-Class Samples</p>
@@ -2358,21 +566,14 @@
       <p class="note"><strong>Implementation Note:</strong> Outcomes achieved with standard class sizes (27–28 students) and no additional resources. Daily routines: 15-min explicit math instruction (<a href="https://eric.ed.gov/?id=EJ971753" target="_blank" rel="noopener">Rosenshine's Principles of Instruction (2012)</a>), 20-min Partner Reading &amp; Paragraph Shrinking (<a href="https://doi.org/10.3102/00028312034001174" target="_blank" rel="noopener">Fuchs et al. (1997) Peer-Assisted Learning Strategies</a>; <a href="https://psycnet.apa.org/record/2015-40806-010" target="_blank" rel="noopener">Burns et al. (2016) Tier 1 Reading Framework</a>), weekly assessment-informed grouping. Time investment: 90 min/day structured literacy + numeracy blocks, weekly 30-min planning per learning group. Formative assessment and student feedback routines follow <a href="https://www.solutiontree.com/embedded-formative-assessment-second-ed.html" target="_blank" rel="noopener">Wiliam's work on embedded formative assessment (2011)</a> and <a href="https://eric.ed.gov/?id=ED540960" target="_blank" rel="noopener">Kane & Staiger's MET Project findings (2012)</a>.</p>
       <p class="note">All 2024 figures recomputed in November 2025 using the gain-score method on matched pre–post data (<a href="https://cran.r-project.org/" target="_blank" rel="noopener">R 4.5.2</a>).</p>
       <p class="note" style="margin-bottom: 0;"><strong>Study Limitations:</strong> Single-school cohort taught by one teacher, without a randomised control group. Effect sizes describe within-cohort pre–post change benchmarked against published norms, not a causal estimate; the independent measures (MathFactLab, DIBELS ORF) corroborate the pattern but share the same design limitation.</p>
-      <p class="note" style="font-size: 0.8rem; opacity: 0.8; margin-top: 1rem;"><strong>Research notes:</strong> Formative assessment and student surveys guided by <a href="https://www.solutiontree.com/embedded-formative-assessment-second-ed.html" target="_blank" rel="noopener">Wiliam (2011)</a> and <a href="https://eric.ed.gov/?id=ED540960" target="_blank" rel="noopener">Kane & Staiger (2012)</a>; corroboration via <a href="https://www.mathfactlab.com/" target="_blank" rel="noopener">MathFactLab</a> and <a href="https://dibels.uoregon.edu/materials/dibels-australasian" target="_blank" rel="noopener">DIBELS ORF</a>. <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">Full references →</a></p>
+      <p class="note"><strong>Research notes:</strong> Formative assessment and student surveys guided by <a href="https://www.solutiontree.com/embedded-formative-assessment-second-ed.html" target="_blank" rel="noopener">Wiliam (2011)</a> and <a href="https://eric.ed.gov/?id=ED540960" target="_blank" rel="noopener">Kane & Staiger (2012)</a>; corroboration via <a href="https://www.mathfactlab.com/" target="_blank" rel="noopener">MathFactLab</a> and <a href="https://dibels.uoregon.edu/materials/dibels-australasian" target="_blank" rel="noopener">DIBELS ORF</a>. <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">Full references</a></p>
       </section>
     </section>
 
     <section id="year-2023" class="year-view" role="tabpanel" aria-labelledby="tab-2023" hidden tabindex="0">
-      <section class="hero">
-        <svg class="hero-logo" viewBox="0 0 400 180" aria-hidden="true">
-          <path d="M 100 130 Q 200 50, 300 130" stroke="#1e40af" stroke-width="7" fill="none" opacity="0.7" />
-          <circle cx="200" cy="83" r="24" fill="#6b21a8" />
-          <circle cx="300" cy="130" r="18" fill="#3E5BE8" />
-        </svg>
+      <section class="hero band band--yellow">
         <h2 class="hero-name">Education</h2>
-        <div class="hero-tagline">FAIRNESS BY DESIGN</div>
-
-    <nav class="year-tabs" role="tablist" aria-label="Years" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">
+    <nav class="year-tabs" role="tablist" aria-label="Years">
       <span class="year-label">Year</span>
       <button id="tab-overview" class="year-tab" role="tab" aria-selected="false" aria-controls="year-overview" tabindex="-1" data-year="overview"><span>Overview</span></button>
       <button id="tab-2025" class="year-tab" role="tab" aria-selected="false" aria-controls="year-2025" tabindex="-1" data-year="2025"><span>2025</span></button>
@@ -2381,6 +582,8 @@
       <button id="tab-2022" class="year-tab" role="tab" aria-selected="false" aria-controls="year-2022" tabindex="-1" data-year="2022"><span>2022</span></button>
       <button id="tab-references" class="year-tab" role="tab" aria-selected="false" aria-controls="year-references" tabindex="-1" data-year="references"><span>References</span></button>
     </nav>
+    </section>
+
 
         <section class="cohort-note">
           <div class="pivot-inner">
@@ -2404,20 +607,17 @@
             </div>
           </div>
         </section>
-      </section>
 
       <section class="page-section">
         <div class="summary-grid">
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 19 C26 15 19 14 13 15 L13 47 C19 46 26 47 32 51"/><path d="M32 19 C38 15 45 14 51 15 L51 47 C45 46 38 47 32 51"/><line x1="32" y1="19" x2="32" y2="51"/></svg></span>
-            <span class="badge"><a href="https://dibels.uoregon.edu/materials/dibels-australasian" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">DIBELS MAZE (2023)</a></span>
+            <span class="badge"><a href="https://dibels.uoregon.edu/materials/dibels-australasian" target="_blank" rel="noopener">DIBELS MAZE (2023)</a></span>
             <div class="stat-value">d = 1.16</div>
             <p class="stat-label">Cohen's d (effect size)</p>
             <p class="stat-desc">Very large effect: 4-month window (n = 26).</p>
             <span class="effect-badge">Strong Growth</span>
           </div>
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="23" r="9"/><path d="M17 50 C17 39 24 35 32 35 C40 35 47 39 47 50"/><circle cx="13" cy="30" r="6"/><path d="M4 49 C4 41 8 38 13 38"/><circle cx="51" cy="30" r="6"/><path d="M60 49 C60 41 56 38 51 38"/></svg></span>
             <span class="badge">Cohort</span>
             <div class="stat-value">n = 26</div>
             <p class="stat-label">Whole-Class Sample</p>
@@ -2497,21 +697,14 @@
       <p class="note"><strong>Implementation Note:</strong> Compressed 4-month intervention used daily 20-min explicit comprehension instruction (<a href="https://eric.ed.gov/?id=EJ971753" target="_blank" rel="noopener">Rosenshine's Principles of Instruction (2012)</a>) with MAZE practice (<a href="https://dibels.uoregon.edu/materials/dibels-australasian" target="_blank" rel="noopener">DIBELS MAZE</a>). Standard class size (26 students), no additional resources. Demonstrates how focused, evidence-based routines can accelerate outcomes within regular curriculum constraints. The focus on reading comprehension and fluency reflects frameworks from <a href="https://www.wiley.com/en-us/Essentials+of+Assessing%2C+Preventing%2C+and+Overcoming+Reading+Difficulties+-p-9781118845240" target="_blank" rel="noopener">Kilpatrick (2015)</a> for preventing reading difficulties.</p>
       <p class="note">Figures computed in <a href="https://cran.r-project.org/" target="_blank" rel="noopener">R 4.5.2</a> (November 2025) using the gain-score method on matched pre–post data.</p>
       <p class="note"><strong>Study Limitations:</strong> Single-school cohort over a compressed four-month window, taught by one teacher without a randomised control group. The effect size describes within-cohort pre–post change benchmarked against published norms, not a causal estimate.</p>
-      <p class="note" style="font-size: 0.8rem; opacity: 0.8; margin-top: 1rem;"><strong>Research notes:</strong> Tier 1 reading comprehension routines draw on <a href="https://eric.ed.gov/?id=EJ971753" target="_blank" rel="noopener">Rosenshine (2012)</a>, <a href="https://www.wiley.com/en-us/Essentials+of+Assessing%2C+Preventing%2C+and+Overcoming+Reading+Difficulties+-p-9781118845240" target="_blank" rel="noopener">Kilpatrick (2015)</a>, and <a href="https://dibels.uoregon.edu/materials/dibels-australasian" target="_blank" rel="noopener">DIBELS MAZE</a> assessment framework. <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">Full references →</a></p>
+      <p class="note"><strong>Research notes:</strong> Tier 1 reading comprehension routines draw on <a href="https://eric.ed.gov/?id=EJ971753" target="_blank" rel="noopener">Rosenshine (2012)</a>, <a href="https://www.wiley.com/en-us/Essentials+of+Assessing%2C+Preventing%2C+and+Overcoming+Reading+Difficulties+-p-9781118845240" target="_blank" rel="noopener">Kilpatrick (2015)</a>, and <a href="https://dibels.uoregon.edu/materials/dibels-australasian" target="_blank" rel="noopener">DIBELS MAZE</a> assessment framework. <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">Full references</a></p>
       </section>
     </section>
 
     <section id="year-2022" class="year-view" role="tabpanel" aria-labelledby="tab-2022" hidden tabindex="0">
-      <section class="hero">
-        <svg class="hero-logo" viewBox="0 0 400 180" aria-hidden="true">
-          <path d="M 100 130 Q 200 50, 300 130" stroke="#1e40af" stroke-width="7" fill="none" opacity="0.7" />
-          <circle cx="200" cy="83" r="24" fill="#6b21a8" />
-          <circle cx="300" cy="130" r="18" fill="#3E5BE8" />
-        </svg>
+      <section class="hero band band--yellow">
         <h2 class="hero-name">Education</h2>
-        <div class="hero-tagline">FAIRNESS BY DESIGN</div>
-
-    <nav class="year-tabs" role="tablist" aria-label="Years" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">
+    <nav class="year-tabs" role="tablist" aria-label="Years">
       <span class="year-label">Year</span>
       <button id="tab-overview" class="year-tab" role="tab" aria-selected="false" aria-controls="year-overview" tabindex="-1" data-year="overview"><span>Overview</span></button>
       <button id="tab-2025" class="year-tab" role="tab" aria-selected="false" aria-controls="year-2025" tabindex="-1" data-year="2025"><span>2025</span></button>
@@ -2520,6 +713,8 @@
       <button id="tab-2022" class="year-tab is-active" role="tab" aria-selected="true" aria-controls="year-2022" data-year="2022"><span>2022</span></button>
       <button id="tab-references" class="year-tab" role="tab" aria-selected="false" aria-controls="year-references" tabindex="-1" data-year="references"><span>References</span></button>
     </nav>
+    </section>
+
 
         <section class="cohort-note">
           <div class="pivot-inner">
@@ -2544,12 +739,10 @@
             </div>
           </div>
         </section>
-      </section>
 
       <section class="page-section">
         <div class="summary-grid">
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="54" x2="54" y2="54"/><line x1="19" y1="54" x2="19" y2="43"/><line x1="32" y1="54" x2="32" y2="31"/><line x1="45" y1="54" x2="45" y2="17"/></svg></span>
             <span class="badge">Overall Effect Size</span>
             <div class="stat-value">d = 0.56</div>
             <p class="stat-label">Cohen's d (Medium-Large)</p>
@@ -2557,14 +750,12 @@
             <span class="effect-badge">Top 3%</span>
           </div>
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="2" fill="currentColor"/></svg></span>
             <span class="badge">National Percentile</span>
             <div class="stat-value">97th</div>
             <p class="stat-label">Monte Carlo Estimate</p>
             <p class="stat-desc">Monte Carlo estimate placing this cohort's ratings near the 97th percentile of the Top-10% pilot benchmark.</p>
           </div>
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10 L37.3 24.7 L52.9 25.2 L40.6 34.8 L44.9 49.8 L32 41 L19.1 49.8 L23.4 34.8 L11.1 25.2 L26.7 24.7 Z"/></svg></span>
             <span class="badge">Strongest Item</span>
             <div class="stat-value">d = 0.74</div>
             <p class="stat-label">Helps Students Focus</p>
@@ -2600,13 +791,13 @@
       <section class="page-section" id="datasets-2022">
         <h2 class="card-title" style="margin-bottom: var(--space-md);">Comparative Results</h2>
         <div class="card tables-card observe-animate">
-          <h3 class="card-title" style="font-size: 1.1rem; margin-bottom: var(--space-sm);">Top 5 Strongest Items (by Effect Size)</h3>
+          <h3 class="card-title">Top 5 Strongest Items (by Effect Size)</h3>
           <div class="tables-wrapper">
             <div class="data-table-container">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th style="text-align: left;">Item</th>
+                    <th>Item</th>
                     <th data-right>Jay's Score</th>
                     <th data-right>School Avg</th>
                     <th data-right>Difference</th>
@@ -2616,7 +807,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td style="text-align: left;">Helps me focus on learning</td>
+                    <td>Helps me focus on learning</td>
                     <td data-right>5.69</td>
                     <td data-right>5.02</td>
                     <td data-right class="gain-positive">+0.67</td>
@@ -2624,7 +815,7 @@
                     <td><span class="effect-badge">Large</span></td>
                   </tr>
                   <tr>
-                    <td style="text-align: left;">Makes changes from feedback</td>
+                    <td>Makes changes from feedback</td>
                     <td data-right>5.59</td>
                     <td data-right>4.94</td>
                     <td data-right class="gain-positive">+0.65</td>
@@ -2632,28 +823,28 @@
                     <td><span class="effect-badge">Large</span></td>
                   </tr>
                   <tr>
-                    <td style="text-align: left;">Cares about my wellbeing</td>
+                    <td>Cares about my wellbeing</td>
                     <td data-right>5.69</td>
                     <td data-right>5.10</td>
                     <td data-right class="gain-positive">+0.59</td>
                     <td data-right><strong>0.66</strong></td>
-                    <td><span class="effect-badge" style="background: rgba(245,158,11,0.15); color: #f59e0b;">Medium-Large</span></td>
+                    <td><span class="effect-badge">Medium-Large</span></td>
                   </tr>
                   <tr>
-                    <td style="text-align: left;">Supports me if confused</td>
+                    <td>Supports me if confused</td>
                     <td data-right>5.66</td>
                     <td data-right>5.07</td>
                     <td data-right class="gain-positive">+0.59</td>
                     <td data-right><strong>0.66</strong></td>
-                    <td><span class="effect-badge" style="background: rgba(245,158,11,0.15); color: #f59e0b;">Medium-Large</span></td>
+                    <td><span class="effect-badge">Medium-Large</span></td>
                   </tr>
                   <tr>
-                    <td style="text-align: left;">Connects to prior learning</td>
+                    <td>Connects to prior learning</td>
                     <td data-right>5.45</td>
                     <td data-right>4.87</td>
                     <td data-right class="gain-positive">+0.58</td>
                     <td data-right><strong>0.64</strong></td>
-                    <td><span class="effect-badge" style="background: rgba(245,158,11,0.15); color: #f59e0b;">Medium-Large</span></td>
+                    <td><span class="effect-badge">Medium-Large</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -2662,13 +853,13 @@
         </div>
 
         <div class="card tables-card observe-animate" style="margin-top: var(--space-lg);">
-          <h3 class="card-title" style="font-size: 1.1rem; margin-bottom: var(--space-sm);">Domain Summary Statistics</h3>
+          <h3 class="card-title">Domain Summary Statistics</h3>
           <div class="tables-wrapper">
             <div class="data-table-container">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th style="text-align: left;">Domain</th>
+                    <th>Domain</th>
                     <th data-right>Jay's Mean</th>
                     <th data-right>School Mean</th>
                     <th data-right>Difference</th>
@@ -2679,7 +870,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td style="text-align: left;"><strong>Classroom Environment</strong></td>
+                    <td><strong>Classroom Environment</strong></td>
                     <td data-right>5.39</td>
                     <td data-right>4.82</td>
                     <td data-right class="gain-positive">+0.57</td>
@@ -2688,7 +879,7 @@
                     <td>Medium-Large</td>
                   </tr>
                   <tr>
-                    <td style="text-align: left;"><strong>Instruction</strong></td>
+                    <td><strong>Instruction</strong></td>
                     <td data-right>5.27</td>
                     <td data-right>4.77</td>
                     <td data-right class="gain-positive">+0.50</td>
@@ -2697,7 +888,7 @@
                     <td>Medium</td>
                   </tr>
                   <tr>
-                    <td style="text-align: left;"><strong>Relationships</strong></td>
+                    <td><strong>Relationships</strong></td>
                     <td data-right>5.42</td>
                     <td data-right>4.97</td>
                     <td data-right class="gain-positive">+0.45</td>
@@ -2705,8 +896,8 @@
                     <td data-right>0.49</td>
                     <td>Medium</td>
                   </tr>
-                  <tr style="border-top: 2px solid rgba(139, 92, 246, 0.3);">
-                    <td style="text-align: left;"><strong>Overall (10 items)</strong></td>
+                  <tr>
+                    <td><strong>Overall (10 items)</strong></td>
                     <td data-right><strong>5.37</strong></td>
                     <td data-right><strong>4.86</strong></td>
                     <td data-right class="gain-positive"><strong>+0.50</strong></td>
@@ -2726,21 +917,18 @@
         <h2 class="card-title" style="margin-bottom: var(--space-md);">National Benchmark Comparison</h2>
         <div class="summary-grid">
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="23" r="9"/><path d="M17 50 C17 39 24 35 32 35 C40 35 47 39 47 50"/><circle cx="13" cy="30" r="6"/><path d="M4 49 C4 41 8 38 13 38"/><circle cx="51" cy="30" r="6"/><path d="M60 49 C60 41 56 38 51 38"/></svg></span>
             <span class="badge">Jay's Relationships Score</span>
             <div class="stat-value">5.42</div>
             <p class="stat-label">Mean of 4 Items</p>
             <p class="stat-desc">Cares, supports, respects, connects to life.</p>
           </div>
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="2" fill="currentColor"/></svg></span>
             <span class="badge">National Top 10% Benchmark</span>
             <div class="stat-value">5.25</div>
             <p class="stat-label">CSP/Pivot (2025)</p>
             <p class="stat-desc">Mean of top 10% teachers nationally.</p>
           </div>
           <div class="card stat-card observe-animate">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="32" y1="52" x2="32" y2="14"/><path d="M18 28 L32 14 L46 28"/></svg></span>
             <span class="badge">Jay's Advantage</span>
             <div class="stat-value">+0.17</div>
             <p class="stat-label">d = 0.19 above Top 10%</p>
@@ -2752,21 +940,14 @@
         <p class="note" style="margin-top: var(--space-md);"><strong>Data Source:</strong> PIVOT Student Survey on Teaching (2022). Survey administered to Grade 5/6 cohort (n ≈ 25 students). School-wide averages represent mean scores across all teaching staff.</p>
         <p class="note"><strong>Benchmark:</strong> National Top 10% data from the <a href="https://cybersafetyproject.com/wp-content/uploads/2025/05/Pivot-Cyber-Safety-Project-Evidence-and-Impact-Report-2025-New-Insights-into-Effective-Online-Safety-Education.pdf" target="_blank" rel="noopener">Cyber Safety Project &amp; Pivot Evidence &amp; Impact Report (2025)</a>, based on pilot study across multiple Australian schools. Student perception data aligns with <a href="https://eric.ed.gov/?id=ED540960" target="_blank" rel="noopener">Kane & Staiger's MET Project (2012)</a> on the value of student surveys for measuring teaching quality.</p>
         <p class="note" style="margin-bottom: 0;">All analyses conducted in <a href="https://cran.r-project.org/" target="_blank" rel="noopener">R 4.5.2</a> (November 2025). Monte Carlo simulation code (5M iterations), item-level data, and full methodological protocols available in repository.</p>
-      <p class="note" style="font-size: 0.8rem; opacity: 0.8; margin-top: 1rem;"><strong>Research notes:</strong> Student perception measurement informed by <a href="https://eric.ed.gov/?id=ED540960" target="_blank" rel="noopener">Kane & Staiger (2012)</a> and <a href="https://cybersafetyproject.com/wp-content/uploads/2025/05/Pivot-Cyber-Safety-Project-Evidence-and-Impact-Report-2025-New-Insights-into-Effective-Online-Safety-Education.pdf" target="_blank" rel="noopener">Pivot/Cyber Safety Project (2025)</a>; classroom environment and relationships reflect self-determination theory (<a href="https://www.guilford.com/books/Self-Determination-Theory/Ryan-Deci/9781462538966" target="_blank" rel="noopener">Ryan & Deci, 2017</a>). <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">Full references →</a></p>
+      <p class="note"><strong>Research notes:</strong> Student perception measurement informed by <a href="https://eric.ed.gov/?id=ED540960" target="_blank" rel="noopener">Kane & Staiger (2012)</a> and <a href="https://cybersafetyproject.com/wp-content/uploads/2025/05/Pivot-Cyber-Safety-Project-Evidence-and-Impact-Report-2025-New-Insights-into-Effective-Online-Safety-Education.pdf" target="_blank" rel="noopener">Pivot/Cyber Safety Project (2025)</a>; classroom environment and relationships reflect self-determination theory (<a href="https://www.guilford.com/books/Self-Determination-Theory/Ryan-Deci/9781462538966" target="_blank" rel="noopener">Ryan & Deci, 2017</a>). <a href="#year-references" onclick="document.querySelector('[data-year=references]').click(); return false;">Full references</a></p>
       </section>
     </section>
 
     <section id="year-references" class="year-view" role="tabpanel" aria-labelledby="tab-references" hidden tabindex="0">
-      <section class="hero">
-        <svg class="hero-logo" viewBox="0 0 400 180" aria-hidden="true">
-          <path d="M 100 130 Q 200 50, 300 130" stroke="#1e40af" stroke-width="7" fill="none" opacity="0.7" />
-          <circle cx="200" cy="83" r="24" fill="#6b21a8" />
-          <circle cx="300" cy="130" r="18" fill="#3E5BE8" />
-        </svg>
+      <section class="hero band band--yellow">
         <h2 class="hero-name">Education</h2>
-        <div class="hero-tagline">FAIRNESS BY DESIGN</div>
-
-    <nav class="year-tabs" role="tablist" aria-label="Years" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">
+    <nav class="year-tabs" role="tablist" aria-label="Years">
       <span class="year-label">Year</span>
       <button id="tab-overview" class="year-tab" role="tab" aria-selected="false" aria-controls="year-overview" tabindex="-1" data-year="overview"><span>Overview</span></button>
       <button id="tab-2025" class="year-tab" role="tab" aria-selected="false" aria-controls="year-2025" tabindex="-1" data-year="2025"><span>2025</span></button>
@@ -2778,9 +959,9 @@
       </section>
 
       <section class="page-section">
-        <div class="card observe-animate" style="max-width: 1035px; margin-left: auto; margin-right: auto; box-sizing: border-box;">
-          <h2 style="margin-bottom: var(--space-lg); font-size: 1.25rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #8b9dc3; text-align: center;">Evidence Base for Student Outcomes (2022-25)</h2>
-          <div style="font-size: 0.9375rem; line-height: 1.8; color: var(--text-secondary);">
+        <div class="card observe-animate">
+          <h2>Evidence Base for Student Outcomes (2022-25)</h2>
+          <div>
             <p style="margin-bottom: var(--space-sm);">Acadience Learning. (2025). <a href="https://acadiencelearning.org/acadience-reading/k-grade6/" target="_blank" rel="noopener"><em>Acadience Reading K–6</em></a>.</p>
             
             <p style="margin-bottom: var(--space-sm);">Agarwal, P. K., & Bain, P. M. (2019). <a href="https://eric.ed.gov/?id=ED595139" target="_blank" rel="noopener"><em>Powerful teaching: Unleash the science of learning</em></a>. Jossey-Bass/Wiley.</p>
@@ -2865,7 +1046,7 @@
 
   </main>
   
-<div id="js-footer"><noscript><nav aria-label="Site links"><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/education/">Education</a> · <a href="/cv/">CV</a> · <a href="/legal/">Use &amp; Privacy</a></nav></noscript></div>
+<div id="js-footer"><noscript><nav aria-label="Site links"><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/education/">Education</a> · <a href="/cv/">CV</a> · <a href="/legal/">Use, Privacy &amp; Legal</a></nav></noscript></div>
 
   <script defer>
     document.addEventListener('DOMContentLoaded', () => {
@@ -2966,14 +1147,11 @@
 
           // Update overview comparison chart bars (2025, from results.json)
           (function () {
-            var x0 = 160, scale = 234.6154;
-            function setBar(rectId, labelId, d) {
-              var rect = document.getElementById(rectId);
+                        function setBar(barId, labelId, d) {
+              var bar = document.getElementById(barId);
               var label = document.getElementById(labelId);
-              if (!rect || !label) return;
-              var w = d * scale;
-              rect.setAttribute('width', w.toFixed(1));
-              label.setAttribute('x', (x0 + w + 8).toFixed(1));
+              if (!bar || !label) return;
+              bar.style.width = (d / 2.6 * 100).toFixed(2) + '%';
               label.textContent = d.toFixed(2);
             }
             setBar('chart-bar-patm', 'chart-d-patm', m.d);
@@ -3003,7 +1181,7 @@
     });
   </script>
 
-<script src="/js/components.js?v=20260521e"></script>
+<script src="/js/components.js?v=20261130"></script>
 
 </body>
 </html>
