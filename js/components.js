@@ -130,10 +130,13 @@ function jsInjectComponents() {
   const header = document.querySelector('.site-header');
   if (band && header) header.classList.add('band', 'band--' + band);
 
-  // Mark the current page in the nav
+  // Mark the current page in the nav. A page inside a section (for example
+  // /education/curriculum/) marks that section's link.
   const here = location.pathname.replace(/index\.html$/, '');
   document.querySelectorAll('.site-nav a[href^="/"]').forEach((a) => {
-    if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+    const href = a.getAttribute('href');
+    if (href === here) a.setAttribute('aria-current', 'page');
+    else if (href !== '/' && here.startsWith(href)) a.setAttribute('aria-current', 'true');
   });
 }
 
