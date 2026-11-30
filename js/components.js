@@ -91,7 +91,6 @@ const JS_SITE = {
               <h2>Projects</h2>
               <a href="https://glasscase.org" target="_blank" rel="noopener">GlassCase</a>
               <a href="https://lightkey.org" target="_blank" rel="noopener">LightKey</a>
-              <a href="https://lawandlearning.com" target="_blank" rel="noopener">Law &amp; Learning</a>
             </div>
             <div class="site-footer__col">
               <h2>Elsewhere</h2>
