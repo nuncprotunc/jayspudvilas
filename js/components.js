@@ -159,13 +159,17 @@ function closeMobileMenu() {
 function jsInitReadingToggle() {
   const btn = document.getElementById('jsReadingToggle');
   if (!btn) return;
+  const root = document.documentElement;
 
   function apply(on) {
+    if (on) root.setAttribute('data-reading', 'relaxed');
+    else root.removeAttribute('data-reading');
     btn.setAttribute('aria-pressed', String(on));
     document.body.classList.toggle('reading-relaxed', on);
   }
 
-  apply(jsStore('js-reading') === 'relaxed');
+  // The <head> of each page sets data-reading before first paint; mirror it here.
+  apply(root.getAttribute('data-reading') === 'relaxed' || jsStore('js-reading') === 'relaxed');
   btn.addEventListener('click', function () {
     const on = btn.getAttribute('aria-pressed') !== 'true';
     apply(on);
@@ -178,10 +182,15 @@ function jsInitThemeToggle() {
   if (!btn) return;
   const root = document.documentElement;
 
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const lightColour = themeMeta ? themeMeta.getAttribute('content') : null;
+
   function apply(dark) {
     if (dark) root.setAttribute('data-theme', 'dark');
     else root.removeAttribute('data-theme');
     btn.setAttribute('aria-pressed', String(dark));
+    // Browser chrome on phones: Midnight in dark, unless the page has a field-colour header
+    if (themeMeta && !document.body.getAttribute('data-band')) themeMeta.setAttribute('content', dark ? '#0E1326' : lightColour);
   }
 
   // The <head> of each page sets data-theme before first paint; mirror it here.
@@ -193,11 +202,16 @@ function jsInitThemeToggle() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function jsInit() {
   jsInjectComponents();
   jsInitReadingToggle();
   jsInitThemeToggle();
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeMobileMenu();
   });
-});
+}
+
+// This script sits at the end of <body>, so the placeholders already exist:
+// build the header straight away rather than waiting, to avoid a layout jump.
+if (document.getElementById('js-header') || document.readyState !== 'loading') jsInit();
+else document.addEventListener('DOMContentLoaded', jsInit);
