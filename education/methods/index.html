@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="/js/consent-gate.js" defer></script>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Measures, methods and sources | Jay Spudvilas</title>
+  <meta name="description" content="How the figures on the Teaching page were calculated, what each assessment measures, the limits of the results, and the sources behind the teaching.">
+  <meta name="author" content="Jay Spudvilas (Jayden Spudvilas-Powell)">
+  <link rel="canonical" href="https://jayspudvilas.com/education/methods/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#FFC933">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jayspudvilas.com/education/methods/">
+  <meta property="og:title" content="Measures, methods and sources | Jay Spudvilas">
+  <meta property="og:description" content="How the figures on the Teaching page were calculated, what each assessment measures, the limits of the results, and the sources behind the teaching.">
+  <meta property="og:image" content="https://jayspudvilas.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Measures, methods and sources | Jay Spudvilas">
+  <meta property="og:site_name" content="Jay Spudvilas">
+  <meta property="og:locale" content="en_AU">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Measures, methods and sources | Jay Spudvilas">
+  <meta name="twitter:description" content="How the figures on the Teaching page were calculated, what each assessment measures, the limits of the results, and the sources behind the teaching.">
+  <meta name="twitter:image" content="https://jayspudvilas.com/og-image.png">
+  <meta name="twitter:image:alt" content="Measures, methods and sources | Jay Spudvilas">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://jayspudvilas.com/education/methods/#webpage",
+  "url": "https://jayspudvilas.com/education/methods/",
+  "name": "Measures, methods and sources | Jay Spudvilas",
+  "description": "How the figures on Jay Spudvilas's Teaching page were calculated, what each assessment measures, and the sources behind the teaching.",
+  "inLanguage": "en-AU",
+  "author": {
+    "@type": "Person",
+    "@id": "https://jayspudvilas.com/#person",
+    "name": "Jay Spudvilas",
+    "alternateName": "Jayden Spudvilas-Powell",
+    "url": "https://jayspudvilas.com/"
+  },
+  "isPartOf": {
+    "@id": "https://jayspudvilas.com/education/#webpage"
+  }
+}
+  </script>
+
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
+  <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
+  <link rel="stylesheet" href="/css/style.css?v=20261130m">
+</head>
+<body data-band="yellow">
+<div id="js-header"></div>
+
+<main id="main">
+
+<div class="page-head page-head--wide">
+  <h1>Measures, methods and sources</h1>
+  <div class="page-head__side">
+    <p class="page-head__lede">How each figure on the <a href="/education/">Teaching page</a> was calculated, what each test measures, what the results can and can&rsquo;t show, and the sources behind the teaching.</p>
+  </div>
+</div>
+
+<div class="wrap methods">
+<section class="cv-section" id="counted" aria-labelledby="counted-title">
+    <h2 id="counted-title">Who is counted</h2>
+    <div class="cv-section__body">
+<p class="lede">Each figure covers the students in my class who sat both the first and the last assessment. A student who missed either one is left out of that measure, which is why group sizes differ slightly between maths and reading. No other students are excluded.</p>
+<p class="lede">Only whole-class figures are published. Individual students&rsquo; results are not, and neither is any figure for a group small enough to point to a student.</p>
+    </div>
+  </section>
+
+<section class="cv-section" id="calculated" aria-labelledby="calculated-title">
+    <h2 id="calculated-title">How each figure is calculated</h2>
+    <div class="cv-section__body">
+<dl class="qa">
+<dt>Average gain</dt><dd>Each student&rsquo;s end score minus their start score, averaged across the class.</dd>
+<dt>Spread of gains</dt><dd>The standard deviation (SD) of those individual gains: how much the gains varied from student to student.</dd>
+<dt>Standardised gain</dt><dd>Average gain divided by the spread of gains, reported as Cohen&rsquo;s <i>d</i>. In 2023: 6.81 &divide; 5.85 = 1.16.</dd>
+<dt>Small-group correction</dt><dd>Hedges&rsquo; <i>g</i> = <i>d</i> &times; (1 &minus; 3 &divide; (4<i>n</i> &minus; 9)), where <i>n</i> is the number of students. In 2023: 1.16 &times; (1 &minus; 3 &divide; 95) = 1.13.</dd>
+<dt>8-point marker</dt><dd>The number of students whose PAT score rose by 8 or more points. Eight points is my own marker for strong growth, not an ACER standard.</dd>
+<dt>Software</dt><dd>R 4.5.2, November 2025. The <a href="https://github.com/nuncprotunc/jayspudvilas/blob/main/data/compute_effect_sizes.R" target="_blank" rel="noopener">calculation script</a> and the <a href="https://github.com/nuncprotunc/jayspudvilas/blob/main/data/results.json" target="_blank" rel="noopener">2025 summary figures</a> are public; the score file it reads is kept private.</dd>
+</dl>
+    </div>
+  </section>
+
+<section class="cv-section" id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">What the figures can and can&rsquo;t show</h2>
+    <div class="cv-section__body">
+<p class="lede">Each result comes from one class, at one school, with no comparison group. The figures show how much a class&rsquo;s scores changed. They can&rsquo;t show how much of that change came from my teaching rather than ordinary growth or other influences.</p>
+<p class="lede">A standardised gain describes the average change relative to how much individual gains varied. It does not convert into years of learning or percentiles. Gains measured this way tend to be larger than effect sizes from studies with a comparison group, because they include ordinary growth over the period, so the two shouldn&rsquo;t be compared directly.</p>
+<p class="lede">ACER&rsquo;s own research found that how much a student&rsquo;s PAT score grows depends on their year level, their starting score and the time between tests (<a href="https://schoolsupport.acer.org/hc/en-au/articles/28296236744601" target="_blank" rel="noopener">ACER, predicted scale score gain</a>). For tracking progress, ACER advises that &ldquo;a gap of 9 to 12 months between testing sessions is recommended&rdquo; (<a href="https://schoolsupport.acer.org/hc/en-au/articles/22532539769241" target="_blank" rel="noopener">ACER, Using the Progress report</a>). The 2025 tests were 12 months apart; in 2024 the gap varied by student.</p>
+    </div>
+  </section>
+
+<section class="cv-section" id="measures" aria-labelledby="measures-title">
+    <h2 id="measures-title">What each test measures</h2>
+    <div class="cv-section__body">
+<dl class="qa qa--wide">
+<dt>PAT Maths and PAT Reading</dt><dd>ACER&rsquo;s Progressive Achievement Tests, used in Australian schools to track achievement in maths and reading comprehension. Results are reported as scale scores, so the same scale can show growth from year to year (<a href="https://www.acer.org/pat/tests" target="_blank" rel="noopener">ACER</a>). Used in 2024 and 2025.</dd>
+<dt>DIBELS Maze</dt><dd>The University of Oregon&rsquo;s current (8th edition) guide describes Maze as &ldquo;a standardized, group-administered measure of reading comprehension&rdquo;. Students read a passage for three minutes in which every seventh word is replaced by three choices. The score is the number chosen correctly minus half the errors (<a href="https://dibels.uoregon.edu/sites/default/files/2026-07/dibels8_admin_scoring_guide.pdf" target="_blank" rel="noopener">DIBELS 8 Administration and Scoring Guide</a>). Used in 2023.</dd>
+<dt>DIBELS Oral Reading Fluency</dt><dd>A student reads a passage aloud for one minute; the score is the number of words read correctly (same guide). Used in 2024.</dd>
+<dt>MathFactLab</dt><dd>An online number-facts program that builds fluency through reasoning strategies and pre-assesses each student (<a href="https://mathfactlab.com/" target="_blank" rel="noopener">MathFactLab</a>). Used in 2024.</dd>
+<dt>Pivot Student Survey on Teaching</dt><dd>A student survey on observable teaching practice, grouped into classroom environment, instruction and relationships (<a href="https://www.pivotpl.com/" target="_blank" rel="noopener">Pivot Professional Learning</a>). My 2022 class answered ten of its questions on a six-point scale.</dd>
+</dl>
+    </div>
+  </section>
+
+<section class="cv-section" id="survey" aria-labelledby="survey-title">
+    <h2 id="survey-title">The 2022 survey comparison</h2>
+    <div class="cv-section__body">
+<p class="lede">The comparison is with the school-wide average: the mean rating students across the school gave all their teachers on the same questions. Differences are my class&rsquo;s average minus the school&rsquo;s, on the six-point scale.</p>
+<p class="lede">Earlier versions of the Teaching page also gave effect sizes and a national ranking for this survey. Both have been removed.</p>
+<ul class="methods__list">
+<li><b>Effect sizes.</b> The calculation divided each difference by an assumed spread of 0.9 points, not one measured from the class. The raw differences are shown instead (<a href="https://github.com/nuncprotunc/jayspudvilas/blob/main/data/survey_2022.csv" target="_blank" rel="noopener">survey summary</a>).</li>
+<li><b>National ranking.</b> The &ldquo;national top 10%&rdquo; benchmark came from Figure 6 of Pivot and the Cyber Safety Project&rsquo;s <a href="https://www.pivotpl.com/pivot-cyber-safety-project---evidence-and-impact-report-2025.pdf" target="_blank" rel="noopener"><i>Evidence &amp; Impact Report 2025</i></a> (page 18). That figure lists six high-scoring questions for ten &lsquo;Top Teachers&rsquo; chosen for &ldquo;the most significant growth in student perception&rdquo; during a small pilot of 34 teachers in seven schools (page 11). It is not a national sample or a ranking of teachers, and only some of its questions match the ones my class answered. A simulation can&rsquo;t supply the comparison the report doesn&rsquo;t contain.</li>
+</ul>
+    </div>
+  </section>
+
+<section class="cv-section" id="teaching-sources" aria-labelledby="teaching-sources-title">
+    <h2 id="teaching-sources-title">Sources behind the teaching</h2>
+    <div class="cv-section__body">
+<dl class="qa qa--wide">
+<dt>Paragraph shrinking</dt><dd>Part of Peer-Assisted Learning Strategies (PALS). The IRIS Center at Vanderbilt University sets out the steps and the coach&rsquo;s cue cards (<a href="https://iris.peabody.vanderbilt.edu/module/pals26/cresource/q2/p05/" target="_blank" rel="noopener">PALS module, page 5</a>), and a classwide version run for 20 minutes a day (<a href="https://iris.peabody.vanderbilt.edu/information-brief/reading-intervention-protocol-partner-reading-and-paragraph-shrinking/" target="_blank" rel="noopener">partner reading and paragraph shrinking protocol</a>).</dd>
+<dt>Peer-assisted learning</dt><dd>Fuchs, D., Fuchs, L. S., Mathes, P. G., &amp; Simmons, D. C. (1997). <a href="https://doi.org/10.3102/00028312034001174" target="_blank" rel="noopener">Peer-assisted learning strategies: Making classrooms more responsive to diversity</a>. <i>American Educational Research Journal</i>, 34(1), 174&ndash;206.</dd>
+<dt>Explicit teaching</dt><dd>Rosenshine&rsquo;s principles of instruction, such as daily review, new material in small steps, and checking for understanding, shaped the daily maths and comprehension lessons (<a href="https://eric.ed.gov/?id=EJ971753" target="_blank" rel="noopener">Rosenshine, 2012</a>).</dd>
+</dl>
+    </div>
+  </section>
+
+<section class="cv-section" id="changes" aria-labelledby="changes-title">
+    <h2 id="changes-title">Changes to the Teaching page</h2>
+    <div class="cv-section__body">
+<p class="lede">The page was rewritten in November 2026. Corrections made at the same time:</p>
+<ul class="methods__list">
+<li>Removed conversions of effect sizes into years of learning and percentiles.</li>
+<li>Removed the national ranking and effect sizes for the 2022 survey (see above).</li>
+<li>Corrected the 2025 summary cards, which showed earlier figures (1.58 and 1.18, and 22 maths students), to match the published data: 1.65, 1.15 and 23.</li>
+<li>Corrected the description of the classes as one school; the four classes were at Victorian government schools in two Department regions.</li>
+<li>Removed comparisons with typical intervention effects, which the figures can&rsquo;t support.</li>
+</ul>
+    </div>
+  </section>
+
+<section class="cv-section" id="references" aria-labelledby="references-title">
+    <h2 id="references-title">Reading list</h2>
+    <div class="cv-section__body">
+<p class="lede">Research and practice guides that informed my teaching from 2022 to 2025.</p>
+<ul class="methods__refs">
+<li>Acadience Learning. (2025). <a href="https://acadiencelearning.org/acadience-reading/k-grade6/" target="_blank" rel="noopener"><em>Acadience Reading K–6</em></a>.</li>
+<li>Agarwal, P. K., & Bain, P. M. (2019). <a href="https://eric.ed.gov/?id=ED595139" target="_blank" rel="noopener"><em>Powerful teaching: Unleash the science of learning</em></a>. Jossey-Bass/Wiley.</li>
+<li>Australian Council for Educational Research. (2024). <a href="https://www.acer.org/au/pat/assessments" target="_blank" rel="noopener"><em>Progressive Achievement Tests (PAT) – Reading and Mathematics</em></a>.</li>
+<li>Australian Education Research Organisation (AERO). (2023a). <a href="https://www.education.gov.au/download/17488/aero-evidence-based-teaching-practices/35503/document/pdf" target="_blank" rel="noopener"><em>Evidence-based teaching practices</em></a>.</li>
+<li>Australian Education Research Organisation (AERO). (2023b). <a href="https://www.edresearch.edu.au/sites/default/files/2023-11/how-students-learn-best-aa_0.pdf" target="_blank" rel="noopener"><em>How students learn best</em></a>.</li>
+<li>Bennett, T. (2020). <em>Running the room: The teacher's guide to behaviour</em>. John Catt Educational.</li>
+<li>Bowen, C., & Snow, P. (2017). <a href="https://www.proedaust.com.au/making-sense-of-interventions-for-children-with-developmental-disorders-3" target="_blank" rel="noopener"><em>Making sense of interventions for children with developmental disorders: A guide for parents and professionals</em></a>. J&R Press.</li>
+<li>Burns, M. K., & Gibbons, K. A. (2012). <a href="https://www.routledge.com/Implementing-Response-to-Intervention-in-Elementary-and-Secondary-Schools-Procedures-to-Assure-Scientific-Based-Practices-Second-Edition/Burns-Gibbons/p/book/9780415500722" target="_blank" rel="noopener"><em>Implementing response to intervention in elementary and secondary schools: Procedures to assure scientific-based practices</em></a>. Routledge.</li>
+<li>Burns, M. K., Pulles, S. M., Helman, L., & McComas, J. J. (2016). Assessment-based intervention frameworks: An example of a Tier 1 reading intervention in an urban school. In S. L. Graves Jr. & J. J. Blake (Eds.), <a href="https://www.apa.org/pubs/books/4317402" target="_blank" rel="noopener"><em>Psychoeducational assessment and intervention for ethnic minority children: Evidence-based approaches</em></a> (pp. 165–182). American Psychological Association.</li>
+<li>Busch, B., & Watson, E. (2021). <a href="https://www.routledge.com/The-Science-of-Learning-99-Studies-That-Every-Teacher-Needs-to-Know/Watson-Busch/p/book/9780367620790" target="_blank" rel="noopener"><em>The science of learning: 99 studies that every teacher needs to know</em></a>. Routledge.</li>
+<li>Chetty, R., Friedman, J. N., & Rockoff, J. E. (2014). Measuring the impacts of teachers II: Teacher value-added and student outcomes in adulthood. <em>American Economic Review, 104</em>(9), 2633–2679. <a href="https://doi.org/10.1257/aer.104.9.2633" target="_blank" rel="noopener">https://doi.org/10.1257/aer.104.9.2633</a></li>
+<li>Coe, R., Aloisi, C., Higgins, S., & Major, L. E. (2014). <a href="https://eric.ed.gov/?id=ED559263" target="_blank" rel="noopener"><em>What makes great teaching? Review of the underpinning research</em></a>. Sutton Trust.</li>
+<li>Dehaene, S. (2009). <em>Reading in the brain: The new science of how we read</em>. Penguin Books.</li>
+<li>Dehaene, S. (2020). <a href="https://www.penguinrandomhouse.com/books/579922/how-we-learn-by-stanislas-dehaene/" target="_blank" rel="noopener"><em>How we learn: Why brains learn better than any machine … for now</em></a>. Penguin Random House.</li>
+<li>Fuchs, D., Fuchs, L. S., Mathes, P. G., & Simmons, D. C. (1997). Peer-assisted learning strategies: Making classrooms more responsive to diversity. <em>American Educational Research Journal, 34</em>(1), 174–206. <a href="https://doi.org/10.3102/00028312034001174" target="_blank" rel="noopener">https://doi.org/10.3102/00028312034001174</a></li>
+<li>Gallistel, C. R., & Gelman, R. (2000). Non-verbal numerical cognition: From reals to integers. <em>Trends in Cognitive Sciences, 4</em>(2), 59–65. <a href="https://doi.org/10.1016/S1364-6613(99)01424-2" target="_blank" rel="noopener">https://doi.org/10.1016/S1364-6613(99)01424-2</a></li>
+<li>Goss, P., Hunter, J., Romanes, D., & Parsonage, H. (2015). <a href="https://grattan.edu.au/report/targeted-teaching" target="_blank" rel="noopener"><em>Targeted teaching: How better use of data can improve student learning</em></a>. Grattan Institute.</li>
+<li>Hanushek, E. A. (2011). The economic value of higher teacher quality. <em>Economics of Education Review, 30</em>(3), 466–479. <a href="https://doi.org/10.1016/j.econedurev.2010.12.006" target="_blank" rel="noopener">https://doi.org/10.1016/j.econedurev.2010.12.006</a></li>
+<li>Hattie, J. (2009). <a href="https://doi.org/10.4324/9780203887332" target="_blank" rel="noopener"><em>Visible learning: A synthesis of over 800 meta-analyses relating to achievement</em></a>. Routledge.</li>
+<li>Hattie, J. (2012). <a href="https://www.routledge.com/Visible-Learning-for-Teachers/Hattie/p/book/9780415690157" target="_blank" rel="noopener"><em>Visible learning for teachers: Maximizing impact on learning</em></a>. Routledge.</li>
+<li>Hattie, J., & Clarke, S. (2019). <a href="https://doi.org/10.4324/9780429485480" target="_blank" rel="noopener"><em>Visible learning: Feedback</em></a>. Routledge.</li>
+<li>Kane, T. J., & Staiger, D. O. (2012). <a href="https://eric.ed.gov/?id=ED540960" target="_blank" rel="noopener"><em>Gathering feedback for teaching: Combining high-quality observations with student surveys and achievement gains</em></a>. Bill & Melinda Gates Foundation.</li>
+<li>Kilpatrick, D. A. (2015). <a href="https://doi.org/10.1002/9781394259502" target="_blank" rel="noopener"><em>Essentials of assessing, preventing, and overcoming reading difficulties</em></a>. Wiley.</li>
+<li>MathFactLab. (2025). <a href="https://www.mathfactlab.com/" target="_blank" rel="noopener"><em>MathFactLab</em></a>.</li>
+<li>Pivot & Cyber Safety Project. (2025). <a href="https://cybersafetyproject.com/wp-content/uploads/2025/05/Pivot-Cyber-Safety-Project-Evidence-and-Impact-Report-2025-New-Insights-into-Effective-Online-Safety-Education.pdf" target="_blank" rel="noopener"><em>Evidence and impact report 2025: New insights into effective online safety education</em></a>.</li>
+<li>Rosenshine, B. (2012). Principles of instruction: Research-based strategies that all teachers should know. <em>American Educator, 36</em>(1), 12–19. <a href="https://eric.ed.gov/?id=EJ971753" target="_blank" rel="noopener">https://eric.ed.gov/?id=EJ971753</a></li>
+<li>Ryan, R. M., & Deci, E. L. (2017). <a href="https://www.guilford.com/books/Self-Determination-Theory/Ryan-Deci/9781462538966" target="_blank" rel="noopener"><em>Self-determination theory: Basic psychological needs in motivation, development, and wellness</em></a>. Guilford Press.</li>
+<li>Scarborough, H. S. (2001). Connecting early language and literacy to reading: The Reading Rope. In S. B. Neuman & D. K. Dickinson (Eds.), <em>Handbook of early literacy research</em> (pp. 97–110). Guilford Press.</li>
+<li>Souers, K., & Hall, P. (2016). <a href="https://eric.ed.gov/?id=ED564120" target="_blank" rel="noopener"><em>Fostering resilient learners: Strategies for creating a trauma-sensitive classroom</em></a>. ASCD.</li>
+<li>Stone, L. (2018). <a href="https://doi.org/10.4324/9780429490767" target="_blank" rel="noopener"><em>Reading for life: High quality literacy instruction for all</em></a>. Routledge.</li>
+<li>Sweller, J., Ayres, P., & Kalyuga, S. (2011). <a href="https://doi.org/10.1007/978-1-4419-8126-4" target="_blank" rel="noopener"><em>Cognitive load theory</em></a>. Springer.</li>
+<li>Timperley, H., & Alton-Lee, A. (2008). Reframing teacher professional learning: An alternative policy approach to strengthening valued outcomes for diverse learners. <em>Review of Research in Education, 32</em>(1), 328–369. <a href="https://doi.org/10.3102/0091732X07308968" target="_blank" rel="noopener">https://doi.org/10.3102/0091732X07308968</a></li>
+<li>Torgesen, J. K. (2002). The prevention of reading difficulties. <em>Journal of School Psychology, 40</em>(1), 7–26. <a href="https://doi.org/10.1016/S0022-4405(01)00092-9" target="_blank" rel="noopener">https://doi.org/10.1016/S0022-4405(01)00092-9</a></li>
+<li>VanDerHeyden, A. M. (2013). Using progress-monitoring data to identify effective interventions. In R. G. Floyd, T. R. Kratochwill, & M. R. Shinn (Eds.), <em>Interventions for achievement and behaviour problems in a three-tier model including RTI</em> (pp. 131–158). National Association of School Psychologists.</li>
+<li>VanDerHeyden, A. M., Witt, J. C., & Gilbertson, D. (2007). A multi-year evaluation of the effects of a Response to Intervention (RTI) model on identification of children for special education. <em>Journal of School Psychology, 45</em>(2), 225–256. <a href="https://doi.org/10.1016/j.jsp.2006.11.004" target="_blank" rel="noopener">https://doi.org/10.1016/j.jsp.2006.11.004</a></li>
+<li>Wexler, N. (2019). <a href="https://www.penguin.com.au/books/the-knowledge-gap-9780735213555" target="_blank" rel="noopener"><em>The knowledge gap: The hidden cause of America's broken education system and how to fix it</em></a>. Penguin Books Australia.</li>
+<li>Wiliam, D. (2011). <a href="https://www.solutiontree.com/embedded-formative-assessment-second-ed.html" target="_blank" rel="noopener"><em>Embedded formative assessment</em></a>. Solution Tree Press.</li>
+<li>Wiliam, D. (2016). <em>Leadership for teacher learning: Creating a culture where all teachers improve so that all students succeed</em>. Learning Sciences International.</li>
+<li>Wiliam, D., & Leahy, S. (2015). <a href="https://www.solutiontree.com/embedding-formative-assessment.html" target="_blank" rel="noopener"><em>Embedding formative assessment: Practical techniques for K–12 classrooms</em></a>. Learning Sciences International.</li>
+</ul>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<div id="js-footer"><noscript><nav aria-label="Site links"><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/education/">Education</a> · <a href="/cv/">CV</a> · <a href="/legal/">Use, Privacy &amp; Legal</a></nav></noscript></div>
+
+<script src="/js/components.js?v=20261130e"></script>
+</body>
+</html>
