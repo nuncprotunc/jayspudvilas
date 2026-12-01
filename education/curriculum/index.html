@@ -93,7 +93,7 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261201c">
+  <link rel="stylesheet" href="/css/style.css?v=20261201n">
 </head>
 <body data-band="yellow">
 <div id="js-header"></div>
@@ -105,6 +105,14 @@
   <h1>Curriculum Design</h1>
   <div class="page-head__side">
     <p class="page-head__lede">Between 2019 and 2024, as well as teaching my own classes, I wrote and compiled curriculum that whole schools taught from. This page shows how it is built and why, with a sample from each document and two activities you can try.</p>
+    <figure class="cur-twoways" aria-labelledby="twoways-cap">
+      <figcaption id="twoways-cap"><b>Every standard, two ways to teach it.</b> In the Keelonith version, each standard comes with lessons that use devices and lessons that don&rsquo;t. Take how a network works:</figcaption>
+      <div class="cur-twoways__pair">
+        <div class="cur-twoways__with"><p class="cur-twoways__label">With devices</p><p>The class edits one shared document and watches everyone&rsquo;s changes appear.</p></div>
+        <div class="cur-twoways__without"><p class="cur-twoways__label">Without devices</p><p>A message is passed by hand from sender to receiver, and the class finds where errors crept in.</p></div>
+      </div>
+      <p class="cur-twoways__more"><a href="#anatomy">See that standard up close</a></p>
+    </figure>
   </div>
 </div>
 
@@ -113,7 +121,7 @@
     <a href="#digital-technologies">Digital Technologies</a>
     <a href="#anatomy">One standard, up close</a>
     <a href="#assessment">Assessment tasks</a>
-    <a href="#try">Try it</a>
+    <a href="#try">Try graph-paper programming or a binary bracelet</a>
     <a href="#literacy">Literacy</a>
     <a href="#teachers">Working with teachers</a>
     <a href="#about">Ownership and reuse</a>
@@ -292,9 +300,13 @@
       <div class="cur-beads" role="img" aria-label="Eight beads in two colours spelling the letter J in binary: 0 1 0 0 1 0 1 0."><i class="b0"></i><i class="b1"></i><i class="b0"></i><i class="b0"></i><i class="b1"></i><i class="b0"></i><i class="b1"></i><i class="b0"></i></div>
       <ol class="cur-steps">
         <li>Pick two bead colours: one for 0 and one for 1.</li>
-        <li>Find your first initial in binary. Capital letters run from A, 01000001, to Z, 01011010, so count up from A. J is 01001010.</li>
+        <li>Find your first initial in the key below. J is 01001010.</li>
         <li>Thread the eight beads in order. Anyone who knows the code can read your initial.</li>
       </ol>
+      <figure class="cur-binkey" aria-labelledby="binkey-cap">
+        <figcaption id="binkey-cap">Capital letters in binary</figcaption>
+        <ul class="cur-binkey__list"><li><b>A</b><span>01000001</span></li><li><b>B</b><span>01000010</span></li><li><b>C</b><span>01000011</span></li><li><b>D</b><span>01000100</span></li><li><b>E</b><span>01000101</span></li><li><b>F</b><span>01000110</span></li><li><b>G</b><span>01000111</span></li><li><b>H</b><span>01001000</span></li><li><b>I</b><span>01001001</span></li><li><b>J</b><span>01001010</span></li><li><b>K</b><span>01001011</span></li><li><b>L</b><span>01001100</span></li><li><b>M</b><span>01001101</span></li><li><b>N</b><span>01001110</span></li><li><b>O</b><span>01001111</span></li><li><b>P</b><span>01010000</span></li><li><b>Q</b><span>01010001</span></li><li><b>R</b><span>01010010</span></li><li><b>S</b><span>01010011</span></li><li><b>T</b><span>01010100</span></li><li><b>U</b><span>01010101</span></li><li><b>V</b><span>01010110</span></li><li><b>W</b><span>01010111</span></li><li><b>X</b><span>01011000</span></li><li><b>Y</b><span>01011001</span></li><li><b>Z</b><span>01011010</span></li></ul>
+      </figure>
       <p class="cur-credit">Binary bracelets are a widely used classroom activity. <a href="https://studio.code.org/courses/coursec-2023/units/1/lessons/15" target="_blank" rel="noopener">CodeAI</a> (formerly Code.org) publishes one version.</p>
     </article>
   </div>
@@ -307,6 +319,24 @@
     <p class="cur__lede">In 2023 I was a Learning Specialist at Springside Primary School. I compiled the school&rsquo;s literacy planning into one scope and sequence, so that every year level set out its term in the same way. It runs to about 28,000 words.</p>
     <p class="cur__part"><b>My part.</b> I compiled the whole-school document and wrote the Prep and Grade 1 reading sequence. With a colleague I co-designed the school&rsquo;s Prep to Grade 6 writing rubric, then led the rollout and moderation.</p>
   </header>
+
+  <figure class="panel cur-judge cur__block" aria-labelledby="judge-cap">
+    <figcaption id="judge-cap">How we judged a piece of writing <span>An illustration</span></figcaption>
+    <p class="cur-judge__intro">A rubric sets neighbouring descriptions side by side, so a teacher can see the step from one to the next. Here is that step shown with two short pieces of writing.</p>
+    <div class="cur-judge__pair">
+      <div class="cur-judge__from">
+        <h3>The reader has to infer the cause</h3>
+        <p class="cur-judge__sample">&ldquo;The oval flooded. We moved practice indoors.&rdquo;</p>
+      </div>
+      <svg class="cur-judge__arrow" viewBox="0 0 48 24" width="48" height="24" aria-hidden="true" focusable="false"><path d="M2 12h40M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      <div class="cur-judge__to">
+        <h3>The writer makes the cause explicit</h3>
+        <p class="cur-judge__sample">&ldquo;We moved practice indoors <mark>because the oval flooded</mark>.&rdquo;</p>
+      </div>
+    </div>
+    <p class="cur-judge__question"><b>A question for moderation:</b> which words in the writing support your judgement?</p>
+    <p class="cur-source">The descriptions and sentences were written for this page. They are not quoted from the Springside rubric.</p>
+  </figure>
 
   <figure class="cur-fig cur__block" aria-labelledby="strands-cap">
     <figcaption id="strands-cap"><b>Nine strands, every term</b>Each term has an overview that sets all seven year levels against these nine strands.</figcaption>
