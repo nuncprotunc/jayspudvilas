@@ -406,7 +406,7 @@ body[data-band="blue"] #js-header { background: var(--blue); }
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;   /* both halves start at the same top line */
   gap: 40px 64px;
 }
 .site-footer .mark { width: 72px; height: 72px; display: block; }
