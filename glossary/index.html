@@ -40,19 +40,9 @@
   "name": "Glossary | Jay Spudvilas",
   "description": "Plain-English meanings of the abbreviations and specialist words used on jayspudvilas.com, from AGLC4 to value-added.",
   "inLanguage": "en-AU",
-  "author": {
-    "@type": "Person",
-    "@id": "https://jayspudvilas.com/#person",
-    "name": "Jay Spudvilas",
-    "alternateName": "Jayden Spudvilas-Powell",
-    "url": "https://jayspudvilas.com/"
-  },
-  "isPartOf": {
-    "@id": "https://jayspudvilas.com/#website"
-  },
   "mainEntity": {
     "@type": "DefinedTermSet",
-    "name": "Glossary of jayspudvilas.com",
+    "name": "Glossary",
     "hasDefinedTerm": [
       {
         "@type": "DefinedTerm",
@@ -412,7 +402,7 @@
       {
         "@type": "DefinedTerm",
         "name": "IP",
-        "description": "Intellectual property, as in IP Australia: the government agency that registers trade marks, patents and designs."
+        "description": "1. Internet Protocol, as in IP address: the number that identifies a device on the internet. 2. Intellectual property, as in IP Australia, the government agency that registers trade marks, patents and designs."
       },
       {
         "@type": "DefinedTerm",
@@ -800,6 +790,15 @@
         "description": "A free online archive for research, run by CERN. It gives each work a DOI."
       }
     ]
+  },
+  "isPartOf": {
+    "@id": "https://jayspudvilas.com/#website"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Jay Spudvilas",
+    "alternateName": "Jayden Spudvilas-Powell",
+    "url": "https://jayspudvilas.com/"
   }
 }
   </script>
@@ -808,7 +807,7 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261201z">
+  <link rel="stylesheet" href="/css/style.css?v=20261202a">
 </head>
 <body>
 <div id="js-header"></div>
@@ -818,183 +817,216 @@
 <div class="page-head">
   <h1 id="glossary-title">Glossary</h1>
   <div class="page-head__side">
-    <p class="page-head__lede">Plain-English meanings of the abbreviations and specialist words used on this site. Each list is in alphabetical order.</p>
+    <p class="page-head__lede">Plain-English meanings of the abbreviations and specialist words used on this site.</p>
   </div>
 </div>
 
-<nav class="jump-nav" aria-label="Sections on this page" data-jumpnav>
-  <div class="jump-nav__inner">
-    <a href="#abbreviations">Abbreviations<span class="visually-hidden"> section</span></a>
-    <a href="#words">Words and phrases<span class="visually-hidden"> section</span></a>
+<div class="gloss-tools" hidden>
+  <div class="gloss-tools__search">
+    <label class="gloss-tools__label" for="gloss-q">Search the glossary</label>
+    <input class="gloss-tools__input" id="gloss-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="gloss-q-help" aria-controls="gloss-lists">
+    <p class="gloss-tools__help" id="gloss-q-help">Type part of a word or abbreviation, such as FOI or effect size. Both lists change as you type. Press Escape to clear.</p>
   </div>
-</nav>
+  <p class="gloss-tools__count" id="gloss-count" aria-live="polite">Showing all 149 terms</p>
+</div>
 
-<div class="wrap methods">
-<section class="cv-section" id="abbreviations" aria-labelledby="abbreviations-title">
+<div class="gloss-az" hidden>
+  <div class="gloss-az__inner" role="group" aria-labelledby="gloss-az-label">
+    <span class="visually-hidden" id="gloss-az-label">Show terms starting with</span>
+    <button type="button" data-letter="" aria-pressed="true">All</button>
+    <button type="button" data-letter="A" aria-pressed="false">A</button>
+    <button type="button" data-letter="B" aria-pressed="false">B</button>
+    <button type="button" data-letter="C" aria-pressed="false">C</button>
+    <button type="button" data-letter="D" aria-pressed="false">D</button>
+    <button type="button" data-letter="E" aria-pressed="false">E</button>
+    <button type="button" data-letter="F" aria-pressed="false">F</button>
+    <button type="button" data-letter="G" aria-pressed="false">G</button>
+    <button type="button" data-letter="H" aria-pressed="false">H</button>
+    <button type="button" data-letter="I" aria-pressed="false">I</button>
+    <button type="button" data-letter="J" aria-pressed="false">J</button>
+    <button type="button" data-letter="L" aria-pressed="false">L</button>
+    <button type="button" data-letter="M" aria-pressed="false">M</button>
+    <button type="button" data-letter="N" aria-pressed="false">N</button>
+    <button type="button" data-letter="O" aria-pressed="false">O</button>
+    <button type="button" data-letter="P" aria-pressed="false">P</button>
+    <button type="button" data-letter="R" aria-pressed="false">R</button>
+    <button type="button" data-letter="S" aria-pressed="false">S</button>
+    <button type="button" data-letter="T" aria-pressed="false">T</button>
+    <button type="button" data-letter="U" aria-pressed="false">U</button>
+    <button type="button" data-letter="V" aria-pressed="false">V</button>
+    <button type="button" data-letter="W" aria-pressed="false">W</button>
+    <button type="button" data-letter="Z" aria-pressed="false">Z</button>
+  </div>
+</div>
+
+<div class="wrap methods gloss-lists" id="gloss-lists">
+<section class="cv-section gloss-section" id="abbreviations" aria-labelledby="abbreviations-title">
     <h2 id="abbreviations-title">Abbreviations</h2>
     <div class="cv-section__body">
 <dl class="qa qa--wide gloss">
-<dt id="g-a-aa-and-aaa">A, AA and AAA</dt><dd>The three levels of the Web Content Accessibility Guidelines (WCAG). Level A is the basic level and Level AAA is the highest.</dd>
-<dt id="g-abs">ABS</dt><dd>Australian Bureau of Statistics: the national statistics agency, which runs the Census.</dd>
-<dt id="g-acel">ACEL</dt><dd>Australian Council for Educational Leaders: a professional association for school leaders.</dd>
-<dt id="g-acer">ACER</dt><dd>Australian Council for Educational Research: an independent research body. It makes the PAT tests.</dd>
-<dt id="g-aero">AERO</dt><dd>Australian Education Research Organisation: a national body that turns education research into advice for schools.</dd>
-<dt id="g-aglc4">AGLC4</dt><dd><i>Australian Guide to Legal Citation</i>, 4th edition: the usual way to cite sources in Australian law.</dd>
-<dt id="g-apa-7">APA 7</dt><dd>American Psychological Association style, 7th edition: a common way to cite sources in education and the social sciences.</dd>
-<dt id="g-aria">ARIA</dt><dd>Accessible Rich Internet Applications (WAI-ARIA): code that tells assistive technology what each part of a web page is and does.</dd>
-<dt id="g-ascd">ASCD</dt><dd>A US education association and publisher. Its name used to be the Association for Supervision and Curriculum Development.</dd>
-<dt id="g-au">AU</dt><dd>Australia, as in licence names such as CC BY-NC 3.0 AU.</dd>
-<dt id="g-cc-by-nc-3-0-au">CC BY-NC 3.0 AU</dt><dd>A Creative Commons licence (Attribution-NonCommercial 3.0 Australia). You may share and adapt the work if you credit its author and do not use it to make money.</dd>
-<dt id="g-cpu">CPU</dt><dd>Central processing unit: the part of a computer that carries out instructions.</dd>
-<dt id="g-cs-unplugged">CS Unplugged</dt><dd>Computer Science Unplugged: free activities that teach computing ideas without a computer.</dd>
-<dt id="g-css">CSS</dt><dd>Cascading Style Sheets: the code that sets how a web page looks.</dd>
-<dt id="g-cth">Cth</dt><dd>Commonwealth: the Australian federal government, or a federal law, as in <i>Privacy Act 1988</i> (Cth).</dd>
-<dt id="g-cv">CV</dt><dd>Curriculum vitae: a summary of a person&rsquo;s work, study and achievements.</dd>
-<dt id="g-dibels">DIBELS</dt><dd>Dynamic Indicators of Basic Early Literacy Skills: short reading tests from the University of Oregon.</dd>
-<dt id="g-doi">DOI</dt><dd>Digital Object Identifier: a permanent code for a published work, such as 10.5281/zenodo.18062442. Put https://doi.org/ in front of it to open the work.</dd>
-<dt id="g-et-al">et al.</dt><dd>&ldquo;And others&rdquo; (Latin). Used in citations when a work has several authors.</dd>
-<dt id="g-eu">EU</dt><dd>European Union.</dd>
-<dt id="g-foi">FOI</dt><dd>Freedom of information. See <a href="#g-freedom-of-information">Freedom of information</a>.</dd>
-<dt id="g-f-10">F&ndash;10</dt><dd>Foundation to Year 10: the school years the Victorian Curriculum covers.</dd>
-<dt id="g-gdpr">GDPR</dt><dd>General Data Protection Regulation: the main privacy law of the European Union. The United Kingdom has its own version, the UK GDPR.</dd>
-<dt id="g-hsr">HSR</dt><dd>Health and safety representative: a worker elected to speak for co-workers on health and safety at work.</dd>
-<dt id="g-html">HTML</dt><dd>HyperText Markup Language: the code that gives a web page its structure.</dd>
-<dt id="g-https">HTTPS</dt><dd>Hypertext Transfer Protocol Secure: the secure way a browser and a website send information to each other. It scrambles (encrypts) the information on the way.</dd>
-<dt id="g-icsea">ICSEA</dt><dd>Index of Community Socio-Educational Advantage: a number that describes the family background of a school&rsquo;s students. The average is 1000. A lower number means less advantage.</dd>
-<dt id="g-ip">IP</dt><dd>Intellectual property, as in IP Australia: the government agency that registers trade marks, patents and designs.</dd>
-<dt id="g-iris-center">IRIS Center</dt><dd>A centre at Vanderbilt University in the United States that publishes free training for teachers.</dd>
-<dt id="g-j-and-r-press">J&amp;R Press</dt><dd>A book publisher, named in the reading list on the Measures, Methods and Sources page.</dd>
-<dt id="g-jrc">JRC</dt><dd>Joint Research Centre: the European Commission&rsquo;s science and research service.</dd>
-<dt id="g-mit-licence">MIT Licence</dt><dd>A short open-source licence, first written at the Massachusetts Institute of Technology. Anyone may reuse the code if they keep its copyright notice.</dd>
-<dt id="g-naplan">NAPLAN</dt><dd>National Assessment Program &ndash; Literacy and Numeracy: national tests that students sit in Years 3, 5, 7 and 9.</dd>
-<dt id="g-nasp">NASP</dt><dd>National Association of School Psychologists, in the United States.</dd>
-<dt id="g-no">No</dt><dd>Number, as in &ldquo;Submission No 1&rdquo;.</dd>
-<dt id="g-oaic">OAIC</dt><dd>Office of the Australian Information Commissioner: the federal regulator for privacy and freedom of information.</dd>
-<dt id="g-oecd">OECD</dt><dd>Organisation for Economic Co-operation and Development: an international body that compares countries&rsquo; data and policies.</dd>
-<dt id="g-ohs">OHS</dt><dd>Occupational health and safety: keeping people safe and healthy at work.</dd>
-<dt id="g-orcid">ORCID</dt><dd>Open Researcher and Contributor ID: a free ID number that links a researcher to their published work.</dd>
-<dt id="g-pals">PALS</dt><dd>Peer-Assisted Learning Strategies: a reading routine in which students coach each other in pairs.</dd>
-<dt id="g-pat">PAT</dt><dd>Progressive Achievement Tests: ACER&rsquo;s tests in reading and maths. See <a href="#g-scale-score">Scale score</a>.</dd>
-<dt id="g-pdf">PDF</dt><dd>Portable Document Format: a file that looks the same on any device.</dd>
-<dt id="g-pp">pp.</dt><dd>Pages, as in &ldquo;pp. 131&ndash;158&rdquo;.</dd>
-<dt id="g-r">R</dt><dd>A free programming language for statistics, used to calculate the figures on the Teaching Achievements page.</dd>
-<dt id="g-rti">RTI</dt><dd>Response to intervention: a way of giving students more help, in levels called tiers, as soon as they need it.</dd>
-<dt id="g-sd">SD</dt><dd>Standard deviation. See <a href="#g-standard-deviation">Standard deviation</a>.</dd>
-<dt id="g-solar-lab">SOLAR Lab</dt><dd>The Science of Language and Reading Lab at La Trobe University.</dd>
-<dt id="g-stem">STEM</dt><dd>Science, technology, engineering and mathematics.</dd>
-<dt id="g-svg">SVG</dt><dd>Scalable Vector Graphics: a format for pictures that stay sharp at any size.</dd>
-<dt id="g-uk">UK</dt><dd>United Kingdom.</dd>
-<dt id="g-us">US</dt><dd>United States.</dd>
-<dt id="g-vcaa">VCAA</dt><dd>Victorian Curriculum and Assessment Authority: the body that writes the Victorian Curriculum.</dd>
-<dt id="g-vic-vic">Vic, VIC</dt><dd>Victoria, the state, as in &ldquo;Melbourne VIC&rdquo; or an Act marked (Vic).</dd>
-<dt id="g-wai">WAI</dt><dd>Web Accessibility Initiative: the part of the World Wide Web Consortium (W3C) that writes accessibility standards.</dd>
-<dt id="g-wcag">WCAG</dt><dd>Web Content Accessibility Guidelines: the international standard for accessible websites. Version 2.2 is the latest.</dd>
+<div data-letter="A"><dt id="g-a-aa-and-aaa">A, AA and AAA</dt><dd>The three levels of the Web Content Accessibility Guidelines (WCAG). Level A is the basic level and Level AAA is the highest.</dd></div>
+<div data-letter="A"><dt id="g-abs">ABS</dt><dd>Australian Bureau of Statistics: the national statistics agency, which runs the Census.</dd></div>
+<div data-letter="A"><dt id="g-acel">ACEL</dt><dd>Australian Council for Educational Leaders: a professional association for school leaders.</dd></div>
+<div data-letter="A"><dt id="g-acer">ACER</dt><dd>Australian Council for Educational Research: an independent research body. It makes the PAT tests.</dd></div>
+<div data-letter="A"><dt id="g-aero">AERO</dt><dd>Australian Education Research Organisation: a national body that turns education research into advice for schools.</dd></div>
+<div data-letter="A"><dt id="g-aglc4">AGLC4</dt><dd><i>Australian Guide to Legal Citation</i>, 4th edition: the usual way to cite sources in Australian law.</dd></div>
+<div data-letter="A"><dt id="g-apa-7">APA 7</dt><dd>American Psychological Association style, 7th edition: a common way to cite sources in education and the social sciences.</dd></div>
+<div data-letter="A"><dt id="g-aria">ARIA</dt><dd>Accessible Rich Internet Applications (WAI-ARIA): code that tells assistive technology what each part of a web page is and does.</dd></div>
+<div data-letter="A"><dt id="g-ascd">ASCD</dt><dd>A US education association and publisher. Its name used to be the Association for Supervision and Curriculum Development.</dd></div>
+<div data-letter="A"><dt id="g-au">AU</dt><dd>Australia, as in licence names such as CC BY-NC 3.0 AU.</dd></div>
+<div data-letter="C"><dt id="g-cc-by-nc-3-0-au">CC BY-NC 3.0 AU</dt><dd>A Creative Commons licence (Attribution-NonCommercial 3.0 Australia). You may share and adapt the work if you credit its author and do not use it to make money.</dd></div>
+<div data-letter="C"><dt id="g-cpu">CPU</dt><dd>Central processing unit: the part of a computer that carries out instructions.</dd></div>
+<div data-letter="C"><dt id="g-cs-unplugged">CS Unplugged</dt><dd>Computer Science Unplugged: free activities that teach computing ideas without a computer.</dd></div>
+<div data-letter="C"><dt id="g-css">CSS</dt><dd>Cascading Style Sheets: the code that sets how a web page looks.</dd></div>
+<div data-letter="C"><dt id="g-cth">Cth</dt><dd>Commonwealth: the Australian federal government, or a federal law, as in <i>Privacy Act 1988</i> (Cth).</dd></div>
+<div data-letter="C"><dt id="g-cv">CV</dt><dd>Curriculum vitae: a summary of a person&rsquo;s work, study and achievements.</dd></div>
+<div data-letter="D"><dt id="g-dibels">DIBELS</dt><dd>Dynamic Indicators of Basic Early Literacy Skills: short reading tests from the University of Oregon.</dd></div>
+<div data-letter="D"><dt id="g-doi">DOI</dt><dd>Digital Object Identifier: a permanent code for a published work, such as 10.5281/zenodo.18062442. Put https://doi.org/ in front of it to open the work.</dd></div>
+<div data-letter="E"><dt id="g-et-al">et al.</dt><dd>&ldquo;And others&rdquo; (Latin). Used in citations when a work has several authors.</dd></div>
+<div data-letter="E"><dt id="g-eu">EU</dt><dd>European Union.</dd></div>
+<div data-letter="F"><dt id="g-foi">FOI</dt><dd>Freedom of information. See <a href="#g-freedom-of-information">Freedom of information</a>.</dd></div>
+<div data-letter="F"><dt id="g-f-10">F&ndash;10</dt><dd>Foundation to Year 10: the school years the Victorian Curriculum covers.</dd></div>
+<div data-letter="G"><dt id="g-gdpr">GDPR</dt><dd>General Data Protection Regulation: the main privacy law of the European Union. The United Kingdom has its own version, the UK GDPR.</dd></div>
+<div data-letter="H"><dt id="g-hsr">HSR</dt><dd>Health and safety representative: a worker elected to speak for co-workers on health and safety at work.</dd></div>
+<div data-letter="H"><dt id="g-html">HTML</dt><dd>HyperText Markup Language: the code that gives a web page its structure.</dd></div>
+<div data-letter="H"><dt id="g-https">HTTPS</dt><dd>Hypertext Transfer Protocol Secure: the secure way a browser and a website send information to each other. It scrambles (encrypts) the information on the way.</dd></div>
+<div data-letter="I"><dt id="g-icsea">ICSEA</dt><dd>Index of Community Socio-Educational Advantage: a number that describes the family background of a school&rsquo;s students. The average is 1000. A lower number means less advantage.</dd></div>
+<div data-letter="I"><dt id="g-ip">IP</dt><dd>1. Internet Protocol, as in IP address: the number that identifies a device on the internet. 2. Intellectual property, as in IP Australia, the government agency that registers trade marks, patents and designs.</dd></div>
+<div data-letter="I"><dt id="g-iris-center">IRIS Center</dt><dd>A centre at Vanderbilt University in the United States that publishes free training for teachers.</dd></div>
+<div data-letter="J"><dt id="g-j-and-r-press">J&amp;R Press</dt><dd>A book publisher, named in the reading list on the Measures, Methods and Sources page.</dd></div>
+<div data-letter="J"><dt id="g-jrc">JRC</dt><dd>Joint Research Centre: the European Commission&rsquo;s science and research service.</dd></div>
+<div data-letter="M"><dt id="g-mit-licence">MIT Licence</dt><dd>A short open-source licence, first written at the Massachusetts Institute of Technology. Anyone may reuse the code if they keep its copyright notice.</dd></div>
+<div data-letter="N"><dt id="g-naplan">NAPLAN</dt><dd>National Assessment Program &ndash; Literacy and Numeracy: national tests that students sit in Years 3, 5, 7 and 9.</dd></div>
+<div data-letter="N"><dt id="g-nasp">NASP</dt><dd>National Association of School Psychologists, in the United States.</dd></div>
+<div data-letter="N"><dt id="g-no">No</dt><dd>Number, as in &ldquo;Submission No 1&rdquo;.</dd></div>
+<div data-letter="O"><dt id="g-oaic">OAIC</dt><dd>Office of the Australian Information Commissioner: the federal regulator for privacy and freedom of information.</dd></div>
+<div data-letter="O"><dt id="g-oecd">OECD</dt><dd>Organisation for Economic Co-operation and Development: an international body that compares countries&rsquo; data and policies.</dd></div>
+<div data-letter="O"><dt id="g-ohs">OHS</dt><dd>Occupational health and safety: keeping people safe and healthy at work.</dd></div>
+<div data-letter="O"><dt id="g-orcid">ORCID</dt><dd>Open Researcher and Contributor ID: a free ID number that links a researcher to their published work.</dd></div>
+<div data-letter="P"><dt id="g-pals">PALS</dt><dd>Peer-Assisted Learning Strategies: a reading routine in which students coach each other in pairs.</dd></div>
+<div data-letter="P"><dt id="g-pat">PAT</dt><dd>Progressive Achievement Tests: ACER&rsquo;s tests in reading and maths. See <a href="#g-scale-score">Scale score</a>.</dd></div>
+<div data-letter="P"><dt id="g-pdf">PDF</dt><dd>Portable Document Format: a file that looks the same on any device.</dd></div>
+<div data-letter="P"><dt id="g-pp">pp.</dt><dd>Pages, as in &ldquo;pp. 131&ndash;158&rdquo;.</dd></div>
+<div data-letter="R"><dt id="g-r">R</dt><dd>A free programming language for statistics, used to calculate the figures on the Teaching Achievements page.</dd></div>
+<div data-letter="R"><dt id="g-rti">RTI</dt><dd>Response to intervention: a way of giving students more help, in levels called tiers, as soon as they need it.</dd></div>
+<div data-letter="S"><dt id="g-sd">SD</dt><dd>Standard deviation. See <a href="#g-standard-deviation">Standard deviation</a>.</dd></div>
+<div data-letter="S"><dt id="g-solar-lab">SOLAR Lab</dt><dd>The Science of Language and Reading Lab at La Trobe University.</dd></div>
+<div data-letter="S"><dt id="g-stem">STEM</dt><dd>Science, technology, engineering and mathematics.</dd></div>
+<div data-letter="S"><dt id="g-svg">SVG</dt><dd>Scalable Vector Graphics: a format for pictures that stay sharp at any size.</dd></div>
+<div data-letter="U"><dt id="g-uk">UK</dt><dd>United Kingdom.</dd></div>
+<div data-letter="U"><dt id="g-us">US</dt><dd>United States.</dd></div>
+<div data-letter="V"><dt id="g-vcaa">VCAA</dt><dd>Victorian Curriculum and Assessment Authority: the body that writes the Victorian Curriculum.</dd></div>
+<div data-letter="V"><dt id="g-vic-vic">Vic, VIC</dt><dd>Victoria, the state, as in &ldquo;Melbourne VIC&rdquo; or an Act marked (Vic).</dd></div>
+<div data-letter="W"><dt id="g-wai">WAI</dt><dd>Web Accessibility Initiative: the part of the World Wide Web Consortium (W3C) that writes accessibility standards.</dd></div>
+<div data-letter="W"><dt id="g-wcag">WCAG</dt><dd>Web Content Accessibility Guidelines: the international standard for accessible websites. Version 2.2 is the latest.</dd></div>
 </dl>
     </div>
   </section>
 
-<section class="cv-section" id="words" aria-labelledby="words-title">
+<section class="cv-section gloss-section" id="words" aria-labelledby="words-title">
     <h2 id="words-title">Words and phrases</h2>
     <div class="cv-section__body">
 <dl class="qa qa--wide gloss">
-<dt id="g-accountability">Accountability</dt><dd>Being answerable for decisions, with ways for other people to question and correct them.</dd>
-<dt id="g-act">Act</dt><dd>A law passed by Parliament. A proposed law is a Bill until it is passed.</dd>
-<dt id="g-administrative-decision">Administrative decision</dt><dd>A decision a government agency makes about a person or business under a law, such as refusing a permit or a payment.</dd>
-<dt id="g-administrative-law">Administrative law</dt><dd>The law about how government agencies make decisions, and how people can challenge those decisions.</dd>
-<dt id="g-algorithm">Algorithm</dt><dd>A set of steps, in order, that solves a problem or completes a task.</dd>
-<dt id="g-analytics">Analytics</dt><dd>Tools that count visits to a website and show how its pages are used.</dd>
-<dt id="g-assistive-technology">Assistive technology</dt><dd>Software or devices that help people use computers, such as screen readers and screen magnifiers.</dd>
-<dt id="g-at-a-glance">At a glance</dt><dd>A short summary you can read quickly.</dd>
-<dt id="g-at-scale">At scale</dt><dd>Across many people or places, not just one.</dd>
-<dt id="g-average-gain">Average gain</dt><dd>Each student&rsquo;s end score minus their start score, averaged across the class.</dd>
-<dt id="g-band-naplan">Band (NAPLAN)</dt><dd>Until 2022, NAPLAN reported results in ten bands. Each year level used six of them, so a year level&rsquo;s bottom two bands held its lowest results.</dd>
-<dt id="g-benchmark">Benchmark</dt><dd>A standard or reference point used to judge a result.</dd>
-<dt id="g-bill">Bill</dt><dd>A proposed law that Parliament is considering.</dd>
-<dt id="g-binary">Binary</dt><dd>A way of writing numbers using only 0 and 1. Computers store everything in binary.</dd>
-<dt id="g-civic-tech">Civic tech</dt><dd>Digital tools that help people take part in government and public life.</dd>
-<dt id="g-classwide">Classwide</dt><dd>Done with the whole class at the same time.</dd>
-<dt id="g-cluster">Cluster</dt><dd>To gather in one place. &ldquo;Where delay clusters&rdquo; means the steps in a process where waiting builds up.</dd>
-<dt id="g-cohens-d">Cohen&rsquo;s <i>d</i></dt><dd>A way of giving the size of a change: the average change divided by the standard deviation. See <a href="#g-effect-size">Effect size</a>.</dd>
-<dt id="g-cohort">Cohort</dt><dd>A group of students in the same year level or class.</dd>
-<dt id="g-comparison-group">Comparison group</dt><dd>A similar group that did not get the teaching being studied. It shows what might have happened anyway.</dd>
-<dt id="g-composite-index">Composite index</dt><dd>One score made by combining several measures.</dd>
-<dt id="g-consent-cookies">Consent (cookies)</dt><dd>Your choice to allow or refuse optional cookies.</dd>
-<dt id="g-cookie">Cookie</dt><dd>A small file a website stores in your browser, for example to remember a setting.</dd>
-<dt id="g-copyright">Copyright</dt><dd>The legal right of a creator to control copies of their work.</dd>
-<dt id="g-creative-commons-licence">Creative Commons licence</dt><dd>A free licence that lets other people reuse a work on set conditions.</dd>
-<dt id="g-curriculum">Curriculum</dt><dd>What students are meant to learn, and the plan for teaching it.</dd>
-<dt id="g-decision-review">Decision review</dt><dd>Asking a different person or body to look at a government decision again.</dd>
-<dt id="g-deemed-refusal">Deemed refusal</dt><dd>When an agency misses the legal deadline to decide an FOI request, the law treats the request as refused. You can then ask for a review.</dd>
-<dt id="g-diagnostic">Diagnostic</dt><dd>A tool or test that helps find where a problem is.</dd>
-<dt id="g-digital-technologies">Digital Technologies</dt><dd>The school subject about computers, data and coding.</dd>
-<dt id="g-discretion">Discretion</dt><dd>The room a decision-maker has to choose between options the law allows.</dd>
-<dt id="g-effect-size">Effect size</dt><dd>A number that shows how big a change is, in a standard unit, so results from different groups can be compared.</dd>
-<dt id="g-exemption-foi">Exemption (FOI)</dt><dd>A reason in an FOI law that lets an agency keep a document, or part of it, from being released.</dd>
-<dt id="g-explicit-teaching">Explicit teaching</dt><dd>Teaching that shows and explains each step clearly, then has students practise with support until they can do it alone.</dd>
-<dt id="g-fluency">Fluency</dt><dd>Reading, or recalling number facts, accurately and quickly, without having to work each one out.</dd>
-<dt id="g-formative-assessment">Formative assessment</dt><dd>Checks during learning that show the teacher what to teach next.</dd>
-<dt id="g-freedom-of-information">Freedom of information</dt><dd>Laws that give people a right to ask government agencies for documents they hold. An agency must release a document unless an exemption applies.</dd>
-<dt id="g-governance">Governance</dt><dd>How an organisation is run and held to account: its rules, roles and ways of making decisions.</dd>
-<dt id="g-governing-law">Governing law</dt><dd>The law that applies to an agreement, and to any dispute about it.</dd>
-<dt id="g-hedges-g">Hedges&rsquo; <i>g</i></dt><dd>Cohen&rsquo;s <i>d</i> with a small correction for small groups.</dd>
-<dt id="g-hold-up">Hold up</dt><dd>To stay true when checked. A figure that &ldquo;doesn&rsquo;t hold up&rdquo; turned out to be wrong or unsupported.</dd>
-<dt id="g-information-commissioner">Information Commissioner</dt><dd>The official who oversees privacy and freedom of information laws. The federal one is the Australian Information Commissioner.</dd>
-<dt id="g-instructional-leadership">Instructional leadership</dt><dd>Leading how a school teaches: coaching teachers and improving lessons.</dd>
-<dt id="g-integrity">Integrity</dt><dd>In government: honest, fair and lawful conduct by public officials, and the bodies that check it.</dd>
-<dt id="g-juris-doctor">Juris Doctor</dt><dd>A law degree for people who already have a university degree.</dd>
-<dt id="g-jurisdiction">Jurisdiction</dt><dd>1. A place with its own laws, such as a state. 2. The legal power of a court, tribunal or agency to decide a matter.</dd>
-<dt id="g-jurisdictional-error">Jurisdictional error</dt><dd>A serious legal mistake by a decision-maker, such as going beyond their legal power. A court can set aside a decision with this kind of error.</dd>
-<dt id="g-language-background-other-than-english">Language background other than English</dt><dd>Describes students who speak a language other than English at home.</dd>
-<dt id="g-learning-intention">Learning intention</dt><dd>What students are meant to learn in a lesson.</dd>
-<dt id="g-legal-design">Legal design</dt><dd>Using design methods to make legal information and processes easier to understand and use.</dd>
-<dt id="g-legislation">Legislation</dt><dd>Laws made by Parliament.</dd>
-<dt id="g-mandatory-and-discretionary-considerations">Mandatory and discretionary considerations</dt><dd>Things a decision-maker must take into account (mandatory) or may take into account (discretionary) under the law.</dd>
-<dt id="g-matrix">Matrix</dt><dd>A grid that compares items against a set of factors.</dd>
-<dt id="g-mean">Mean</dt><dd>The average: the total divided by how many there are.</dd>
-<dt id="g-moderation">Moderation</dt><dd>Teachers comparing how they mark the same work, so they judge it the same way.</dd>
-<dt id="g-notifiable-data-breaches-scheme">Notifiable Data Breaches scheme</dt><dd>The part of the <i>Privacy Act 1988</i> that makes many organisations tell people, and the OAIC, about a data breach likely to cause serious harm.</dd>
-<dt id="g-ombudsman">Ombudsman</dt><dd>An independent officer who looks into complaints about government agencies.</dd>
-<dt id="g-open-access">Open access</dt><dd>Free to read online, with no paywall.</dd>
-<dt id="g-oral-reading-fluency">Oral reading fluency</dt><dd>How many words a student reads aloud correctly in one minute.</dd>
-<dt id="g-peer-assisted-learning">Peer-assisted learning</dt><dd>Students teaching and coaching each other in planned pairs.</dd>
-<dt id="g-percentile">Percentile</dt><dd>The percentage of people who scored lower than a given score.</dd>
-<dt id="g-personal-information">Personal information</dt><dd>Information about a person who is identified, or who could reasonably be identified.</dd>
-<dt id="g-phonics">Phonics</dt><dd>Teaching how letters, and groups of letters, stand for sounds.</dd>
-<dt id="g-position-paper">Position paper</dt><dd>A paper that sets out a view on an issue, and the reasons for it.</dd>
-<dt id="g-practitioner">Practitioner</dt><dd>Someone who works in a field, as well as or instead of studying it.</dd>
-<dt id="g-prep">Prep</dt><dd>The first year of school in Victoria. The curriculum calls it Foundation.</dd>
-<dt id="g-privacy-principles">Privacy Principles</dt><dd>The Australian Privacy Principles: the 13 rules in the <i>Privacy Act 1988</i> for how many organisations handle personal information.</dd>
-<dt id="g-provision">Provision</dt><dd>One part of a law, such as a section.</dd>
-<dt id="g-reading-comprehension">Reading comprehension</dt><dd>Understanding what you read.</dd>
-<dt id="g-reasons-for-decisions">Reasons for decisions</dt><dd>The written explanation of why a decision was made.</dd>
-<dt id="g-redaction">Redaction</dt><dd>Removing or blacking out part of a document before it is released.</dd>
-<dt id="g-relaxed-reading">Relaxed reading</dt><dd>This site&rsquo;s setting for larger text, with more space between lines, words and letters. Turn it on with the Relaxed reading button at the top of any page. On a phone, the button is inside the menu.</dd>
-<dt id="g-review-pathway">Review pathway</dt><dd>The steps you can take to have a decision looked at again.</dd>
-<dt id="g-rubric">Rubric</dt><dd>A table that describes what work looks like at each level of quality.</dd>
-<dt id="g-scale-score">Scale score</dt><dd>A test score on a fixed scale, so results from different years can be compared.</dd>
-<dt id="g-scope-and-sequence">Scope and sequence</dt><dd>A plan of what is taught (the scope) and in what order (the sequence).</dd>
-<dt id="g-screen-reader">Screen reader</dt><dd>Software that reads what is on the screen aloud, or shows it in braille.</dd>
-<dt id="g-senate-committee">Senate committee</dt><dd>A group of senators that looks into an issue, takes submissions and reports back to the Senate.</dd>
-<dt id="g-spread-of-gains">Spread of gains</dt><dd>How much students&rsquo; gains differed from each other, measured as a standard deviation.</dd>
-<dt id="g-standard-deviation">Standard deviation</dt><dd>A measure of how spread out a set of numbers is. A small standard deviation means most numbers are close to the average.</dd>
-<dt id="g-standardised-gain">Standardised gain</dt><dd>On this site: the average gain divided by the spread of gains, which is Cohen&rsquo;s <i>d</i>.</dd>
-<dt id="g-statutory">Statutory</dt><dd>Set by a law made by Parliament (a statute). Statutory compliance means following those laws.</dd>
-<dt id="g-submission">Submission</dt><dd>A written document sent to an inquiry, such as a Senate committee, to give evidence or views.</dd>
-<dt id="g-systems-thinking">Systems thinking</dt><dd>Looking at how the parts of a system affect each other.</dd>
-<dt id="g-taxonomy">Taxonomy</dt><dd>A system for sorting things into named groups.</dd>
-<dt id="g-tier">Tier</dt><dd>A level of support. Tier 1 is for the whole class, tier 2 for small groups and tier 3 for one student or a very small group.</dd>
-<dt id="g-trade-mark">Trade mark</dt><dd>A name, logo or other sign, registered so that only its owner can use it for certain goods or services.</dd>
-<dt id="g-transparency">Transparency</dt><dd>How open a process is: whether people can see what was decided, how and why.</dd>
-<dt id="g-tribunal">Tribunal</dt><dd>A body that reviews government decisions or settles disputes. It is usually less formal than a court.</dd>
-<dt id="g-unplugged">Unplugged</dt><dd>Computing activities done without a computer.</dd>
-<dt id="g-up-close">Up close</dt><dd>In detail.</dd>
-<dt id="g-upper-primary">Upper primary</dt><dd>The last years of primary school, usually Grades 5 and 6.</dd>
-<dt id="g-value-added">Value-added</dt><dd>A measure of how much a teacher or school adds to students&rsquo; results, beyond what was expected.</dd>
-<dt id="g-zenodo">Zenodo</dt><dd>A free online archive for research, run by CERN. It gives each work a DOI.</dd>
+<div data-letter="A"><dt id="g-accountability">Accountability</dt><dd>Being answerable for decisions, with ways for other people to question and correct them.</dd></div>
+<div data-letter="A"><dt id="g-act">Act</dt><dd>A law passed by Parliament. A proposed law is a Bill until it is passed.</dd></div>
+<div data-letter="A"><dt id="g-administrative-decision">Administrative decision</dt><dd>A decision a government agency makes about a person or business under a law, such as refusing a permit or a payment.</dd></div>
+<div data-letter="A"><dt id="g-administrative-law">Administrative law</dt><dd>The law about how government agencies make decisions, and how people can challenge those decisions.</dd></div>
+<div data-letter="A"><dt id="g-algorithm">Algorithm</dt><dd>A set of steps, in order, that solves a problem or completes a task.</dd></div>
+<div data-letter="A"><dt id="g-analytics">Analytics</dt><dd>Tools that count visits to a website and show how its pages are used.</dd></div>
+<div data-letter="A"><dt id="g-assistive-technology">Assistive technology</dt><dd>Software or devices that help people use computers, such as screen readers and screen magnifiers.</dd></div>
+<div data-letter="A"><dt id="g-at-a-glance">At a glance</dt><dd>A short summary you can read quickly.</dd></div>
+<div data-letter="A"><dt id="g-at-scale">At scale</dt><dd>Across many people or places, not just one.</dd></div>
+<div data-letter="A"><dt id="g-average-gain">Average gain</dt><dd>Each student&rsquo;s end score minus their start score, averaged across the class.</dd></div>
+<div data-letter="B"><dt id="g-band-naplan">Band (NAPLAN)</dt><dd>Until 2022, NAPLAN reported results in ten bands. Each year level used six of them, so a year level&rsquo;s bottom two bands held its lowest results.</dd></div>
+<div data-letter="B"><dt id="g-benchmark">Benchmark</dt><dd>A standard or reference point used to judge a result.</dd></div>
+<div data-letter="B"><dt id="g-bill">Bill</dt><dd>A proposed law that Parliament is considering.</dd></div>
+<div data-letter="B"><dt id="g-binary">Binary</dt><dd>A way of writing numbers using only 0 and 1. Computers store everything in binary.</dd></div>
+<div data-letter="C"><dt id="g-civic-tech">Civic tech</dt><dd>Digital tools that help people take part in government and public life.</dd></div>
+<div data-letter="C"><dt id="g-classwide">Classwide</dt><dd>Done with the whole class at the same time.</dd></div>
+<div data-letter="C"><dt id="g-cluster">Cluster</dt><dd>To gather in one place. &ldquo;Where delay clusters&rdquo; means the steps in a process where waiting builds up.</dd></div>
+<div data-letter="C"><dt id="g-cohens-d">Cohen&rsquo;s <i>d</i></dt><dd>A way of giving the size of a change: the average change divided by the standard deviation. See <a href="#g-effect-size">Effect size</a>.</dd></div>
+<div data-letter="C"><dt id="g-cohort">Cohort</dt><dd>A group of students in the same year level or class.</dd></div>
+<div data-letter="C"><dt id="g-comparison-group">Comparison group</dt><dd>A similar group that did not get the teaching being studied. It shows what might have happened anyway.</dd></div>
+<div data-letter="C"><dt id="g-composite-index">Composite index</dt><dd>One score made by combining several measures.</dd></div>
+<div data-letter="C"><dt id="g-consent-cookies">Consent (cookies)</dt><dd>Your choice to allow or refuse optional cookies.</dd></div>
+<div data-letter="C"><dt id="g-cookie">Cookie</dt><dd>A small file a website stores in your browser, for example to remember a setting.</dd></div>
+<div data-letter="C"><dt id="g-copyright">Copyright</dt><dd>The legal right of a creator to control copies of their work.</dd></div>
+<div data-letter="C"><dt id="g-creative-commons-licence">Creative Commons licence</dt><dd>A free licence that lets other people reuse a work on set conditions.</dd></div>
+<div data-letter="C"><dt id="g-curriculum">Curriculum</dt><dd>What students are meant to learn, and the plan for teaching it.</dd></div>
+<div data-letter="D"><dt id="g-decision-review">Decision review</dt><dd>Asking a different person or body to look at a government decision again.</dd></div>
+<div data-letter="D"><dt id="g-deemed-refusal">Deemed refusal</dt><dd>When an agency misses the legal deadline to decide an FOI request, the law treats the request as refused. You can then ask for a review.</dd></div>
+<div data-letter="D"><dt id="g-diagnostic">Diagnostic</dt><dd>A tool or test that helps find where a problem is.</dd></div>
+<div data-letter="D"><dt id="g-digital-technologies">Digital Technologies</dt><dd>The school subject about computers, data and coding.</dd></div>
+<div data-letter="D"><dt id="g-discretion">Discretion</dt><dd>The room a decision-maker has to choose between options the law allows.</dd></div>
+<div data-letter="E"><dt id="g-effect-size">Effect size</dt><dd>A number that shows how big a change is, in a standard unit, so results from different groups can be compared.</dd></div>
+<div data-letter="E"><dt id="g-exemption-foi">Exemption (FOI)</dt><dd>A reason in an FOI law that lets an agency keep a document, or part of it, from being released.</dd></div>
+<div data-letter="E"><dt id="g-explicit-teaching">Explicit teaching</dt><dd>Teaching that shows and explains each step clearly, then has students practise with support until they can do it alone.</dd></div>
+<div data-letter="F"><dt id="g-fluency">Fluency</dt><dd>Reading, or recalling number facts, accurately and quickly, without having to work each one out.</dd></div>
+<div data-letter="F"><dt id="g-formative-assessment">Formative assessment</dt><dd>Checks during learning that show the teacher what to teach next.</dd></div>
+<div data-letter="F"><dt id="g-freedom-of-information">Freedom of information</dt><dd>Laws that give people a right to ask government agencies for documents they hold. An agency must release a document unless an exemption applies.</dd></div>
+<div data-letter="G"><dt id="g-governance">Governance</dt><dd>How an organisation is run and held to account: its rules, roles and ways of making decisions.</dd></div>
+<div data-letter="G"><dt id="g-governing-law">Governing law</dt><dd>The law that applies to an agreement, and to any dispute about it.</dd></div>
+<div data-letter="H"><dt id="g-hedges-g">Hedges&rsquo; <i>g</i></dt><dd>Cohen&rsquo;s <i>d</i> with a small correction for small groups.</dd></div>
+<div data-letter="H"><dt id="g-hold-up">Hold up</dt><dd>To stay true when checked. A figure that &ldquo;doesn&rsquo;t hold up&rdquo; turned out to be wrong or unsupported.</dd></div>
+<div data-letter="I"><dt id="g-information-commissioner">Information Commissioner</dt><dd>The official who oversees privacy and freedom of information laws. The federal one is the Australian Information Commissioner.</dd></div>
+<div data-letter="I"><dt id="g-instructional-leadership">Instructional leadership</dt><dd>Leading how a school teaches: coaching teachers and improving lessons.</dd></div>
+<div data-letter="I"><dt id="g-integrity">Integrity</dt><dd>In government: honest, fair and lawful conduct by public officials, and the bodies that check it.</dd></div>
+<div data-letter="J"><dt id="g-juris-doctor">Juris Doctor</dt><dd>A law degree for people who already have a university degree.</dd></div>
+<div data-letter="J"><dt id="g-jurisdiction">Jurisdiction</dt><dd>1. A place with its own laws, such as a state. 2. The legal power of a court, tribunal or agency to decide a matter.</dd></div>
+<div data-letter="J"><dt id="g-jurisdictional-error">Jurisdictional error</dt><dd>A serious legal mistake by a decision-maker, such as going beyond their legal power. A court can set aside a decision with this kind of error.</dd></div>
+<div data-letter="L"><dt id="g-language-background-other-than-english">Language background other than English</dt><dd>Describes students who speak a language other than English at home.</dd></div>
+<div data-letter="L"><dt id="g-learning-intention">Learning intention</dt><dd>What students are meant to learn in a lesson.</dd></div>
+<div data-letter="L"><dt id="g-legal-design">Legal design</dt><dd>Using design methods to make legal information and processes easier to understand and use.</dd></div>
+<div data-letter="L"><dt id="g-legislation">Legislation</dt><dd>Laws made by Parliament.</dd></div>
+<div data-letter="M"><dt id="g-mandatory-and-discretionary-considerations">Mandatory and discretionary considerations</dt><dd>Things a decision-maker must take into account (mandatory) or may take into account (discretionary) under the law.</dd></div>
+<div data-letter="M"><dt id="g-matrix">Matrix</dt><dd>A grid that compares items against a set of factors.</dd></div>
+<div data-letter="M"><dt id="g-mean">Mean</dt><dd>The average: the total divided by how many there are.</dd></div>
+<div data-letter="M"><dt id="g-moderation">Moderation</dt><dd>Teachers comparing how they mark the same work, so they judge it the same way.</dd></div>
+<div data-letter="N"><dt id="g-notifiable-data-breaches-scheme">Notifiable Data Breaches scheme</dt><dd>The part of the <i>Privacy Act 1988</i> that makes many organisations tell people, and the OAIC, about a data breach likely to cause serious harm.</dd></div>
+<div data-letter="O"><dt id="g-ombudsman">Ombudsman</dt><dd>An independent officer who looks into complaints about government agencies.</dd></div>
+<div data-letter="O"><dt id="g-open-access">Open access</dt><dd>Free to read online, with no paywall.</dd></div>
+<div data-letter="O"><dt id="g-oral-reading-fluency">Oral reading fluency</dt><dd>How many words a student reads aloud correctly in one minute.</dd></div>
+<div data-letter="P"><dt id="g-peer-assisted-learning">Peer-assisted learning</dt><dd>Students teaching and coaching each other in planned pairs.</dd></div>
+<div data-letter="P"><dt id="g-percentile">Percentile</dt><dd>The percentage of people who scored lower than a given score.</dd></div>
+<div data-letter="P"><dt id="g-personal-information">Personal information</dt><dd>Information about a person who is identified, or who could reasonably be identified.</dd></div>
+<div data-letter="P"><dt id="g-phonics">Phonics</dt><dd>Teaching how letters, and groups of letters, stand for sounds.</dd></div>
+<div data-letter="P"><dt id="g-position-paper">Position paper</dt><dd>A paper that sets out a view on an issue, and the reasons for it.</dd></div>
+<div data-letter="P"><dt id="g-practitioner">Practitioner</dt><dd>Someone who works in a field, as well as or instead of studying it.</dd></div>
+<div data-letter="P"><dt id="g-prep">Prep</dt><dd>The first year of school in Victoria. The curriculum calls it Foundation.</dd></div>
+<div data-letter="P"><dt id="g-privacy-principles">Privacy Principles</dt><dd>The Australian Privacy Principles: the 13 rules in the <i>Privacy Act 1988</i> for how many organisations handle personal information.</dd></div>
+<div data-letter="P"><dt id="g-provision">Provision</dt><dd>One part of a law, such as a section.</dd></div>
+<div data-letter="R"><dt id="g-reading-comprehension">Reading comprehension</dt><dd>Understanding what you read.</dd></div>
+<div data-letter="R"><dt id="g-reasons-for-decisions">Reasons for decisions</dt><dd>The written explanation of why a decision was made.</dd></div>
+<div data-letter="R"><dt id="g-redaction">Redaction</dt><dd>Removing or blacking out part of a document before it is released.</dd></div>
+<div data-letter="R"><dt id="g-relaxed-reading">Relaxed reading</dt><dd>This site&rsquo;s setting for larger text, with more space between lines, words and letters. Turn it on with the Relaxed reading button at the top of any page. On a phone, the button is inside the menu.</dd></div>
+<div data-letter="R"><dt id="g-review-pathway">Review pathway</dt><dd>The steps you can take to have a decision looked at again.</dd></div>
+<div data-letter="R"><dt id="g-rubric">Rubric</dt><dd>A table that describes what work looks like at each level of quality.</dd></div>
+<div data-letter="S"><dt id="g-scale-score">Scale score</dt><dd>A test score on a fixed scale, so results from different years can be compared.</dd></div>
+<div data-letter="S"><dt id="g-scope-and-sequence">Scope and sequence</dt><dd>A plan of what is taught (the scope) and in what order (the sequence).</dd></div>
+<div data-letter="S"><dt id="g-screen-reader">Screen reader</dt><dd>Software that reads what is on the screen aloud, or shows it in braille.</dd></div>
+<div data-letter="S"><dt id="g-senate-committee">Senate committee</dt><dd>A group of senators that looks into an issue, takes submissions and reports back to the Senate.</dd></div>
+<div data-letter="S"><dt id="g-spread-of-gains">Spread of gains</dt><dd>How much students&rsquo; gains differed from each other, measured as a standard deviation.</dd></div>
+<div data-letter="S"><dt id="g-standard-deviation">Standard deviation</dt><dd>A measure of how spread out a set of numbers is. A small standard deviation means most numbers are close to the average.</dd></div>
+<div data-letter="S"><dt id="g-standardised-gain">Standardised gain</dt><dd>On this site: the average gain divided by the spread of gains, which is Cohen&rsquo;s <i>d</i>.</dd></div>
+<div data-letter="S"><dt id="g-statutory">Statutory</dt><dd>Set by a law made by Parliament (a statute). Statutory compliance means following those laws.</dd></div>
+<div data-letter="S"><dt id="g-submission">Submission</dt><dd>A written document sent to an inquiry, such as a Senate committee, to give evidence or views.</dd></div>
+<div data-letter="S"><dt id="g-systems-thinking">Systems thinking</dt><dd>Looking at how the parts of a system affect each other.</dd></div>
+<div data-letter="T"><dt id="g-taxonomy">Taxonomy</dt><dd>A system for sorting things into named groups.</dd></div>
+<div data-letter="T"><dt id="g-tier">Tier</dt><dd>A level of support. Tier 1 is for the whole class, tier 2 for small groups and tier 3 for one student or a very small group.</dd></div>
+<div data-letter="T"><dt id="g-trade-mark">Trade mark</dt><dd>A name, logo or other sign, registered so that only its owner can use it for certain goods or services.</dd></div>
+<div data-letter="T"><dt id="g-transparency">Transparency</dt><dd>How open a process is: whether people can see what was decided, how and why.</dd></div>
+<div data-letter="T"><dt id="g-tribunal">Tribunal</dt><dd>A body that reviews government decisions or settles disputes. It is usually less formal than a court.</dd></div>
+<div data-letter="U"><dt id="g-unplugged">Unplugged</dt><dd>Computing activities done without a computer.</dd></div>
+<div data-letter="U"><dt id="g-up-close">Up close</dt><dd>In detail.</dd></div>
+<div data-letter="U"><dt id="g-upper-primary">Upper primary</dt><dd>The last years of primary school, usually Grades 5 and 6.</dd></div>
+<div data-letter="V"><dt id="g-value-added">Value-added</dt><dd>A measure of how much a teacher or school adds to students&rsquo; results, beyond what was expected.</dd></div>
+<div data-letter="Z"><dt id="g-zenodo">Zenodo</dt><dd>A free online archive for research, run by CERN. It gives each work a DOI.</dd></div>
 </dl>
-<p class="lede gloss__missing">Found a word that isn&rsquo;t here? <a href="mailto:jay@jayspudvilas.com?subject=Glossary">Email me</a> and I&rsquo;ll add it.</p>
     </div>
   </section>
+
+<p class="gloss-empty" id="gloss-empty" hidden>Nothing matches that search. Check the spelling, or try part of a word. <button type="button" class="gloss-empty__reset">Show all terms</button></p>
+<p class="lede gloss__missing">Found a word that isn&rsquo;t here? <a href="mailto:jay@jayspudvilas.com?subject=Glossary">Email me</a> and I&rsquo;ll add it.</p>
 </div>
 
 </main>
@@ -1002,5 +1034,6 @@
 <div id="js-footer"><noscript><nav aria-label="Site links"><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/education/">Education</a> · <a href="/cv/">CV</a> · <a href="/glossary/">Glossary</a> · <a href="/legal/">Use, Privacy &amp; Legal</a></nav></noscript></div>
 
 <script src="/js/components.js?v=20261201c"></script>
+<script src="/js/glossary.js?v=20261202a" defer></script>
 </body>
 </html>
