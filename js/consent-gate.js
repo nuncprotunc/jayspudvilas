@@ -69,6 +69,7 @@
       '.cg-btn--decline{background:transparent;color:#F6F6F2}' +
       '.cg-btn:hover{background:#FFC933;border-color:#FFC933;color:#2E1418}' +
       '.cg-btn:focus-visible{outline:3px solid #FFC933;outline-offset:3px}' +
+      '@supports (text-box:trim-both cap alphabetic){.cg-btn{text-box:trim-both cap alphabetic}}' +
       '@media(max-width:600px){#cg-banner{flex-direction:column;align-items:stretch;text-align:left}' +
       '#cg-banner p{flex:none}}';
     document.head.appendChild(el);
