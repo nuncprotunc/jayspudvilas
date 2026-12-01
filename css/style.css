@@ -2087,7 +2087,10 @@ figure.cur-anatomy { padding: 0; }
    Links and buttons that stand on their own are at least 44 by 44 CSS pixels.
    Links inside a sentence or a block of text are exempt. The extra size is
    padding or a minimum height, so the type itself does not change. */
-.site-nav a { min-width: 44px; min-height: 44px; text-align: center; }
+.site-nav a { min-width: 44px; min-height: 44px; }
+/* Centre a short label in its 44px box only in the desktop row. In the phone
+   menu each link fills the width, so the text stays left-aligned. */
+@media (min-width: 1121px) { .site-nav a { text-align: center; } }
 .site-footer__col a { display: flex; align-items: center; min-width: 44px; min-height: 44px; padding-block: 0; }
 /* The footer marks the current page as well as the header does (2.4.8) */
 .site-footer__col a[aria-current] { font-weight: 700; text-decoration-thickness: 3px; }
