@@ -48,8 +48,8 @@ const JS_SITE = {
           <a href="/cv/">CV</a>
           <a href="mailto:jay@jayspudvilas.com">Contact</a>
           <span class="site-nav__rule" aria-hidden="true"></span>
-          <a class="ext" href="https://glasscase.org" target="_blank" rel="noopener">GlassCase${JS_EXT_ICON}</a>
-          <a class="ext" href="https://lightkey.org" target="_blank" rel="noopener">LightKey${JS_EXT_ICON}</a>
+          <a class="ext" href="https://glasscase.org">GlassCase${JS_EXT_ICON}</a>
+          <a class="ext" href="https://lightkey.org">LightKey${JS_EXT_ICON}</a>
           <span class="site-nav__tools">
             <button type="button" class="toggle" id="jsReadingToggle"
                     aria-pressed="false"
@@ -77,6 +77,7 @@ const JS_SITE = {
             <p class="site-footer__title">Get in touch</p>
             <a class="site-footer__email" href="mailto:jay@jayspudvilas.com">jay@jayspudvilas.com</a>
             <p class="site-footer__tagline">Jay Spudvilas. Fairness by design.</p>
+            <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AAA-Conformance" title="Explanation of WCAG 2 Level AAA conformance"><img src="/badges/wcag2.2AAA.png" width="88" height="31" alt="Level AAA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal/#conformance">Accessibility statement</a></p>
           </div>
           <nav class="site-footer__cols" aria-label="Site and project links">
             <div class="site-footer__col">
@@ -85,24 +86,25 @@ const JS_SITE = {
               <a href="/work/">Work</a>
               <a href="/education/">Education</a>
               <a href="/cv/">CV</a>
+              <a href="/glossary/">Glossary</a>
               <a href="/legal/">Use, Privacy &amp; Legal</a>
             </div>
             <div class="site-footer__col">
               <h2>Projects</h2>
-              <a href="https://glasscase.org" target="_blank" rel="noopener">GlassCase</a>
-              <a href="https://lightkey.org" target="_blank" rel="noopener">LightKey</a>
+              <a href="https://glasscase.org">GlassCase</a>
+              <a href="https://lightkey.org">LightKey</a>
             </div>
             <div class="site-footer__col">
               <h2>Elsewhere</h2>
-              <a href="https://linkedin.com/in/jayspudvilas/" target="_blank" rel="noopener">LinkedIn</a>
-              <a href="https://orcid.org/0009-0000-0945-0380" target="_blank" rel="noopener">ORCID</a>
-              <a href="https://glasscase.substack.com/" target="_blank" rel="noopener">Substack</a>
+              <a href="https://linkedin.com/in/jayspudvilas/">LinkedIn</a>
+              <a href="https://orcid.org/0009-0000-0945-0380">ORCID</a>
+              <a href="https://glasscase.substack.com/">Substack</a>
             </div>
           </nav>
         </div>
         <div class="site-footer__bottom">
           <p>&copy; 2014&ndash;2026 Jay Spudvilas. Built in Australia.</p>
-          <p>Information only, not legal advice. <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener">registered trade mark</a> of Jayden Spudvilas-Powell.</p>
+          <p>Information only, not legal advice. <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
           <a class="site-footer__totop" href="#top">Back to top<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 9 V1.5 M1.5 5 L5 1.5 L8.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </div>
@@ -130,10 +132,10 @@ function jsInjectComponents() {
   const header = document.querySelector('.site-header');
   if (band && header) header.classList.add('band', 'band--' + band);
 
-  // Mark the current page in the nav. A page inside a section (for example
-  // /education/curriculum/) marks that section's link.
+  // Mark the current page in the header and footer menus. A page inside a
+  // section (for example /education/curriculum/) marks that section's link.
   const here = location.pathname.replace(/index\.html$/, '');
-  document.querySelectorAll('.site-nav a[href^="/"]').forEach((a) => {
+  document.querySelectorAll('.site-nav a[href^="/"], .site-footer__col a[href^="/"]').forEach((a) => {
     const href = a.getAttribute('href');
     if (href === here) a.setAttribute('aria-current', 'page');
     else if (href !== '/' && here.startsWith(href)) a.setAttribute('aria-current', 'true');
@@ -217,7 +219,6 @@ function jsInitJumpNav() {
   const pairs = [...nav.querySelectorAll('a[href^="#"]')]
     .map((a) => [a, document.getElementById(a.getAttribute('href').slice(1))])
     .filter(([, t]) => t);
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = null;
   let queued = false;
   function mark() {
@@ -232,11 +233,21 @@ function jsInitJumpNav() {
     current = pick;
     if (!pick) return;
     pick.setAttribute('aria-current', 'true');
+    // While a link in the menu has keyboard focus, keep that link in view instead (WCAG 2.4.12)
+    if (nav.contains(document.activeElement)) return;
     const r = row.getBoundingClientRect(), p = pick.getBoundingClientRect();
     if (p.left < r.left + 16 || p.right > r.right - 40) {
-      row.scrollBy({ left: p.left - r.left - 24, behavior: calm ? 'auto' : 'smooth' });
+      row.scrollBy({ left: p.left - r.left - 24 });
     }
   }
+  // A link that takes keyboard focus scrolls fully into the menu's view, focus ring included
+  nav.addEventListener('focusin', (e) => {
+    const a = e.target.closest('a'); if (!a) return;
+    const r = row.getBoundingClientRect(), p = a.getBoundingClientRect();
+    const left = Math.max(r.left, 0), right = Math.min(r.right, document.documentElement.clientWidth);
+    if (p.left < left + 8) row.scrollBy({ left: p.left - left - 12 });
+    else if (p.right > right - 8) row.scrollBy({ left: p.right - right + 12 });
+  });
   window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
   window.addEventListener('resize', mark);
   mark();
