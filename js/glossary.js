@@ -122,6 +122,19 @@
     else if (r.right > right) inner.scrollLeft += (r.right - right);
   });
 
+  // The row draws its hairline only once it sticks to the top. At rest it sits just above
+  // the first list's heavy rule, and the two lines would double up. A one-pixel mark where
+  // the row starts tells us: once the mark has scrolled off the top, the row is stuck.
+  if ('IntersectionObserver' in window) {
+    var mark = document.createElement('div');
+    mark.className = 'gloss-az__mark';
+    mark.setAttribute('aria-hidden', 'true');
+    bar.parentNode.insertBefore(mark, bar);
+    new IntersectionObserver(function (es) {
+      bar.setAttribute('data-stuck', es[es.length - 1].boundingClientRect.top < 0 ? 'true' : 'false');
+    }).observe(mark);
+  }
+
   tools.hidden = false;
   bar.hidden = false;
   apply();
