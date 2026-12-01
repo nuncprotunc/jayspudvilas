@@ -583,43 +583,38 @@ body[data-band="blue"] #js-header { background: var(--blue); }
   line-height: 1.45;
   text-wrap: pretty;
 }
+/* Contact: the portrait beside the two buttons, the profiles underneath */
 .home-hero__actions {
-  margin-top: 30px;
-  display: flex;
-  flex-wrap: wrap;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "portrait buttons" "portrait links";
+  justify-content: start;
   align-items: center;
-  gap: 14px 20px;
+  gap: 4px 26px;
 }
-.home-hero__links { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 16px; font-weight: 500; }
-.home-hero__links a { padding: 12px 0; }
+.home-hero__actions > .portrait { grid-area: portrait; }
+.home-hero__buttons { grid-area: buttons; align-self: end; display: flex; flex-wrap: wrap; gap: 12px; }
+.home-hero__links { grid-area: links; align-self: start; display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 16px; font-weight: 500; }
+.home-hero__links a { padding: 10px 0; }
+/* Phones: the buttons stack beside the portrait, the profiles take the full width below */
+@media (max-width: 560px) {
+  .home-hero__actions { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "portrait buttons" "links links"; gap: 18px; }
+  .home-hero__buttons { align-self: center; flex-direction: column; gap: 10px; }
+  .home-hero__buttons .btn { width: 100%; min-height: 48px; padding-inline: 16px; }
+}
 
-.portrait {
-  position: relative;
-  flex: 0 0 auto;
-  width: 106px;
-  height: 102px;
-  isolation: isolate;
-}
-.portrait::before {
-  content: "";
-  position: absolute;
-  left: 10px;
-  top: 8px;
-  width: 94px;
-  height: 94px;
-  border-radius: 50%;
-  background: var(--yellow);
-  z-index: -1;
-}
+/* Portrait: a round photo inside a thin yellow ring */
+.portrait { flex: 0 0 auto; display: block; width: fit-content; padding: 6px; }
 .portrait img {
   display: block;
-  width: 94px;
-  height: 94px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   object-fit: cover;
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
 }
-.portrait--lg { width: 158px; height: 152px; }
-.portrait--lg::before { left: 14px; top: 12px; width: 140px; height: 140px; }
 .portrait--lg img { width: 140px; height: 140px; }
 
 .fields-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
