@@ -27,3 +27,10 @@ Every new page or element reuses what the site already has, so the sites look an
 - Add every new page to `sitemap.xml`.
 - Before pushing a page change, run `node scripts/check-pills.js`. It serves the site locally, checks every pill on every page in the sitemap at desktop and phone widths, and fails if any label sits more than 0.25px off centre.
 
+
+## The PDF CV
+
+`/cv/jayden-spudvilas-powell-cv.pdf` is built from `_cv/cv.html` (the underscore keeps that folder off the published site).
+
+- Edit `_cv/cv.html`, then run `node _cv/build.js`. It prints the page to A4 with Chrome and reports the page count; the CV is designed for two pages.
+- When an entry changes, change it on `/cv/` and in `_cv/cv.html` in the same commit, and check `/work/` and the home page for the same item.
