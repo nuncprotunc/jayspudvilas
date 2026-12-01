@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Jayden Spudvilas-Powell — CV (Legal)</title>
+<!-- Source of /cv/jayden-spudvilas-powell-cv.pdf. Edit this file, then run
+     node _cv/build.js (see WORKFLOW.md). The leading underscore keeps the
+     folder off the published site. -->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  @page { size: A4; margin: 11mm 17mm 11mm; }
+  @page :first { margin-top: 0; }
+  :root {
+    --ink: #2E1418; --soft: #4E3B42; --rule: #CFC6C8; --heavy: #2E1418;
+    --yellow: #FFC933; --blue: #2F5DF5; --pink: #F9477E;
+    --display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+    --body: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 400 8.45pt/1.38 var(--body); color: var(--ink); }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 1.1pt; text-underline-offset: 2.2pt; }
+  em { font-style: italic; }
+
+  /* Page 1 head: the three colours along the top edge, the mark and the name */
+  .stripe { display: grid; grid-template-columns: 30.4fr 39.2fr 30.4fr; height: 4mm; }
+  .stripe i:nth-child(1) { background: var(--yellow); }
+  .stripe i:nth-child(2) { background: var(--blue); }
+  .stripe i:nth-child(3) { background: var(--pink); }
+  .head { display: grid; grid-template-columns: 19mm minmax(0, 1fr); column-gap: 5.5mm; align-items: center; padding: 6.5mm 0 4.6mm; }
+  .head svg { width: 19mm; height: 19mm; }
+  .head h1 { font: 800 26.8pt/1 var(--display); letter-spacing: -0.03em; }
+  .head p { margin-top: 2.6mm; font: 500 10.1pt/1.3 var(--body); }
+  .contact { display: flex; gap: 0 7.5mm; padding: 2.2mm 0 2.4mm; border-top: 1.3pt solid var(--heavy); border-bottom: 0.6pt solid var(--rule); font-size: 8.3pt; }
+
+  /* Sections: the heading on the left, the entries on the right */
+  section { display: grid; grid-template-columns: 35.6mm minmax(0, 1fr); column-gap: 0; padding: 3mm 0 2.6mm; border-top: 1.4pt solid var(--heavy); }
+  section.first { border-top: 0; }
+  section > h2 { break-after: avoid; }
+  .awards { break-inside: avoid; }
+  section > h2 { font: 800 11.8pt/1.12 var(--display); letter-spacing: -0.02em; }
+  .body > :first-child { margin-top: 0; }
+  .body > p + p { margin-top: 1.6mm; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 2.6mm; }
+  .chips span { padding: 0.9mm 2.4mm 1mm; border: 0.8pt solid var(--ink); border-radius: 999px; font: 500 7.3pt/1.2 var(--body); }
+
+  .entry { padding: 1.45mm 0 1.55mm; border-top: 0.6pt solid var(--rule); break-inside: avoid; }
+  .entry:first-child { padding-top: 0; border-top: 0; }
+  .entry__top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .entry__title { font: 600 9.55pt/1.3 var(--body); letter-spacing: -0.005em; }
+  .entry__title small { font: 400 7.6pt/1 var(--body); }
+  .entry__title .at { font: 400 8.45pt/1.35 var(--body); }
+  .entry__date { flex: 0 0 auto; font: 600 8.1pt/1.3 var(--body); white-space: nowrap; }
+  .entry p { margin-top: 0.3mm; }
+  .doi { display: inline-block; margin-top: 0.6mm; font: 500 8.2pt/1.4 var(--body); letter-spacing: 0.03em; word-spacing: 0.12em; }
+  .note { margin-top: 1.6mm; font-size: 7.8pt; color: var(--soft); }
+
+  .sub { margin: 0 0 1mm; font: 600 9pt/1.35 var(--body); }
+  .sub + ul { margin-bottom: 2.2mm; }
+  ul.dots { list-style: none; }
+  ul.dots li { position: relative; padding-left: 3.6mm; margin-top: 0.3mm; }
+  ul.dots li::before { content: ""; position: absolute; left: 0.6mm; top: 0.62em; width: 1.4mm; height: 1.4mm; border-radius: 50%; background: var(--pink); }
+
+  /* Experience: each employer on a yellow band, roles under a yellow rule */
+  .band { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; padding: 2mm 3mm 2.2mm; background: var(--yellow); }
+  .band b { font: 600 9.3pt/1.3 var(--body); }
+  .band span { font: 600 7.8pt/1.3 var(--body); }
+  .band.stack { display: block; }
+  .band.stack span { display: block; margin-top: 0.6mm; }
+  .band + p { margin: 2mm 0 2.8mm; }
+  .roles-label { margin: 2.2mm 0 1mm; font: 500 7.8pt/1.3 var(--body); color: var(--soft); }
+  .roles { list-style: none; border-left: 0.9pt solid var(--yellow); padding-left: 3.6mm; }
+  .roles li { display: flex; justify-content: space-between; gap: 6mm; margin-top: 0.9mm; }
+  .roles li:first-child { margin-top: 0; }
+  .roles b { font-weight: 600; }
+  .roles .when { flex: 0 0 auto; font-weight: 600; font-size: 8.1pt; white-space: nowrap; }
+
+  .awards p { margin-top: 1.6mm; }
+  .awards p:first-child { margin-top: 0; }
+  .awards b { font-weight: 600; font-size: 9pt; margin-right: 1.2mm; }
+</style>
+</head>
+<body>
+
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="head">
+  <svg viewBox="-24 -24 48 48" aria-hidden="true">
+    <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#2F5DF5"/>
+    <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#FFC933" transform="rotate(60)"/>
+    <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#F9477E" transform="rotate(120)"/>
+    <path d="M11 0 L5.5 3.175 L5.5 -3.175 Z M-11 0 L-5.5 3.175 L-5.5 -3.175 Z" fill="#FF7A2F"/>
+    <path d="M5.5 9.526 L5.5 3.175 L0 6.351 Z M-5.5 -9.526 L-5.5 -3.175 L0 -6.351 Z" fill="#8B3DEB"/>
+    <path d="M-5.5 9.526 L0 6.351 L-5.5 3.175 Z M5.5 -9.526 L0 -6.351 L5.5 -3.175 Z" fill="#1DB86A"/>
+    <path d="M5.5 3.175 L0 6.351 L-5.5 3.175 L-5.5 -3.175 L0 -6.351 L5.5 -3.175 Z" fill="#2E1418"/>
+  </svg>
+  <div>
+    <h1>Jayden &ldquo;Jay&rdquo; Spudvilas-Powell</h1>
+    <p>Administrative &amp; Information Law &middot; FOI and Governance Design</p>
+  </div>
+</header>
+<p class="contact"><span>Melbourne VIC</span><a href="mailto:jay@jayspudvilas.com">jay@jayspudvilas.com</a><a href="https://jayspudvilas.com">jayspudvilas.com</a><a href="https://linkedin.com/in/jayspudvilas">linkedin.com/in/jayspudvilas</a></p>
+
+<section class="first">
+  <h2>Profile</h2>
+  <div class="body">
+    <p>Governance and legal-design practitioner with 12 years&rsquo; leadership in Victorian public education and a current Juris Doctor at the University of Melbourne (2026&ndash;2028). Founder of GlassCase&reg; and LightKey, producing open-access tools and parliamentary submissions on FOI, administrative process, record integrity and public-sector accountability. Background combines statutory compliance, governance systems and evidence design at scale &mdash; building toward work where institutional design, transparency obligations and individual rights converge.</p>
+    <div class="chips"><span>FOI &amp; Information Law</span><span>Administrative Process</span><span>Governance Design</span><span>Public-Sector Compliance</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Selected Legal &amp;&nbsp;Governance Outputs</h2>
+  <div class="body">
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Making an FOI Request: A LightKey Legal Pathway <small>(Alpha 0.2)</small></span><span class="entry__date">Dec 2026</span></div>
+      <p>Interactive, plain-language pathway for FOI requests to all nine Australian governments, with the fee, time limit and help for each. Companion pathways: Challenging an FOI Decision; Going to a Tribunal.</p>
+      <a class="doi" href="https://doi.org/10.5281/zenodo.20302675">DOI 10.5281/zenodo.20302675</a>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">GlassCase Consideration Matrix <small>(v0.3)</small></span><span class="entry__date">Mar 2026</span></div>
+      <p>Maps mandatory and discretionary considerations to identify jurisdictional error, derived from <em>Peko-Wallsend</em> and related authorities.</p>
+      <a class="doi" href="https://doi.org/10.5281/zenodo.18870170">DOI 10.5281/zenodo.18870170</a>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">GlassCase FOI Redaction Taxonomy <small>(v0.3)</small></span><span class="entry__date">Mar 2026</span></div>
+      <p>Statute-aligned analysis of exemption claims and redaction logic; mapped to OAIC FOI Guidelines (Part 6).</p>
+      <a class="doi" href="https://doi.org/10.5281/zenodo.18062442">DOI 10.5281/zenodo.18062442</a>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Making Integrity Visible: A Position Paper from GlassCase <small>(v1.0)</small></span><span class="entry__date">Feb 2026</span></div>
+      <p>Maps the gap between compliance and accountability in Australian administrative decision-making.</p>
+      <a class="doi" href="https://doi.org/10.5281/zenodo.18814499">DOI 10.5281/zenodo.18814499</a>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">GlassCase Institutional Stress Mapper <small>(v0.1)</small></span><span class="entry__date">Feb 2026</span></div>
+      <p>Browser-based governance diagnostic; composite index grounded in OECD/JRC indicator methodology.</p>
+      <a class="doi" href="https://doi.org/10.5281/zenodo.18522839">DOI 10.5281/zenodo.18522839</a>
+      <p class="note">Full list with citations at <a href="https://jayspudvilas.com/work/">jayspudvilas.com/work</a> and <a href="https://orcid.org/0009-0000-0945-0380">ORCID 0009-0000-0945-0380</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Parliamentary Submissions</h2>
+  <div class="body">
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">National Emergency Declaration Act 2020 Review <small>(Submission 1)</small></span><span class="entry__date">Mar 2026</span></div>
+      <p>Senate Legal and Constitutional Affairs Committee. Identified design gaps in continuation-phase governance; proposed reforms to reasoning, transparency and oversight.</p>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Freedom of Information Amendment Bill 2025 <small>(Submission 38)</small></span><span class="entry__date">Oct 2025</span></div>
+      <p>Senate Legal and Constitutional Affairs Committee. Identified design risks in identity-verification and access-friction provisions.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Newsletter</h2>
+  <div class="body">
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Governance by Design <span class="at">&middot; LinkedIn newsletter</span></span></div>
+      <p>Biweekly essays on administrative process, FOI, reasons for decisions, review pathways and public-sector accountability.</p>
+    </div>
+  </div>
+</section>
+
+<section style="break-before: page">
+  <h2>Education</h2>
+  <div class="body">
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Juris Doctor <span class="at">&mdash; University of Melbourne</span></span><span class="entry__date">2026 &ndash; 2028</span></div>
+      <p>Melbourne Law School. <em>In progress.</em></p>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Master of Instructional Leadership <span class="at">&mdash; University of Melbourne</span></span><span class="entry__date">2018 &ndash; 2019</span></div>
+      <p>First Class Honours; Dean&rsquo;s Honours List; ACEL Excellence in Instructional Leadership Award (top of cohort).</p>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Graduate Certificate in Education <span class="at">&mdash; University of Melbourne</span></span><span class="entry__date">2014 &ndash; 2016</span></div>
+      <p>First Class Honours.</p>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Master of Teaching (Primary) <span class="at">&mdash; University of Melbourne</span></span><span class="entry__date">2012 &ndash; 2013</span></div>
+      <p>First Class Honours.</p>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Bachelor of Arts <span class="at">&mdash; Monash University</span></span><span class="entry__date">2009 &ndash; 2011</span></div>
+      <p>English and History (major); Political Science (minor).</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Selected Outcomes</h2>
+  <div class="body">
+    <p class="sub">Evidence &amp; learning impact</p>
+    <ul class="dots">
+      <li>2025 class: PAT Maths up 11.29 points and PAT Reading up 9.59 on average over 12 months.</li>
+      <li>Student survey (Pivot, 2022): ratings averaged 5.37 of 6, half a point above the school&rsquo;s.</li>
+      <li>NAPLAN: reduced Grade 5 Reading bottom-two bands 44% &rarr; 20%; lifted Writing high-growth 15% &rarr; 30% (2017&ndash;2019).</li>
+    </ul>
+    <p class="sub">Systems &amp; compliance</p>
+    <ul class="dots">
+      <li>Elected Health &amp; Safety Representative; led compliance under the <em>Occupational Health and Safety Act 2004</em> (Vic) and the <em>Disability Standards for Education 2005</em> (Cth).</li>
+      <li>Scaled a 1:1 device program from ~90 to 580+ students with full procurement and audit documentation.</li>
+      <li>Attendance: cut average absences 22 &rarr; 18 days, unexplained absences 14 &rarr; 6 (2017&ndash;2018).</li>
+    </ul>
+    <p class="note">Class-level results, method and limits on <a href="https://jayspudvilas.com/education/">jayspudvilas.com/education</a>. Curriculum case studies on <a href="https://jayspudvilas.com/education/curriculum/">jayspudvilas.com/education/curriculum</a>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="body">
+    <div class="band stack"><b>Independent Legal-Design &amp; Governance Research Practice</b><span>Founder &middot; Oct 2025 &ndash; present</span></div>
+    <p>Applied research and open, statute-aligned diagnostic tools for administrative law and public-sector accountability, spanning GlassCase and LightKey &mdash; all outputs open-access, DOI-linked and published with ORCID integration.</p>
+    <div class="band"><b>Department of Education (Victoria)</b><span>Jan 2014 &ndash; present &middot; Leave Without Pay since Jan 2026</span></div>
+    <p class="roles-label">Recent roles</p>
+    <ul class="roles">
+      <li><span><b>Classroom Teacher &amp; Digital Technologies Leader</b> &mdash; Melton West Primary School</span><span class="when">Jan 2025 &ndash; Jan 2026</span></li>
+      <li><span><b>Classroom Teacher</b> &mdash; Keelonith Primary School &mdash; a Supported Inclusion School</span><span class="when">Oct 2023 &ndash; Jan 2025</span></li>
+    </ul>
+    <p class="roles-label">Earlier roles</p>
+    <ul class="roles">
+      <li><span><b>Learning Specialist</b> &mdash; Springside Primary School</span><span class="when">Jan 2023 &ndash; Oct 2023</span></li>
+      <li><span><b>Learning Specialist</b> &mdash; Melton West Primary School &mdash; incl. Acting Assistant Principal, Term 4 2021</span><span class="when">Jan 2018 &ndash; Jan 2023</span></li>
+      <li><span><b>Leading Teacher</b> &mdash; Melton West Primary School</span><span class="when">Jan 2017 &ndash; Jan 2018</span></li>
+      <li><span><b>Classroom Teacher &amp; STEM Coach</b> &mdash; Melton West Primary School</span><span class="when">Jan 2016 &ndash; Jan 2017</span></li>
+      <li><span><b>Classroom Teacher</b> &mdash; Tarneit P&ndash;9 College</span><span class="when">Jan 2014 &ndash; Jan 2016</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Awards, Memberships &amp;&nbsp;Certifications</h2>
+  <div class="body awards">
+    <p><b>Awards</b> ACEL Excellence in Instructional Leadership Award (2020) &middot; Dean&rsquo;s Honours List, University of Melbourne (2019) &middot; Victorian Academy of Teaching and Leadership Scholarship (2018).</p>
+    <p><b>Professional memberships</b> International Association of Privacy Professionals (Student Member).</p>
+    <p><b>Licences &amp; certifications</b> Registered Teacher, Victorian Institute of Teaching (2013&ndash;present) &middot; HSR Initial OHS Training, WorkSafe Victoria approved &middot; Science of Language and Reading, Intermediate, La Trobe University SOLAR Lab.</p>
+  </div>
+</section>
+
+</body>
+</html>
