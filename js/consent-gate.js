@@ -8,9 +8,27 @@
   var AHREFS_KEY = 'VFpSvpFz0iNABMBlV7BiQw';
   var STORE = 'analytics_consent';
 
+  /* The analytics setup a visitor is asked about: Google Analytics 4 and Ahrefs
+     Web Analytics, as the legal page describes them. Change this date only when
+     the analytics expand: a new service, more data, a new purpose or a longer
+     retention period. An acceptance counts only for the setup it was given for,
+     so after a change nothing loads until the visitor accepts again. A decline
+     stays in force whatever the setup. */
+  var SETUP = '2026-11-30';
+  /* Acceptances saved before setups were dated were all given for this setup:
+     the banner has named Google Analytics and Ahrefs since it was added. */
+  var FIRST_SETUP = '2026-11-30';
+
   /* ── state ── */
   function get()  { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(STORE, v); }    catch (e) {} }
+
+  /* 'declined', 'accepted:<setup date>' or nothing. A plain 'accepted' is an
+     older save, made for the first setup. */
+  function choice() {
+    var c = get();
+    return c === 'accepted' ? 'accepted:' + FIRST_SETUP : c;
+  }
 
   /* Withdrawing consent also removes the cookies Google Analytics has set. */
   function clearGaCookies() {
@@ -105,20 +123,21 @@
     };
   }
 
-  function show() {
+  function show(changed) {
     css();
     var b = document.createElement('div');
     b.id = 'cg-banner';
     b.setAttribute('role', 'dialog');
     b.setAttribute('aria-label', 'Analytics consent');
     b.innerHTML =
-      '<p>This site uses Google Analytics and Ahrefs to see which pages are read, and only if you accept. Google Analytics sets cookies. <a href="/legal/#s5">What is collected</a></p>' +
+      '<p>' + (changed ? 'The analytics here have changed since you accepted them, so they stay off until you choose again. ' : '') +
+      'This site uses Google Analytics and Ahrefs to see which pages are read, and only if you accept. Google Analytics sets cookies. <a href="/legal/#s5">What is collected</a></p>' +
       '<button type="button" class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
       '<button type="button" class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
     document.body.appendChild(b);
     var release = reserveSpace(b);
     document.getElementById('cg-accept').addEventListener('click', function () {
-      set('accepted'); loadAll(); release(); b.remove();
+      set('accepted:' + SETUP); loadAll(); release(); b.remove();
     });
     document.getElementById('cg-decline').addEventListener('click', function () {
       set('declined'); clearGaCookies(); release(); b.remove();
@@ -133,10 +152,13 @@
   };
 
   /* ── init ── */
-  var c = get();
-  if (c === 'accepted') { loadAll(); }
-  else if (!c) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
-    else show();
+  var c = choice();
+  if (c === 'accepted:' + SETUP) { loadAll(); }
+  else if (c !== 'declined') {
+    /* No choice yet, or an acceptance given for an earlier setup: ask, and load nothing meanwhile */
+    var changed = !!c && c.indexOf('accepted:') === 0;
+    var ask = function () { show(changed); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ask);
+    else ask();
   }
 })();
