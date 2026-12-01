@@ -154,9 +154,12 @@ function closeMobileMenu() {
   const nav = document.getElementById('siteNav');
   const button = document.querySelector('.menu-button');
   if (!nav || !button || !nav.classList.contains('is-open')) return;
+  const hadFocus = nav.contains(document.activeElement);
   nav.classList.remove('is-open');
   button.setAttribute('aria-expanded', 'false');
   button.textContent = 'Menu';
+  // Focus would otherwise stay on a link that is now hidden (WCAG 2.4.3)
+  if (hadFocus) button.focus();
 }
 
 function jsInitReadingToggle() {
