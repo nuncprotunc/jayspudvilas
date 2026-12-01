@@ -75,6 +75,32 @@
     document.head.appendChild(el);
   }
 
+  /* Keep keyboard focus in view above the banner (WCAG 2.2, 2.4.11).
+     While the banner is open, the page keeps the banner's height free at
+     its foot, and a control that takes focus behind the banner scrolls up. */
+  function reserveSpace(b) {
+    var root = document.documentElement, body = document.body, before = body.style.paddingBottom;
+    function fit() {
+      root.style.scrollPaddingBottom = (b.offsetHeight + 16) + 'px';
+      body.style.paddingBottom = b.offsetHeight + 'px';
+    }
+    function onFocus(e) {
+      var t = e.target;
+      if (!t || !t.getBoundingClientRect || b.contains(t)) return;
+      var r = t.getBoundingClientRect(), top = b.getBoundingClientRect().top;
+      if (r.bottom > top - 8) window.scrollBy({ top: r.bottom - top + 16, behavior: 'instant' });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    document.addEventListener('focusin', onFocus);
+    return function release() {
+      window.removeEventListener('resize', fit);
+      document.removeEventListener('focusin', onFocus);
+      root.style.scrollPaddingBottom = '';
+      body.style.paddingBottom = before;
+    };
+  }
+
   function show() {
     css();
     var b = document.createElement('div');
@@ -86,11 +112,12 @@
       '<button class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
       '<button class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
     document.body.appendChild(b);
+    var release = reserveSpace(b);
     document.getElementById('cg-accept').addEventListener('click', function () {
-      set('accepted'); loadAll(); b.remove();
+      set('accepted'); loadAll(); release(); b.remove();
     });
     document.getElementById('cg-decline').addEventListener('click', function () {
-      set('declined'); clearGaCookies(); b.remove();
+      set('declined'); clearGaCookies(); release(); b.remove();
     });
   }
 
