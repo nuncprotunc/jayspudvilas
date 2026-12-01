@@ -807,27 +807,26 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261202a">
+  <link rel="stylesheet" href="/css/style.css?v=20261202b">
 </head>
 <body>
 <div id="js-header"></div>
 
 <main id="main" aria-labelledby="glossary-title">
 
-<div class="page-head">
+<div class="page-head page-head--gloss">
   <h1 id="glossary-title">Glossary</h1>
   <div class="page-head__side">
     <p class="page-head__lede">Plain-English meanings of the abbreviations and specialist words used on this site.</p>
+    <div class="gloss-tools" hidden>
+      <div class="gloss-tools__top">
+        <label class="gloss-tools__label" for="gloss-q">Search the glossary</label>
+        <p class="gloss-tools__count" id="gloss-count" aria-live="polite">Showing all 149 terms</p>
+      </div>
+      <p class="gloss-tools__help" id="gloss-q-help">Type part of a word or abbreviation, such as FOI or effect size. Both lists change as you type. Press Escape to clear.</p>
+      <input class="gloss-tools__input" id="gloss-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="gloss-q-help" aria-controls="gloss-lists">
+    </div>
   </div>
-</div>
-
-<div class="gloss-tools" hidden>
-  <div class="gloss-tools__search">
-    <label class="gloss-tools__label" for="gloss-q">Search the glossary</label>
-    <input class="gloss-tools__input" id="gloss-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="gloss-q-help" aria-controls="gloss-lists">
-    <p class="gloss-tools__help" id="gloss-q-help">Type part of a word or abbreviation, such as FOI or effect size. Both lists change as you type. Press Escape to clear.</p>
-  </div>
-  <p class="gloss-tools__count" id="gloss-count" aria-live="polite">Showing all 149 terms</p>
 </div>
 
 <div class="gloss-az" hidden>
@@ -1025,15 +1024,17 @@
     </div>
   </section>
 
-<p class="gloss-empty" id="gloss-empty" hidden>Nothing matches that search. Check the spelling, or try part of a word. <button type="button" class="gloss-empty__reset">Show all terms</button></p>
-<p class="lede gloss__missing">Found a word that isn&rsquo;t here? <a href="mailto:jay@jayspudvilas.com?subject=Glossary">Email me</a> and I&rsquo;ll add it.</p>
+  <div class="gloss-end">
+    <p class="gloss-empty" id="gloss-empty" hidden>Nothing matches that search. Check the spelling, or try part of a word. <button type="button" class="gloss-empty__reset">Show all terms</button></p>
+    <p class="gloss__missing">Found a word that isn&rsquo;t here? <a href="mailto:jay@jayspudvilas.com?subject=Glossary">Email me</a> and I&rsquo;ll add it.</p>
+  </div>
 </div>
 
 </main>
 
 <div id="js-footer"><noscript><nav aria-label="Site links"><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/education/">Education</a> · <a href="/cv/">CV</a> · <a href="/glossary/">Glossary</a> · <a href="/legal/">Use, Privacy &amp; Legal</a></nav></noscript></div>
 
-<script src="/js/components.js?v=20261201c"></script>
-<script src="/js/glossary.js?v=20261202a" defer></script>
+<script src="/js/components.js?v=20261202a"></script>
+<script src="/js/glossary.js?v=20261202b" defer></script>
 </body>
 </html>

@@ -248,6 +248,17 @@ function jsInitJumpNav() {
     if (p.left < left + 8) row.scrollBy({ left: p.left - left - 12 });
     else if (p.right > right - 8) row.scrollBy({ left: p.right - right + 12 });
   });
+  // The menu shows its hairline only once it sticks to the top (see the CSS). A one-pixel
+  // flag where the menu starts tells us: once the flag has scrolled off the top, it is stuck.
+  if ('IntersectionObserver' in window) {
+    const flag = document.createElement('div');
+    flag.className = 'jump-nav__mark';
+    flag.setAttribute('aria-hidden', 'true');
+    nav.before(flag);
+    new IntersectionObserver((es) => {
+      nav.dataset.stuck = es[es.length - 1].boundingClientRect.top < 0 ? 'true' : 'false';
+    }).observe(flag);
+  }
   window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
   window.addEventListener('resize', mark);
   mark();
