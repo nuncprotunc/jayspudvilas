@@ -242,6 +242,23 @@ a:hover { text-decoration-color: var(--pink); }
   line-height: 1.25;
 }
 
+/* Pills: tags, labels and status markers. New pills use .pill and a
+   modifier rather than a new class; section 13 centres the text. */
+.pill {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: 600 13px/1.5 var(--body);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.pill--sm { padding: 2px 8px; border: 0; font-size: 12px; line-height: 1.2; }
+.pill--yellow { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.pill--ink { background: var(--text); border-color: var(--text); color: var(--bg); }
+
 /* Small squares that say which fields a piece of work sits in */
 .fields { display: inline-flex; gap: 4px; flex: 0 0 auto; }
 .fields i { width: 15px; height: 15px; background: currentColor; }
@@ -1962,7 +1979,8 @@ figure.cur-anatomy { padding: 0; }
 /* Browsers round font metrics and round down the space above a line, so a
    short label can sit up to 1.5px high in its pill. text-box trims each label
    to its cap height and baseline, and the pill centres what is left. Every
-   pill keeps its height. Browsers without text-box use the rules above. */
+   pill keeps its height. Browsers without text-box use the rules above.
+   A new pill class must be added here: see WORKFLOW.md. */
 @supports (text-box: trim-both cap alphabetic) {
   /* Buttons centre their own content */
   .toggle, .chip, .cite__copy, .work-empty__reset, .legal-cookie-btn { text-box: trim-both cap alphabetic; }
@@ -1981,6 +1999,10 @@ figure.cur-anatomy { padding: 0; }
   .skip-link { display: block; min-height: calc(1lh + 24px); padding-block: 0; }
   .pdf-meta { min-height: calc(1lh + 4px); padding-block: 0; }
   .legal-tag { min-height: calc(1lh + 6px); padding-block: 0; }
+
+  /* The shared pill: half the trimmed space goes back into the padding */
+  .pill { text-box: trim-both cap alphabetic; padding-block: calc(1px + (1lh - 1cap) / 2); }
+  .pill.pill--sm { padding-block: calc(2px + (1lh - 1cap) / 2); }
 
   /* Numbered discs */
   .legal-toc b, .routine__steps li::before { display: block; text-align: center; align-content: center; text-box: trim-both cap alphabetic; }
