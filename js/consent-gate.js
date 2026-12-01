@@ -92,8 +92,12 @@
     }
     fit();
     window.addEventListener('resize', fit);
+    /* Text spacing or zoom can make the banner taller without a resize event */
+    var ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(b);
     document.addEventListener('focusin', onFocus);
     return function release() {
+      if (ro) ro.disconnect();
       window.removeEventListener('resize', fit);
       document.removeEventListener('focusin', onFocus);
       root.style.scrollPaddingBottom = '';
@@ -109,8 +113,8 @@
     b.setAttribute('aria-label', 'Analytics consent');
     b.innerHTML =
       '<p>This site uses Google Analytics and Ahrefs to see which pages are read, and only if you accept. Google Analytics sets cookies. <a href="/legal/#s5">What is collected</a></p>' +
-      '<button class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
-      '<button class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
+      '<button type="button" class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
+      '<button type="button" class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
     document.body.appendChild(b);
     var release = reserveSpace(b);
     document.getElementById('cg-accept').addEventListener('click', function () {
