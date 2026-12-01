@@ -1855,6 +1855,81 @@ figure.cur-anatomy { padding: 0; }
 .legal-section li { margin-bottom: 6px; }
 .legal-callout { margin: 0 0 16px; padding: 20px 24px; background: var(--yellow); color: var(--ink); font-size: 19px; font-weight: 600; line-height: 1.4; }
 .legal-callout p { margin: 0; }
+
+/* Worked example: a panel that opens in place, three numbered steps inside */
+.worked-example { margin: 0 0 20px; border: 2px solid var(--line); background: var(--card); }
+.worked-example > summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 20px;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+.worked-example > summary::-webkit-details-marker { display: none; }
+.worked-example > summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0 auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.worked-example[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.worked-example > summary:hover > span { text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 4px; }
+.worked-example__body { padding: 4px 20px 6px; border-top: 1px solid var(--rule); }
+.worked-example__body > p { margin: 16px 0; }
+/* The steps share rows, so the three charts line up whatever the title length */
+.worked-example__steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; margin: 22px 0 6px; padding: 0; }
+.worked-example__steps li {
+  counter-increment: step;
+  grid-row: span 3;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  column-gap: 10px;
+  margin: 0;
+}
+.worked-example__steps li::before {
+  content: counter(step);
+  content: counter(step) / "";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #FFFFFF;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 15px;
+}
+.worked-example__steps b { align-self: start; padding-top: 3px; font-family: var(--display); font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.worked-example__steps svg { grid-column: 1 / -1; display: block; width: 100%; max-width: 240px; height: auto; margin: 16px 0 12px; }
+.worked-example__steps p { grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.5; }
+.we-chart__base { stroke: var(--line); stroke-width: 2; }
+.we-chart__labels text { fill: var(--text-soft); font: 600 13px var(--body); text-anchor: middle; }
+.we-chart__labels .is-on { fill: var(--text); font-weight: 800; }
+.we-chart__dots circle { fill: var(--text); }
+.we-chart__dots--faint circle { fill: var(--track); }
+.we-chart__known circle { fill: var(--blue); }
+.we-chart__known .we-chart__ring { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+.we-chart__col { fill: var(--tint); }
+.we-chart__q { fill: var(--text); font: 800 26px var(--display); }
+@media (max-width: 640px) {
+  .worked-example > summary, .worked-example__body { padding-inline: 16px; }
+  .worked-example__steps { grid-template-columns: minmax(0, 1fr); }
+  .worked-example__steps li + li { margin-top: 26px; }
+}
+@media print {
+  .worked-example::details-content { content-visibility: visible; }
+  .worked-example > summary::after { display: none; }
+}
 @media (max-width: 700px) {
   .legal-section { grid-template-columns: minmax(0, 1fr); }
   .legal-section > *, .legal-section-num { grid-column: 1; grid-row: auto; }
@@ -2004,8 +2079,8 @@ figure.cur-anatomy { padding: 0; }
   .pill { text-box: trim-both cap alphabetic; padding-block: calc(1px + (1lh - 1cap) / 2); }
   .pill.pill--sm { padding-block: calc(2px + (1lh - 1cap) / 2); }
 
-  /* Numbered discs */
-  .legal-toc b, .routine__steps li::before { display: block; text-align: center; align-content: center; text-box: trim-both cap alphabetic; }
+  /* Numbered discs and squares */
+  .legal-toc b, .routine__steps li::before, .worked-example__steps li::before, .legal-section-num { display: block; text-align: center; align-content: center; text-box: trim-both cap alphabetic; }
 
   @media (max-width: 760px) {
     /* vertical-align keeps the label where it sat before */
