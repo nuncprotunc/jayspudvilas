@@ -16,6 +16,7 @@
    10. Use, Privacy & Legal
    11. 404
    12. Relaxed reading, motion, print
+   13. Pill labels: optical centring
    ========================================================================== */
 
 /* 1. Tokens --------------------------------------------------------------- */
@@ -230,8 +231,7 @@ a:hover { text-decoration-color: var(--pink); }
 .btn-compact { min-height: 44px; padding: 0 20px; font-size: 15px; }
 
 .chip {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
   min-height: 36px;
   padding: 4px 15px;
   border: 2px solid var(--line);
@@ -336,9 +336,7 @@ body[data-band="blue"] #js-header { background: var(--blue); }
 .site-nav__tools { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   min-height: 44px;
   padding: 0 16px;
   border: 2px solid var(--line);
@@ -348,13 +346,13 @@ body[data-band="blue"] #js-header { background: var(--blue); }
   font: 500 14px/1 var(--body);
   cursor: pointer;
 }
-.toggle b { font-weight: 600; }
+.toggle b { margin-right: calc(6px - 0.236em); font-weight: 600; }  /* 6px with the space */
 .toggle[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); font-weight: 600; }
 
 .menu-button { display: none; }
 
 @media (max-width: 1120px) {
-  .menu-button { display: inline-flex; font-weight: 600; }
+  .menu-button { display: inline-block; font-weight: 600; }
   .site-nav {
     display: none;
     flex: 1 0 100%;
@@ -1253,7 +1251,7 @@ figure.cur-anatomy { padding: 0; }
   font-family: var(--body);
   cursor: pointer;
 }
-.work-tools__chips .chip span { margin-left: 6px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.work-tools__chips .chip span { margin-left: calc(6px - 0.2335em); font-weight: 500; font-variant-numeric: tabular-nums; }
 .work-tools__chips .chip[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
 .work-tools__chips .chip:hover { border-color: var(--pink); }
 .work-tools__count { flex: 1 0 100%; margin: 0; font-size: 14px; color: var(--text-soft); }
@@ -1958,4 +1956,37 @@ figure.cur-anatomy { padding: 0; }
 @media (max-width: 640px) {
   .cur-judge__pair { grid-template-columns: minmax(0, 1fr); }
   .cur-judge__arrow { justify-self: center; transform: rotate(90deg); }
+}
+
+/* 13. Pill labels: optical centring -------------------------------------- */
+/* Browsers round font metrics and round down the space above a line, so a
+   short label can sit up to 1.5px high in its pill. text-box trims each label
+   to its cap height and baseline, and the pill centres what is left. Every
+   pill keeps its height. Browsers without text-box use the rules above. */
+@supports (text-box: trim-both cap alphabetic) {
+  /* Buttons centre their own content */
+  .toggle, .chip, .cite__copy, .work-empty__reset, .legal-cookie-btn { text-box: trim-both cap alphabetic; }
+  .legal-cookie-btn { min-height: calc(1lh + 7px); padding-block: 0; }
+
+  /* Links and labels: same height, trimmed line centred in it */
+  .btn, .jump-nav a, .notice-switch a, .legal-updated,
+  .skip-link, .pdf-meta, .legal-tag {
+    display: inline-block;
+    align-content: center;
+    text-box: trim-both cap alphabetic;
+  }
+  .btn { text-align: center; }
+  .cv-download { display: inline-flex; }
+  .cv-download > span { text-box: trim-both cap alphabetic; }
+  .skip-link { display: block; min-height: calc(1lh + 24px); padding-block: 0; }
+  .pdf-meta { min-height: calc(1lh + 4px); padding-block: 0; }
+  .legal-tag { min-height: calc(1lh + 6px); padding-block: 0; }
+
+  /* Numbered discs */
+  .legal-toc b, .routine__steps li::before { display: block; text-align: center; align-content: center; text-box: trim-both cap alphabetic; }
+
+  @media (max-width: 760px) {
+    /* vertical-align keeps the label where it sat before */
+    .cur-map td::before { min-height: calc(1lh + 7px); padding-block: 0; align-content: center; text-box: trim-both cap alphabetic; vertical-align: -1.65px; }
+  }
 }
