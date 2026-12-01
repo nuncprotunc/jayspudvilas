@@ -1209,6 +1209,9 @@ figure.cur-anatomy { padding: 0; }
 .figures__table thead th { padding-bottom: 6px; border-bottom: 2px solid var(--line); font-size: 13px; font-weight: 700; color: var(--text-soft); }
 .figures__table thead td { border-bottom: 2px solid var(--line); }
 .figures__table .num { padding-right: 0; padding-left: 14px; text-align: right; white-space: nowrap; }
+@media (max-width: 360px) { .figures__table thead .num { white-space: normal; } }
+/* A table too wide for the screen scrolls inside its own frame, not the page. The frame takes keyboard focus so the arrow keys can scroll it. */
+.figures__scroll { overflow-x: auto; }
 .figures__group th { padding-top: 16px; font-weight: 700; }
 .figures__group span { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--text-soft); }
 .figures__total th, .figures__total td { border-top: 2px solid var(--line); font-weight: 700; }
@@ -1395,7 +1398,7 @@ figure.cur-anatomy { padding: 0; }
 .cv-section > h2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; }
 .cv-section > :not(h2) { grid-column: 2; max-width: 820px; }
 /* One wrapper per section, so a tall heading cannot stretch the first row */
-.cv-section__body { display: grid; align-content: start; row-gap: 16px; min-width: 0; }
+.cv-section__body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 16px; min-width: 0; }
 @media (max-width: 860px) {
   .cv-section { grid-template-columns: minmax(0, 1fr); }
   .cv-section > :not(h2) { grid-column: 1; }
@@ -1412,8 +1415,10 @@ figure.cur-anatomy { padding: 0; }
 .pub-meta, .entry-dates { font-size: 14px; font-weight: 500; color: var(--text-soft); font-variant-numeric: tabular-nums; }
 .pub-desc, .entry-detail, .entry-context { margin: 6px 0 0; font-size: 16px; }
 .entry-context { color: var(--text-soft); }
-.pub-doi { display: inline-block; margin-top: 2px; padding: 8px 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pub-doi { display: inline-block; max-width: 100%; margin-top: 2px; padding: 8px 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pub-note, .cv-ref { margin: 16px 0 0; font-size: 15px; color: var(--text-soft); }
+/* A long web address moves to the next line in one piece; only when it is wider than the column does it break, at a slash */
+.cv-ref__url { display: inline-block; max-width: 100%; }
 .entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; }
 .entry-org { font-family: var(--body); font-size: 16px; font-weight: 500; letter-spacing: 0; }
 .acting { font-weight: 600; }
