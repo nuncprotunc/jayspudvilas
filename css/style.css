@@ -995,6 +995,9 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 
 .cur-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr); align-items: start; gap: 28px 56px; }
 .cur-split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* Text above, example below: used where the example is far taller than its text */
+.cur-split--stack { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.cur-split--stack > .cur-text { max-width: 68ch; }
 @media (max-width: 960px) { .cur-split, .cur-split--even { grid-template-columns: minmax(0, 1fr); } }
 
 /* One standard and its four parts */
