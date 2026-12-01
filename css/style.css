@@ -1042,14 +1042,15 @@ figure.cur-anatomy { padding: 0; }
 .cur-rubric figcaption span, .cur-judge > figcaption span { display: block; margin-top: 4px; font-family: var(--body); font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--text-soft); }
 .cur-rubric__chain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 20px 0 22px; }
 .cur-rubric__chain p { margin: 0; font-size: 16px; line-height: 1.4; }
-.cur-rubric__levels { list-style: none; counter-reset: lvl -1; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 8px; }
-.cur-rubric__levels li { counter-increment: lvl; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(96px + var(--i) * 22px); padding: 10px 10px 12px; border: 2px solid var(--line); font-size: 14px; line-height: 1.3; }
+.cur-rubric__levels { list-style: none; counter-reset: lvl -1; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 8px; }
+/* Even steps: every box fills the row, and each lower level starts one step further down, so a wordy level can't flatten the staircase */
+.cur-rubric__levels li { counter-increment: lvl; display: flex; flex-direction: column; justify-content: flex-end; min-height: 96px; margin-top: calc((3 - var(--i)) * 26px); padding: 10px 10px 12px; border: 2px solid var(--line); font-size: 14px; line-height: 1.3; }
 .cur-rubric__levels li::before { content: counter(lvl); margin-bottom: auto; padding-bottom: 10px; font-family: var(--display); font-size: 28px; font-weight: 800; line-height: 1; }
 .cur-rubric__levels li:last-child { background: var(--yellow); color: var(--ink); }
 @media (max-width: 560px) {
   .cur-rubric__chain { grid-template-columns: minmax(0, 1fr); }
   .cur-rubric__levels { grid-template-columns: minmax(0, 1fr); }
-  .cur-rubric__levels li { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 14px; min-height: 0; }
+  .cur-rubric__levels li { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 14px; min-height: 0; margin-top: 0; }
   .cur-rubric__levels li::before { margin: 0; padding: 0; }
 }
 
@@ -1088,11 +1089,14 @@ figure.cur-anatomy { padding: 0; }
 .cur-strands__talk { --tile: var(--green); }
 .cur-strands__read { --tile: var(--yellow); }
 .cur-strands__write { --tile: var(--blue); --tile-text: #FFFFFF; }
-@media (min-width: 1000px) {
+@media (min-width: 1150px) {
   :root:not([data-reading="relaxed"]) .cur-strands { grid-template-columns: 1fr 5fr 3fr; }
   :root:not([data-reading="relaxed"]) .cur-strands ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   :root:not([data-reading="relaxed"]) .cur-strands li { min-height: 96px; align-items: flex-end; padding: 12px 13px 13px; font-size: 15.5px; hyphens: auto; }
   :root:not([data-reading="relaxed"]) .cur-strands h4 { display: block; min-height: 3.6em; }
+  /* A heading that wraps to two lines no longer pushes its tiles down: tiles sit on one baseline */
+  :root:not([data-reading="relaxed"]) .cur-strands > div { display: flex; flex-direction: column; }
+  :root:not([data-reading="relaxed"]) .cur-strands > div > ul { margin-top: auto; }
   :root:not([data-reading="relaxed"]) .cur-strands h4::after { display: block; margin-top: 3px; }
 }
 .cur-pair { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; }
