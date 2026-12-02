@@ -40,7 +40,7 @@ def main():
     pages = [p for p in ROOT.rglob("*.html") if not any(
         part.startswith((".", "_")) or part == "node_modules" for part in p.relative_to(ROOT).parts)]
     errors = []
-    for path in [*sorted(pages), ROOT / "js/components.js"]:
+    for path in [*sorted(pages), ROOT / "js/components.js", ROOT / "LICENSE-CONTENT.md"]:
         check = LinkCheck()
         check.feed(path.read_text(encoding="utf-8"))
         check.close()
@@ -51,7 +51,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print(f"Link targets passed on {len(pages)} HTML pages and the shared navigation.")
+    print(f"Link targets passed on {len(pages)} HTML pages, the shared navigation and the content licence.")
     return 0
 
 
