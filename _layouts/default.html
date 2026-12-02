@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision }}">
+  {% include head-custom.html %}
+  <style>
+    @media screen {
+      a[target="_blank"]::after { content: " ↗"; content: " ↗" / ""; }
+    }
+    @media print { .link-key { display: none; } }
+  </style>
+</head>
+<body>
+  <main class="container-lg px-3 my-5 markdown-body">
+    {% if site.title and site.title != page.title %}
+    <h1><a href="{{ '/' | absolute_url }}">{{ site.title }}</a></h1>
+    {% endif %}
+    {{ content }}
+    <p class="link-key"><span aria-hidden="true">↗ </span><span id="new-tab-note">Opens in a new tab.</span></p>
+    {% if site.github.private != true and site.github.license %}
+    <footer class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+      {% capture edit_link %}{% github_edit_link "Improve this page" %}{% endcapture %}
+      This site is open source. {{ edit_link | replace_first: '<a ', '<a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab." ' }}.
+    </footer>
+    {% endif %}
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+  <script>if (window.anchors) anchors.add();</script>
+</body>
+</html>

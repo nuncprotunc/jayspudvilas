@@ -7,8 +7,8 @@ Attribution 4.0 International (CC BY 4.0)** licence.
 You are free to share and adapt this content for any purpose, including
 commercially, provided you give appropriate credit.
 
-- Full legal text: <https://creativecommons.org/licenses/by/4.0/legalcode>
-- Plain-language summary: <https://creativecommons.org/licenses/by/4.0/>
+- Full legal text: <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">https://creativecommons.org/licenses/by/4.0/legalcode</a>
+- Plain-language summary: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">https://creativecommons.org/licenses/by/4.0/</a>
 
 Copyright (c) 2026 Jayden Spudvilas-Powell.
 
