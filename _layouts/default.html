@@ -6,10 +6,8 @@
   {% seo %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision }}">
   {% include head-custom.html %}
+  <link rel="stylesheet" href="{{ '/css/new-tab.css' | relative_url }}?v=1" media="screen">
   <style>
-    @media screen {
-      a[target="_blank"]::after { content: " ↗"; content: " ↗" / ""; }
-    }
     @media print { .link-key { display: none; } }
   </style>
 </head>
@@ -19,7 +17,7 @@
     <h1><a href="{{ '/' | absolute_url }}">{{ site.title }}</a></h1>
     {% endif %}
     {{ content }}
-    <p class="link-key"><span aria-hidden="true">↗ </span><span id="new-tab-note">Opens in a new tab.</span></p>
+    <p class="link-key"><span class="new-tab-icon" aria-hidden="true"></span><span id="new-tab-note">Opens in a new tab.</span></p>
     {% if site.github.private != true and site.github.license %}
     <footer class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
       {% capture edit_link %}{% github_edit_link "Improve this page" %}{% endcapture %}

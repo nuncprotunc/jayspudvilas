@@ -1,0 +1,30 @@
+/* Compact, screen-only mark shared by inline links and their visible key. */
+a[target="_blank"]:not(svg a)::after,
+.new-tab-icon {
+  --mark-size: clamp(.48rem, .55em, .75rem);
+  --mark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 6.5l5-5m-4.5 0h4.5V6' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-color: currentColor;
+  -webkit-mask: var(--mark-image) right 36% / var(--mark-size) var(--mark-size) no-repeat;
+  mask: var(--mark-image) right 36% / var(--mark-size) var(--mark-size) no-repeat;
+}
+
+a[target="_blank"]:not(svg a)::after {
+  /* A word joiner keeps the mark with the last word, even on a narrow screen. */
+  content: "\2060";
+  content: "\2060" / "";
+  padding-inline-end: calc(var(--mark-size) + .1em);
+  flex: none;
+}
+
+.new-tab-icon {
+  display: inline-block;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  margin-inline-end: .25em;
+  vertical-align: .19em;
+}
+
+@media (forced-colors: active) {
+  a[target="_blank"]:not(svg a)::after { forced-color-adjust: none; background-color: LinkText; }
+  .new-tab-icon { forced-color-adjust: none; background-color: CanvasText; }
+}
