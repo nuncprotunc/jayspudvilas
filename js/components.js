@@ -29,7 +29,6 @@ function jsMark(extraClass) {
   </svg>`;
 }
 
-const JS_EXT_ICON = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 8 L8 2 M3.5 2 H8 V6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
 const JS_SITE = {
 
@@ -48,8 +47,8 @@ const JS_SITE = {
           <a href="/cv/">CV</a>
           <a href="mailto:jay@jayspudvilas.com">Contact</a>
           <span class="site-nav__rule" aria-hidden="true"></span>
-          <a class="ext" href="https://glasscase.org">GlassCase${JS_EXT_ICON}</a>
-          <a class="ext" href="https://lightkey.org">LightKey${JS_EXT_ICON}</a>
+          <a href="https://glasscase.org">GlassCase</a>
+          <a href="https://lightkey.org">LightKey</a>
           <span class="site-nav__tools">
             <button type="button" class="toggle" id="jsReadingToggle"
                     aria-pressed="false"
@@ -77,7 +76,7 @@ const JS_SITE = {
             <p class="site-footer__title">Get in touch</p>
             <a class="site-footer__email" href="mailto:jay@jayspudvilas.com">jay@jayspudvilas.com</a>
             <p class="site-footer__tagline">Jay Spudvilas. Fairness by design.</p>
-            <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AAA-Conformance" title="Explanation of WCAG 2 Level AAA conformance"><img src="/badges/wcag2.2AAA.png" width="88" height="31" alt="Level AAA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal/#conformance">Accessibility statement</a></p>
+            <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AAA-Conformance" title="Explanation of WCAG 2 Level AAA conformance. Opens in a new tab." target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note"><img src="/badges/wcag2.2AAA.png" width="88" height="31" alt="Level AAA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal/#conformance">Accessibility statement</a></p>
           </div>
           <nav class="site-footer__cols" aria-label="Site and project links">
             <div class="site-footer__col">
@@ -96,15 +95,15 @@ const JS_SITE = {
             </div>
             <div class="site-footer__col">
               <h2>Elsewhere</h2>
-              <a href="https://linkedin.com/in/jayspudvilas/">LinkedIn</a>
-              <a href="https://orcid.org/0009-0000-0945-0380">ORCID</a>
-              <a href="https://glasscase.substack.com/">Substack</a>
+              <a href="https://linkedin.com/in/jayspudvilas/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">LinkedIn</a>
+              <a href="https://orcid.org/0009-0000-0945-0380" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">ORCID</a>
+              <a href="https://glasscase.substack.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Substack</a>
             </div>
           </nav>
         </div>
         <div class="site-footer__bottom">
           <p>&copy; 2014&ndash;2026 Jay Spudvilas. Built in Australia.</p>
-          <p>Information only, not legal advice. <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
+          <p>Information only, not legal advice. <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
           <a class="site-footer__totop" href="#top">Back to top<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 9 V1.5 M1.5 5 L5 1.5 L8.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </div>
