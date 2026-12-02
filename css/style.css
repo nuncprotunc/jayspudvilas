@@ -283,14 +283,6 @@ a:hover { text-decoration-color: var(--pink); }
   line-height: 1.5;
 }
 .notice-switch + .link-key { margin: .5rem 0 0; }
-@media screen {
-  a[target="_blank"]::after {
-    content: "\00a0↗";
-    content: "\00a0↗" / "";
-    font-family: sans-serif;
-    font-weight: normal;
-  }
-}
 @media print { .link-key { display: none; } }
 
 .mark .mark-core { fill: var(--core); }
