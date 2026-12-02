@@ -1849,7 +1849,10 @@ figure.cur-anatomy { padding: 0; }
   cursor: pointer;
 }
 .legal-cookie-btn:hover { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
+/* Each section is only as wide as its number and text column, so its rule ends where the
+   text does instead of running on across the empty side of the page */
 .legal-section {
+  max-width: calc(64px + 40px + 780px);
   margin-top: 36px;
   padding-top: 36px;
   border-top: 3px solid var(--line);
