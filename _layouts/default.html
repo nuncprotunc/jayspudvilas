@@ -6,10 +6,7 @@
   {% seo %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision }}">
   {% include head-custom.html %}
-  <link rel="stylesheet" href="{{ '/css/new-tab.css' | relative_url }}?v=1" media="screen">
-  <style>
-    @media print { .link-key { display: none; } }
-  </style>
+  <link rel="stylesheet" href="{{ '/css/new-tab.css' | relative_url }}?v=2" media="screen">
 </head>
 <body>
   <main class="container-lg px-3 my-5 markdown-body">
@@ -17,7 +14,7 @@
     <h1><a href="{{ '/' | absolute_url }}">{{ site.title }}</a></h1>
     {% endif %}
     {{ content }}
-    <p class="link-key"><span class="new-tab-icon" aria-hidden="true"></span><span id="new-tab-note">Opens in a new tab.</span></p>
+    <span id="new-tab-note" hidden>Opens in a new tab.</span>
     {% if site.github.private != true and site.github.license %}
     <footer class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
       {% capture edit_link %}{% github_edit_link "Improve this page" %}{% endcapture %}
@@ -25,7 +22,5 @@
     </footer>
     {% endif %}
   </main>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
-  <script>if (window.anchors) anchors.add();</script>
 </body>
 </html>

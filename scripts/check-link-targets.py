@@ -45,7 +45,7 @@ def main():
         check.feed(path.read_text(encoding="utf-8"))
         check.close()
         if path.suffix == ".html" and check.external and check.legend_count != 1:
-            check.errors.append((1, "The page needs one new-tab-note legend for its link warnings."))
+            check.errors.append((1, "The page needs one hidden new-tab-note for its link warnings."))
         for line, message in check.errors:
             errors.append(f"{path.relative_to(ROOT)}:{line}: {message}")
     if errors:

@@ -274,16 +274,7 @@ a:hover { text-decoration-color: var(--pink); }
 .f-law { color: var(--blue); }
 .f-tech { color: var(--pink); }
 
-/* The same marker is explained in text on every page. */
-.link-key {
-  margin: 1rem auto;
-  width: fit-content;
-  max-width: 100%;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.notice-switch + .link-key { margin: .5rem 0 0; }
-@media print { .link-key { display: none; } }
+.notice-switch + @media print { }
 
 .mark .mark-core { fill: var(--core); }
 

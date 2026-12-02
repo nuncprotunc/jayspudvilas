@@ -62,8 +62,8 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261202-links2">
-  <link rel="stylesheet" href="/css/new-tab.css?v=1" media="screen">
+  <link rel="stylesheet" href="/css/style.css?v=20261203a">
+  <link rel="stylesheet" href="/css/new-tab.css?v=2" media="screen">
 </head>
 <body data-band="blue">
 <div id="js-header"></div>
@@ -74,9 +74,9 @@
   <h1 id="legal-title">Use, Privacy &amp;&nbsp;Legal</h1>
   <div class="page-head__side">
     <p class="page-head__lede">Plain-English notes on how this site works: what the content is and isn't, what is collected when you visit, and the basics on copyright, reuse and governing law.</p>
-    <p class="legal-updated">Last updated: 1 December 2026</p>
+    <p class="legal-updated">Last updated: 3 December 2026</p>
     <nav class="notice-switch" aria-label="Legal notices for each site"><span>Legal notices</span><a href="https://jayspudvilas.com/legal/" aria-current="page">jayspudvilas.com<span class="visually-hidden"> legal notice</span></a><a href="https://glasscase.org/legal">GlassCase<span class="visually-hidden"> legal notice</span></a><a href="https://lightkey.org/legal/">LightKey<span class="visually-hidden"> legal notice</span></a></nav>
-    <p class="link-key"><span class="new-tab-icon" aria-hidden="true"></span><span id="new-tab-note">Opens in a new tab.</span></p>
+  <span id="new-tab-note" hidden>Opens in a new tab.</span>
   </div>
 </div>
 
@@ -308,13 +308,14 @@ The site is designed to work with screen readers, keyboard navigation, and brows
 </p>
 <h3 id="conformance">WCAG 2.2 Level AAA</h3>
 <p>
-This site conforms to the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Web Content Accessibility Guidelines (WCAG) 2.2</a> at Level AAA, the highest level. The statement was made on 1&nbsp;December 2026 and covers every web page at jayspudvilas.com. The CV is also offered as a PDF download; the <a href="/cv/">CV web page</a> is the accessible version and the one this statement covers.
+This site conforms to the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Web Content Accessibility Guidelines (WCAG) 2.2</a> at Level AAA, the highest level. The statement was made on 3&nbsp;December 2026 and covers every web page at jayspudvilas.com. The CV is also offered as a PDF download; the <a href="/cv/">CV web page</a> is the accessible version and the one this statement covers.
 </p>
 <p>In practice, Level AAA here means:</p>
 <ul>
 <li>Text has a contrast of at least 7:1 with its background, or 4.5:1 for large text, in the light and dark themes.</li>
 <li>Every link and button is at least 44 by 44 pixels, apart from links inside a sentence.</li>
-<li>Each link&rsquo;s own text says where it goes, and links open in the same tab.</li>
+<li>Each link&rsquo;s own text says where it goes.</li>
+<li>Links to other websites open in a new tab and end with an arrow (<span class="link-mark">↗</span>). Screen readers announce &ldquo;Opens in a new tab&rdquo;. Links within and between jayspudvilas.com, glasscase.org and lightkey.org open in the same tab.</li>
 <li>The keyboard focus ring is never hidden behind the menu or the cookie banner, and it is drawn at least 3 pixels thick.</li>
 <li>The <a href="/glossary/">Glossary</a> explains every abbreviation and specialist word used on the site.</li>
 <li>Pages are written to be read at a lower-secondary school level. The CV, which is harder to read, starts with a plain-language summary.</li>
