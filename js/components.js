@@ -76,7 +76,7 @@ const JS_SITE = {
             <p class="site-footer__title">Get in touch</p>
             <a class="site-footer__email" href="mailto:jay@jayspudvilas.com">jay@jayspudvilas.com</a>
             <p class="site-footer__tagline">Jay Spudvilas. Fairness by design.</p>
-            <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AAA-Conformance" title="Explanation of WCAG 2 Level AAA conformance. Opens in a new tab." target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note"><img src="/badges/wcag2.2AAA.png" width="88" height="31" alt="Level AAA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal/#conformance">Accessibility statement</a></p>
+            <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AAA-Conformance" title="Explanation of WCAG 2 Level AAA conformance"><img src="/badges/wcag2.2AAA.png" width="88" height="31" alt="Level AAA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal/#conformance">Accessibility statement</a></p>
           </div>
           <nav class="site-footer__cols" aria-label="Site and project links">
             <div class="site-footer__col">

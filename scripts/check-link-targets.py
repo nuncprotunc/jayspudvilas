@@ -27,6 +27,12 @@ class LinkCheck(HTMLParser):
         outside = (url.scheme in {"", "http", "https"} and url.hostname
                    and url.hostname.removeprefix("www.") not in FAMILY and "download" not in attrs)
         target = attrs.get("target", "").lower()
+        if "site-footer__wcag-badge" in attrs.get("class", "").split():
+            # W3C asks for its conformance logo to link to its explanation. The badge
+            # opens it in the same tab, so it carries no new-tab arrow beside the logo.
+            if target not in {"", "_self"}:
+                self.errors.append((self.getpos()[0], f"The WCAG badge opens in the same tab: {href}"))
+            return
         if outside:
             self.external = True
             if (target != "_blank" or not {"noopener", "noreferrer"} <= set(attrs.get("rel", "").split())
