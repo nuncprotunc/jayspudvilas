@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Court Observation Tool: Structured Templates for Legal Education (v1.1)</title>
+<meta name="author" content="Jayden Spudvilas-Powell">
+<meta name="description" content="Two printable court observation templates for law students: the Observation Template and the Single-Focus Template.">
+<style>
+  /* The Court Observation Tool, v1.1. Same fields, prompts and layout as v1.0;
+     only the header, the footer and the line widths changed. Built by build.js. */
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1C1C2B;
+    --label: #5E6779;     /* field labels: 5.8:1 on white */
+    --line: #9AA3B2;
+    --rule: #6E7280;
+    --accent: #5B4BD6;    /* 6.0:1 on white */
+    --tint: #EEEBFD;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
+  .page { width: 210mm; height: 297mm; padding: 16mm 20mm 12mm; display: flex; flex-direction: column; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .page > .foot { margin-top: auto; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 7.5pt; letter-spacing: 0.02em; }
+  .brand { color: var(--accent); font-weight: 700; text-transform: uppercase; }
+  .kit { color: var(--label); text-transform: uppercase; }
+  .kit .ver { text-transform: none; }
+  h1 { margin-top: 3mm; font-size: 17pt; font-weight: 700; letter-spacing: -0.01em; }
+  .bar { width: 47mm; height: 0.6mm; margin: 3.5mm 0 5mm; background: var(--accent); }
+
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 8mm; margin-bottom: 4mm; }
+  .meta .wide { grid-column: 1 / -1; }
+  .meta div { display: flex; align-items: baseline; gap: 2mm; font-size: 8pt; color: var(--label); }
+  .meta div::after { content: ""; flex: 1; border-bottom: 0.25mm solid var(--line); transform: translateY(-0.4mm); }
+
+  .heavy { border: 0; border-top: 0.5mm solid var(--rule); margin: 1mm 0 3mm; }
+  h2 { display: flex; align-items: center; gap: 3mm; margin: 2.6mm 0 1mm; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; }
+  h2::after { content: ""; flex: 1; border-top: 0.25mm solid #C9CED8; }
+  h2.plain::after { display: none; }
+
+  .field { padding: 1.4mm 1mm 0; }
+  .field label { display: block; font-size: 7.5pt; font-style: italic; color: var(--label); }
+  .dots { height: 5mm; border-bottom: 0.3mm dashed var(--line); }
+  .field.key { margin-top: 1mm; padding: 1.4mm 1mm 0; background: var(--tint); }
+  .field.key .dots { border-bottom: 0.4mm solid var(--accent); }
+  .hint { margin: 1mm 0 1.4mm 1.4mm; font-size: 6.8pt; font-style: italic; color: var(--accent); }
+  .twin .dots + .dots { height: 5mm; }
+
+  .focus { margin-top: 1mm; padding: 3mm 3.6mm 3.6mm; border: 0.45mm solid var(--accent); border-radius: 1.2mm; background: var(--tint); }
+  .focus h2, .exception h2 { margin: 0; }
+  .focus h2 { color: var(--accent); }
+  .focus h2::after, .exception h2::after { display: none; }
+  .focus p, .exception p { margin-top: 1.2mm; font-size: 7.2pt; font-style: italic; color: var(--label); }
+  .focus p { color: var(--accent); }
+  .focus .solid { height: 6.5mm; border-bottom: 0.35mm solid var(--accent); }
+  .lines .dots { height: 6.4mm; }
+  .exception { margin: 3mm 0 2mm; padding: 3mm 3.6mm 4mm; border: 0.35mm dashed var(--line); border-radius: 1.2mm; }
+  .exception h2 { color: var(--label); }
+
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; font-size: 6.6pt; color: var(--label); }
+  .foot span:last-child { flex: none; text-align: right; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<section class="page" id="observation" aria-label="The Observation Template">
+  <div class="top"><span class="brand">Jay Spudvilas</span><span class="kit">Court Observation Toolkit · <span class="ver">v1.1</span> · A4 / A5</span></div>
+  <h1>The Observation Template</h1>
+  <div class="bar" aria-hidden="true"></div>
+
+  <div class="meta">
+    <div>Date:</div><div>Court:</div>
+    <div class="wide">Judge:</div>
+    <div class="wide">Matter:</div>
+    <div>Type:</div><div>Est:</div>
+  </div>
+  <hr class="heavy">
+
+  <h2>Issue &amp; Test</h2>
+  <div class="field"><label>Core legal question:</label><div class="dots"></div></div>
+  <div class="field key"><label>Governing legal test (my wording):</label><div class="dots"></div></div>
+  <p class="hint">↑ Articulate the test in your own words. This trains exam performance directly.</p>
+
+  <h2>Argument Structure</h2>
+  <div class="field"><label>Opening roadmap:</label><div class="dots"></div></div>
+  <div class="field key"><label>Authority hierarchy (HCA / FCA / statute / policy):</label><div class="dots"></div></div>
+  <p class="hint">↑ Not which case — which level of authority do they lead with?</p>
+
+  <h2>Judicial Intervention</h2>
+  <div class="field"><label>Trigger:</label><div class="dots"></div></div>
+  <div class="field"><label>Type (clarify / challenge / steer):</label><div class="dots"></div></div>
+  <div class="field"><label>Counsel recovery quality:</label><div class="dots"></div></div>
+
+  <h2>Persuasion &amp; Application</h2>
+  <div class="field"><label>Strongest application moment:</label><div class="dots"></div></div>
+  <div class="field"><label>Weakest moment:</label><div class="dots"></div></div>
+  <div class="field"><label>What shifted energy:</label><div class="dots"></div></div>
+
+  <hr class="heavy" style="margin-top:4mm">
+  <h2>Post-Hearing&nbsp; (3 min max — write immediately)</h2>
+  <div class="field twin"><label>1. One technique to copy:</label><div class="dots"></div><div class="dots"></div></div>
+  <div class="field twin"><label>2. One structural insight:</label><div class="dots"></div><div class="dots"></div></div>
+
+  <div class="foot"><span>Fragments, not sentences. Leave white space. One page per hour maximum.</span><span>jayspudvilas.com/work · CC BY-NC-SA 4.0<br>DOI 10.5281/zenodo.18659536</span></div>
+</section>
+
+<section class="page" id="single-focus" aria-label="The Single-Focus Template">
+  <div class="top"><span class="brand">Jay Spudvilas</span><span class="kit">Court Observation Toolkit · <span class="ver">v1.1</span> · A4 / A5</span></div>
+  <h1>The Single-Focus Template</h1>
+  <div class="bar" aria-hidden="true"></div>
+
+  <div class="meta">
+    <div>Court:</div><div>Date:</div>
+    <div>Judge:</div><div>Matter:</div>
+  </div>
+  <hr class="heavy">
+
+  <div class="focus">
+    <h2>Today's Focus Question</h2>
+    <p>Set before entering. One question only.</p>
+    <div class="solid"></div><div class="solid"></div>
+  </div>
+
+  <h2 style="margin-top:4mm">Observations (this lens only)</h2>
+  <div class="lines">
+    <div class="dots"></div><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+    <div class="dots"></div><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+    <div class="dots"></div><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+    <div class="dots"></div><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+  </div>
+
+  <div class="exception">
+    <h2>Surprise / Exception</h2>
+    <p>Anything critical that fell outside your focus lens.</p>
+    <div class="dots"></div>
+  </div>
+
+  <hr class="heavy" style="border-top-color: var(--ink)">
+  <h2 class="plain">Debrief (5 min)</h2>
+  <div class="field"><label>1. What pattern did I see?</label><div class="dots"></div></div>
+  <div class="field"><label>2. What was the exception?</label><div class="dots"></div></div>
+  <div class="field"><label>3. What would I test next time, or re-test in a different context?</label><div class="dots"></div></div>
+
+  <div class="foot"><span>One question. Total depth. Forward-chain to the next visit.</span><span>jayspudvilas.com/work · CC BY-NC-SA 4.0<br>DOI 10.5281/zenodo.18659536</span></div>
+</section>
+
+</body>
+</html>
