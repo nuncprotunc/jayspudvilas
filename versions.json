@@ -81,6 +81,13 @@
       "pdfs": [
         "lightkey:print/going-to-a-tribunal/*.pdf"
       ]
+    },
+    "court-observation-tool": {
+      "name": "Court Observation Tool",
+      "version": "1.0",
+      "style": "v",
+      "doi": "10.5281/zenodo.18659536",
+      "home": ""
     }
   },
   "other_pdfs": [
