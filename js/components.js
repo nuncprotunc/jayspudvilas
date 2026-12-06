@@ -85,6 +85,7 @@ const JS_SITE = {
               <a href="/work/">Work</a>
               <a href="/education/">Education</a>
               <a href="/cv/">CV</a>
+              <a href="mailto:jay@jayspudvilas.com">Contact</a>
               <a href="/glossary/">Glossary</a>
               <a href="/legal/">Use, Privacy &amp; Legal</a>
             </div>
