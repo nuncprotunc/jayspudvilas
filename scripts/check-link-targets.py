@@ -46,7 +46,8 @@ class LinkCheck(HTMLParser):
 def menu_order_errors(pages):
     """Every site menu follows one order: Home first, then the header's pages in the header's
     order, then the utility links (Glossary, Corrections, Use, Privacy & Legal), then the sister
-    sites in the header's order. A site menu is the footer, or any <nav> in a page (a 404 page's
+    sites in the header's order. A site menu is the footer (its columns and the three-sites
+    strip under them), or any <nav> in a page (a 404 page's
     links, a no-script menu) that repeats two or more header links; each must hold every header
     link. Links that are none of these (a home-page section, a pathway, a social site) can sit
     anywhere."""
@@ -73,6 +74,10 @@ def menu_order_errors(pages):
         return [t for t in (tidy(h) for h in link.findall(source[start:source.find("</nav>", start)])) if t]
 
     header, footer = links(text, 'class="site-nav"'), links(text, 'class="site-footer__cols"')
+    # The three-sites strip under the footer menu carries the sister sites
+    fam = text.find('class="family"')
+    if footer is not None and fam >= 0:
+        footer += [t for t in (tidy(h) for h in link.findall(text[fam:text.find("</div>", fam)])) if t and t != "/"]
     if header is None or footer is None:
         return ["js/components.js: the header menu or the footer menu was not found."]
     pages_ = [h for h in header if h not in sisters]

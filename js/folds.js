@@ -2,6 +2,7 @@
  *
  * - A link to something inside a closed fold opens the fold, so links from
  *   other pages and from "On this page" menus still land on their target.
+ *   A link to one row of a list opens the fold inside that row.
  * - A list of links marked data-tabs becomes a set of tabs: one panel shows at
  *   a time. Each link's href names its panel (#id). Without this script every
  *   panel shows, one after another, and the links jump to them.
@@ -16,6 +17,11 @@
     while (fold) {
       fold.open = true;
       fold = fold.parentElement && fold.parentElement.closest('details');
+    }
+    // A link to one row of a list (a correction, a version) opens that row's details too
+    if (target.tagName === 'LI') {
+      var own = target.querySelector('details');
+      if (own) own.open = true;
     }
   }
 
