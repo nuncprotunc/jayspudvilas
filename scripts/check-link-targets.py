@@ -44,12 +44,25 @@ class LinkCheck(HTMLParser):
 
 
 def menu_order_errors(pages):
-    """Every menu lists the header's links in the header's order: the footer, and any
-    <nav> in a page (a 404 page's links, a no-script menu) that repeats two or more of them."""
+    """Every site menu follows one order: Home first, then the header's pages in the header's
+    order, then the utility links (Glossary, Corrections, Use, Privacy & Legal), then the sister
+    sites in the header's order. A site menu is the footer, or any <nav> in a page (a 404 page's
+    links, a no-script menu) that repeats two or more header links; each must hold every header
+    link. Links that are none of these (a home-page section, a pathway, a social site) can sit
+    anywhere."""
     text = (ROOT / "js/components.js").read_text(encoding="utf-8")
-    link = re.compile(r'<a\s[^>]*href="(/[^"#?]*)[^"]*"')
+    link = re.compile(r'<a\s[^>]*href="([^"]*)"')
+    sisters = ("glasscase.org", "lightkey.org", "jayspudvilas.com")
+    utility = ("/glossary", "/corrections", "/legal")
 
     def tidy(href):
+        if href.startswith("mailto:"):
+            return "mailto"
+        site = re.match(r"https?://(?:www\.)?([^/]+)/?$", href)
+        if site:
+            return site.group(1) if site.group(1) in sisters else None
+        if not href.startswith("/") or "#" in href or "?" in href:
+            return None
         href = href.removesuffix("index.html").removesuffix(".html")
         return href if href == "/" else href.rstrip("/")
 
@@ -57,26 +70,91 @@ def menu_order_errors(pages):
         start = source.find(marker)
         if start < 0:
             return None
-        return [tidy(h) for h in link.findall(source[start:source.find("</nav>", start)])]
+        return [t for t in (tidy(h) for h in link.findall(source[start:source.find("</nav>", start)])) if t]
 
     header, footer = links(text, 'class="site-nav"'), links(text, 'class="site-footer__cols"')
     if header is None or footer is None:
         return ["js/components.js: the header menu or the footer menu was not found."]
-    wanted = ", ".join(header)
+    pages_ = [h for h in header if h not in sisters]
+    sister_ = [h for h in header if h in sisters]
+    wanted = ", ".join(["Home", *pages_, "Glossary / Corrections / Legal", *sister_])
 
-    def out_of_order(found):
-        places = [header.index(h) for h in found if h in header]
-        return len(places) > 1 and places != sorted(places)
+    def problems(found):
+        rank = {"/": 0}
+        for i, h in enumerate(pages_):
+            rank[h] = 1 + i
+        for u in utility:
+            rank[u] = 100
+        for i, h in enumerate(sister_):
+            rank[h] = 200 + i
+        order = [rank[h] for h in found if h in rank]
+        missing = [h for h in header if h not in found]
+        return (order != sorted(order)), missing
 
-    errors = [f"js/components.js: the footer menu is missing the header link {h}" for h in header if h not in footer]
-    if out_of_order(footer):
-        errors.append(f"js/components.js: the footer menu is out of the header's order ({wanted})")
+    errors = []
+    bad, missing = problems(footer)
+    errors += [f"js/components.js: the footer menu is missing the header link {h}" for h in missing]
+    if bad:
+        errors.append(f"js/components.js: the footer menu is out of order (wanted {wanted})")
     for path in sorted(pages):
         source = path.read_text(encoding="utf-8")
         for block in re.findall(r"<nav\b.*?</nav>", source, re.S):
-            if out_of_order([tidy(h) for h in link.findall(block)]):
-                line = source[:source.find(block)].count("\n") + 1
-                errors.append(f"{path.relative_to(ROOT)}:{line}: this menu is out of the header's order ({wanted})")
+            found = [t for t in (tidy(h) for h in link.findall(block)) if t]
+            if sum(h in header for h in found) < 2 or 'class="site-nav"' in block:
+                continue
+            line = source[:source.find(block)].count("\n") + 1
+            bad, missing = problems(found)
+            if bad:
+                errors.append(f"{path.relative_to(ROOT)}:{line}: this menu is out of order (wanted {wanted})")
+            errors += [f"{path.relative_to(ROOT)}:{line}: this menu is missing the header link {h}" for h in missing]
+    return errors
+
+
+def sitemap_errors(pages):
+    """sitemap.xml lists every page that search engines may index, and nothing that is not
+    there; each <lastmod> is no earlier than the last change to that page's file. A file with
+    changes not yet committed counts as changed today."""
+    import datetime
+    import subprocess
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    host = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
+    entries = dict(re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", sitemap))
+    locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
+    errors = [f"sitemap.xml: {u} has no <lastmod>" for u in locs if u not in entries]
+
+    def file_for(url):
+        rel = url.removeprefix(f"https://{host}/")
+        for candidate in (rel, rel + "index.html", rel + ".html", rel + "/index.html"):
+            if candidate and (ROOT / candidate).is_file():
+                return ROOT / candidate
+        return ROOT / "index.html" if rel == "" else None
+
+    def changed(path):
+        rel = str(path.relative_to(ROOT))
+        try:
+            dirty = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=ROOT,
+                                   capture_output=True, text=True, check=True).stdout.strip()
+            if dirty:
+                return datetime.date.today().isoformat()
+            return subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=ROOT,
+                                  capture_output=True, text=True, check=True).stdout.strip() or None
+        except (OSError, subprocess.CalledProcessError):
+            return None
+
+    listed = set()
+    for url in locs:
+        path = file_for(url)
+        if path is None:
+            errors.append(f"sitemap.xml: {url} is listed, but there is no such file")
+            continue
+        listed.add(path.resolve())
+        when = changed(path)
+        if when and entries.get(url, "") < when:
+            errors.append(f"sitemap.xml: {url} has lastmod {entries.get(url)}, but the page changed on {when}")
+    for path in pages:
+        head = path.read_text(encoding="utf-8")[:4000]
+        if path.resolve() not in listed and "noindex" not in head:
+            errors.append(f"sitemap.xml: {path.relative_to(ROOT)} is not listed")
     return errors
 
 
@@ -93,11 +171,12 @@ def main():
         for line, message in check.errors:
             errors.append(f"{path.relative_to(ROOT)}:{line}: {message}")
     errors.extend(menu_order_errors(pages))
+    errors.extend(sitemap_errors(pages))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
     print(f"Link targets passed on {len(pages)} HTML pages, the shared navigation and the content licence. "
-          "Every menu follows the header's order.")
+          "Every menu follows the site order, and the sitemap is complete and up to date.")
     return 0
 
 
