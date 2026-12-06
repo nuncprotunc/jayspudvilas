@@ -90,6 +90,25 @@ function measure() {
       if (own - rw > 4) out.push(`ruled row ${name(row)} in ${name(el)}: ${Math.round(rw)}px of ${Math.round(own)}px`);
     }
   }
+  // Boxes (a fill or a border on two or more sides) narrower than their column
+  for (const el of main.querySelectorAll('p, div, aside, section, blockquote')) {
+    if (el.closest('nav, header, footer, .site-footer, svg, form, [role="img"], [aria-hidden="true"], [data-width-ignore]')) continue;
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || !el.offsetParent || s.display.startsWith('inline') || s.position === 'absolute' || s.position === 'fixed') continue;
+    const ps = getComputedStyle(el.parentElement);
+    if (ps.display.includes('grid') || ps.display.includes('flex')) continue;
+    const filled = s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== ps.backgroundColor;
+    const sides = ['Top', 'Right', 'Bottom', 'Left'].filter(k => parseFloat(s['border' + k + 'Width']) > 0).length;
+    if (!filled && sides < 2) continue;
+    const w = el.getBoundingClientRect().width;
+    if (w < 40) continue;   // a rule or a connector, not a box
+    const sibs = [...el.parentElement.children].filter(c => c !== el && getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().width > 0);
+    const left = el.parentElement.getBoundingClientRect().left + parseFloat(ps.paddingLeft) + parseFloat(ps.borderLeftWidth);
+    const room = sibs.length ? Math.max(...sibs.map(c => c.getBoundingClientRect().right)) - left : inner(el.parentElement);
+    const reach = el.getBoundingClientRect().right - left;
+    if (room >= 300 && room - reach > 40) out.push(`box ${name(el)}: ends ${Math.round(room - reach)}px short of its column`);
+  }
+
   // Rules that run past their text: a ruled list or table much wider than the
   // reading width whose text all stops well short of its right edge
   const textRight = el => {
