@@ -98,4 +98,15 @@ The legal page must describe what the site actually does. Check both together wh
 - **Google Analytics admin** (checked 7 Dec 2026): Google signals off, no Google Ads links, enhanced measurement on (page views, scrolls, outbound clicks, site search, form interactions, video, file downloads). If a setting changes, update the legal page's Google Analytics row and retention sentence the same day.
 - **Typed text never goes in the address.** Search and filter boxes may put a chosen filter (a letter, a type, a state) in the address, never the words someone types: Google Analytics records page addresses.
 - **Privacy Act coverage** (last reviewed 7 Dec 2026): the legal page gives a dated view that the Act does not cover the site, on two separate grounds. Review each on its own facts: (a) the site is not run in the course of a business (section 7B(1)); (b) if it is a business, the person who runs it is a small business operator (section 6D), which turns on that person's turnover across everything they run and on the exceptions in sections 6D and 6E. Review each December, and before any of these: selling anything or taking payment; income, clients or staff tied to the project; turnover nearing $3 million; collecting health information; giving or getting personal information in return for a benefit (lists, sponsorship, data sharing); a government contract; a change to the small-business exemption (check the OAIC small business page). Change the date in the notice at each review. The commitments in the notice hold whatever the answer.
+- **Analytics review** (each December, with the Privacy Act review): ask whether both Google Analytics and Ahrefs are still needed. Each service is another company to explain and keep track of. If one goes, update the legal page, the banner text and the `SETUP` date in `js/consent-gate.js`.
+- **Email retention:** the notice promises up to 24 months, longer only where work together or the law needs it, and deletion on request unless a record must be kept. Keep practice to that.
 - **Storage:** list every key the site writes in the legal page's "Settings in your browser" row.
+
+## Accessibility statement and practice
+
+The accessibility statement on the legal page is a claim about the site as tested, with dates. Keep it true.
+
+- **Before publishing a change:** run `node scripts/check-a11y.js` (every page, both themes, desktop and phone, folds closed and open; on a Level AAA site it also checks that Relaxed reading keeps lines to 80 characters). For a small change, pass the changed pages, such as `node scripts/check-a11y.js /legal/`.
+- **Once a year, and after a major change:** repeat the hand checks the statement lists, then update both dates in the paragraph that begins "This is a claim about the site as it was tested".
+- **New outside services** (an embed, a widget, a font from elsewhere): test them before they go live, and say in the statement if they do not conform.
+
