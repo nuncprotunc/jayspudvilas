@@ -989,8 +989,8 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
   font-weight: 800;
 }
 .routine__steps b { display: block; padding-top: 4px; font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-.routine__steps p { margin: 4px 0 0; max-width: var(--measure); font-size: 17px; }
-.routine__credit { margin: 20px 0 0; max-width: var(--measure); font-size: 15px; color: var(--text-soft); }
+.routine__steps p { margin: 4px 0 0; font-size: 17px; }
+.routine__credit { margin: 20px 0 0; font-size: 15px; color: var(--text-soft); }
 .routine__links { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 6px 0 0; }
 .routine__links a { padding: 10px 0; font-size: 16px; font-weight: 600; }
 .routine__head p + p { margin-top: 12px; }
@@ -1137,7 +1137,7 @@ figure.cur-anatomy { padding: 0; }
 /* Two activities to try */
 .cur-try { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 24px; margin-top: 30px; }
 .cur-try .panel h3 { font-size: clamp(22px, 2.2vw, 28px); }
-.cur-try .panel > p { margin: 10px 0 0; max-width: var(--measure); font-size: 16px; }
+.cur-try .panel > p { margin: 10px 0 0; font-size: 16px; }
 .cur-try .panel > p.cur-credit { margin-top: 16px; font-size: 14px; }
 .cur-try .figures { margin-top: 18px; }
 .cur-try .figures + .figures { margin-top: 0; }
@@ -1197,7 +1197,7 @@ figure.cur-anatomy { padding: 0; }
 .cur-pair > .cur-source { margin: 0; padding-top: 0; border-top: 0; }
 
 .cur-about h2 { font-size: clamp(26px, 2.6vw, 36px); }
-.cur-about > p { margin: 12px 0 0; max-width: var(--measure); }
+.cur-about > p { margin: 12px 0 0; }
 .cur-about > p.cur-credit { margin-top: 16px; }
 @media (max-width: 860px) { .routine { grid-template-columns: minmax(0, 1fr); } }
 
@@ -1281,7 +1281,7 @@ figure.cur-anatomy { padding: 0; }
 .figures summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 .figures[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
 .figures__body { padding: 4px 0 8px; }
-.figures__body > p { margin: 12px 0 0; max-width: var(--measure); font-size: 15px; color: var(--text-soft); }
+.figures__body > p { margin: 12px 0 0; font-size: 15px; color: var(--text-soft); }
 .figures__table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 .figures__table caption { padding-bottom: 8px; text-align: left; font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .figures__table th, .figures__table td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 400; }
@@ -1297,7 +1297,7 @@ figure.cur-anatomy { padding: 0; }
 
 .methods-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
 .methods-link h2 { font-size: clamp(26px, 2.6vw, 36px); }
-.methods-link p { margin: 10px 0 0; max-width: var(--measure); color: var(--text-soft); }
+.methods-link p { margin: 10px 0 0; color: var(--text-soft); }
 
 /* Methods page */
 .methods { padding-bottom: 24px; overflow-wrap: break-word; }
@@ -1307,7 +1307,6 @@ figure.cur-anatomy { padding: 0; }
 .methods .lede { margin: 0; font-size: 18px; line-height: 1.55; max-width: var(--measure); }
 /* One text edge: labels sit above their answers, bullets hang in the gutter */
 .methods__list { list-style: none; margin: 4px 0 0; padding: 0; }
-.methods__list li { max-width: var(--measure); }
 .methods__list li { position: relative; margin-top: 10px; }
 .methods__list li::before { content: ""; position: absolute; left: -17px; top: 0.62em; width: 7px; height: 7px; background: var(--pink); }
 .methods__list b { font-weight: 600; }
@@ -1570,7 +1569,6 @@ figure.cur-anatomy { padding: 0; }
 
 /* Lists */
 .cot-bullets { margin: 10px 0 0; padding: 0 0 0 18px; list-style: none; font-size: 16px; }
-.cot-bullets li { max-width: var(--measure); }
 .cot-bullets li { position: relative; margin-top: 8px; }
 .cot-bullets li::before { content: ""; position: absolute; left: -18px; top: 0.6em; width: 8px; height: 8px; background: var(--green); }
 .cot-bullets--avoid li::before { background: transparent; border: 2px solid var(--line); }
@@ -1586,21 +1584,18 @@ figure.cur-anatomy { padding: 0; }
 .cot-bank li { display: flex; flex-direction: column; align-items: flex-start; padding: 18px 0 0; border-top: 3px solid var(--line); }
 .cot-bank h5 { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
 .cot-bank p { margin: 10px 0 0; font-size: 16px; }
-.cot-bank__then { align-self: stretch; margin: 14px 0 20px !important; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--text-soft); }
+.cot-bank p { margin-bottom: 18px; }
 .cot-bank .btn { margin-top: auto; }
-@supports (grid-template-rows: subgrid) {
-  .cot-bank li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-items: start; }
-  .cot-bank .btn { justify-self: start; align-self: end; margin-top: 0; }
-}
+.cot-howto { margin-top: 4px; }
 
 /* Worked example */
 .cot-sheet--filled { margin-top: 34px; }
 .cot-entries { display: grid; grid-template-columns: var(--kv-label) minmax(0, 1fr); gap: 12px 24px; margin: 0; }
 .cot-entries dt { font-size: 15px; font-weight: 700; line-height: 1.45; }
-.cot-entries dd { margin: 0; max-width: var(--measure); font-size: 16px; line-height: 1.6; }
+.cot-entries dd { margin: 0; font-size: 16px; line-height: 1.6; }
 .cot-secs .cot-entries { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .cot-secs .cot-entries dd + dt { margin-top: 14px; }
-.cot-margin { margin: 16px 0 0; max-width: var(--measure); padding: 10px 14px; border-left: 4px solid var(--green); background: var(--tint); font-size: 15px; }
+.cot-margin { margin: 16px 0 0; padding: 10px 14px; border-left: 4px solid var(--green); background: var(--tint); font-size: 15px; }
 .cot-sec--after .cot-margin { background: var(--card); }
 
 /* Courts */
@@ -1631,7 +1626,7 @@ figure.cur-anatomy { padding: 0; }
 .cot-cards p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; }
 .cot-cards small { display: block; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--text-soft); }
 .cot-tips { margin-top: 40px; }
-.cot-small { margin: 16px 0 0; max-width: var(--measure); font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+.cot-small { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-soft); }
 /* How well a court suits the templates: three squares, with the words beside them */
 .cot-fit { display: flex; align-items: center; gap: 8px; margin: 0 0 8px !important; font-size: 14px !important; font-weight: 700; }
 .cot-fit__bar { display: inline-flex; gap: 3px; }
@@ -1644,7 +1639,7 @@ figure.cur-anatomy { padding: 0; }
 .cot-tagpair { gap: 18px 28px; margin-top: 16px; }
 /* Version history: one row per version, full width */
 .cot-timeline { margin: 14px 0 0; padding: 0; list-style: none; }
-.cot-timeline > li > div > p { margin: 0; max-width: var(--measure); }
+.cot-timeline > li > div > p { margin: 0; }
 .cot-timeline > li > div > * + * { margin-top: 8px; }
 .cot-timeline .cot-bullets { margin-top: 6px; }
 .cot-timeline > li > div > ul + p { margin-top: 10px; }
@@ -1676,7 +1671,7 @@ figure.cur-anatomy { padding: 0; }
 .fold-more[open] { padding-bottom: 26px; }
 .fold-more > summary + :is(.cur__block, .cur-split, .cur-try, figure) { margin-top: 16px; }
 .fold-more--after { margin-top: 40px; }
-.fold-more__body > p { margin: 12px 0 0; max-width: var(--measure); font-size: 16px; }
+.fold-more__body > p { margin: 12px 0 0; font-size: 16px; }
 .fold-more__body > p:first-child { margin-top: 0; }
 .fold-more__body > .cot-bullets { margin-top: 12px; }
 .fold-more__sub { font-family: var(--body); font-size: 16px; font-weight: 700; letter-spacing: 0; }
@@ -1740,7 +1735,6 @@ figure.cur-anatomy { padding: 0; }
 .fold__sub { margin-top: 40px; font-size: clamp(20px, 2vw, 24px); }
 .fold__sub--first { margin-top: 4px; }
 .fold__body .cot-steps { margin-top: 12px; }
-.cot-goodq { margin-top: 36px; }
 
 @media (max-width: 1100px) {
   .cot-bank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2324,7 +2318,6 @@ figure.cur-anatomy { padding: 0; }
 }
 .legal-section h3 { margin: 26px 0 10px; font-size: 22px; }
 .legal-section p { margin: 0 0 16px; }
-.legal-section :is(p, li) { max-width: var(--measure); }
 .legal-section ul { margin: 0 0 16px; padding-left: 22px; }
 .legal-section li { margin-bottom: 6px; }
 .legal-callout { margin: 0 0 16px; padding: 20px 24px; background: var(--yellow); color: var(--ink); font-size: 19px; font-weight: 600; line-height: 1.4; }
@@ -2727,8 +2720,10 @@ figure.cur-anatomy { padding: 0; }
    2. Label-and-value tables are all built one way: a 3px rule on top, a 1px
       rule under every row, one label column (--kv-label), the value beside it.
       On phones the label sits above the value.
-   3. Only the text inside wraps at the reading measure (--measure), so lines
-      stay under 80 characters (WCAG 1.4.8) while the rules run edge to edge.
+   3. Text inside a table, box, fold or legal section runs to its right edge.
+      Only standalone intro paragraphs keep the reading measure (--measure).
+      Relaxed reading narrows every one of these together, so no line passes
+      80 characters there (WCAG 1.4.8 allows a setting the reader chooses).
    ========================================================================== */
 :root { --measure: 66ch; --kv-label: 180px; }
 :root[data-reading="relaxed"] { --measure: 60ch; --kv-label: 210px; }
@@ -2747,8 +2742,7 @@ figure.cur-anatomy { padding: 0; }
 .qa dt, .data-item dt, .cot-timeline__label, .cite__style { margin: 0; padding-right: 24px; font-family: var(--body); font-size: 15px; font-weight: 700; line-height: 26px; letter-spacing: 0; color: var(--text); }
 .cot-timeline__label span { display: block; font-weight: 400; color: var(--text-soft); }
 /* Value: the text stops at the measure, the row rule does not */
-.qa dd, .data-item dd, .cot-timeline > li > div, .cite__text { margin: 0; padding-right: max(0px, calc(100% - var(--measure))); font-size: 16px; line-height: 26px; }
-.cot-timeline > li > div { padding-right: 0; }
+.qa dd, .data-item dd, .cot-timeline > li > div, .cite__text { margin: 0; font-size: 16px; line-height: 26px; }
 .cite__row { grid-template-columns: var(--kv-label) minmax(0, 1fr) max-content; }
 .cite__copy { align-self: center; }
 @media (max-width: 600px) {
@@ -2765,10 +2759,10 @@ figure.cur-anatomy { padding: 0; }
    readable columns, one otherwise. A grid, not CSS columns, so each pair of
    references shares a row and the rules line up across the page. */
 .methods__refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30em), 1fr)); column-gap: 28px; }
-.methods__refs li { padding-right: max(0px, calc(100% - 80ch)); }
+.methods__refs li { break-inside: avoid; }
 
 /* Source notes that sit under a rule: the rule runs the full width */
-.cur__block > p.cur-source, .cur-text > p.cur-source { max-width: none; padding-right: max(0px, calc(100% - var(--measure))); }
+.cur__block > p.cur-source, .cur-text > p.cur-source { max-width: none; }
 
 /* WCAG conformance: W3C's logo (a local copy, as W3C allows) beside the
    statement that sets out what it covers. Both links are 44px tall. */
@@ -2788,3 +2782,7 @@ figure.cur-anatomy { padding: 0; }
   .family__label { grid-column: 1 / 3; grid-row: 1; align-self: center; }
   .family .site-footer__totop { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
 }
+
+/* Relaxed reading (WCAG 1.4.8): text inside tables, boxes, folds and legal
+   sections narrows to the reading measure too, so no line passes 80 characters */
+:root[data-reading="relaxed"] main :is(.qa dd, .data-item dd, .cot-timeline > li > div, .cite__text, .routine__steps p, .routine__credit, .cur-about > p, .methods-link p, .figures__body > p, .methods__list li, .cot-bullets li, .cot-entries dd, .legal-section p, .legal-section li, .fold-more__body > p, .cot-small, .cot-margin, .methods__refs li, .cot-bank p, .legal-glance li p, .worked-example__body p) { max-width: var(--measure); }

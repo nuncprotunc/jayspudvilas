@@ -63,13 +63,17 @@ needs no styles of its own.
   the rule: a special item is marked with its pill, not a coloured rule.
 - **One label column.** Every label-and-value list uses `--kv-label` (180px).
   On phones the label sits above the value.
-- **One measure.** Only the text inside wraps at `--measure` (66ch), so lines
-  stay under 80 characters (WCAG 1.4.8) while the rules run edge to edge. Cap
-  text with `padding-right: max(0px, calc(100% - var(--measure)))` on a ruled
-  row, or `max-width: var(--measure)` on an unruled paragraph.
+- **Text reaches the edge.** Text inside a table, box, fold or legal section
+  runs to the right edge of its row or box. Never shrink a table or box to fit
+  its text, and never hold text back inside one. Only standalone intro
+  paragraphs keep the reading measure (`--measure`).
+- **Relaxed reading.** It narrows text inside tables, boxes and sections to
+  `--measure` too, so no line passes 80 characters there. That setting is how
+  the sites meet WCAG 1.4.8, which allows a mechanism the reader chooses.
 - **Check.** `node scripts/check-widths.js` opens every page with its folds
   open, at desktop and phone widths, and lists any table, list or grid that
-  ends short of its column, and any ruled row shorter than its list.
+  ends short of its column, any ruled row shorter than its list, and any
+  table, box or fold whose text has been given its own narrower width.
 
 ## Footer and logs
 
