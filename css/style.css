@@ -2254,7 +2254,7 @@ figure.cur-anatomy { padding: 0; }
 
   /* Links and labels: same height, trimmed line centred in it */
   .btn, .jump-nav a, .notice-switch a, .legal-updated,
-  .skip-link, .pdf-meta, .legal-tag {
+  .skip-link, .pdf-meta, .legal-tag, .gloss-az button {
     display: inline-block;
     align-content: center;
     text-box: trim-both cap alphabetic;
