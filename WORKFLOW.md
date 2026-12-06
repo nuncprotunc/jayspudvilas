@@ -36,3 +36,8 @@ Every new page or element reuses what the site already has, so the sites look an
 
 - Edit `_cv/cv.html`, then run `node _cv/build.js`. It prints the page to A4 with Chrome and reports the page count; the CV is designed for two pages.
 - When an entry changes, change it on `/cv/` and in `_cv/cv.html` in the same commit, and check `/work/` and the home page for the same item.
+
+## Zenodo DOIs
+
+- Every Zenodo link, badge and citation uses the "all versions" DOI, which always opens the latest deposit, and gives no version number beside it. The version lives on the page itself.
+- All-versions DOIs: Consideration Matrix 18087523, Redaction Taxonomy 18062442, Stress Mapper 18522838, GlassCase position paper 18814498, LightKey position paper 18814593, LightKey FOI pathway 20302674.
