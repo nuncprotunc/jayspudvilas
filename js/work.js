@@ -40,7 +40,7 @@
     try {
       var p = new URLSearchParams(location.search);
       if (type === 'all') p.delete('type'); else p.set('type', type);
-      if (input.value.trim()) p.set('q', input.value.trim()); else p.delete('q');
+      p.delete('q');   // What you type stays out of the address, so analytics never receives it
       var qs = p.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     } catch (e) {}

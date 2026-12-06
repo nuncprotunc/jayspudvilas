@@ -50,7 +50,7 @@
     else count.textContent = 'Showing all ' + total + ' terms';
     try {
       var p = new URLSearchParams(location.search);
-      if (q) p.set('q', raw); else p.delete('q');
+      p.delete('q');   // What you type stays out of the address, so analytics never receives it
       if (letter && !q) p.set('letter', letter); else p.delete('letter');
       var qs = p.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
