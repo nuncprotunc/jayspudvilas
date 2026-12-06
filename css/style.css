@@ -973,6 +973,11 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .routine__links { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 6px 0 0; }
 .routine__links a { padding: 10px 0; font-size: 16px; font-weight: 600; }
 .routine__head p + p { margin-top: 12px; }
+.routine__fold { margin-top: 0; }
+/* With the steps folded, the routine reads top to bottom */
+.routine:has(.routine__fold) { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.routine:has(.routine__fold) .routine__head { max-width: 62ch; }
+.routine__fold[open] .routine__steps { margin-top: 4px; }
 
 /* The Education section's own menu: Teaching, Curriculum, Methods */
 .subnav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 14px var(--edge) 0; font-size: 15px; font-weight: 500; }
@@ -1186,6 +1191,16 @@ figure.cur-anatomy { padding: 0; }
 .classes__label { margin-top: 8px; font-size: 17px; font-weight: 600; line-height: 1.3; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .classes a:hover .classes__label { text-decoration-color: var(--pink); }
 .classes__meta { margin-top: 8px; font-size: 14px; color: var(--text-soft); }
+/* With js/folds.js the year list becomes tabs: one class shows at a time */
+.classes.is-tabs a { padding: 16px 20px 18px; cursor: pointer; }
+.classes.is-tabs li:first-child a { padding-left: 20px; }
+.classes.is-tabs a:hover { background: var(--tint); }
+.classes.is-tabs a[aria-selected="true"] { background: var(--yellow); color: var(--ink); }
+.classes.is-tabs a[aria-selected="true"] :is(.classes__label, .classes__meta) { color: var(--ink); text-decoration-color: var(--ink); }
+.classes.is-tabs a:focus-visible { outline-offset: -4px; }
+.classes.is-tabs a[aria-selected="true"]:focus-visible { outline-color: var(--ink); }
+.cohort[role="tabpanel"] { margin-top: 32px; }
+@media screen { [role="tabpanel"].is-inactive { display: none; } }
 @media (max-width: 1000px) {
   .classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .classes li:nth-child(odd) { border-left: 0; }
@@ -1197,6 +1212,16 @@ figure.cur-anatomy { padding: 0; }
   .classes li { border-left: 0; }
   .classes li + li { border-top: 1px solid var(--rule); }
   .classes a { padding-left: 0; padding-right: 0; }
+}
+/* Tabs keep their padding at every width; on phones they sit two by two and the
+   test details move into the class itself */
+.classes.is-tabs li a { padding: 14px 16px 16px; }
+@media (max-width: 560px) {
+  .classes.is-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .classes.is-tabs li:nth-child(even) { border-left: 1px solid var(--rule); }
+  .classes.is-tabs li:nth-child(2) { border-top: 0; }
+  .classes.is-tabs .classes__meta { display: none; }
+  .classes.is-tabs .classes__label { font-size: 15px; }
 }
 
 .cohort {
@@ -1589,12 +1614,14 @@ figure.cur-anatomy { padding: 0; }
 .cot-progress span { display: block; margin-top: 6px; max-width: 46ch; font-size: 16px; }
 .cot-progress .cot-progress__what { font-weight: 700; }
 
-/* A fold for the parts most readers skip: research, references, history */
-.cot-more { margin-top: 30px; border-top: 3px solid var(--line); border-bottom: 1px solid var(--rule); }
-.cot-more + .cot-more { margin-top: 0; border-top-width: 1px; border-top-color: var(--rule); }
-.cot-more > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 10px 0; cursor: pointer; list-style: none; font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
-.cot-more > summary::-webkit-details-marker { display: none; }
-.cot-more > summary::after {
+/* Folds, used on any page: .fold-more is a "Show …" line inside a section; .fold
+   (with .folds around a stack of them) puts a whole section behind its heading.
+   For the parts most readers skip: research, references, history, detail. */
+.fold-more { margin-top: 30px; border-top: 3px solid var(--line); border-bottom: 1px solid var(--rule); }
+.fold-more + .fold-more { margin-top: 0; border-top-width: 1px; border-top-color: var(--rule); }
+.fold-more > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 10px 0; cursor: pointer; list-style: none; font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+.fold-more > summary::-webkit-details-marker { display: none; }
+.fold-more > summary::after {
   content: "";
   flex: 0 0 auto;
   width: 34px;
@@ -1603,23 +1630,24 @@ figure.cur-anatomy { padding: 0; }
   border-radius: 50%;
   background: linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat;
 }
-.cot-more[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat; }
-.cot-more > summary:hover::after { background-color: var(--tint); }
-.cot-more__hide, .cot-more[open] .cot-more__show { display: none; }
-.cot-more[open] .cot-more__hide { display: inline; }
-.cot-more[open] { padding-bottom: 26px; }
-.cot-more--after { margin-top: 40px; }
-.cot-more__body > p { margin: 12px 0 0; max-width: 66ch; font-size: 16px; }
-.cot-more__body > p:first-child { margin-top: 0; }
-.cot-more__body > .cot-bullets { margin-top: 12px; }
-.cot-more__sub { font-family: var(--body); font-size: 16px; font-weight: 700; letter-spacing: 0; }
-.cot-more .cot-help { margin-top: 4px; }
-.cot-more--small { margin-top: 14px; border-top-width: 2px; }
-.cot-more--small > summary { min-height: 52px; font-family: var(--body); font-size: 16px; font-weight: 700; letter-spacing: 0; }
-.cot-more--small > summary::after { width: 30px; height: 30px; }
-.cot-more--small[open] { padding-bottom: 8px; }
-.cot-more--small .cot-versions { margin-top: 0; }
-.cot-more--small .cot-versions li:first-child { border-top: 0; }
+.fold-more[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat; }
+.fold-more > summary:hover::after { background-color: var(--tint); }
+.fold-more__hide, .fold-more[open] .fold-more__show { display: none; }
+.fold-more[open] .fold-more__hide { display: inline; }
+.fold-more[open] { padding-bottom: 26px; }
+.fold-more > summary + :is(.cur__block, .cur-split, .cur-try, figure) { margin-top: 16px; }
+.fold-more--after { margin-top: 40px; }
+.fold-more__body > p { margin: 12px 0 0; max-width: 66ch; font-size: 16px; }
+.fold-more__body > p:first-child { margin-top: 0; }
+.fold-more__body > .cot-bullets { margin-top: 12px; }
+.fold-more__sub { font-family: var(--body); font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.fold-more .cot-help { margin-top: 4px; }
+.fold-more--small { margin-top: 14px; border-top-width: 2px; }
+.fold-more--small > summary { min-height: 52px; font-family: var(--body); font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.fold-more--small > summary::after { width: 30px; height: 30px; }
+.fold-more--small[open] { padding-bottom: 8px; }
+.fold-more--small .cot-versions { margin-top: 0; }
+.fold-more--small .cot-versions li:first-child { border-top: 0; }
 
 /* Methodology, inside its fold */
 .cot-method { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
@@ -1643,7 +1671,7 @@ figure.cur-anatomy { padding: 0; }
 .cot-about__grid h3 + * { margin-top: 12px; }
 .cot-about__grid * + h3 { margin-top: 26px; }
 .cot-about p { margin: 12px 0 0; max-width: 62ch; font-size: 16px; }
-.cot-about .cot-more--small { margin-top: 12px; }
+.cot-about .fold-more--small { margin-top: 12px; }
 .cot-versions { margin: 12px 0 0; padding: 0; list-style: none; }
 .cot-versions li { padding: 12px 0 14px; border-top: 1px solid var(--rule); }
 .cot-versions li:first-child { border-top: 2px solid var(--line); }
@@ -1684,16 +1712,16 @@ figure.cur-anatomy { padding: 0; }
 .cot-tips li { padding-top: 12px; border-top: 3px solid var(--line); font-size: 15px; line-height: 1.5; }
 .cot-tips b { display: block; margin-bottom: 4px; font-family: var(--display); font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
 
-/* Everything else folds, one line each, with a heading in the summary */
-.cot-folds { margin-top: clamp(56px, 7vw, 88px); border-top: 3px solid var(--line); }
-.cot-fold { border-bottom: 1px solid var(--rule); }
-.cot-fold--inner { margin-top: 40px; border-top: 3px solid var(--line); }
-.cot-fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; padding: 18px 0; cursor: pointer; list-style: none; }
-.cot-fold > summary::-webkit-details-marker { display: none; }
-.cot-fold__title { grid-column: 1; font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
-.cot-fold--inner .cot-fold__title { font-size: clamp(20px, 2vw, 24px); }
-.cot-fold__hint { grid-column: 1; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--text-soft); }
-.cot-fold > summary::after {
+/* .fold: a whole section behind its heading, one line each */
+.folds { margin-top: clamp(56px, 7vw, 88px); border-top: 3px solid var(--line); }
+.fold { border-bottom: 1px solid var(--rule); }
+.fold--inner { margin-top: 40px; border-top: 3px solid var(--line); }
+.fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; padding: 18px 0; cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold__title { grid-column: 1; font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+.fold--inner .fold__title { font-size: clamp(20px, 2vw, 24px); }
+.fold__hint { grid-column: 1; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--text-soft); }
+.fold > summary::after {
   content: "";
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -1703,14 +1731,14 @@ figure.cur-anatomy { padding: 0; }
   border-radius: 50%;
   background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
 }
-.cot-fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
-.cot-fold > summary:hover .cot-fold__title { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.cot-fold__body { padding: 4px 0 44px; }
-.cot-fold__body > p, .cot-fold__lede { margin: 10px 0 0; max-width: 66ch; font-size: 16px; }
-.cot-fold__body > :first-child { margin-top: 0; }
-.cot-fold__sub { margin-top: 40px; font-size: clamp(20px, 2vw, 24px); }
-.cot-fold__sub--first { margin-top: 4px; }
-.cot-fold__body .cot-steps { margin-top: 12px; }
+.fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
+.fold > summary:hover .fold__title { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.fold__body { padding: 4px 0 44px; }
+.fold__body > p, .fold__lede { margin: 10px 0 0; max-width: 66ch; font-size: 16px; }
+.fold__body > :first-child { margin-top: 0; }
+.fold__sub { margin-top: 40px; font-size: clamp(20px, 2vw, 24px); }
+.fold__sub--first { margin-top: 4px; }
+.fold__body .cot-steps { margin-top: 12px; }
 .cot-goodq { margin-top: 36px; }
 
 @media (max-width: 1100px) {
@@ -1743,20 +1771,20 @@ figure.cur-anatomy { padding: 0; }
 }
 
 /* Relaxed reading: nothing below 16px, shorter lines */
-:root[data-reading="relaxed"] main :is(.cot-meta, .cot-tips li, .cot-fold__hint, .cot-tabs small, .cot-sheet__tag, .cot-cell label, .cot-cell dt, .cot-sec > legend span, .cot-field label, .cot-hint, .cot-sheet__foot, .cot-status, .cot-note, .cot-margin, .cot-entries dt, .cot-versions span, .cot-refs dt, .cot-refs dd, .cot-refs__sub, .cot-refs__cases) { font-size: 16px; }
-:root[data-reading="relaxed"] main :is(.cot-fold__body > p, .cot-method p, .cot-entries dd, .cot-court p, .cot-bullets, .cot-bank p, .cot-help span, .cot-phase__steps p, .cot-refs dd) { line-height: 1.9; max-width: 60ch; }
+:root[data-reading="relaxed"] main :is(.cot-meta, .cot-tips li, .fold__hint, .cot-tabs small, .cot-sheet__tag, .cot-cell label, .cot-cell dt, .cot-sec > legend span, .cot-field label, .cot-hint, .cot-sheet__foot, .cot-status, .cot-note, .cot-margin, .cot-entries dt, .cot-versions span, .cot-refs dt, .cot-refs dd, .cot-refs__sub, .cot-refs__cases) { font-size: 16px; }
+:root[data-reading="relaxed"] main :is(.fold__body > p, .cot-method p, .cot-entries dd, .cot-court p, .cot-bullets, .cot-bank p, .cot-help span, .cot-phase__steps p, .cot-refs dd) { line-height: 1.9; max-width: 60ch; }
 
 @media print {
   .cot-sheet { box-shadow: none; margin: 0; }
   .cot .btn-row, .cot .subnav, .cot-tabs, .cot-actions, .cot-panel > form, .cot-tips__screen, [data-cot-use] { display: none !important; }
-  .cot-fold > summary::after { display: none; }
-  .cot-fold::details-content { content-visibility: visible; display: block; }
-  .cot-fold { border-bottom: 0; }
+  .fold > summary::after { display: none; }
+  .fold::details-content { content-visibility: visible; display: block; }
+  .fold { border-bottom: 0; }
   .cot-print-note { display: block; margin: 16px 0 0; font-size: 14px; }
   /* Folds print open */
-  .cot-more > summary { display: none; }
-  .cot-more::details-content { content-visibility: visible; display: block; }
-  .cot-more { border-bottom: 0; }
+  .fold-more > summary { display: none; }
+  .fold-more::details-content { content-visibility: visible; display: block; }
+  .fold-more { border-bottom: 0; }
   .cot-court, .cot-bank li, .cot-method article, .cot-progress li, .cot-phase__steps li, .cot-versions li, .cot-help li, .cot-refs > div { break-inside: avoid; }
   .cot .section { margin-top: 36px; }
   .cot .page-head h1 { font-size: 44px; }
@@ -2289,6 +2317,27 @@ figure.cur-anatomy { padding: 0; }
   line-height: 1;
 }
 .legal-section h2 { margin: 0 0 18px; font-size: clamp(28px, 3vw, 42px); line-height: 1.05; }
+/* Each section folds behind its heading; "At a glance" and "On this page" stay open,
+   and a link to anything inside a section opens it (js/folds.js) */
+.legal-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; cursor: pointer; list-style: none; }
+.legal-fold > summary::-webkit-details-marker { display: none; }
+.legal-fold > summary h2 { margin: 0; }
+.legal-fold > summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
+}
+.legal-fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
+.legal-fold > summary:hover h2 { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.legal-fold[open] > summary { margin-bottom: 18px; }
+@media print {
+  .legal-fold > summary::after { display: none; }
+  .legal-fold::details-content { content-visibility: visible; display: block; }
+}
 .legal-section h3 { margin: 26px 0 10px; font-size: 22px; }
 .legal-section p { margin: 0 0 16px; }
 .legal-section ul { margin: 0 0 16px; padding-left: 22px; }
