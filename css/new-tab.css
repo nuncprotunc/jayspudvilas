@@ -21,3 +21,14 @@
 
 /* The arrow where the legal notice explains it */
 .link-mark { font-family: "Link Mark"; font-style: normal; font-weight: 400; }
+
+/* A link that is only an image (a DOI badge): the arrow sits beside the image,
+   centred on it, rather than on a line of its own, and has no underline of its own */
+:root a[target="_blank"]:has(> img:only-child) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  text-decoration: none;
+  border-bottom: 0;
+}
+:root a[target="_blank"]:has(> img:only-child) > img { display: block; }
