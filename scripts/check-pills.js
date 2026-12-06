@@ -93,6 +93,9 @@ function measure() {
       while (walker.nextNode()) {
         const n = walker.currentNode;
         if (!n.textContent.trim() || !n.parentElement.getClientRects().length) continue;
+        /* A label that is visually hidden (an icon-only button on a phone) is not a pill label */
+        const pr = n.parentElement.getBoundingClientRect();
+        if (pr.width < 4 || pr.height < 4) continue;
         let p = n.parentElement, nested = false;
         while (p && p !== el) { if (isPill(getComputedStyle(p), p.getBoundingClientRect())) { nested = true; break; } p = p.parentElement; }
         if (!nested) check(el, cs, n, label(el));
