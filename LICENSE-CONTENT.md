@@ -15,6 +15,12 @@ Copyright (c) 2026 Jayden Spudvilas-Powell.
 The portrait photograph and other personal images are **not** covered by this
 licence and remain all rights reserved.
 
+The Court Observation Tool (`/work/court-observation/` and its template PDFs)
+has its own licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0), the same as its Zenodo record. The short
+quotations from the High Court's transcript in its worked example remain the
+Court's.
+
 Material owned by others is **not** covered either. That includes:
 
 - the short extracts from school curriculum documents quoted on
