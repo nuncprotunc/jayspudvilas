@@ -1432,7 +1432,7 @@ figure.cur-anatomy { padding: 0; }
 
 /* The sheet first, then its help in one row */
 .cot-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: clamp(30px, 4vw, 44px); }
-.cot-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 44px; min-width: 0; }
+.cot-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 56px; min-width: 0; }
 .cot-side__block { padding-top: 14px; border-top: 3px solid var(--line); }
 .cot-side__block > p { margin: 10px 0 0; max-width: 60ch; font-size: 16px; }
 
@@ -1615,6 +1615,12 @@ figure.cur-anatomy { padding: 0; }
 .cot-more__hide, .cot-more[open] .cot-more__show { display: none; }
 .cot-more[open] .cot-more__hide { display: inline; }
 .cot-more[open] { padding-bottom: 26px; }
+.cot-more--after { margin-top: 40px; }
+.cot-more__body > p { margin: 12px 0 0; max-width: 66ch; font-size: 16px; }
+.cot-more__body > p:first-child { margin-top: 0; }
+.cot-more__body > .cot-bullets { margin-top: 12px; }
+.cot-more__sub { font-family: var(--body); font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.cot-more .cot-help { margin-top: 4px; }
 .cot-more--small { margin-top: 14px; border-top-width: 2px; }
 .cot-more--small > summary { min-height: 52px; font-family: var(--body); font-size: 16px; font-weight: 700; letter-spacing: 0; }
 .cot-more--small > summary::after { width: 30px; height: 30px; }
