@@ -9,8 +9,9 @@
   It serves this folder on a free local port, opens every page in sitemap.xml
   plus 404.html at desktop (1280px) and phone (390px) widths, opens every fold,
   and reports any list, table, figure or grid that ends short of the right
-  edge of its column (the widest thing beside it), and any ruled row inside
-  one that is narrower than the list. Lists set in two columns on
+  edge of its column (the widest thing beside it) without stopping at the
+  reading width (--measure), and any ruled row inside one that is narrower
+  than the list. Lists set in two columns on
   purpose are allowed, and so are pictures (role="img"). To leave anything
   else out on purpose, give it data-width-ignore.
 */
@@ -58,6 +59,13 @@ function measure() {
   const main = document.querySelector('main') || document.body;
   const inner = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     return r.width - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - parseFloat(s.borderLeftWidth) - parseFloat(s.borderRightWidth); };
+  // The reading width (--measure): text blocks may stop there on purpose
+  const probe = document.createElement('div');
+  probe.style.cssText = 'width: var(--measure, 0px); height: 0; visibility: hidden';
+  main.appendChild(probe);
+  const measure = probe.getBoundingClientRect().width;
+  probe.remove();
+  const atMeasure = w => measure > 0 && Math.abs(w - measure) <= 4;
   const name = e => (e.tagName.toLowerCase() + (e.classList.length ? '.' + [...e.classList].join('.') : '')).slice(0, 60);
   for (const el of main.querySelectorAll('ul, ol, dl, table, figure, [class*="grid"], [class*="table"], [class*="cards"], [class*="list"], .cite__body')) {
     if (el.closest('nav, header, footer, .site-footer, svg, form, [role="img"], [aria-hidden="true"], [data-width-ignore]')) continue;
@@ -72,7 +80,7 @@ function measure() {
     const w = el.getBoundingClientRect().right - el.parentElement.getBoundingClientRect().left - parseFloat(ps.paddingLeft) - parseFloat(ps.borderLeftWidth);
     const ruled = [...el.children].some(c => parseFloat(getComputedStyle(c).borderBottomWidth) || parseFloat(getComputedStyle(c).borderTopWidth)) || parseFloat(s.borderTopWidth) > 0;
     // A bulleted list may be indented; it is measured to its right edge, so the indent does not count
-    if (room >= 200 && room - w > 4) out.push(`${name(el)}${ruled ? '' : ' (unruled)'}: ends ${Math.round(room - w)}px short of its column`);
+    if (room >= 200 && room - w > 4 && !atMeasure(el.getBoundingClientRect().width)) out.push(`${name(el)}${ruled ? '' : ' (unruled)'}: ends ${Math.round(room - w)}px short of its column`);
     if (s.columnCount !== 'auto' || s.columnWidth !== 'auto' || s.display.includes('grid') || s.display.includes('flex')) continue;
     const own = inner(el);
     for (const row of el.children) {
@@ -81,6 +89,37 @@ function measure() {
       const rw = row.getBoundingClientRect().width;
       if (own - rw > 4) out.push(`ruled row ${name(row)} in ${name(el)}: ${Math.round(rw)}px of ${Math.round(own)}px`);
     }
+  }
+  // Rules that run past their text: a ruled list or table much wider than the
+  // reading width whose text all stops well short of its right edge
+  const textRight = el => {
+    let right = 0;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+      !n.textContent.trim() || n.parentElement.closest('summary, .visually-hidden, [hidden], svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const range = document.createRange(); let n;
+    while ((n = walk.nextNode())) { range.selectNodeContents(n); for (const r of range.getClientRects()) if (r.width > 0) right = Math.max(right, r.right); }
+    return right;
+  };
+  // Section folds are page sections: their dividers span the page on purpose
+  for (const el of main.querySelectorAll('ul, ol, dl, table, details:not(.fold, .legal-fold), div, section, aside')) {
+    if (el.closest('nav, header, footer, .site-footer, svg, form, [role="img"], [aria-hidden="true"], [data-width-ignore]')) continue;
+    if (/^(DIV|SECTION|ASIDE)$/.test(el.tagName)) {
+      // boxes only: a border on all four sides, holding text rather than a figure or grid
+      const b = getComputedStyle(el);
+      if (!['Top', 'Right', 'Bottom', 'Left'].every(k => parseFloat(b['border' + k + 'Width']) > 0)) continue;
+      if (el.querySelector('figure, svg, img, table, [class*="grid"], .cot-cards')) continue;
+    }
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || !el.offsetParent) continue;
+    if (s.display.includes('grid') && s.gridTemplateColumns.trim().split(/\s+/).length > 2) continue;   // side-by-side layouts
+    if (s.display.includes('flex') && s.flexWrap === 'wrap') continue;   // rows of tags
+    const ruled = parseFloat(s.borderTopWidth) || parseFloat(s.borderBottomWidth) ||
+      [...el.children].some(c => parseFloat(getComputedStyle(c).borderBottomWidth) || parseFloat(getComputedStyle(c).borderTopWidth));
+    if (!ruled) continue;
+    const box = el.getBoundingClientRect();
+    if (measure && box.width <= measure + 40) continue;
+    const tr = textRight(el);
+    if (tr && box.right - tr > 120) out.push(`${name(el)}: its rules run ${Math.round(box.right - tr)}px past its text`);
   }
   return [...new Set(out)];
 }
