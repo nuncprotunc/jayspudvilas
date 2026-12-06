@@ -88,3 +88,13 @@ needs no styles of its own.
   "Show the N fixes". A link to a row opens its fold (js/folds.js).
 - **Legal pages.** Each numbered section folds behind its heading and runs
   the full width of the page, like the "At a glance" box above it.
+
+## Privacy notice and practice
+
+The legal page must describe what the site actually does. Check both together whenever either changes.
+
+- **Before consent:** no third-party request, no cookie and nothing in browser storage. Settings are saved only when someone picks one.
+- **Analytics:** `js/consent-gate.js` sets Google consent mode (ad storage, ad user data and ad personalisation denied) and `allow_google_signals: false`, `allow_ad_personalization_signals: false`. Keep them.
+- **Google Analytics admin** (checked 7 Dec 2026): Google signals off, no Google Ads links, enhanced measurement on (page views, scrolls, outbound clicks, site search, form interactions, video, file downloads). If a setting changes, update the legal page's Google Analytics row and retention sentence the same day.
+- **Typed text never goes in the address.** Search and filter boxes may put a chosen filter (a letter, a type, a state) in the address, never the words someone types: Google Analytics records page addresses.
+- **Storage:** list every key the site writes in the legal page's "Settings in your browser" row.

@@ -2786,3 +2786,5 @@ figure.cur-anatomy { padding: 0; }
 /* Relaxed reading (WCAG 1.4.8): text inside tables, boxes, folds and legal
    sections narrows to the reading measure too, so no line passes 80 characters */
 :root[data-reading="relaxed"] main :is(.qa dd, .data-item dd, .cot-timeline > li > div, .cite__text, .routine__steps p, .routine__credit, .cur-about > p, .methods-link p, .figures__body > p, .methods__list li, .cot-bullets li, .cot-entries dd, .legal-section p, .legal-section li, .fold-more__body > p, .cot-small, .cot-margin, .methods__refs li, .cot-bank p, .legal-glance li p, .worked-example__body p) { max-width: var(--measure); }
+/* A source line keeps its rule across the figure; in Relaxed reading only its text wraps at the measure. */
+:root[data-reading="relaxed"] main figcaption.cur-source { padding-right: max(clamp(16px, 2vw, 24px), calc(100% - var(--measure))); }
