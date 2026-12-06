@@ -90,3 +90,20 @@
   window.addEventListener('hashchange', reveal);
   if (location.hash) reveal();
 })();
+
+/* A figure with data-play-once plays its animation once, the first time it is
+   mostly on screen, and never when the device asks for reduced motion
+   (WCAG 2.3.3). Without this script the figure stays still. */
+(function () {
+  var figs = document.querySelectorAll('[data-play-once]');
+  if (!figs.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-playing');
+      seen.unobserve(e.target);
+    });
+  }, { threshold: 0.6 });
+  Array.prototype.forEach.call(figs, function (f) { seen.observe(f); });
+})();
