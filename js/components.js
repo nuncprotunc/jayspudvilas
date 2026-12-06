@@ -17,6 +17,45 @@
 
 /* The mark: three bars (Education yellow, Law blue, Technology pink) crossing
    at one point. Where two bars overlap they overprint to a third colour. */
+/* The three sites, for the strip at the foot of every page (same marks as
+   on GlassCase and LightKey) */
+const JS_FAMILY = {
+  jay: `<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+    <circle cx="30" cy="30" r="30" fill="#F6F6F2"/>
+    <g transform="translate(30 30) scale(0.98)">
+      <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#2F5DF5"/>
+      <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#FFC933" transform="rotate(60)"/>
+      <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#F9477E" transform="rotate(120)"/>
+      <path d="M11 0 L5.5 3.175 L5.5 -3.175 Z M-11 0 L-5.5 3.175 L-5.5 -3.175 Z" fill="#FF7A2F"/>
+      <path d="M5.5 9.526 L5.5 3.175 L0 6.351 Z M-5.5 -9.526 L-5.5 -3.175 L0 -6.351 Z" fill="#8B3DEB"/>
+      <path d="M-5.5 9.526 L0 6.351 L-5.5 3.175 Z M5.5 -9.526 L0 -6.351 L5.5 -3.175 Z" fill="#1DB86A"/>
+      <path d="M5.5 3.175 L0 6.351 L-5.5 3.175 L-5.5 -3.175 L0 -6.351 L5.5 -3.175 Z" fill="#2E1418"/>
+    </g>
+  </svg>`,
+  glasscase: `<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+    <circle cx="30" cy="30" r="28.5" fill="#0F1730" stroke="#4A9FD8" stroke-width="3"/>
+    <g transform="translate(9 9) scale(0.42)">
+      <path d="M6 50 H25" fill="none" stroke="#E8F4F8" stroke-width="9" stroke-linecap="round"/>
+      <path d="M34 16 L62 50 L34 50 Z" fill="#E8F4F8"/>
+      <path d="M34 50 L62 50 L34 84 Z" fill="#8FB4D6"/>
+      <path d="M74.4 41.6 L92.7 29.3" fill="none" stroke="#4A9FD8" stroke-width="8" stroke-linecap="round"/>
+      <path d="M77 50 H95" fill="none" stroke="#3ABEF9" stroke-width="8" stroke-linecap="round"/>
+      <path d="M74.4 58.4 L92.7 70.7" fill="none" stroke="#F4C430" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+  lightkey: `<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+    <circle cx="30" cy="30" r="30" fill="#F5F0E8"/>
+    <svg x="9" y="8.5" width="42" height="42" viewBox="6 5 88 88">
+      <path d="M31 85V46A19 19 0 0 1 69 46V85Z" fill="#F1D4AE"/>
+      <path d="M17 83V46A33 33 0 0 1 83 46V83H69V46A19 19 0 0 0 31 46V83Z" fill="#8B7355"/>
+      <path d="M14.5 83a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM68.5 83a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="#5C4D3A"/>
+      <path d="M37.5 84h25a2.5 2.5 0 0 1 0 5h-25a2.5 2.5 0 0 1 0-5z" fill="#3D7A8A"/>
+      <path d="M46.12 31.51 L40.42 10.26 L59.58 10.26 L53.88 31.51Z" fill="#9A5530"/>
+    </svg>
+  </svg>`
+};
+
+
 function jsMark(extraClass) {
   return `<svg class="mark${extraClass ? ' ' + extraClass : ''}" viewBox="-24 -24 48 48" aria-hidden="true" focusable="false">
     <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#2F5DF5"/>
@@ -78,7 +117,7 @@ const JS_SITE = {
             <p class="site-footer__tagline">Jay Spudvilas. Fairness by design.</p>
             <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AAA-Conformance" title="Explanation of WCAG 2 Level AAA conformance"><img src="/badges/wcag2.2AAA.png" width="88" height="31" alt="Level AAA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal/#conformance">Accessibility statement</a></p>
           </div>
-          <nav class="site-footer__cols" aria-label="Site and project links">
+          <nav class="site-footer__cols" aria-label="Footer links">
             <div class="site-footer__col">
               <h2>Site</h2>
               <a href="/">Home</a>
@@ -86,13 +125,12 @@ const JS_SITE = {
               <a href="/education/">Education</a>
               <a href="/cv/">CV</a>
               <a href="mailto:jay@jayspudvilas.com">Contact</a>
-              <a href="/glossary/">Glossary</a>
-              <a href="/legal/">Use, Privacy &amp; Legal</a>
             </div>
             <div class="site-footer__col">
-              <h2>Projects</h2>
-              <a href="https://glasscase.org">GlassCase</a>
-              <a href="https://lightkey.org">LightKey</a>
+              <h2>More</h2>
+              <a href="/glossary/">Glossary</a>
+              <a href="/legal/">Use, Privacy &amp; Legal</a>
+              <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>
             </div>
             <div class="site-footer__col">
               <h2>Elsewhere</h2>
@@ -102,10 +140,16 @@ const JS_SITE = {
             </div>
           </nav>
         </div>
+        <div class="family">
+          <span class="family__label">The three sites</span>
+          <a href="/" aria-current="true">${JS_FAMILY.jay}<span>Jay Spudvilas</span></a>
+          <a href="https://glasscase.org/">${JS_FAMILY.glasscase}<span>GlassCase</span></a>
+          <a href="https://lightkey.org/">${JS_FAMILY.lightkey}<span>LightKey</span></a>
+          <a class="site-footer__totop" href="#top">Back to top<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 9 V1.5 M1.5 5 L5 1.5 L8.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
         <div class="site-footer__bottom">
           <p>&copy; 2014&ndash;2026 Jay Spudvilas. Built in Australia.</p>
-          <p>Information only, not legal advice. <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
-          <a class="site-footer__totop" href="#top">Back to top<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 9 V1.5 M1.5 5 L5 1.5 L8.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <p>Information only, not legal advice. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
         </div>
       </div>
     </footer>

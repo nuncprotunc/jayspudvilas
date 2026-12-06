@@ -70,3 +70,17 @@ needs no styles of its own.
 - **Check.** `node scripts/check-widths.js` opens every page with its folds
   open, at desktop and phone widths, and lists any table, list or grid that
   ends short of its column, and any ruled row shorter than its list.
+
+## Footer and logs
+
+- **Footer.** The same on all three sites: contact block; then three short
+  columns (Site = the header's pages; More = Glossary, Corrections, Use,
+  Privacy & Legal, Cookie settings; Elsewhere = social links, or Pathways on
+  LightKey); then the three-sites strip with "Back to top"; then the legal
+  lines. Keep each column to six links or fewer. On phones the mark is hidden
+  and the columns sit two across.
+- **Logs.** Corrections and version histories are one row per item: the date
+  (or version) as the label, a one-line summary, and the detail folded under
+  "Show the N fixes". A link to a row opens its fold (js/folds.js).
+- **Legal pages.** Each numbered section folds behind its heading and runs
+  the full width of the page, like the "At a glance" box above it.

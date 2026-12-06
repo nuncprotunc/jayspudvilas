@@ -442,12 +442,34 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
   letter-spacing: -0.02em;
 }
 .site-footer__col a { padding: 9px 0; align-self: flex-start; }
-.site-footer__bottom {
+/* The three sites, side by side (the same strip as on GlassCase and LightKey) */
+.family {
   margin-top: 44px;
-  padding-top: 20px;
+  padding-top: 22px;
   border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 36px;
+  font-size: 15px;
+}
+.family__label { font-weight: 700; color: var(--text-soft); }
+.family a:not(.site-footer__totop) { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; text-decoration: none; color: var(--text); }
+.family a:not(.site-footer__totop):hover span { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.family a[aria-current] span { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.family a:not(.site-footer__totop) svg { width: 30px; height: 30px; flex: 0 0 auto; }
+.family .site-footer__totop { margin: 0 0 0 auto; text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+@media (max-width: 560px) {
+  .family { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; align-items: start; }
+  .family__label { grid-column: 1 / -1; }
+  .family a:not(.site-footer__totop) { flex-direction: column; justify-content: flex-start; gap: 8px; min-height: 0; padding: 6px 0; font-size: 16px; line-height: 1.15; text-align: center; text-wrap: balance; }
+  .family a:not(.site-footer__totop) svg { width: 40px; height: 40px; }
+  .family .site-footer__totop { grid-column: 1 / -1; justify-self: end; margin-left: 0; }
+}
+.site-footer__bottom {
+  margin-top: 20px;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 8px 32px;
   font-size: 13px;
@@ -465,7 +487,6 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
   font-weight: 600;
   white-space: nowrap;
 }
-.site-footer__bottom .site-footer__totop { text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
 @media (max-width: 760px) {
   .site-footer__bottom { grid-template-columns: minmax(0, 1fr); }
   .site-footer__totop { margin-top: 6px; justify-self: start; }
@@ -2255,12 +2276,12 @@ figure.cur-anatomy { padding: 0; }
 /* Each section is only as wide as its number and text column, so its rule ends where the
    text does instead of running on across the empty side of the page */
 .legal-section {
-  max-width: calc(64px + 40px + 780px);
+  max-width: none;
   margin-top: 36px;
   padding-top: 36px;
   border-top: 3px solid var(--line);
   display: grid;
-  grid-template-columns: 64px minmax(0, 780px);
+  grid-template-columns: 64px minmax(0, 1fr);
   gap: 0 40px;
   scroll-margin-top: 16px;
 }
@@ -2306,6 +2327,7 @@ figure.cur-anatomy { padding: 0; }
 }
 .legal-section h3 { margin: 26px 0 10px; font-size: 22px; }
 .legal-section p { margin: 0 0 16px; }
+.legal-section :is(p, li) { max-width: var(--measure); }
 .legal-section ul { margin: 0 0 16px; padding-left: 22px; }
 .legal-section li { margin-bottom: 6px; }
 .legal-callout { margin: 0 0 16px; padding: 20px 24px; background: var(--yellow); color: var(--ink); font-size: 19px; font-weight: 600; line-height: 1.4; }
@@ -2755,3 +2777,16 @@ figure.cur-anatomy { padding: 0; }
 .site-footer__wcag { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 14px 0 0; font-size: 14px; }
 .site-footer__wcag a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer__wcag img { display: block; width: 88px; height: 31px; }
+
+/* Phones: a shorter footer. The header already carries the mark, the links
+   sit in two columns, and "Back to top" shares a line with the strip's label.
+   (The same rules on GlassCase, LightKey and jayspudvilas.com.) */
+@media (max-width: 560px) {
+  .site-footer__top .mark { display: none; }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px 20px; }
+  .site-footer__col { min-width: 0; }
+  /* The longest column takes the left side; the other two stack beside it */
+  .site-footer__col:first-child { grid-row: span 2; }
+  .family__label { grid-column: 1 / 3; grid-row: 1; align-self: center; }
+  .family .site-footer__totop { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
+}
