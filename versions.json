@@ -1,0 +1,92 @@
+{
+  "about": "The one list of current versions and DOIs for glasscase.org, lightkey.org and jayspudvilas.com. The copy at https://glasscase.org/versions.json is the master. Each site keeps an identical copy. To release a new version: change it here, copy this file to the other two sites, then run python3 scripts/check-versions.py on all three and fix whatever it lists.",
+  "items": {
+    "consideration-matrix": {
+      "name": "Consideration Matrix",
+      "version": "0.4",
+      "style": "v",
+      "doi": "10.5281/zenodo.18087523",
+      "home": "glasscase:consideration-matrix.html"
+    },
+    "redaction-taxonomy": {
+      "name": "Redaction Taxonomy",
+      "aliases": [
+        "Redaction Logic Visualiser"
+      ],
+      "version": "0.3.1",
+      "style": "v",
+      "doi": "10.5281/zenodo.18062442",
+      "home": "glasscase:redaction-taxonomy.html",
+      "also": [
+        "glasscase:redaction-logic-visualiser.html",
+        "glasscase:glasscase-redaction-logic-visualiser.jsx"
+      ]
+    },
+    "stress-mapper": {
+      "name": "Stress Mapper",
+      "version": "0.2",
+      "style": "v",
+      "doi": "10.5281/zenodo.18522838",
+      "home": "glasscase:stress-mapper.html",
+      "also": [
+        "glasscase:stress-mapper-methodology.html"
+      ]
+    },
+    "glasscase-position-paper": {
+      "name": "Making Integrity Visible",
+      "version": "1.2",
+      "style": "v",
+      "doi": "10.5281/zenodo.18814498",
+      "home": "glasscase:position/index.html",
+      "pdfs": [
+        "glasscase:position/GlassCase_Position_Paper_Light.pdf",
+        "glasscase:position/GlassCase_Position_Paper_Dark.pdf"
+      ]
+    },
+    "lightkey-position-paper": {
+      "name": "When the Pathway Is the Barrier",
+      "version": "1.2",
+      "style": "v",
+      "doi": "10.5281/zenodo.18814593",
+      "home": "lightkey:position/index.html",
+      "pdfs": [
+        "lightkey:position/LightKey_Position_Paper.pdf",
+        "lightkey:position/LightKey_Position_Paper_Dark.pdf"
+      ]
+    },
+    "foi-request": {
+      "name": "Making an FOI Request",
+      "version": "0.2",
+      "style": "alpha",
+      "doi": "10.5281/zenodo.20302674",
+      "home": "lightkey:pathways/making-an-foi-request/index.html",
+      "pdfs": [
+        "lightkey:print/making-an-foi-request/*.pdf"
+      ]
+    },
+    "challenging-foi": {
+      "name": "Challenging an FOI Decision",
+      "version": "0.1",
+      "style": "alpha",
+      "home": "lightkey:pathways/challenging-an-foi-decision/index.html",
+      "pdfs": [
+        "lightkey:print/challenging-an-foi-decision/*.pdf"
+      ]
+    },
+    "going-to-tribunal": {
+      "name": "Going to a Tribunal",
+      "version": "0.1",
+      "style": "alpha",
+      "home": "lightkey:pathways/going-to-a-tribunal/index.html",
+      "pdfs": [
+        "lightkey:print/going-to-a-tribunal/*.pdf"
+      ]
+    }
+  },
+  "other_pdfs": [
+    "jayspudvilas:cv/jayden-spudvilas-powell-cv.pdf"
+  ],
+  "ignore_in_text_files": [
+    "before v1.0"
+  ]
+}
