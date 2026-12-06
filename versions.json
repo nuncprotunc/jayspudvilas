@@ -84,10 +84,13 @@
     },
     "court-observation-tool": {
       "name": "Court Observation Tool",
-      "version": "1.0",
+      "version": "1.1",
       "style": "v",
       "doi": "10.5281/zenodo.18659536",
-      "home": ""
+      "home": "",
+      "pdfs": [
+        "jayspudvilas:work/court-observation/*.pdf"
+      ]
     }
   },
   "other_pdfs": [
