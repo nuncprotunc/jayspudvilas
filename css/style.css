@@ -823,8 +823,6 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
 .classroom__links a { margin-top: 0; padding: 8px 0; }
 
 .panel { background: var(--card); border: 2px solid var(--line); padding: clamp(20px, 2.6vw, 36px); }
-/* A box that holds only text is the reading width, so its edge lines up with the tables and text around it */
-.panel:is(.cur-about, .methods-link) { box-sizing: border-box; max-width: var(--measure); }
 figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .panel figcaption { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
 .panel .chart-note { margin: 14px 0 0; font-size: 13px; color: var(--text-soft); }
@@ -996,7 +994,7 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .routine__links { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 6px 0 0; }
 .routine__links a { padding: 10px 0; font-size: 16px; font-weight: 600; }
 .routine__head p + p { margin-top: 12px; }
-.routine__fold { max-width: var(--measure); margin-top: 0; }
+.routine__fold { margin-top: 0; }
 /* With the steps folded, the routine reads top to bottom */
 .routine:has(.routine__fold) { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .routine:has(.routine__fold) .routine__head { max-width: var(--measure); }
@@ -1268,7 +1266,7 @@ figure.cur-anatomy { padding: 0; }
 @media (max-width: 560px) {
 }
 
-.figures { max-width: var(--measure); margin-top: 20px; border-top: 1px solid var(--rule); }
+.figures { margin-top: 20px; border-top: 1px solid var(--rule); }
 .figures summary {
   display: inline-flex;
   align-items: center;
@@ -1284,7 +1282,7 @@ figure.cur-anatomy { padding: 0; }
 .figures[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
 .figures__body { padding: 4px 0 8px; }
 .figures__body > p { margin: 12px 0 0; max-width: var(--measure); font-size: 15px; color: var(--text-soft); }
-.figures__table { width: 100%; max-width: var(--measure); border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.figures__table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 .figures__table caption { padding-bottom: 8px; text-align: left; font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .figures__table th, .figures__table td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 400; }
 .figures__table thead th { padding-bottom: 6px; border-bottom: 3px solid var(--line); font-size: 13px; font-weight: 700; color: var(--text-soft); }
@@ -1398,7 +1396,6 @@ figure.cur-anatomy { padding: 0; }
 .work-item__links a { padding: 10px 0; font-size: 15px; font-weight: 600; }
 .work-item:target .work-item__title { background: var(--tint); box-shadow: 0 0 0 6px var(--tint); }
 
-.cite { max-width: var(--measure); }
 .cite summary {
   display: inline-flex;
   align-items: center;
@@ -1647,7 +1644,7 @@ figure.cur-anatomy { padding: 0; }
 .cot-tagpair { gap: 18px 28px; margin-top: 16px; }
 /* Version history: one row per version, full width */
 .cot-timeline { margin: 14px 0 0; padding: 0; list-style: none; }
-.cot-timeline > li > div > p { margin: 0; }
+.cot-timeline > li > div > p { margin: 0; max-width: var(--measure); }
 .cot-timeline > li > div > * + * { margin-top: 8px; }
 .cot-timeline .cot-bullets { margin-top: 6px; }
 .cot-timeline > li > div > ul + p { margin-top: 10px; }
@@ -2225,16 +2222,6 @@ figure.cur-anatomy { padding: 0; }
   font-weight: 800;
   font-size: 15px;
 }
-/* Desktop: the notice is one column at the reading width (plus the section
-   numbers), so the summary box and every section, table and example share one
-   right edge. "On this page" sits beside it and stays in view as you read. */
-@media (min-width: 1001px) {
-  .legal-body { display: grid; grid-template-columns: minmax(0, calc(104px + var(--measure))) minmax(200px, 260px); column-gap: clamp(48px, 6vw, 96px); align-items: start; }
-  .legal-intro { display: contents; }
-  .legal-glance { grid-column: 1; grid-row: 1; margin-top: 36px; padding: clamp(22px, 3vw, 34px) clamp(20px, 3vw, 36px) 14px; border: 2px solid var(--line); background: var(--card); }
-  .legal-toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 24px; margin-top: 36px; }
-  .legal-card { grid-column: 1; grid-row: 2; min-width: 0; }
-}
 /* Tablet: contents move under the summary, in two columns */
 @media (max-width: 1000px) {
   .legal-intro { grid-template-columns: minmax(0, 1fr); }
@@ -2735,23 +2722,19 @@ figure.cur-anatomy { padding: 0; }
 
 /* ==========================================================================
    Shared construction for tables, lists and grids (every page)
-   1. Two widths. Anything made of running text (paragraphs, label-and-value
-      tables, step lists, version histories, logs) is set to the reading width,
-      --measure, so its rules stop where its text stops and every right edge
-      lines up. Things laid out side by side (card grids, two-column reference
-      lists, wide data tables, diagrams) use the full width of their column.
+   1. Every table, list, card grid and reference list fills the full width of
+      the column it sits in. Nothing here takes its own max-width.
    2. Label-and-value tables are all built one way: a 3px rule on top, a 1px
       rule under every row, one label column (--kv-label), the value beside it.
       On phones the label sits above the value.
-   3. --measure is in rem, not ch, so paragraphs and tables share one edge.
-      Relaxed reading narrows it, so no line is longer than 80 characters
-      there (WCAG 1.4.8).
+   3. Only the text inside wraps at the reading measure (--measure), so lines
+      stay under 80 characters (WCAG 1.4.8) while the rules run edge to edge.
    ========================================================================== */
-:root { --measure: 43rem; --kv-label: 180px; }
-:root[data-reading="relaxed"] { --measure: 36rem; --kv-label: 200px; }
+:root { --measure: 66ch; --kv-label: 180px; }
+:root[data-reading="relaxed"] { --measure: 60ch; --kv-label: 210px; }
 
 /* The table */
-.qa, .data-item dl, .cot-timeline, .cite__body { max-width: var(--measure); margin: 0; padding: 0; border-top: 3px solid var(--line); }
+.qa, .data-item dl, .cot-timeline, .cite__body { margin: 0; padding: 0; border-top: 3px solid var(--line); }
 :is(h2, h3, h4, p) + :is(.qa, .cot-timeline, .cite__body) { margin-top: 14px; }
 .qa:not(:has(> div)), .data-item dl { display: grid; grid-template-columns: var(--kv-label) minmax(0, 1fr); }
 .qa:has(> div) { display: block; }
@@ -2763,10 +2746,11 @@ figure.cur-anatomy { padding: 0; }
 /* Label */
 .qa dt, .data-item dt, .cot-timeline__label, .cite__style { margin: 0; padding-right: 24px; font-family: var(--body); font-size: 15px; font-weight: 700; line-height: 26px; letter-spacing: 0; color: var(--text); }
 .cot-timeline__label span { display: block; font-weight: 400; color: var(--text-soft); }
-/* Value */
-.qa dd, .data-item dd, .cot-timeline > li > div, .cite__text { margin: 0; font-size: 16px; line-height: 26px; }
+/* Value: the text stops at the measure, the row rule does not */
+.qa dd, .data-item dd, .cot-timeline > li > div, .cite__text { margin: 0; padding-right: max(0px, calc(100% - var(--measure))); font-size: 16px; line-height: 26px; }
+.cot-timeline > li > div { padding-right: 0; }
 .cite__row { grid-template-columns: var(--kv-label) minmax(0, 1fr) max-content; }
-.cite__copy { align-self: center; margin-left: 16px; }
+.cite__copy { align-self: center; }
 @media (max-width: 600px) {
   .qa:not(:has(> div)), .data-item dl, .qa > div, .cot-timeline > li { grid-template-columns: minmax(0, 1fr); }
   .qa:not(:has(> div)) > dt, .data-item dl > dt { padding-bottom: 0; border-bottom: 0; }
@@ -2777,15 +2761,14 @@ figure.cur-anatomy { padding: 0; }
   .cite__row > .cite__style { padding-bottom: 0; }
 }
 
-/* Reference lists: the full width in two columns where there is room for two
-   readable columns (a grid, so each pair shares a row and the rules line up),
-   or one column at the reading width. Relaxed reading always uses one. */
+/* Reference lists: the full width, in two columns where there is room for two
+   readable columns, one otherwise. A grid, not CSS columns, so each pair of
+   references shares a row and the rules line up across the page. */
 .methods__refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30em), 1fr)); column-gap: 28px; }
-.methods .methods__refs, :root[data-reading="relaxed"] .methods__refs { grid-template-columns: minmax(0, 1fr); max-width: var(--measure); }
+.methods__refs li { padding-right: max(0px, calc(100% - 80ch)); }
 
-/* Source notes that sit under a rule, inside a wide figure: the rule runs the
-   figure's full width */
-.cur__block > p.cur-source, .cur-text > p.cur-source { max-width: none; }
+/* Source notes that sit under a rule: the rule runs the full width */
+.cur__block > p.cur-source, .cur-text > p.cur-source { max-width: none; padding-right: max(0px, calc(100% - var(--measure))); }
 
 /* WCAG conformance: W3C's logo (a local copy, as W3C allows) beside the
    statement that sets out what it covers. Both links are 44px tall. */
