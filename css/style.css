@@ -1307,13 +1307,32 @@ figure.cur-anatomy { padding: 0; }
 .methods__refs li { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--rule); max-width: 78ch; padding-left: 28px; text-indent: -28px; font-size: 15px; line-height: 1.5; }
 
 /* The full list: search, filter, cite */
-.work-index-section { margin-top: clamp(36px, 5vw, 56px); }
-.work-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 32px; }
-.work-tools__search { flex: 1 1 260px; max-width: 400px; display: flex; flex-direction: column; gap: 6px; }
-.work-tools__filter { flex: 0 1 auto; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.work-tools__label { margin: 0; font-size: 14px; font-weight: 600; }
+.work-index-section { margin-top: 0; }
+/* One bar: the two labels share a line, the box and the filters share a line, and
+   the help and the count share the last line. The wrappers step aside (display:
+   contents) so their parts can line up across the bar. */
+.work-tools {
+  display: grid;
+  grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+  grid-template-areas:
+    "search-label show-label"
+    "search-box   show-chips"
+    "search-help  count";
+  align-items: center;
+  gap: 8px 28px;
+  padding-bottom: 18px;
+}
+.work-tools[hidden] { display: none; }
+.work-tools__search, .work-tools__filter { display: contents; }
+.work-tools__search > label { grid-area: search-label; }
+.work-tools__search > input { grid-area: search-box; width: 100%; }
+.work-tools__search > .work-tools__help { grid-area: search-help; }
+.work-tools__filter > .work-tools__label { grid-area: show-label; }
+.work-tools__chips { grid-area: show-chips; }
+.work-tools__count { grid-area: count; justify-self: end; align-self: start; }
+.work-tools__label { align-self: end; margin: 0; font-size: 14px; font-weight: 600; }
 /* Help for the search box (WCAG 3.3.5) */
-.work-tools__help { margin: 0; max-width: 46ch; font-size: 14px; line-height: 1.45; color: var(--text-soft); }
+.work-tools__help { align-self: start; margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-soft); }
 .work-tools input {
   min-height: 44px;
   padding: 0 14px;
@@ -1337,7 +1356,7 @@ figure.cur-anatomy { padding: 0; }
 .work-tools__chips .chip span { margin-left: calc(6px - 0.2335em); font-weight: 500; font-variant-numeric: tabular-nums; }
 .work-tools__chips .chip[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
 .work-tools__chips .chip:hover { border-color: var(--pink); }
-.work-tools__count { flex: 1 0 100%; margin: 0; font-size: 14px; color: var(--text-soft); }
+.work-tools__count { margin: 0; font-size: 14px; color: var(--text-soft); }
 
 .work-index {
   list-style: none;
@@ -1423,6 +1442,14 @@ figure.cur-anatomy { padding: 0; }
   .work-item__main { grid-column: 3; grid-row: 2; margin-top: 2px; }
   .work-item .fields { margin-top: 5px; }
 }
+@media (max-width: 860px) {
+  .work-tools {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "search-label" "search-box" "search-help" "show-label" "show-chips" "count";
+  }
+  .work-tools__filter > .work-tools__label { margin-top: 10px; }
+  .work-tools__count { justify-self: start; }
+}
 /* Phone: squares, date and type on one line; the item runs full width under them */
 @media (max-width: 600px) {
   .work-index { column-gap: 12px; }
@@ -1430,7 +1457,6 @@ figure.cur-anatomy { padding: 0; }
   .work-item__main { grid-column: 1 / -1; }
   .work-item__kind { white-space: normal; }
   .work-item__title { font-size: 21px; }
-  .work-tools__search { max-width: none; }
   .cite__row { grid-template-columns: minmax(0, 1fr) max-content; padding: 12px 14px; }
   .cite__text { grid-column: 1 / -1; grid-row: 2; }
 }
