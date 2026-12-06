@@ -148,6 +148,19 @@ function measure() {
       if (capped) { out.push(`${name(el)}: text held back inside it (${name(t)}: ${ts.maxWidth !== 'none' ? 'max-width ' + ts.maxWidth : 'padding-right ' + ts.paddingRight})`); break; }
     }
   }
+  // Squeezed text: a sentence held in a sliver with nothing beside it, while the
+  // page has room (a phone layout that keeps a desktop grid column does this).
+  // Side-by-side layouts are fine: there, something else shares the row.
+  const mainW = main.getBoundingClientRect().width;
+  const blocks = [...main.querySelectorAll('p, li, dd, dt, h1, h2, h3, h4, img, svg, figure, table, button, input, textarea')]
+    .filter(e => e.offsetParent).map(e => [e, e.getBoundingClientRect()]);
+  for (const [t, r] of blocks) {
+    if (!t.matches('p, li, dd') || t.closest('[data-width-ignore], [role="img"], table')) continue;
+    if (t.textContent.trim().length <= 60 || r.width >= 200 || r.width >= mainW * 0.45) continue;
+    const beside = blocks.some(([e, q]) => e !== t && !e.contains(t) && !t.contains(e) && q.width > 0 &&
+      Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) > 4 && (q.left >= r.right - 1 || q.right <= r.left + 1));
+    if (!beside) out.push(`${name(t)} is squeezed to ${Math.round(r.width)}px of ${Math.round(mainW)}px with nothing beside it: "${t.textContent.trim().slice(0, 40)}"`);
+  }
   return [...new Set(out)];
 }
 
