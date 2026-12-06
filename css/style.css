@@ -2400,7 +2400,10 @@ figure.cur-anatomy { padding: 0; }
 .worked-example__steps--verdicts li.is-ok::before {
   background: var(--blue-ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.4l3 3 6-6.8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
-.worked-example__steps--verdicts li.is-ask::before { content: "!" / ""; background: transparent; box-shadow: inset 0 0 0 2px var(--line); color: var(--text); font-size: 16px; }
+/* "Ask first" is a caution, not a no: the site's yellow with ink, as on the "Whatever you choose" tag.
+   The ink ring keeps the circle's edge clear on the white card in the light theme. */
+.worked-example__steps--verdicts li.is-ask::before { content: "!" / ""; background: var(--yellow); box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); font-size: 17px; }
+:root[data-theme="dark"] .worked-example__steps--verdicts li.is-ask::before { box-shadow: none; }
 .we-doc { fill: var(--card); stroke: var(--line); stroke-width: 2; }
 .we-doc__head { fill: var(--line); }
 .we-doc__line line { stroke: var(--track); stroke-width: 2; stroke-linecap: round; }
