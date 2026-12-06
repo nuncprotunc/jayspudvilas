@@ -5,6 +5,8 @@
  * "Clear this template" deletes the saved copy, with an Undo for this visit.
  * "Print this template" prints only that template, with what you typed.
  * "Use this question" puts a question from the bank into the Single-Focus form.
+ * Text wraps onto the next ruled line by itself, and each box grows to fit
+ * what you write, so it never runs out of room.
  */
 (function () {
   'use strict';
@@ -36,6 +38,25 @@
     return date.toLocaleString('en-AU', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
   }
 
+  // Boxes grow as you type. Browsers with CSS field-sizing do this themselves;
+  // for the rest, set the height from the content.
+  var growByScript = !(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
+  function grow(box) {
+    if (!growByScript || box.tagName !== 'TEXTAREA') return;
+    box.style.height = 'auto';
+    box.style.height = (box.scrollHeight + box.offsetHeight - box.clientHeight) + 'px';
+  }
+  function growAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('form[data-cot] textarea'), grow);
+  }
+  if (growByScript) {
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(growAll, 150);
+    });
+  }
+
   var forms = {};
 
   Array.prototype.forEach.call(document.querySelectorAll('form[data-cot]'), function (form) {
@@ -56,7 +77,7 @@
     }
 
     function fill(data) {
-      fields.forEach(function (f) { f.value = (data && data[f.id]) || ''; });
+      fields.forEach(function (f) { f.value = (data && data[f.id]) || ''; grow(f); });
     }
 
     function empty(data) {
@@ -115,11 +136,19 @@
     }
 
     form.addEventListener('submit', function (event) { event.preventDefault(); });
-    form.addEventListener('input', function () {
+    form.addEventListener('input', function (event) {
+      grow(event.target);
       dropUndo();
       window.clearTimeout(timer);
-      timer = window.setTimeout(save, 500);
+      timer = window.setTimeout(function () { timer = null; save(); }, 500);
     });
+
+    // Save at once if the page is closed or hidden before the short wait ends
+    function flush() {
+      if (timer) { window.clearTimeout(timer); timer = null; save(); }
+    }
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
 
     printBtn.hidden = false;
     clearBtn.hidden = false;
@@ -170,6 +199,7 @@
         var replaced = focusField.value && focusField.value !== question;
         var before = single.values();
         focusField.value = question;
+        grow(focusField);
         single.save();
         if (replaced) {
           single.offerUndo(before, 'Undo: put back my question');
