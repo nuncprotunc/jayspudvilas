@@ -1473,19 +1473,16 @@ figure.cur-anatomy { padding: 0; }
 .og li::marker { color: var(--pink); }
 .cred p { margin: 0; }
 
+/* Every employer reads the same way at every width: the name, then the dates under it */
 .employer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 24px;
+  display: block;
   margin-top: 30px;
   padding: 10px 16px;
   background: var(--yellow);
   color: var(--ink);
 }
 .employer:first-of-type { margin-top: 0; }
-.employer .entry-dates { color: var(--ink); }
+.employer .entry-dates { display: block; margin-top: 4px; color: var(--ink); }
 .employer-name { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -0.015em; }
 .practice-note { margin: 14px 0 0; }
 .nested { margin-top: 16px; padding-left: 18px; border-left: 3px solid var(--yellow); }
