@@ -1624,16 +1624,16 @@ figure.cur-anatomy { padding: 0; }
 
 /* One card style for every grid on the page: a rule, a short title, a line or two */
 .cot-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin: 20px 0 0; padding: 0; list-style: none; }
-/* Each card spans three rows of the list, so titles, ratings and text line up across a row */
-.cot-cards > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; min-width: 0; margin-bottom: 24px; padding-top: 14px; border-top: 3px solid var(--line); }
-.cot-cards--half > li { grid-column: span 2; }
+/* Cards start on one line and their text runs on without gaps; a court's
+   rating comes first, so the squares line up across the row */
+.cot-cards > li { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; margin-bottom: 24px; padding-top: 14px; border-top: 3px solid var(--line); }
 .cot-cards b { font-family: var(--display); font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
 .cot-cards p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; }
 .cot-cards small { display: block; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--text-soft); }
 .cot-tips { margin-top: 40px; }
 .cot-small { margin: 16px 0 0; max-width: var(--measure); font-size: 14px; line-height: 1.5; color: var(--text-soft); }
 /* How well a court suits the templates: three squares, with the words beside them */
-.cot-fit { display: flex; align-items: center; gap: 8px; margin: 8px 0 0 !important; font-size: 14px !important; font-weight: 700; }
+.cot-fit { display: flex; align-items: center; gap: 8px; margin: 0 0 8px !important; font-size: 14px !important; font-weight: 700; }
 .cot-fit__bar { display: inline-flex; gap: 3px; }
 .cot-fit__bar i { width: 14px; height: 14px; border: 2px solid var(--line); }
 .cot-fit__bar i.on { background: var(--line); }
@@ -1645,8 +1645,10 @@ figure.cur-anatomy { padding: 0; }
 /* Version history: one row per version, full width */
 .cot-timeline { margin: 14px 0 0; padding: 0; list-style: none; }
 .cot-timeline > li > div > p { margin: 0; max-width: var(--measure); }
-.cot-timeline .fold-more--small { margin-top: 8px; border-top-width: 1px; }
-@media (max-width: 1100px) { .cot-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cot-cards--half > li { grid-column: auto; } }
+.cot-timeline > li > div > * + * { margin-top: 8px; }
+.cot-timeline .cot-bullets { margin-top: 6px; }
+.cot-timeline > li > div > ul + p { margin-top: 10px; }
+@media (max-width: 1100px) { .cot-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .cot-cards { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1678,10 +1680,6 @@ figure.cur-anatomy { padding: 0; }
 .fold-more__body > p:first-child { margin-top: 0; }
 .fold-more__body > .cot-bullets { margin-top: 12px; }
 .fold-more__sub { font-family: var(--body); font-size: 16px; font-weight: 700; letter-spacing: 0; }
-.fold-more--small { margin-top: 14px; border-top-width: 2px; }
-.fold-more--small > summary { min-height: 52px; font-family: var(--body); font-size: 16px; font-weight: 700; letter-spacing: 0; }
-.fold-more--small > summary::after { width: 30px; height: 30px; }
-.fold-more--small[open] { padding-bottom: 8px; }
 
 /* Versions, citing, reuse */
 
@@ -1775,7 +1773,6 @@ figure.cur-anatomy { padding: 0; }
 :root[data-reading="relaxed"] main :is(.cot-meta, .fold__hint, .cot-tabs small, .cot-sheet__tag, .cot-cell label, .cot-cell dt, .cot-sec > legend span, .cot-field label, .cot-hint, .cot-sheet__foot, .cot-status, .cot-margin, .cot-entries dt, .cot-cards small, .cot-fit, .cot-tags .pill, .cot-small, .cot-timeline > li > span) { font-size: 16px; }
 :root[data-reading="relaxed"] main :is(.fold__body > p, .cot-entries dd, .cot-bullets li, .cot-bank p, .cot-phase__steps p, .cot-cards p, .cot-timeline p) { line-height: 1.9; max-width: var(--measure); }
 :root[data-reading="relaxed"] main .cot-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-:root[data-reading="relaxed"] main .cot-cards--half > li { grid-column: auto; }
 
 @media print {
   .cot-sheet { box-shadow: none; margin: 0; }
@@ -2765,9 +2762,10 @@ figure.cur-anatomy { padding: 0; }
 }
 
 /* Reference lists: the full width, in two columns where there is room for two
-   readable columns, one otherwise */
-.methods__refs { columns: 2 30em; column-gap: 28px; }
-.methods__refs li { break-inside: avoid; padding-right: max(0px, calc(100% - 80ch)); }
+   readable columns, one otherwise. A grid, not CSS columns, so each pair of
+   references shares a row and the rules line up across the page. */
+.methods__refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30em), 1fr)); column-gap: 28px; }
+.methods__refs li { padding-right: max(0px, calc(100% - 80ch)); }
 
 /* Source notes that sit under a rule: the rule runs the full width */
 .cur__block > p.cur-source, .cur-text > p.cur-source { max-width: none; padding-right: max(0px, calc(100% - var(--measure))); }
