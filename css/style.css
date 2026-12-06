@@ -1422,24 +1422,17 @@ figure.cur-anatomy { padding: 0; }
 .cot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; }
 .cot-meta li { display: inline-flex; align-items: center; gap: 10px; }
 .cot-meta a { display: inline-flex; align-items: center; min-height: 44px; }
-.cot-part__head { max-width: 900px; }
-.cot-part__lede { margin: 22px 0 0; max-width: 62ch; font-size: 19px; line-height: 1.55; }
 .cot-block { margin-top: clamp(44px, 5vw, 64px); }
-.cot-block > h3, .cot-side__block h3, .cot-two h3, .cot-source h3, .cot-about h3 { font-size: clamp(22px, 2vw, 26px); }
+.cot-block > h3, .cot-two h3, .cot-source h3, .cot-about h3 { font-size: clamp(22px, 2vw, 26px); }
 .cot-block > p, .cot-block__lede { margin: 12px 0 0; max-width: 62ch; font-size: 17px; }
 .cot-note { margin: 22px 0 0; max-width: 70ch; font-size: 15px; color: var(--text-soft); }
 .cot-print-note, .cot-print-value { display: none; }
 
-/* The sheet first, then its help in one row */
-.cot-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: clamp(30px, 4vw, 44px); }
-.cot-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 56px; min-width: 0; }
-.cot-side__block { padding-top: 14px; border-top: 3px solid var(--line); }
-.cot-side__block > p { margin: 10px 0 0; max-width: 60ch; font-size: 16px; }
 
 /* The sheet */
 .cot-sheet { margin: 0 10px 10px 0; border: 2px solid var(--line); background: var(--card); box-shadow: 10px 10px 0 var(--green); min-width: 0; }
 .cot-sheet__bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 18px; padding: 16px 22px; border-bottom: 2px solid var(--line); }
-.cot-sheet__bar h3 { font-size: clamp(22px, 2.2vw, 28px); }
+.cot-sheet__bar :is(h2, h3) { font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
 .cot-sheet__tag { font-size: 14px; color: var(--text-soft); }
 
 /* Header cells on a 12-column grid; the 1px gaps draw the lines between them */
@@ -1631,7 +1624,7 @@ figure.cur-anatomy { padding: 0; }
 /* Methodology, inside its fold */
 .cot-method { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 .cot-method article { padding: 18px 0 22px; border-top: 1px solid var(--rule); }
-.cot-method h3 { font-size: 20px; }
+.cot-method :is(h3, h4) { font-size: 20px; }
 .cot-method p { margin: 8px 0 0; max-width: 64ch; font-size: 16px; }
 
 /* References, inside their fold: the short form used in the text, then the full reference */
@@ -1658,8 +1651,70 @@ figure.cur-anatomy { padding: 0; }
 .cot-versions span { margin-left: 12px; font-size: 15px; color: var(--text-soft); }
 .cot-versions p { margin: 6px 0 0; }
 
+/* Two templates, one at a time. Without scripts both show, one after the other. */
+.cot-head { padding-bottom: 0; }
+.cot-tool { margin-top: clamp(28px, 4vw, 44px); }
+.cot-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; max-width: 760px; margin-bottom: 24px; }
+.cot-tabs [role="tab"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 66px;
+  padding: 10px 18px;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--text);
+  font: 600 19px/1.2 var(--display);
+  letter-spacing: -0.015em;
+  text-align: left;
+  cursor: pointer;
+}
+.cot-tabs [role="tab"] small { font: 400 14px/1.35 var(--body); letter-spacing: 0; color: var(--text-soft); }
+.cot-tabs [role="tab"]:hover { background: var(--tint); }
+.cot-tabs [role="tab"][aria-selected="true"] { border-color: var(--btn-bg); background: var(--btn-bg); color: var(--btn-text); box-shadow: 6px 6px 0 var(--green); }
+.cot-tabs [role="tab"][aria-selected="true"] small { color: var(--btn-text); }
+@media screen { .cot-panel.is-inactive { display: none; } }
+.cot-tabs[hidden] ~ .cot-panel + .cot-panel { margin-top: 56px; }
+
+/* Four tips under the template */
+.cot-tips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 32px; margin: 40px 0 0; padding: 0; list-style: none; }
+.cot-tips li { padding-top: 12px; border-top: 3px solid var(--line); font-size: 15px; line-height: 1.5; }
+.cot-tips b { display: block; margin-bottom: 4px; font-family: var(--display); font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+
+/* Everything else folds, one line each, with a heading in the summary */
+.cot-folds { margin-top: clamp(56px, 7vw, 88px); border-top: 3px solid var(--line); }
+.cot-fold { border-bottom: 1px solid var(--rule); }
+.cot-fold--inner { margin-top: 40px; border-top: 3px solid var(--line); }
+.cot-fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; padding: 18px 0; cursor: pointer; list-style: none; }
+.cot-fold > summary::-webkit-details-marker { display: none; }
+.cot-fold__title { grid-column: 1; font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+.cot-fold--inner .cot-fold__title { font-size: clamp(20px, 2vw, 24px); }
+.cot-fold__hint { grid-column: 1; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--text-soft); }
+.cot-fold > summary::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
+}
+.cot-fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
+.cot-fold > summary:hover .cot-fold__title { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.cot-fold__body { padding: 4px 0 44px; }
+.cot-fold__body > p, .cot-fold__lede { margin: 10px 0 0; max-width: 66ch; font-size: 16px; }
+.cot-fold__body > :first-child { margin-top: 0; }
+.cot-fold__sub { margin-top: 40px; font-size: clamp(20px, 2vw, 24px); }
+.cot-fold__sub--first { margin-top: 4px; }
+.cot-fold__body .cot-steps { margin-top: 12px; }
+.cot-goodq { margin-top: 36px; }
+
 @media (max-width: 1100px) {
-  .cot-bank, .cot-help { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cot-bank, .cot-help, .cot-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
   .cot-two, .cot-about__grid, .cot-method { grid-template-columns: minmax(0, 1fr); }
@@ -1677,20 +1732,26 @@ figure.cur-anatomy { padding: 0; }
   .cot-entries dd + dt { margin-top: 12px; }
 }
 @media (max-width: 600px) {
-  .cot-bank, .cot-listpair, .cot-help { grid-template-columns: minmax(0, 1fr); }
-  .cot-cell, .cot-cell--2, .cot-cell--3, .cot-cell--4, .cot-cell--6 { grid-column: span 12; }
+  .cot-bank, .cot-listpair, .cot-help, .cot-tips { grid-template-columns: minmax(0, 1fr); }
+  .cot-tabs [role="tab"] { padding-inline: 12px; font-size: 17px; }
+  .cot-cell--2, .cot-cell--3, .cot-cell--4 { grid-column: span 6; }
+  .cot-cell--6 { grid-column: span 12; }
+  .cot-cell { padding: 8px 12px 10px; }
   .cot-sec, .cot-sheet__bar, .cot-actions, .cot-sheet__foot { padding-inline: 16px; }
   .cot-sheet { box-shadow: 6px 6px 0 var(--green); margin: 0 6px 6px 0; }
   .cot-sec > legend span { display: block; margin: 4px 0 0; }
 }
 
 /* Relaxed reading: nothing below 16px, shorter lines */
-:root[data-reading="relaxed"] main :is(.cot-meta, .cot-sheet__tag, .cot-cell label, .cot-cell dt, .cot-sec > legend span, .cot-field label, .cot-hint, .cot-sheet__foot, .cot-status, .cot-note, .cot-margin, .cot-entries dt, .cot-versions span, .cot-refs dt, .cot-refs dd, .cot-refs__sub, .cot-refs__cases) { font-size: 16px; }
-:root[data-reading="relaxed"] main :is(.cot-part__lede, .cot-method p, .cot-entries dd, .cot-court p, .cot-side__block > p, .cot-bullets, .cot-bank p, .cot-help span, .cot-phase__steps p, .cot-refs dd) { line-height: 1.9; max-width: 60ch; }
+:root[data-reading="relaxed"] main :is(.cot-meta, .cot-tips li, .cot-fold__hint, .cot-tabs small, .cot-sheet__tag, .cot-cell label, .cot-cell dt, .cot-sec > legend span, .cot-field label, .cot-hint, .cot-sheet__foot, .cot-status, .cot-note, .cot-margin, .cot-entries dt, .cot-versions span, .cot-refs dt, .cot-refs dd, .cot-refs__sub, .cot-refs__cases) { font-size: 16px; }
+:root[data-reading="relaxed"] main :is(.cot-fold__body > p, .cot-method p, .cot-entries dd, .cot-court p, .cot-bullets, .cot-bank p, .cot-help span, .cot-phase__steps p, .cot-refs dd) { line-height: 1.9; max-width: 60ch; }
 
 @media print {
   .cot-sheet { box-shadow: none; margin: 0; }
-  .cot .btn-row, .cot .jump-nav, .cot .subnav, .cot-actions, .cot-work > form, .cot-side__block--screen, [data-cot-use] { display: none !important; }
+  .cot .btn-row, .cot .subnav, .cot-tabs, .cot-actions, .cot-panel > form, .cot-tips__screen, [data-cot-use] { display: none !important; }
+  .cot-fold > summary::after { display: none; }
+  .cot-fold::details-content { content-visibility: visible; display: block; }
+  .cot-fold { border-bottom: 0; }
   .cot-print-note { display: block; margin: 16px 0 0; font-size: 14px; }
   /* Folds print open */
   .cot-more > summary { display: none; }
@@ -1699,19 +1760,17 @@ figure.cur-anatomy { padding: 0; }
   .cot-court, .cot-bank li, .cot-method article, .cot-progress li, .cot-phase__steps li, .cot-versions li, .cot-help li, .cot-refs > div { break-inside: avoid; }
   .cot .section { margin-top: 36px; }
   .cot .page-head h1 { font-size: 44px; }
-  .cot :is(h2, h3, h4, .cot-part__head, .cot-court__head, .cot-sheet__bar, .cot-entries dt, legend) { break-after: avoid; }
-  .cot-part__head { margin-bottom: 0; }
+  .cot :is(h2, h3, h4, .cot-court__head, .cot-sheet__bar, .cot-entries dt, legend) { break-after: avoid; }
   #worked-example, #choosing, #methodology { break-before: page; }
   .cot-entries dd, .cot-margin { break-inside: avoid; }
 
   /* Printing one filled template (the button sets data-print on <html>) */
   html[data-print] .site-header, html[data-print] .site-footer, html[data-print] #cg-banner { display: none !important; }
   html[data-print] main > * { display: none !important; }
-  html[data-print="observation"] main > #templates,
-  html[data-print="single-focus"] main > #single-focus { display: block !important; margin: 0; padding: 0; }
-  html[data-print] .cot-part > :not(.cot-work), html[data-print] .cot-work > :not(form) { display: none !important; }
-  html[data-print] .cot-work > form { display: block !important; }
-  html[data-print] .cot-work { margin-top: 0; }
+  html[data-print] main > #templates { display: block !important; margin: 0; padding: 0; }
+  html[data-print] #templates > :not(.cot-panel), html[data-print] .cot-panel > :not(form) { display: none !important; }
+  html[data-print="observation"] #single-focus, html[data-print="single-focus"] #observation-template { display: none !important; }
+  html[data-print] .cot-panel, html[data-print] .cot-panel > form { display: block !important; }
   html[data-print] body { padding: 0 !important; }
   html[data-print] main { page: cot-sheet; }
   html[data-print] .cot-sheet { border-width: 1.5px; font-size: 10pt; }

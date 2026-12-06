@@ -89,13 +89,12 @@
 <main id="main" class="cot">
 <nav class="subnav" aria-label="Work pages"><span class="subnav__label">Work</span><a href="/work/">Selected Work</a><a href="/work/court-observation/" aria-current="page">Court Observation Tool</a></nav>
 
-<div class="page-head page-head--wide">
+<div class="page-head page-head--wide cot-head">
   <h1>Court Observation Tool</h1>
   <div class="page-head__side">
-    <p class="page-head__lede">Watching a hearing teaches more when you know what to watch for. These two templates help law students, and anyone learning how courts work, to put the legal test in their own words, follow how counsel builds an argument, and leave with one technique to copy.</p>
+    <p class="page-head__lede">Two templates for learning from a court or tribunal hearing. Put the legal test in your own words, follow how counsel builds the argument, and leave with one technique to copy.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="#templates">Fill in a template</a>
-      <a class="btn btn-secondary" href="/work/court-observation/court-observation-templates.pdf" download>Download the templates (PDF)</a>
+      <a class="btn btn-secondary btn-compact" href="/work/court-observation/court-observation-templates.pdf" download>Download the templates (PDF)</a>
     </div>
     <ul class="cot-meta" aria-label="About this tool">
       <li><span class="fields fields--overlap" role="img" aria-label="Education and law"><i class="f-edu"></i><i class="f-law"></i></span><span><span data-version="court-observation-tool">Version 1.1</span>, December 2026</span></li>
@@ -105,598 +104,521 @@
   </div>
 </div>
 
-<nav class="jump-nav" aria-label="Sections on this page" data-jumpnav>
-  <div class="jump-nav__inner">
-    <a href="#templates">Templates<span class="visually-hidden"> section</span></a>
-    <a href="#single-focus">Single-Focus<span class="visually-hidden"> section</span></a>
-    <a href="#worked-example">Worked example<span class="visually-hidden"> section</span></a>
-    <a href="#choosing">Choosing a hearing<span class="visually-hidden"> section</span></a>
-    <a href="#protocol">Before, during, after<span class="visually-hidden"> section</span></a>
-    <a href="#methodology">Methodology<span class="visually-hidden"> section</span></a>
-    <a href="#about">Versions and citing<span class="visually-hidden"> section</span></a>
+<section class="wrap cot-tool" id="templates" aria-label="Templates">
+  <div class="cot-tabs" role="tablist" aria-label="Choose a template" hidden>
+    <button type="button" role="tab" id="tab-observation" aria-controls="observation-template" aria-selected="true">Observation Template<small>Any hearing with argument</small></button>
+    <button type="button" role="tab" id="tab-single-focus" aria-controls="single-focus" aria-selected="false" tabindex="-1">Single-Focus Template<small>One question, in depth</small></button>
   </div>
-</nav>
-
-<!-- 1. The Observation Template -->
-<section class="section wrap cot-part" id="templates" aria-labelledby="templates-title">
-  <header class="cot-part__head">
-    <h2 class="section-title" id="templates-title">The Observation Template</h2>
-    <p class="cot-part__lede">For hearings with sustained oral argument. Ten short prompts during the hearing and two after it. Each one asks you to summarise, sort or judge what you hear, so you don&rsquo;t end up copying it down.</p>
-  </header>
-
   <p class="cot-print-note">The fill-in versions of both templates are on the web page, and as printable PDFs in <i>court-observation-templates.pdf</i>.</p>
 
-  <div class="cot-work">
-    <form class="cot-sheet" id="obs-form" data-cot="observation" aria-labelledby="obs-title" autocomplete="off" novalidate>
-      <div class="cot-sheet__bar">
-        <h3 id="obs-title">Observation Template</h3>
-        <span class="cot-sheet__tag">Fill in here, or print it</span>
-      </div>
-
-      <div class="cot-headgrid">
-        <div class="cot-cell cot-cell--2"><label for="obs-date">Date</label><input id="obs-date" name="obs-date" type="text"></div>
-        <div class="cot-cell cot-cell--4"><label for="obs-court">Court</label><input id="obs-court" name="obs-court" type="text"></div>
-        <div class="cot-cell cot-cell--6"><label for="obs-judge">Judge</label><input id="obs-judge" name="obs-judge" type="text"></div>
-        <div class="cot-cell cot-cell--6"><label for="obs-matter">Matter</label><input id="obs-matter" name="obs-matter" type="text"></div>
-        <div class="cot-cell cot-cell--4"><label for="obs-type">Type</label><input id="obs-type" name="obs-type" type="text"></div>
-        <div class="cot-cell cot-cell--2"><label for="obs-est">Est</label><input id="obs-est" name="obs-est" type="text" aria-describedby="obs-est-hint"><span class="visually-hidden" id="obs-est-hint">Estimated length of the hearing</span></div>
-      </div>
-
-      <div class="cot-secs">
-      <fieldset class="cot-sec">
-        <legend>Issue &amp; Test</legend>
-        <div class="cot-field"><label for="obs-question">Core legal question</label><textarea id="obs-question" name="obs-question" rows="2"></textarea></div>
-        <div class="cot-field"><label for="obs-test">Governing legal test (my wording)</label><textarea id="obs-test" name="obs-test" rows="3" aria-describedby="obs-test-hint"></textarea>
-          <p class="cot-hint" id="obs-test-hint"><span aria-hidden="true">&uarr; </span>Put the test in your own words. This trains exam performance directly.</p></div>
-      </fieldset>
-
-      <fieldset class="cot-sec">
-        <legend>Argument Structure</legend>
-        <div class="cot-field"><label for="obs-roadmap">Opening roadmap</label><textarea id="obs-roadmap" name="obs-roadmap" rows="2"></textarea></div>
-        <div class="cot-field"><label for="obs-authority">Authority hierarchy (HCA / FCA / statute / policy)</label><textarea id="obs-authority" name="obs-authority" rows="2" aria-describedby="obs-authority-hint"></textarea>
-          <p class="cot-hint" id="obs-authority-hint"><span aria-hidden="true">&uarr; </span>Not which case. Which level of authority do they lead with?</p></div>
-      </fieldset>
-
-      <fieldset class="cot-sec">
-        <legend>Judicial Intervention</legend>
-        <div class="cot-field"><label for="obs-trigger">Trigger</label><textarea id="obs-trigger" name="obs-trigger" rows="2"></textarea></div>
-        <div class="cot-field"><label for="obs-itype">Type (clarify / challenge / steer)</label><textarea id="obs-itype" name="obs-itype" rows="1"></textarea></div>
-        <div class="cot-field"><label for="obs-recovery">Counsel recovery quality</label><textarea id="obs-recovery" name="obs-recovery" rows="2"></textarea></div>
-      </fieldset>
-
-      <fieldset class="cot-sec">
-        <legend>Persuasion &amp; Application</legend>
-        <div class="cot-field"><label for="obs-strongest">Strongest application moment</label><textarea id="obs-strongest" name="obs-strongest" rows="2"></textarea></div>
-        <div class="cot-field"><label for="obs-weakest">Weakest moment</label><textarea id="obs-weakest" name="obs-weakest" rows="2"></textarea></div>
-        <div class="cot-field"><label for="obs-shift">What shifted energy</label><textarea id="obs-shift" name="obs-shift" rows="2"></textarea></div>
-      </fieldset>
-
-      </div>
-
-      <fieldset class="cot-sec cot-sec--after">
-        <legend>Post-Hearing <span>3 minutes at most. Write it straight away.</span></legend>
-        <div class="cot-row">
-          <div class="cot-field"><label for="obs-technique">1. One technique to copy</label><textarea id="obs-technique" name="obs-technique" rows="2"></textarea></div>
-          <div class="cot-field"><label for="obs-insight">2. One structural insight</label><textarea id="obs-insight" name="obs-insight" rows="2"></textarea></div>
+  <div class="cot-panel" id="observation-template" role="tabpanel" aria-labelledby="tab-observation">
+  <form class="cot-sheet" id="obs-form" data-cot="observation" aria-labelledby="obs-title" autocomplete="off" novalidate>
+        <div class="cot-sheet__bar">
+          <h2 id="obs-title">Observation Template</h2>
+          <span class="cot-sheet__tag">Fill in here, or print it</span>
         </div>
-      </fieldset>
 
-      <p class="cot-sheet__foot">Educational observation tool, not legal analysis. Jay Spudvilas, Court Observation Tool, CC BY-NC-SA 4.0.</p>
-
-      <div class="cot-actions">
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-print hidden>Print this template</button>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-clear hidden>Clear this template</button>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-undo hidden>Undo clear</button>
+        <div class="cot-headgrid">
+          <div class="cot-cell cot-cell--2"><label for="obs-date">Date</label><input id="obs-date" name="obs-date" type="text"></div>
+          <div class="cot-cell cot-cell--4"><label for="obs-court">Court</label><input id="obs-court" name="obs-court" type="text"></div>
+          <div class="cot-cell cot-cell--6"><label for="obs-judge">Judge</label><input id="obs-judge" name="obs-judge" type="text"></div>
+          <div class="cot-cell cot-cell--6"><label for="obs-matter">Matter</label><input id="obs-matter" name="obs-matter" type="text"></div>
+          <div class="cot-cell cot-cell--4"><label for="obs-type">Type</label><input id="obs-type" name="obs-type" type="text"></div>
+          <div class="cot-cell cot-cell--2"><label for="obs-est">Est</label><input id="obs-est" name="obs-est" type="text" aria-describedby="obs-est-hint"><span class="visually-hidden" id="obs-est-hint">Estimated length of the hearing</span></div>
         </div>
-        <p class="cot-status" data-cot-status hidden></p>
-        <noscript><p class="cot-status">With JavaScript off, what you type here is not saved. Use the <a href="/work/court-observation/court-observation-templates.pdf" download>PDF templates</a> instead.</p></noscript>
-      </div>
-    </form>
 
-    <div class="cot-side">
-      <div class="cot-side__block">
-        <h3>How to use it</h3>
-        <ul class="cot-bullets">
-          <li><b>Fragments, not sentences.</b> If you are writing full sentences during the hearing, you are transcribing.</li>
-          <li><b>Leave white space.</b> A page 60% full is better than one 100% full.</li>
-          <li><b>About one page per hour.</b> A guide, not a research finding. If you fill it faster, you are capturing too much.</li>
-          <li><b>Each box grows as you type.</b> Your writing wraps onto the next line by itself, so you never run out of room.</li>
-          <li>The template is a scaffold for your attention, not a form to complete.</li>
+        <div class="cot-secs">
+        <fieldset class="cot-sec">
+          <legend>Issue &amp; Test</legend>
+          <div class="cot-field"><label for="obs-question">Core legal question</label><textarea id="obs-question" name="obs-question" rows="2"></textarea></div>
+          <div class="cot-field"><label for="obs-test">Governing legal test (my wording)</label><textarea id="obs-test" name="obs-test" rows="3" aria-describedby="obs-test-hint"></textarea>
+            <p class="cot-hint" id="obs-test-hint"><span aria-hidden="true">&uarr; </span>Put the test in your own words. This trains exam performance directly.</p></div>
+        </fieldset>
+
+        <fieldset class="cot-sec">
+          <legend>Argument Structure</legend>
+          <div class="cot-field"><label for="obs-roadmap">Opening roadmap</label><textarea id="obs-roadmap" name="obs-roadmap" rows="2"></textarea></div>
+          <div class="cot-field"><label for="obs-authority">Authority hierarchy (HCA / FCA / statute / policy)</label><textarea id="obs-authority" name="obs-authority" rows="2" aria-describedby="obs-authority-hint"></textarea>
+            <p class="cot-hint" id="obs-authority-hint"><span aria-hidden="true">&uarr; </span>Not which case. Which level of authority do they lead with?</p></div>
+        </fieldset>
+
+        <fieldset class="cot-sec">
+          <legend>Judicial Intervention</legend>
+          <div class="cot-field"><label for="obs-trigger">Trigger</label><textarea id="obs-trigger" name="obs-trigger" rows="2"></textarea></div>
+          <div class="cot-field"><label for="obs-itype">Type (clarify / challenge / steer)</label><textarea id="obs-itype" name="obs-itype" rows="1"></textarea></div>
+          <div class="cot-field"><label for="obs-recovery">Counsel recovery quality</label><textarea id="obs-recovery" name="obs-recovery" rows="2"></textarea></div>
+        </fieldset>
+
+        <fieldset class="cot-sec">
+          <legend>Persuasion &amp; Application</legend>
+          <div class="cot-field"><label for="obs-strongest">Strongest application moment</label><textarea id="obs-strongest" name="obs-strongest" rows="2"></textarea></div>
+          <div class="cot-field"><label for="obs-weakest">Weakest moment</label><textarea id="obs-weakest" name="obs-weakest" rows="2"></textarea></div>
+          <div class="cot-field"><label for="obs-shift">What shifted energy</label><textarea id="obs-shift" name="obs-shift" rows="2"></textarea></div>
+        </fieldset>
+
+        </div>
+
+        <fieldset class="cot-sec cot-sec--after">
+          <legend>Post-Hearing <span>3 minutes at most. Write it straight away.</span></legend>
+          <div class="cot-row">
+            <div class="cot-field"><label for="obs-technique">1. One technique to copy</label><textarea id="obs-technique" name="obs-technique" rows="2"></textarea></div>
+            <div class="cot-field"><label for="obs-insight">2. One structural insight</label><textarea id="obs-insight" name="obs-insight" rows="2"></textarea></div>
+          </div>
+        </fieldset>
+
+        <p class="cot-sheet__foot">Educational observation tool, not legal analysis. Jay Spudvilas, Court Observation Tool, CC BY-NC-SA 4.0.</p>
+
+        <div class="cot-actions">
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-print hidden>Print this template</button>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-clear hidden>Clear this template</button>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-undo hidden>Undo clear</button>
+          </div>
+          <p class="cot-status" data-cot-status hidden></p>
+          <noscript><p class="cot-status">With JavaScript off, what you type here is not saved. Use the <a href="/work/court-observation/court-observation-templates.pdf" download>PDF templates</a> instead.</p></noscript>
+        </div>
+      </form>
+  </div>
+
+  <div class="cot-panel" id="single-focus" role="tabpanel" aria-labelledby="tab-single-focus">
+  <form class="cot-sheet" id="sf-form" data-cot="single-focus" aria-labelledby="sf-title" autocomplete="off" novalidate>
+        <div class="cot-sheet__bar">
+          <h2 id="sf-title">Single-Focus Template</h2>
+          <span class="cot-sheet__tag">Fill in here, or print it</span>
+        </div>
+
+        <div class="cot-headgrid">
+          <div class="cot-cell cot-cell--4"><label for="sf-court">Court</label><input id="sf-court" name="sf-court" type="text"></div>
+          <div class="cot-cell cot-cell--2"><label for="sf-date">Date</label><input id="sf-date" name="sf-date" type="text"></div>
+          <div class="cot-cell cot-cell--3"><label for="sf-judge">Judge</label><input id="sf-judge" name="sf-judge" type="text"></div>
+          <div class="cot-cell cot-cell--3"><label for="sf-matter">Matter</label><input id="sf-matter" name="sf-matter" type="text"></div>
+        </div>
+
+        <fieldset class="cot-sec cot-sec--focus">
+          <legend>Today&rsquo;s Focus Question <span>Set it before you go in. One question only.</span></legend>
+          <div class="cot-field"><label for="sf-focus" class="visually-hidden">Today&rsquo;s focus question</label><textarea id="sf-focus" name="sf-focus" rows="2" aria-describedby="sf-focus-hint"></textarea>
+            <p class="cot-hint" id="sf-focus-hint">Choose one from the question bank below, or write your own.</p></div>
+        </fieldset>
+
+        <div class="cot-secs cot-secs--sf">
+        <fieldset class="cot-sec">
+          <legend>Observations <span>This lens only</span></legend>
+          <div class="cot-field"><label for="sf-observations" class="visually-hidden">Observations through this lens only</label><textarea id="sf-observations" name="sf-observations" rows="8"></textarea></div>
+        </fieldset>
+
+        <fieldset class="cot-sec">
+          <legend>Surprise / Exception <span>Anything outside your focus</span></legend>
+          <div class="cot-field"><label for="sf-surprise" class="visually-hidden">Surprise or exception</label><textarea id="sf-surprise" name="sf-surprise" rows="6"></textarea></div>
+        </fieldset>
+
+        </div>
+
+        <fieldset class="cot-sec cot-sec--after">
+          <legend>Debrief <span>5 minutes</span></legend>
+          <div class="cot-row cot-row--3">
+            <div class="cot-field"><label for="sf-pattern">1. What pattern did I see?</label><textarea id="sf-pattern" name="sf-pattern" rows="3"></textarea></div>
+            <div class="cot-field"><label for="sf-exception">2. What was the exception?</label><textarea id="sf-exception" name="sf-exception" rows="3"></textarea></div>
+            <div class="cot-field"><label for="sf-next">3. What would I test next time, or somewhere different?</label><textarea id="sf-next" name="sf-next" rows="3"></textarea></div>
+          </div>
+        </fieldset>
+
+        <p class="cot-sheet__foot">Educational observation tool, not legal analysis. Jay Spudvilas, Court Observation Tool, CC BY-NC-SA 4.0.</p>
+
+        <div class="cot-actions">
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-print hidden>Print this template</button>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-clear hidden>Clear this template</button>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-undo hidden>Undo</button>
+          </div>
+          <p class="cot-status" data-cot-status hidden></p>
+          <noscript><p class="cot-status">With JavaScript off, what you type here is not saved. Use the <a href="/work/court-observation/court-observation-templates.pdf" download>PDF templates</a> instead.</p></noscript>
+        </div>
+      </form>
+      <details class="cot-fold cot-fold--inner" id="question-bank">
+        <summary><h3 class="cot-fold__title">Focus question bank</h3><span class="cot-fold__hint">Six questions to start with, and how to write your own</span></summary>
+        <div class="cot-fold__body">
+      <p class="cot-fold__lede">Start with the three starter questions. After three uses, write your own, like the three examples below.</p>
+  <ol class="cot-steps" aria-label="How to move through the questions">
+            <li>Use each starter question for two or three hearings, with different judges and counsel.</li>
+            <li>After three uses, write your own question about a pattern you noticed.</li>
+            <li>Test your own question across two hearings before you switch.</li>
+          </ol>
+      <div class="cot-bankgroup">
+        <h4>Starter questions</h4>
+        <ul class="cot-bank">
+          <li>
+            <h5 id="q1-title">Argument structure and roadmapping</h5>
+            <p class="cot-bank__q">How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?</p>
+            <p class="cot-bank__then"><b>Then ask:</b> Why might this structure work, or fail, for this judge?</p>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?" aria-describedby="q1-title" hidden>Use this question</button>
+          </li>
+          <li>
+            <h5 id="q2-title">How authority is used</h5>
+            <p class="cot-bank__q">When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?</p>
+            <p class="cot-bank__then"><b>Then ask:</b> How does this connect to the legal test being argued?</p>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?" aria-describedby="q2-title" hidden>Use this question</button>
+          </li>
+          <li>
+            <h5 id="q3-title">Reading the bench</h5>
+            <p class="cot-bank__q">What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?</p>
+            <p class="cot-bank__then"><b>Then ask:</b> What strategic choices does this reveal?</p>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?" aria-describedby="q3-title" hidden>Use this question</button>
+          </li>
         </ul>
       </div>
-      <div class="cot-side__block cot-side__block--screen">
-        <h3>Your notes stay on this device</h3>
-        <p>They are saved in this browser only and never sent anywhere. On a shared computer, clear them when you finish. <a href="/legal/#notes">How this works</a>.</p>
+      <div class="cot-bankgroup">
+        <h4>Questions of your own: three examples</h4>
+        <ul class="cot-bank">
+          <li>
+            <h5 id="q4-title">Recovery after an interruption</h5>
+            <p class="cot-bank__q">What does counsel do in the 10 seconds after the bench cuts in?</p>
+            <p class="cot-bank__then"><b>Then ask:</b> Why might that work, or fail?</p>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What does counsel do in the 10 seconds after the bench cuts in?" aria-describedby="q4-title" hidden>Use this question</button>
+          </li>
+          <li>
+            <h5 id="q5-title">Concessions</h5>
+            <p class="cot-bank__q">When and how does counsel concede a point? What do they give up, and what do they keep?</p>
+            <p class="cot-bank__then"><b>Then ask:</b> How does this connect to their overall position?</p>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When and how does counsel concede a point? What do they give up, and what do they keep?" aria-describedby="q5-title" hidden>Use this question</button>
+          </li>
+          <li>
+            <h5 id="q6-title">Statutory interpretation, live</h5>
+            <p class="cot-bank__q">How does counsel introduce, read and apply a provision in real time?</p>
+            <p class="cot-bank__then"><b>Then ask:</b> What interpretive moves are they making?</p>
+            <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel introduce, read and apply a provision in real time?" aria-describedby="q6-title" hidden>Use this question</button>
+          </li>
+        </ul>
       </div>
-    </div>
-  </div>
-
-  <details class="cot-more cot-more--after">
-    <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> when to use this template</span></summary>
-    <div class="cot-more__body">
-        <p><b>Suits:</b> any hearing with sustained oral argument. That includes trials (especially openings and closings), sentencing submissions, interlocutory applications such as injunctions, judicial review and appeals.</p>
-        <p><b>Doesn&rsquo;t suit:</b> mentions, directions hearings, short bail applications, short guilty pleas and most of a magistrates court&rsquo;s list. Family law hearings are usually unsuitable too, because of strict limits on publishing anything that identifies the people involved.</p>
-        <p>If the template feels pointless after 10 minutes, that tells you about the kind of hearing, not about how well you are observing.</p>
-      <p>See <a href="#choosing">choosing a hearing</a> for each kind of court and tribunal.</p>
-    </div>
-  </details>
-  <details class="cot-more">
-    <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> why each field is there</span></summary>
-    <ul class="cot-help">
-      <li><b>Issue &amp; Test</b><span>&ldquo;Governing legal test (my wording)&rdquo; is the most valuable prompt on the page. It makes you state the test while the argument is live, which is the same move an exam answer needs.</span></li>
-      <li><b>Authority hierarchy</b><span>Noticing whether counsel leads with High Court authority, Federal Court authority, the statute or policy shows a strategic choice. It changes what you listen for, not just what you write.</span></li>
-      <li><b>Judicial Intervention</b><span>Sorting each question from the bench into clarify, challenge or steer trains you to read the bench, where much of a hearing&rsquo;s real information is.</span></li>
-      <li><b>Post-Hearing</b><span>Two questions only, so you have to choose. Picking one technique and one insight makes you evaluate what you saw, not just recall it.</span></li>
-    </ul>
-  </details>
-</section>
-
-<!-- 2. The Single-Focus Template -->
-<section class="section wrap cot-part" id="single-focus" aria-labelledby="sf-section-title">
-  <header class="cot-part__head">
-    <h2 class="section-title" id="sf-section-title">The Single-Focus Template</h2>
-    <p class="cot-part__lede">One question, set before you go in, and full attention on that question alone. You plan, watch, then debrief, and each visit sets up the next. This is deliberate practice (Ericsson, 2008) and professional vision (Goodwin, 1994) applied to court observation.</p>
-  </header>
-
-  <div class="cot-work">
-    <form class="cot-sheet" id="sf-form" data-cot="single-focus" aria-labelledby="sf-title" autocomplete="off" novalidate>
-      <div class="cot-sheet__bar">
-        <h3 id="sf-title">Single-Focus Template</h3>
-        <span class="cot-sheet__tag">Fill in here, or print it</span>
-      </div>
-
-      <div class="cot-headgrid">
-        <div class="cot-cell cot-cell--4"><label for="sf-court">Court</label><input id="sf-court" name="sf-court" type="text"></div>
-        <div class="cot-cell cot-cell--2"><label for="sf-date">Date</label><input id="sf-date" name="sf-date" type="text"></div>
-        <div class="cot-cell cot-cell--3"><label for="sf-judge">Judge</label><input id="sf-judge" name="sf-judge" type="text"></div>
-        <div class="cot-cell cot-cell--3"><label for="sf-matter">Matter</label><input id="sf-matter" name="sf-matter" type="text"></div>
-      </div>
-
-      <fieldset class="cot-sec cot-sec--focus">
-        <legend>Today&rsquo;s Focus Question <span>Set it before you go in. One question only.</span></legend>
-        <div class="cot-field"><label for="sf-focus" class="visually-hidden">Today&rsquo;s focus question</label><textarea id="sf-focus" name="sf-focus" rows="2" aria-describedby="sf-focus-hint"></textarea>
-          <p class="cot-hint" id="sf-focus-hint">Choose one from the question bank below, or write your own.</p></div>
-      </fieldset>
-
-      <div class="cot-secs cot-secs--sf">
-      <fieldset class="cot-sec">
-        <legend>Observations <span>This lens only</span></legend>
-        <div class="cot-field"><label for="sf-observations" class="visually-hidden">Observations through this lens only</label><textarea id="sf-observations" name="sf-observations" rows="8"></textarea></div>
-      </fieldset>
-
-      <fieldset class="cot-sec">
-        <legend>Surprise / Exception <span>Anything outside your focus</span></legend>
-        <div class="cot-field"><label for="sf-surprise" class="visually-hidden">Surprise or exception</label><textarea id="sf-surprise" name="sf-surprise" rows="6"></textarea></div>
-      </fieldset>
-
-      </div>
-
-      <fieldset class="cot-sec cot-sec--after">
-        <legend>Debrief <span>5 minutes</span></legend>
-        <div class="cot-row cot-row--3">
-          <div class="cot-field"><label for="sf-pattern">1. What pattern did I see?</label><textarea id="sf-pattern" name="sf-pattern" rows="3"></textarea></div>
-          <div class="cot-field"><label for="sf-exception">2. What was the exception?</label><textarea id="sf-exception" name="sf-exception" rows="3"></textarea></div>
-          <div class="cot-field"><label for="sf-next">3. What would I test next time, or somewhere different?</label><textarea id="sf-next" name="sf-next" rows="3"></textarea></div>
-        </div>
-      </fieldset>
-
-      <p class="cot-sheet__foot">Educational observation tool, not legal analysis. Jay Spudvilas, Court Observation Tool, CC BY-NC-SA 4.0.</p>
-
-      <div class="cot-actions">
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-print hidden>Print this template</button>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-clear hidden>Clear this template</button>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-undo hidden>Undo</button>
-        </div>
-        <p class="cot-status" data-cot-status hidden></p>
-        <noscript><p class="cot-status">With JavaScript off, what you type here is not saved. Use the <a href="/work/court-observation/court-observation-templates.pdf" download>PDF templates</a> instead.</p></noscript>
-      </div>
-    </form>
-
-    <div class="cot-side">
-      <div class="cot-side__block">
-        <h3>How to move through the questions</h3>
-        <ol class="cot-steps">
-          <li>Use each starter question for two or three hearings, with different judges and counsel.</li>
-          <li>After three uses, write your own question about a pattern you noticed.</li>
-          <li>Test your own question across two hearings before you switch.</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-
-  <details class="cot-more cot-more--after">
-    <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> what makes a good focus question</span></summary>
-    <div class="cot-more__body cot-listpair">
-      <div>
-        <h3 class="cot-more__sub">A good focus question</h3>
-        <ul class="cot-bullets">
+      <div class="cot-listpair cot-goodq">
+        <div>
+          <h4 class="cot-more__sub">A good focus question</h4>
+          <ul class="cot-bullets">
           <li>targets one skill</li>
           <li>can be seen as it happens</li>
           <li>shows a strategic choice.</li>
         </ul>
-      </div>
-      <div>
-        <h3 class="cot-more__sub">Avoid questions that</h3>
-        <ul class="cot-bullets cot-bullets--avoid">
+        </div>
+        <div>
+          <h4 class="cot-more__sub">Avoid questions that</h4>
+          <ul class="cot-bullets cot-bullets--avoid">
           <li>need you to know the case law beforehand</li>
           <li>are about the outcome (you won&rsquo;t see the judgment)</li>
           <li>are too broad, like &ldquo;everything about the opening&rdquo;.</li>
         </ul>
+        </div>
       </div>
-    </div>
-  </details>
-
-  <div class="cot-block" id="question-bank">
-    <h3>Focus question bank</h3>
-    <p class="cot-block__lede">Start with the three starter questions. Once you have used them, write your own, like the three examples. Each question has a follow-up for your debrief.</p>
-    <div class="cot-bankgroup">
-      <h4>Starter questions</h4>
-      <ul class="cot-bank">
-        <li>
-          <h5 id="q1-title">Argument structure and roadmapping</h5>
-          <p class="cot-bank__q">How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?</p>
-          <p class="cot-bank__then"><b>Then ask:</b> Why might this structure work, or fail, for this judge?</p>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?" aria-describedby="q1-title" hidden>Use this question</button>
-        </li>
-        <li>
-          <h5 id="q2-title">How authority is used</h5>
-          <p class="cot-bank__q">When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?</p>
-          <p class="cot-bank__then"><b>Then ask:</b> How does this connect to the legal test being argued?</p>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?" aria-describedby="q2-title" hidden>Use this question</button>
-        </li>
-        <li>
-          <h5 id="q3-title">Reading the bench</h5>
-          <p class="cot-bank__q">What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?</p>
-          <p class="cot-bank__then"><b>Then ask:</b> What strategic choices does this reveal?</p>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?" aria-describedby="q3-title" hidden>Use this question</button>
-        </li>
-      </ul>
-    </div>
-    <div class="cot-bankgroup">
-      <h4>Questions of your own: three examples</h4>
-      <ul class="cot-bank">
-        <li>
-          <h5 id="q4-title">Recovery after an interruption</h5>
-          <p class="cot-bank__q">What does counsel do in the 10 seconds after the bench cuts in?</p>
-          <p class="cot-bank__then"><b>Then ask:</b> Why might that work, or fail?</p>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What does counsel do in the 10 seconds after the bench cuts in?" aria-describedby="q4-title" hidden>Use this question</button>
-        </li>
-        <li>
-          <h5 id="q5-title">Concessions</h5>
-          <p class="cot-bank__q">When and how does counsel concede a point? What do they give up, and what do they keep?</p>
-          <p class="cot-bank__then"><b>Then ask:</b> How does this connect to their overall position?</p>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When and how does counsel concede a point? What do they give up, and what do they keep?" aria-describedby="q5-title" hidden>Use this question</button>
-        </li>
-        <li>
-          <h5 id="q6-title">Statutory interpretation, live</h5>
-          <p class="cot-bank__q">How does counsel introduce, read and apply a provision in real time?</p>
-          <p class="cot-bank__then"><b>Then ask:</b> What interpretive moves are they making?</p>
-          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel introduce, read and apply a provision in real time?" aria-describedby="q6-title" hidden>Use this question</button>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 3. Worked example -->
-<section class="section wrap cot-part" id="worked-example" aria-labelledby="we-title">
-  <header class="cot-part__head">
-    <h2 class="section-title" id="we-title">A worked example: <i>NZYQ</i> in the High&nbsp;Court</h2>
-    <p class="cot-part__lede">A completed Observation Template for the second day of argument in <i>NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs</i>, the case about detaining people who cannot be removed from Australia. It shows what a filled-in page looks like, and how the prompts turn a long hearing into notes you can use.</p>
-  </header>
-
-  <div class="cot-source">
-    <h3>Where this comes from</h3>
-    <p>I rebuilt this page from the published transcript, <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/other/HCATrans/2023/154.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><i>NZYQ</i> [2023] HCATrans 154</a> (8 November 2023), as someone in the gallery might have written it. Words in quotation marks are from the transcript. The comments on technique are my interpretation, not findings of the Court. For the law, read the reasons: <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2023/37.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><i>NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs</i> [2023] HCA 37</a>.</p>
+        </div>
+      </details>
   </div>
 
-  <article class="cot-sheet cot-sheet--filled" aria-labelledby="we-sheet-title">
-    <div class="cot-sheet__bar">
-      <h3 id="we-sheet-title">Observation Template, filled in</h3>
-      <span class="cot-sheet__tag">High Court, Canberra</span>
-    </div>
-
-    <dl class="cot-headgrid cot-headgrid--filled">
-      <div class="cot-cell cot-cell--2"><dt>Date</dt><dd>8 November 2023 (day 2 of 2)</dd></div>
-      <div class="cot-cell cot-cell--4"><dt>Court</dt><dd>High Court of Australia, Canberra</dd></div>
-      <div class="cot-cell cot-cell--6"><dt>Judge</dt><dd>Full Court: Gageler CJ, Gordon, Edelman, Steward, Gleeson, Jagot and Beech-Jones JJ</dd></div>
-      <div class="cot-cell cot-cell--6"><dt>Matter</dt><dd><i>NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs</i> (S28/2023)</dd></div>
-      <div class="cot-cell cot-cell--4"><dt>Type</dt><dd>Special case. Today: amici finish, then the Commonwealth, then the plaintiff&rsquo;s reply</dd></div>
-      <div class="cot-cell cot-cell--2"><dt>Est</dt><dd>Full day, 9.46&nbsp;am to 4.36&nbsp;pm</dd></div>
-    </dl>
-
-    <div class="cot-secs">
-    <div class="cot-sec">
-      <h4 class="cot-sec__title">Issue &amp; Test</h4>
-      <dl class="cot-entries">
-        <dt>Core legal question</dt>
-        <dd>Do ss&nbsp;189(1) and 196(1) of the <i>Migration Act</i> allow detention of a non-citizen who can&rsquo;t be removed in the reasonably foreseeable future? If they do, is that valid under Ch&nbsp;III? Both sides accept the plaintiff needs leave to reopen <i>Al-Kateb</i> (2004).</dd>
-        <dt>Governing legal test (my wording)</dt>
-        <dd>Detention by the executive, not a court, is punishment unless it is reasonably capable of being seen as necessary for a legitimate, non-punitive purpose, such as removal (<i>Lim</i>). If there is no real prospect of removal, can the detention still be <i>for</i> removal?</dd>
-      </dl>
-      <p class="cot-margin"><span aria-hidden="true">&uarr; </span>Written in the gallery, three weeks before the reasons. Check it once they are out: the Court states the <i>Lim</i> principle at [2023] HCA 37 [39].</p>
-    </div>
-
-    <div class="cot-sec">
-      <h4 class="cot-sec__title">Argument Structure</h4>
-      <dl class="cot-entries">
-        <dt>Opening roadmap</dt>
-        <dd>Solicitor-General follows his written outline by paragraph number: both reopening applications together first, then construction, then Ch&nbsp;III, then the test last. Junior counsel takes the facts. Three judges check the plan as he sets it out.</dd>
-        <dt>Authority hierarchy</dt>
-        <dd>Commonwealth leads with precedent: earlier statements by members of the Court that <i>Al-Kateb</i> should not be reopened, then the <i>Second Territory Senators Case</i> on following a decision you think is wrong. Then the statute: the duty to remove him &ldquo;as soon as is reasonably practicable&rdquo;. Plaintiff&rsquo;s reply goes to the facts: the United States option needs a chain of discretionary decisions, each one remote.</dd>
-      </dl>
-      <p class="cot-margin"><span aria-hidden="true">&uarr; </span>Note what each side leads with. The side defending a precedent leads with stability. The side attacking it has to lead with principle.</p>
-    </div>
-
-    <div class="cot-sec">
-      <h4 class="cot-sec__title">Judicial Intervention</h4>
-      <dl class="cot-entries">
-        <dt>Trigger</dt>
-        <dd>S-G says the plaintiff&rsquo;s offence is &ldquo;not constitutionally or statutorily irrelevant&rdquo;. CJ: &ldquo;How is it constitutionally relevant?&rdquo; &hellip; &ldquo;For the grant of a visa.&rdquo; &hellip; &ldquo;But we are concerned here with detention.&rdquo; Edelman J adds: what counts as punishment under the Constitution isn&rsquo;t set by visa criteria.</dd>
-        <dt>Type</dt>
-        <dd>Challenge, then steer. The bench separates who gets a visa from who may be detained.</dd>
-        <dt>Counsel recovery quality</dt>
-        <dd>Fast. Accepts the narrower frame (&ldquo;Ultimately, we are, your Honour&rdquo;), accepts Edelman J&rsquo;s point, then reframes: he has to meet two cases, one on construction and one on the Constitution. Keeps his structure.<br>Also: Gleeson J asks how many people are in the plaintiff&rsquo;s position (clarify). Answer: about 90.</dd>
-      </dl>
-      <p class="cot-margin"><span aria-hidden="true">&uarr; </span>Three short questions from the Chief Justice moved the argument onto the narrower ground. Listen for the words a judge chooses to repeat back.</p>
-    </div>
-
-    <div class="cot-sec">
-      <h4 class="cot-sec__title">Persuasion &amp; Application</h4>
-      <dl class="cot-entries">
-        <dt>Strongest application moment</dt>
-        <dd>The opening: &ldquo;this is a hard case&rdquo;. He gives the plaintiff&rsquo;s side first: a young, stateless refugee; the US may accept him, but no one can predict it. Then the Commonwealth&rsquo;s side: his visa was cancelled, and later applications refused, after he committed a serious offence against a child.</dd>
-        <dt>Weakest moment</dt>
-        <dd>Leaning on the offence. Once the bench split visa criteria from detention, the point had to carry constitutional weight the bench doubted it could carry.</dd>
-        <dt>What shifted energy</dt>
-        <dd>The CJ&rsquo;s three questions. At 4.17&nbsp;pm the Court adjourned to consider. At 4.33&nbsp;pm the CJ gave &ldquo;the order of the Court with which at least a majority agrees&rdquo;: the detention is unlawful, and a writ of habeas corpus issues for his release. Reasons to follow.</dd>
-      </dl>
-    </div>
-
-    </div>
-
-    <div class="cot-sec cot-sec--after">
-      <h4 class="cot-sec__title">Post-Hearing</h4>
-      <dl class="cot-entries">
-        <dt>1. One technique to copy</dt>
-        <dd>State the hardest facts for your own side before the bench does, in your own words. It earns credibility for everything after.</dd>
-        <dt>2. One structural insight</dt>
-        <dd>When the bench separates two questions, answer the narrower one. Arguments built for the wider question lose force.</dd>
-      </dl>
-    </div>
-  </article>
-
-  <details class="cot-more cot-more--after">
-    <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> what the Court decided, and how it links to these notes</span></summary>
-    <div class="cot-more__body">
-    <p>The protocol&rsquo;s last step is to connect what you saw to the law within 24 hours. For <i>NZYQ</i>, that means the orders and then the reasons.</p>
-    <ul class="cot-bullets">
-      <li><b>The orders, read out at 4.33&nbsp;pm.</b> On their construction, ss&nbsp;189(1) and 196(1) did authorise the detention, subject to s&nbsp;3A. But they were beyond the Commonwealth&rsquo;s legislative power as applied to the plaintiff, because there was no real prospect of his removal becoming practicable in the reasonably foreseeable future.</li>
-      <li><b>The reasons, 28 November 2023.</b> The Court refused leave to reopen <i>Al-Kateb</i>&rsquo;s holding on construction ([2023] HCA 37 [23]). It restated the <i>Lim</i> principle ([39]), reopened <i>Al-Kateb</i>&rsquo;s constitutional holding and overruled it ([45]).</li>
-      <li><b>The link to the gallery.</b> The Chief Justice&rsquo;s question, visa or detention, is the question the reasons turn on. With no real prospect of removal, the detention could not be characterised as serving removal.</li>
-    </ul>
-    </div>
-  </details>
-</section>
-
-<!-- 4. Choosing a hearing -->
-<section class="section wrap cot-part" id="choosing" aria-labelledby="choosing-title">
-  <header class="cot-part__head">
-    <h2 class="section-title" id="choosing-title">Choosing a hearing</h2>
-    <p class="cot-part__lede">Any court or tribunal with a public gallery will do. What matters is the kind of hearing. This guide works anywhere in Australia: find the court type, then check that court&rsquo;s own website for its list, hours and rules.</p>
-  </header>
-
-  <ul class="cot-courts">
-    <li class="cot-court">
-      <div class="cot-court__head"><h3>Supreme Courts</h3><span class="pill">Strong fit</span></div>
-      <p>Civil trials, criminal trials for the most serious charges, injunctions and other urgent applications, and judicial review. Experienced counsel and a wide range of styles. A good first visit.</p>
-      <p><b>Look for:</b> &ldquo;trial&rdquo;, &ldquo;hearing&rdquo; or &ldquo;application&rdquo; with an estimate of an hour or more.</p>
-    </li>
-    <li class="cot-court">
-      <div class="cot-court__head"><h3>District and County Courts</h3><span class="pill">Strong fit</span></div>
-      <p>Most jury trials for serious criminal charges, sentencing hearings and many civil claims. Openings, closings and contested sentencing submissions suit the template well. Victoria calls this level the County Court. NSW, Queensland, WA and SA call it the District Court. Tasmania, the ACT and the NT have no court at this level.</p>
-    </li>
-    <li class="cot-court">
-      <div class="cot-court__head"><h3>Courts of Appeal and Full Courts</h3><span class="pill">Strong fit</span></div>
-      <p>Best once you know your way around a courtroom. Appeals are heard by three or more judges, with written submissions filed beforehand. Argument targets the error below and the bench questions constantly, so the Judicial Intervention fields fill quickly. Includes each state&rsquo;s Court of Appeal and the Full Court of the Federal Court.</p>
-    </li>
-    <li class="cot-court">
-      <div class="cot-court__head"><h3>High Court of Australia</h3><span class="pill">Strong fit</span></div>
-      <p>Not for a first visit. Sits in Canberra, and from time to time in other capital cities. Hears appeals and constitutional cases. Time for argument is tight and the questioning is hard. Transcripts are published, so you can check your notes afterwards. That is how the worked example above was made.</p>
-    </li>
-    <li class="cot-court">
-      <div class="cot-court__head"><h3>Federal Court, and general federal law in the Federal Circuit and Family Court</h3><span class="pill">Good fit</span></div>
-      <p>Judicial review, migration, consumer and corporations law, workplace law and civil penalty cases, usually with active questioning. Daily lists are published online. In the Federal Circuit and Family Court, choose the general federal law lists over family law.</p>
-    </li>
-    <li class="cot-court">
-      <div class="cot-court__head"><h3>Magistrates and Local Courts</h3><span class="pill">Limited fit</span></div>
-      <p>Mostly short matters: mentions, bail, guilty pleas and traffic. Good for learning how a court runs on a first visit. A contested hearing, with witnesses and closing submissions, can suit the templates.</p>
-    </li>
-    <li class="cot-court">
-      <div class="cot-court__head"><h3>Tribunals</h3><span class="pill">Try Single-Focus</span></div>
-      <p>The Administrative Review Tribunal (federal) and each state and territory&rsquo;s tribunal, such as NCAT, VCAT, QCAT, SAT, SACAT, TASCAT, ACAT and NTCAT. Less formal: the member often asks the questions, and many people appear without a lawyer. Many hearings are public, but some are held in private, so check first.</p>
-      <p><b>A question to try:</b> how does the member explain the legal test to someone without a lawyer?</p>
-    </li>
-    <li class="cot-court">
-      <div class="cot-court__head"><h3>Not for these templates</h3><span class="pill">Skip</span></div>
-      <p>Children&rsquo;s Courts are generally closed to the public. Coroners&rsquo; courts and specialist lists work differently: they are less adversarial, and some are closed. The advocacy fields map poorly onto them.</p>
-    </li>
+  <ul class="cot-tips">
+    <li><b>Fragments, not sentences.</b> If you are writing full sentences, you are transcribing.</li>
+    <li><b>Leave white space.</b> About a page per hour of hearing is plenty.</li>
+    <li><b>Boxes grow as you type.</b> Your writing wraps onto the next line by itself.</li>
+    <li class="cot-tips__screen"><b>Notes stay on this device.</b> Saved in this browser only, never sent anywhere. <a href="/legal/#notes">How this works</a>.</li>
   </ul>
+</section>
 
-  <div class="cot-block cot-two">
-    <div>
-      <h3>Reading the daily list</h3>
-      <p>Most courts publish a daily list online, usually the afternoon or evening before. Some lists are only posted in the building.</p>
-      <div class="cot-listpair">
-        <div>
-          <h4>Look for</h4>
-          <ul class="cot-bullets">
-            <li>Trial, hearing or final hearing</li>
-            <li>Appeal or special case</li>
-            <li>Application, such as an injunction</li>
-            <li>Plea or sentence listed for an hour or more</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Usually skip</h4>
-          <ul class="cot-bullets cot-bullets--avoid">
-            <li>Mention or directions</li>
-            <li>Callover or case management</li>
-            <li>Anything listed for under 30 minutes</li>
-          </ul>
-        </div>
+<section class="wrap cot-folds" aria-label="More about the tool">
+  <details class="cot-fold" id="worked-example">
+    <summary><h2 class="cot-fold__title">Worked example: <i>NZYQ</i> in the High Court</h2><span class="cot-fold__hint">A filled-in Observation Template from a real hearing</span></summary>
+    <div class="cot-fold__body">
+      <div class="cot-source">
+        <h3>Where this comes from</h3>
+        <p>I rebuilt this page from the published transcript, <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/other/HCATrans/2023/154.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><i>NZYQ</i> [2023] HCATrans 154</a> (8 November 2023), as someone in the gallery might have written it. Words in quotation marks are from the transcript. The comments on technique are my interpretation, not findings of the Court. For the law, read the reasons: <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2023/37.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><i>NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs</i> [2023] HCA 37</a>.</p>
       </div>
-      <p>Matters settle, adjourn or move without notice. Have a second choice in the same building.</p>
-    </div>
-    <div>
-      <h3>In the gallery</h3>
+    <article class="cot-sheet cot-sheet--filled" aria-labelledby="we-sheet-title">
+        <div class="cot-sheet__bar">
+          <h3 id="we-sheet-title">Observation Template, filled in</h3>
+          <span class="cot-sheet__tag">High Court, Canberra</span>
+        </div>
+
+        <dl class="cot-headgrid cot-headgrid--filled">
+          <div class="cot-cell cot-cell--2"><dt>Date</dt><dd>8 November 2023 (day 2 of 2)</dd></div>
+          <div class="cot-cell cot-cell--4"><dt>Court</dt><dd>High Court of Australia, Canberra</dd></div>
+          <div class="cot-cell cot-cell--6"><dt>Judge</dt><dd>Full Court: Gageler CJ, Gordon, Edelman, Steward, Gleeson, Jagot and Beech-Jones JJ</dd></div>
+          <div class="cot-cell cot-cell--6"><dt>Matter</dt><dd><i>NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs</i> (S28/2023)</dd></div>
+          <div class="cot-cell cot-cell--4"><dt>Type</dt><dd>Special case. Today: amici finish, then the Commonwealth, then the plaintiff&rsquo;s reply</dd></div>
+          <div class="cot-cell cot-cell--2"><dt>Est</dt><dd>Full day, 9.46&nbsp;am to 4.36&nbsp;pm</dd></div>
+        </dl>
+
+        <div class="cot-secs">
+        <div class="cot-sec">
+          <h4 class="cot-sec__title">Issue &amp; Test</h4>
+          <dl class="cot-entries">
+            <dt>Core legal question</dt>
+            <dd>Do ss&nbsp;189(1) and 196(1) of the <i>Migration Act</i> allow detention of a non-citizen who can&rsquo;t be removed in the reasonably foreseeable future? If they do, is that valid under Ch&nbsp;III? Both sides accept the plaintiff needs leave to reopen <i>Al-Kateb</i> (2004).</dd>
+            <dt>Governing legal test (my wording)</dt>
+            <dd>Detention by the executive, not a court, is punishment unless it is reasonably capable of being seen as necessary for a legitimate, non-punitive purpose, such as removal (<i>Lim</i>). If there is no real prospect of removal, can the detention still be <i>for</i> removal?</dd>
+          </dl>
+          <p class="cot-margin"><span aria-hidden="true">&uarr; </span>Written in the gallery, three weeks before the reasons. Check it once they are out: the Court states the <i>Lim</i> principle at [2023] HCA 37 [39].</p>
+        </div>
+
+        <div class="cot-sec">
+          <h4 class="cot-sec__title">Argument Structure</h4>
+          <dl class="cot-entries">
+            <dt>Opening roadmap</dt>
+            <dd>Solicitor-General follows his written outline by paragraph number: both reopening applications together first, then construction, then Ch&nbsp;III, then the test last. Junior counsel takes the facts. Three judges check the plan as he sets it out.</dd>
+            <dt>Authority hierarchy</dt>
+            <dd>Commonwealth leads with precedent: earlier statements by members of the Court that <i>Al-Kateb</i> should not be reopened, then the <i>Second Territory Senators Case</i> on following a decision you think is wrong. Then the statute: the duty to remove him &ldquo;as soon as is reasonably practicable&rdquo;. Plaintiff&rsquo;s reply goes to the facts: the United States option needs a chain of discretionary decisions, each one remote.</dd>
+          </dl>
+          <p class="cot-margin"><span aria-hidden="true">&uarr; </span>Note what each side leads with. The side defending a precedent leads with stability. The side attacking it has to lead with principle.</p>
+        </div>
+
+        <div class="cot-sec">
+          <h4 class="cot-sec__title">Judicial Intervention</h4>
+          <dl class="cot-entries">
+            <dt>Trigger</dt>
+            <dd>S-G says the plaintiff&rsquo;s offence is &ldquo;not constitutionally or statutorily irrelevant&rdquo;. CJ: &ldquo;How is it constitutionally relevant?&rdquo; &hellip; &ldquo;For the grant of a visa.&rdquo; &hellip; &ldquo;But we are concerned here with detention.&rdquo; Edelman J adds: what counts as punishment under the Constitution isn&rsquo;t set by visa criteria.</dd>
+            <dt>Type</dt>
+            <dd>Challenge, then steer. The bench separates who gets a visa from who may be detained.</dd>
+            <dt>Counsel recovery quality</dt>
+            <dd>Fast. Accepts the narrower frame (&ldquo;Ultimately, we are, your Honour&rdquo;), accepts Edelman J&rsquo;s point, then reframes: he has to meet two cases, one on construction and one on the Constitution. Keeps his structure.<br>Also: Gleeson J asks how many people are in the plaintiff&rsquo;s position (clarify). Answer: about 90.</dd>
+          </dl>
+          <p class="cot-margin"><span aria-hidden="true">&uarr; </span>Three short questions from the Chief Justice moved the argument onto the narrower ground. Listen for the words a judge chooses to repeat back.</p>
+        </div>
+
+        <div class="cot-sec">
+          <h4 class="cot-sec__title">Persuasion &amp; Application</h4>
+          <dl class="cot-entries">
+            <dt>Strongest application moment</dt>
+            <dd>The opening: &ldquo;this is a hard case&rdquo;. He gives the plaintiff&rsquo;s side first: a young, stateless refugee; the US may accept him, but no one can predict it. Then the Commonwealth&rsquo;s side: his visa was cancelled, and later applications refused, after he committed a serious offence against a child.</dd>
+            <dt>Weakest moment</dt>
+            <dd>Leaning on the offence. Once the bench split visa criteria from detention, the point had to carry constitutional weight the bench doubted it could carry.</dd>
+            <dt>What shifted energy</dt>
+            <dd>The CJ&rsquo;s three questions. At 4.17&nbsp;pm the Court adjourned to consider. At 4.33&nbsp;pm the CJ gave &ldquo;the order of the Court with which at least a majority agrees&rdquo;: the detention is unlawful, and a writ of habeas corpus issues for his release. Reasons to follow.</dd>
+          </dl>
+        </div>
+
+        </div>
+
+        <div class="cot-sec cot-sec--after">
+          <h4 class="cot-sec__title">Post-Hearing</h4>
+          <dl class="cot-entries">
+            <dt>1. One technique to copy</dt>
+            <dd>State the hardest facts for your own side before the bench does, in your own words. It earns credibility for everything after.</dd>
+            <dt>2. One structural insight</dt>
+            <dd>When the bench separates two questions, answer the narrower one. Arguments built for the wider question lose force.</dd>
+          </dl>
+        </div>
+      </article>
+      <h3 class="cot-fold__sub">What the Court decided</h3>
+      <p>The protocol&rsquo;s last step is to connect what you saw to the law within 24 hours. For <i>NZYQ</i>, that means the orders and then the reasons.</p>
       <ul class="cot-bullets">
-        <li>Expect security screening at the entrance.</li>
-        <li>Phone on silent. Don&rsquo;t record or photograph: doing that without the court&rsquo;s permission is generally an offence.</li>
-        <li>Device rules differ between courts. If in doubt, ask security. A notebook and pen are almost always fine.</li>
-        <li>It is customary to bow to the bench when you enter or leave while the court is sitting.</li>
-        <li>Come and go quietly, at a break if you can.</li>
-        <li>Some hearings have suppression or non-publication orders. Don&rsquo;t post names or details from your notes.</li>
-        <li>If a sign says the court is closed, don&rsquo;t go in. Court staff can tell you whether you may sit in.</li>
+        <li><b>The orders, read out at 4.33&nbsp;pm.</b> On their construction, ss&nbsp;189(1) and 196(1) did authorise the detention, subject to s&nbsp;3A. But they were beyond the Commonwealth&rsquo;s legislative power as applied to the plaintiff, because there was no real prospect of his removal becoming practicable in the reasonably foreseeable future.</li>
+        <li><b>The reasons, 28 November 2023.</b> The Court refused leave to reopen <i>Al-Kateb</i>&rsquo;s holding on construction ([2023] HCA 37 [23]). It restated the <i>Lim</i> principle ([39]), reopened <i>Al-Kateb</i>&rsquo;s constitutional holding and overruled it ([45]).</li>
+        <li><b>The link to the gallery.</b> The Chief Justice&rsquo;s question, visa or detention, is the question the reasons turn on. With no real prospect of removal, the detention could not be characterised as serving removal.</li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- 5. Session protocol -->
-<section class="section wrap cot-part" id="protocol" aria-labelledby="protocol-title">
-  <header class="cot-part__head">
-    <h2 class="section-title" id="protocol-title">Before, during and after</h2>
-    <p class="cot-part__lede">The routine around whichever template you choose. It stays the same every visit.</p>
-  </header>
-
-  <div class="cot-phases">
-    <div class="cot-phase">
-      <h3 id="phase-before">Before</h3>
-      <ol class="cot-phase__steps" start="1" aria-labelledby="phase-before">
-        <li><span class="cot-phase__num" aria-hidden="true">1</span><b>Check the daily list</b><p>Pick a hearing with sustained argument, estimated at one to three hours. See <a href="#choosing">choosing a hearing</a>.</p></li>
-        <li><span class="cot-phase__num" aria-hidden="true">2</span><b>Set your focus</b><p>For Single-Focus, write your question before you leave. For the Observation Template, at least decide what you are watching for today.</p></li>
-        <li><span class="cot-phase__num" aria-hidden="true">3</span><b>Pack light</b><p>The printed template or an A5 notebook, a pen and a spare. Phone on silent.</p></li>
-      </ol>
-    </div>
-    <div class="cot-phase">
-      <h3 id="phase-during">During</h3>
-      <ol class="cot-phase__steps" start="4" aria-labelledby="phase-during">
-        <li><span class="cot-phase__num" aria-hidden="true">4</span><b>Fill in the header first</b><p>Court, judge, matter, type and estimate. It anchors your notes before the argument starts.</p></li>
-        <li><span class="cot-phase__num" aria-hidden="true">5</span><b>Summarise, don&rsquo;t transcribe</b><p>Your pen should be still more than it moves. Write structure, not content. Fragments, not sentences.</p></li>
-        <li><span class="cot-phase__num" aria-hidden="true">6</span><b>Mark turning points</b><p>Draw a star when something shifts: a judge&rsquo;s tone changes, counsel concedes, or an argument lands or visibly fails.</p></li>
-      </ol>
-    </div>
-    <div class="cot-phase">
-      <h3 id="phase-after">After</h3>
-      <ol class="cot-phase__steps" start="7" aria-labelledby="phase-after">
-        <li><span class="cot-phase__num" aria-hidden="true">7</span><b>Write the synthesis straight away</b><p>Within about 10 minutes, before you go home. Find a bench or a caf&eacute;. This is where the learning sets in.</p></li>
-        <li><span class="cot-phase__num" aria-hidden="true">8</span><b>Set the next focus question</b><p>Write down what you would test next time, at the top of the next page.</p></li>
-        <li><span class="cot-phase__num" aria-hidden="true">9</span><b>Tie it to doctrine within 24 hours</b><p>Look up the statute, the test and the authorities you heard. Connect what you saw to what you are studying.</p></li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="cot-block">
-    <h3>A suggested progression</h3>
-    <ol class="cot-progress">
-      <li><b>Visits 1 to 3</b><span class="cot-progress__what">Observation Template</span><span>Build fluency in the courtroom: who&rsquo;s who, the rhythm of submissions, how a hearing moves. A Supreme Court or the Federal Court is a good start.</span></li>
-      <li><b>Visits 4 to 8</b><span class="cot-progress__what">Alternate the two</span><span>The Observation Template for breadth and Single-Focus for depth. Aim for two or three visits on each focus question.</span></li>
-      <li><b>Visit 9 on</b><span class="cot-progress__what">Choose by goal</span><span>The Observation Template for general exposure, Single-Focus for building one skill.</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 6. Methodology -->
-<section class="section wrap cot-part" id="methodology" aria-labelledby="method-title">
-  <header class="cot-part__head">
-    <h2 class="section-title" id="method-title">Methodology and research</h2>
-    <p class="cot-part__lede">The templates apply research from cognitive science and education to court observation. I know of no study that tests note-taking methods for watching a hearing, so what follows explains the reasoning. It is not evidence that the templates work.</p>
-  </header>
-
-  <details class="cot-more">
-    <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> the research behind each part</span></summary>
-  <div class="cot-method">
-    <article>
-      <h3>Cognitive load</h3>
-      <p>Working memory holds about four chunks of information at once (Cowan, 2001). The Observation Template has ten fields for use during the hearing, grouped into four sections, and two more for afterwards. The grouping is meant to let each section work as a single chunk of attention. Trying to capture everything overloads working memory and leaves less room for the thinking that builds understanding (Sweller, 1988).</p>
-    </article>
-    <article>
-      <h3>Generative learning</h3>
-      <p>People learn more when they transform information as they take it in, rather than copy it (Wittrock, 1989). Mueller and Oppenheimer (2014) found that students who took notes by hand understood lectures better than students who typed, apparently because typing invites word-for-word copying. Two later replications did not find a reliable advantage for handwriting (Morehead, Dunlosky &amp; Rawson, 2019; Urry et al., 2021), so the case for pen over laptop is weak.</p>
-      <p>The templates rely on a narrower point: prompts that make you restate, sort and judge, rather than transcribe. &ldquo;Governing legal test (my wording)&rdquo; asks you to restate. &ldquo;Authority hierarchy&rdquo; asks you to sort. &ldquo;What shifted energy&rdquo; asks you to judge.</p>
-    </article>
-    <article>
-      <h3>Deliberate practice</h3>
-      <p>Expert performance grows through practice aimed at a specific part of a skill, with feedback, repeated over time (Ericsson, Krampe &amp; Tesch-R&ouml;mer, 1993; Ericsson, 2008). The Single-Focus Template borrows that loop: set one question, watch through that lens, debrief, then set the next question. The before, during and after routine follows the same pattern.</p>
-      <p><b>Limitation.</b> Deliberate practice depends on feedback from an expert, which watching alone cannot give. Comparing notes with a tutor, a mentor or a study group closes some of that gap.</p>
-    </article>
-    <article>
-      <h3>Professional vision</h3>
-      <p>Goodwin (1994) showed how members of a profession learn to see their field: what to notice, how to classify it and how to point it out to others. The focus questions train that kind of noticing for advocacy, one part at a time.</p>
-    </article>
-    <article>
-      <h3>Retrieval and reflection</h3>
-      <p>Recalling something from memory strengthens learning more than seeing it again (Roediger &amp; Butler, 2011). The post-hearing synthesis is a retrieval exercise. Writing it within about 10 minutes is a rule of thumb: no study has tested that window for court observation.</p>
-      <p>Structured reflection deepens learning from legal practice (Casey, 2014). Casey&rsquo;s model comes from clinical legal education, where students do the lawyering themselves, so applying it to watching a hearing is an extension of that work.</p>
-    </article>
-  </div>
-
   </details>
 
-  <details class="cot-more">
-    <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> the 11 references and the cases</span></summary>
-    <h3 class="cot-refs__sub" id="refs-title">References</h3>
-    <dl class="cot-refs" aria-labelledby="refs-title">
-      <div><dt>Casey 2014</dt><dd>Casey, Timothy, &lsquo;Reflective Practice in Legal Education: The Stages of Reflection&rsquo; (2014) 20(2) <i>Clinical Law Review</i> 317</dd></div>
-      <div><dt>Cowan 2001</dt><dd>Cowan, Nelson, &lsquo;The Magical Number 4 in Short-Term Memory: A Reconsideration of Mental Storage Capacity&rsquo; (2001) 24(1) <i>Behavioral and Brain Sciences</i> 87</dd></div>
-      <div><dt>Ericsson 2008</dt><dd>Ericsson, K Anders, &lsquo;Deliberate Practice and Acquisition of Expert Performance: A General Overview&rsquo; (2008) 15(11) <i>Academic Emergency Medicine</i> 988</dd></div>
-      <div><dt>Ericsson et al. 1993</dt><dd>Ericsson, K Anders, Ralf Th Krampe and Clemens Tesch-R&ouml;mer, &lsquo;The Role of Deliberate Practice in the Acquisition of Expert Performance&rsquo; (1993) 100(3) <i>Psychological Review</i> 363</dd></div>
-      <div><dt>Goodwin 1994</dt><dd>Goodwin, Charles, &lsquo;Professional Vision&rsquo; (1994) 96(3) <i>American Anthropologist</i> 606</dd></div>
-      <div><dt>Morehead et al. 2019</dt><dd>Morehead, Kayla, John Dunlosky and Katherine A Rawson, &lsquo;How Much Mightier Is the Pen than the Keyboard for Note-Taking? A Replication and Extension of Mueller and Oppenheimer (2014)&rsquo; (2019) 31(3) <i>Educational Psychology Review</i> 753</dd></div>
-      <div><dt>Mueller &amp; Oppenheimer 2014</dt><dd>Mueller, Pam A and Daniel M Oppenheimer, &lsquo;The Pen Is Mightier than the Keyboard: Advantages of Longhand over Laptop Note Taking&rsquo; (2014) 25(6) <i>Psychological Science</i> 1159</dd></div>
-      <div><dt>Roediger &amp; Butler 2011</dt><dd>Roediger, Henry L and Andrew C Butler, &lsquo;The Critical Role of Retrieval Practice in Long-Term Retention&rsquo; (2011) 15(1) <i>Trends in Cognitive Sciences</i> 20</dd></div>
-      <div><dt>Sweller 1988</dt><dd>Sweller, John, &lsquo;Cognitive Load during Problem Solving: Effects on Learning&rsquo; (1988) 12(2) <i>Cognitive Science</i> 257</dd></div>
-      <div><dt>Urry et al. 2021</dt><dd>Urry, Heather L et al, &lsquo;Don&rsquo;t Ditch the Laptop Just Yet: A Direct Replication of Mueller and Oppenheimer&rsquo;s (2014) Study 1 Plus Mini Meta-Analyses across Similar Studies&rsquo; (2021) 32(3) <i>Psychological Science</i> 326</dd></div>
-      <div><dt>Wittrock 1989</dt><dd>Wittrock, Merlin C, &lsquo;Generative Processes of Comprehension&rsquo; (1989) 24(4) <i>Educational Psychologist</i> 345</dd></div>
-    </dl>
-    <h3 class="cot-refs__sub">Cases</h3>
-    <p class="cot-refs__cases"><i>Al-Kateb v Godwin</i> (2004) 219 CLR 562; <i>Chu Kheng Lim v Minister for Immigration, Local Government and Ethnic Affairs</i> (1992) 176 CLR 1; <i>NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs</i> [2023] HCA 37; transcript [2023] HCATrans 154.</p>
-  </details>
-</section>
-
-<!-- 7. About -->
-<section class="section wrap" id="about" aria-labelledby="about-title">
-  <div class="panel cot-about">
-    <h2 id="about-title">Versions, citing and reuse</h2>
-
-    <div class="cot-about__grid">
-      <div>
-        <h3>Cite this tool</h3>
-        <div class="cite__body">
-          <div class="cite__row"><p class="cite__style">APA 7</p><p class="cite__text">Spudvilas-Powell, J. (2026). <i>Court observation tool: Structured templates for legal education</i>. Zenodo. https://doi.org/10.5281/zenodo.18659536</p></div>
-          <div class="cite__row"><p class="cite__style">AGLC4</p><p class="cite__text">Jayden Spudvilas-Powell, <i>Court Observation Tool: Structured Templates for Legal Education</i> (Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18659536&gt;.</p></div>
+  <details class="cot-fold" id="choosing">
+    <summary><h2 class="cot-fold__title">Choosing a hearing</h2><span class="cot-fold__hint">Which courts and tribunals suit the templates, and what to expect in the gallery</span></summary>
+    <div class="cot-fold__body">
+      <h3 class="cot-fold__sub cot-fold__sub--first">When to use the templates</h3>
+        <p><b>Suits:</b> any hearing with sustained oral argument. That includes trials (especially openings and closings), sentencing submissions, interlocutory applications such as injunctions, judicial review and appeals.</p>
+        <p><b>Doesn&rsquo;t suit:</b> mentions, directions hearings, short bail applications, short guilty pleas and most of a magistrates court&rsquo;s list. Family law hearings are usually unsuitable too, because of strict limits on publishing anything that identifies the people involved.</p>
+        <p>If the template feels pointless after 10 minutes, that tells you about the kind of hearing, not about how well you are observing.</p>
+    <ul class="cot-courts">
+        <li class="cot-court">
+          <div class="cot-court__head"><h3>Supreme Courts</h3><span class="pill">Strong fit</span></div>
+          <p>Civil trials, criminal trials for the most serious charges, injunctions and other urgent applications, and judicial review. Experienced counsel and a wide range of styles. A good first visit.</p>
+          <p><b>Look for:</b> &ldquo;trial&rdquo;, &ldquo;hearing&rdquo; or &ldquo;application&rdquo; with an estimate of an hour or more.</p>
+        </li>
+        <li class="cot-court">
+          <div class="cot-court__head"><h3>District and County Courts</h3><span class="pill">Strong fit</span></div>
+          <p>Most jury trials for serious criminal charges, sentencing hearings and many civil claims. Openings, closings and contested sentencing submissions suit the template well. Victoria calls this level the County Court. NSW, Queensland, WA and SA call it the District Court. Tasmania, the ACT and the NT have no court at this level.</p>
+        </li>
+        <li class="cot-court">
+          <div class="cot-court__head"><h3>Courts of Appeal and Full Courts</h3><span class="pill">Strong fit</span></div>
+          <p>Best once you know your way around a courtroom. Appeals are heard by three or more judges, with written submissions filed beforehand. Argument targets the error below and the bench questions constantly, so the Judicial Intervention fields fill quickly. Includes each state&rsquo;s Court of Appeal and the Full Court of the Federal Court.</p>
+        </li>
+        <li class="cot-court">
+          <div class="cot-court__head"><h3>High Court of Australia</h3><span class="pill">Strong fit</span></div>
+          <p>Not for a first visit. Sits in Canberra, and from time to time in other capital cities. Hears appeals and constitutional cases. Time for argument is tight and the questioning is hard. Transcripts are published, so you can check your notes afterwards. That is how the worked example above was made.</p>
+        </li>
+        <li class="cot-court">
+          <div class="cot-court__head"><h3>Federal Court, and general federal law in the Federal Circuit and Family Court</h3><span class="pill">Good fit</span></div>
+          <p>Judicial review, migration, consumer and corporations law, workplace law and civil penalty cases, usually with active questioning. Daily lists are published online. In the Federal Circuit and Family Court, choose the general federal law lists over family law.</p>
+        </li>
+        <li class="cot-court">
+          <div class="cot-court__head"><h3>Magistrates and Local Courts</h3><span class="pill">Limited fit</span></div>
+          <p>Mostly short matters: mentions, bail, guilty pleas and traffic. Good for learning how a court runs on a first visit. A contested hearing, with witnesses and closing submissions, can suit the templates.</p>
+        </li>
+        <li class="cot-court">
+          <div class="cot-court__head"><h3>Tribunals</h3><span class="pill">Try Single-Focus</span></div>
+          <p>The Administrative Review Tribunal (federal) and each state and territory&rsquo;s tribunal, such as NCAT, VCAT, QCAT, SAT, SACAT, TASCAT, ACAT and NTCAT. Less formal: the member often asks the questions, and many people appear without a lawyer. Many hearings are public, but some are held in private, so check first.</p>
+          <p><b>A question to try:</b> how does the member explain the legal test to someone without a lawyer?</p>
+        </li>
+        <li class="cot-court">
+          <div class="cot-court__head"><h3>Not for these templates</h3><span class="pill">Skip</span></div>
+          <p>Children&rsquo;s Courts are generally closed to the public. Coroners&rsquo; courts and specialist lists work differently: they are less adversarial, and some are closed. The advocacy fields map poorly onto them.</p>
+        </li>
+      </ul>
+    <div class="cot-block cot-two">
+        <div>
+          <h3>Reading the daily list</h3>
+          <p>Most courts publish a daily list online, usually the afternoon or evening before. Some lists are only posted in the building.</p>
+          <div class="cot-listpair">
+            <div>
+              <h4>Look for</h4>
+              <ul class="cot-bullets">
+                <li>Trial, hearing or final hearing</li>
+                <li>Appeal or special case</li>
+                <li>Application, such as an injunction</li>
+                <li>Plea or sentence listed for an hour or more</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Usually skip</h4>
+              <ul class="cot-bullets cot-bullets--avoid">
+                <li>Mention or directions</li>
+                <li>Callover or case management</li>
+                <li>Anything listed for under 30 minutes</li>
+              </ul>
+            </div>
+          </div>
+          <p>Matters settle, adjourn or move without notice. Have a second choice in the same building.</p>
         </div>
-        <h3>Version history</h3>
-        <p>The current version is <span data-version="court-observation-tool">v1.1</span>, released in December 2026.</p>
-        <details class="cot-more cot-more--small">
-          <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> what changed in each version</span></summary>
-          <ol class="cot-versions" reversed>
-            <li data-version-history><b>v1.1</b><span>December 2026</span><p>Moved from Law &amp; Learning, which has closed, to this site. Fill-in versions of both templates that save in your browser. The courts guide now covers every kind of Australian court and tribunal, not only Canberra&rsquo;s. The worked example was rebuilt from the transcript, because the v1.0 example gave counsel words and an order of argument that the transcript does not show. The methodology now counts ten fields during the hearing, not nine, adds two replication studies and drops one unsupported claim. The printed templates keep the same fields and prompts, with a new header and footer.</p></li>
-            <li data-version-history><b>v1.0</b><span>February 2026</span><p>First release, on Law &amp; Learning.</p></li>
-          </ol>
-        </details>
-      </div>
-      <div>
-        <h3>Reuse</h3>
-        <p>The templates and this page are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY-NC-SA 4.0</a>. You may share and adapt them for non-commercial use if you credit me and share your version on the same terms. The transcript quotations remain the High Court&rsquo;s.</p>
-        <h3>Feedback</h3>
-        <p>After a few court visits, tell me what worked, what didn&rsquo;t, and which fields you always skipped or wished were there: <a href="mailto:jay@jayspudvilas.com">jay@jayspudvilas.com</a>.</p>
+        <div>
+          <h3>In the gallery</h3>
+          <ul class="cot-bullets">
+            <li>Expect security screening at the entrance.</li>
+            <li>Phone on silent. Don&rsquo;t record or photograph: doing that without the court&rsquo;s permission is generally an offence.</li>
+            <li>Device rules differ between courts. If in doubt, ask security. A notebook and pen are almost always fine.</li>
+            <li>It is customary to bow to the bench when you enter or leave while the court is sitting.</li>
+            <li>Come and go quietly, at a break if you can.</li>
+            <li>Some hearings have suppression or non-publication orders. Don&rsquo;t post names or details from your notes.</li>
+            <li>If a sign says the court is closed, don&rsquo;t go in. Court staff can tell you whether you may sit in.</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
+  </details>
+
+  <details class="cot-fold" id="protocol">
+    <summary><h2 class="cot-fold__title">Before, during and after</h2><span class="cot-fold__hint">The routine for each visit, and a suggested progression</span></summary>
+    <div class="cot-fold__body">
+      <div class="cot-phases">
+        <div class="cot-phase">
+          <h3 id="phase-before">Before</h3>
+          <ol class="cot-phase__steps" start="1" aria-labelledby="phase-before">
+            <li><span class="cot-phase__num" aria-hidden="true">1</span><b>Check the daily list</b><p>Pick a hearing with sustained argument, estimated at one to three hours. See <a href="#choosing">choosing a hearing</a>.</p></li>
+            <li><span class="cot-phase__num" aria-hidden="true">2</span><b>Set your focus</b><p>For Single-Focus, write your question before you leave. For the Observation Template, at least decide what you are watching for today.</p></li>
+            <li><span class="cot-phase__num" aria-hidden="true">3</span><b>Pack light</b><p>The printed template or an A5 notebook, a pen and a spare. Phone on silent.</p></li>
+          </ol>
+        </div>
+        <div class="cot-phase">
+          <h3 id="phase-during">During</h3>
+          <ol class="cot-phase__steps" start="4" aria-labelledby="phase-during">
+            <li><span class="cot-phase__num" aria-hidden="true">4</span><b>Fill in the header first</b><p>Court, judge, matter, type and estimate. It anchors your notes before the argument starts.</p></li>
+            <li><span class="cot-phase__num" aria-hidden="true">5</span><b>Summarise, don&rsquo;t transcribe</b><p>Your pen should be still more than it moves. Write structure, not content. Fragments, not sentences.</p></li>
+            <li><span class="cot-phase__num" aria-hidden="true">6</span><b>Mark turning points</b><p>Draw a star when something shifts: a judge&rsquo;s tone changes, counsel concedes, or an argument lands or visibly fails.</p></li>
+          </ol>
+        </div>
+        <div class="cot-phase">
+          <h3 id="phase-after">After</h3>
+          <ol class="cot-phase__steps" start="7" aria-labelledby="phase-after">
+            <li><span class="cot-phase__num" aria-hidden="true">7</span><b>Write the synthesis straight away</b><p>Within about 10 minutes, before you go home. Find a bench or a caf&eacute;. This is where the learning sets in.</p></li>
+            <li><span class="cot-phase__num" aria-hidden="true">8</span><b>Set the next focus question</b><p>Write down what you would test next time, at the top of the next page.</p></li>
+            <li><span class="cot-phase__num" aria-hidden="true">9</span><b>Tie it to doctrine within 24 hours</b><p>Look up the statute, the test and the authorities you heard. Connect what you saw to what you are studying.</p></li>
+          </ol>
+        </div>
+      </div>
+      <h3 class="cot-fold__sub">A suggested progression</h3>
+  <ol class="cot-progress">
+        <li><b>Visits 1 to 3</b><span class="cot-progress__what">Observation Template</span><span>Build fluency in the courtroom: who&rsquo;s who, the rhythm of submissions, how a hearing moves. A Supreme Court or the Federal Court is a good start.</span></li>
+        <li><b>Visits 4 to 8</b><span class="cot-progress__what">Alternate the two</span><span>The Observation Template for breadth and Single-Focus for depth. Aim for two or three visits on each focus question.</span></li>
+        <li><b>Visit 9 on</b><span class="cot-progress__what">Choose by goal</span><span>The Observation Template for general exposure, Single-Focus for building one skill.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="cot-fold" id="methodology">
+    <summary><h2 class="cot-fold__title">Why the templates work this way</h2><span class="cot-fold__hint">Each field, the research behind it, and the 11 references</span></summary>
+    <div class="cot-fold__body">
+      <p class="cot-fold__lede">The templates apply research from cognitive science and education to court observation. I know of no study that tests note-taking methods for watching a hearing, so this explains the reasoning. It is not evidence that the templates work.</p>
+      <h3 class="cot-fold__sub">Why each field is there</h3>
+  <ul class="cot-help">
+        <li><b>Issue &amp; Test</b><span>&ldquo;Governing legal test (my wording)&rdquo; is the most valuable prompt on the page. It makes you state the test while the argument is live, which is the same move an exam answer needs.</span></li>
+        <li><b>Authority hierarchy</b><span>Noticing whether counsel leads with High Court authority, Federal Court authority, the statute or policy shows a strategic choice. It changes what you listen for, not just what you write.</span></li>
+        <li><b>Judicial Intervention</b><span>Sorting each question from the bench into clarify, challenge or steer trains you to read the bench, where much of a hearing&rsquo;s real information is.</span></li>
+        <li><b>Post-Hearing</b><span>Two questions only, so you have to choose. Picking one technique and one insight makes you evaluate what you saw, not just recall it.</span></li>
+      </ul>
+      <h3 class="cot-fold__sub">The research</h3>
+      <div class="cot-method">
+        <article>
+          <h4>Cognitive load</h4>
+          <p>Working memory holds about four chunks of information at once (Cowan, 2001). The Observation Template has ten fields for use during the hearing, grouped into four sections, and two more for afterwards. The grouping is meant to let each section work as a single chunk of attention. Trying to capture everything overloads working memory and leaves less room for the thinking that builds understanding (Sweller, 1988).</p>
+        </article>
+        <article>
+          <h4>Generative learning</h4>
+          <p>People learn more when they transform information as they take it in, rather than copy it (Wittrock, 1989). Mueller and Oppenheimer (2014) found that students who took notes by hand understood lectures better than students who typed, apparently because typing invites word-for-word copying. Two later replications did not find a reliable advantage for handwriting (Morehead, Dunlosky &amp; Rawson, 2019; Urry et al., 2021), so the case for pen over laptop is weak.</p>
+          <p>The templates rely on a narrower point: prompts that make you restate, sort and judge, rather than transcribe. &ldquo;Governing legal test (my wording)&rdquo; asks you to restate. &ldquo;Authority hierarchy&rdquo; asks you to sort. &ldquo;What shifted energy&rdquo; asks you to judge.</p>
+        </article>
+        <article>
+          <h4>Deliberate practice</h4>
+          <p>Expert performance grows through practice aimed at a specific part of a skill, with feedback, repeated over time (Ericsson, Krampe &amp; Tesch-R&ouml;mer, 1993; Ericsson, 2008). The Single-Focus Template borrows that loop: set one question, watch through that lens, debrief, then set the next question. The before, during and after routine follows the same pattern.</p>
+          <p><b>Limitation.</b> Deliberate practice depends on feedback from an expert, which watching alone cannot give. Comparing notes with a tutor, a mentor or a study group closes some of that gap.</p>
+        </article>
+        <article>
+          <h4>Professional vision</h4>
+          <p>Goodwin (1994) showed how members of a profession learn to see their field: what to notice, how to classify it and how to point it out to others. The focus questions train that kind of noticing for advocacy, one part at a time.</p>
+        </article>
+        <article>
+          <h4>Retrieval and reflection</h4>
+          <p>Recalling something from memory strengthens learning more than seeing it again (Roediger &amp; Butler, 2011). The post-hearing synthesis is a retrieval exercise. Writing it within about 10 minutes is a rule of thumb: no study has tested that window for court observation.</p>
+          <p>Structured reflection deepens learning from legal practice (Casey, 2014). Casey&rsquo;s model comes from clinical legal education, where students do the lawyering themselves, so applying it to watching a hearing is an extension of that work.</p>
+        </article>
+      </div>
+      <h3 class="cot-refs__sub" id="refs-title">References</h3>
+      <dl class="cot-refs" aria-labelledby="refs-title">
+        <div><dt>Casey 2014</dt><dd>Casey, Timothy, &lsquo;Reflective Practice in Legal Education: The Stages of Reflection&rsquo; (2014) 20(2) <i>Clinical Law Review</i> 317</dd></div>
+        <div><dt>Cowan 2001</dt><dd>Cowan, Nelson, &lsquo;The Magical Number 4 in Short-Term Memory: A Reconsideration of Mental Storage Capacity&rsquo; (2001) 24(1) <i>Behavioral and Brain Sciences</i> 87</dd></div>
+        <div><dt>Ericsson 2008</dt><dd>Ericsson, K Anders, &lsquo;Deliberate Practice and Acquisition of Expert Performance: A General Overview&rsquo; (2008) 15(11) <i>Academic Emergency Medicine</i> 988</dd></div>
+        <div><dt>Ericsson et al. 1993</dt><dd>Ericsson, K Anders, Ralf Th Krampe and Clemens Tesch-R&ouml;mer, &lsquo;The Role of Deliberate Practice in the Acquisition of Expert Performance&rsquo; (1993) 100(3) <i>Psychological Review</i> 363</dd></div>
+        <div><dt>Goodwin 1994</dt><dd>Goodwin, Charles, &lsquo;Professional Vision&rsquo; (1994) 96(3) <i>American Anthropologist</i> 606</dd></div>
+        <div><dt>Morehead et al. 2019</dt><dd>Morehead, Kayla, John Dunlosky and Katherine A Rawson, &lsquo;How Much Mightier Is the Pen than the Keyboard for Note-Taking? A Replication and Extension of Mueller and Oppenheimer (2014)&rsquo; (2019) 31(3) <i>Educational Psychology Review</i> 753</dd></div>
+        <div><dt>Mueller &amp; Oppenheimer 2014</dt><dd>Mueller, Pam A and Daniel M Oppenheimer, &lsquo;The Pen Is Mightier than the Keyboard: Advantages of Longhand over Laptop Note Taking&rsquo; (2014) 25(6) <i>Psychological Science</i> 1159</dd></div>
+        <div><dt>Roediger &amp; Butler 2011</dt><dd>Roediger, Henry L and Andrew C Butler, &lsquo;The Critical Role of Retrieval Practice in Long-Term Retention&rsquo; (2011) 15(1) <i>Trends in Cognitive Sciences</i> 20</dd></div>
+        <div><dt>Sweller 1988</dt><dd>Sweller, John, &lsquo;Cognitive Load during Problem Solving: Effects on Learning&rsquo; (1988) 12(2) <i>Cognitive Science</i> 257</dd></div>
+        <div><dt>Urry et al. 2021</dt><dd>Urry, Heather L et al, &lsquo;Don&rsquo;t Ditch the Laptop Just Yet: A Direct Replication of Mueller and Oppenheimer&rsquo;s (2014) Study 1 Plus Mini Meta-Analyses across Similar Studies&rsquo; (2021) 32(3) <i>Psychological Science</i> 326</dd></div>
+        <div><dt>Wittrock 1989</dt><dd>Wittrock, Merlin C, &lsquo;Generative Processes of Comprehension&rsquo; (1989) 24(4) <i>Educational Psychologist</i> 345</dd></div>
+      </dl>
+      <h3 class="cot-refs__sub">Cases</h3>
+      <p class="cot-refs__cases"><i>Al-Kateb v Godwin</i> (2004) 219 CLR 562; <i>Chu Kheng Lim v Minister for Immigration, Local Government and Ethnic Affairs</i> (1992) 176 CLR 1; <i>NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs</i> [2023] HCA 37; transcript [2023] HCATrans 154.</p>
+    </div>
+  </details>
+
+  <details class="cot-fold" id="about">
+    <summary><h2 class="cot-fold__title">Versions, citing and reuse</h2><span class="cot-fold__hint">Current version <span data-version="court-observation-tool">v1.1</span>. Licensed CC BY-NC-SA 4.0</span></summary>
+    <div class="cot-fold__body">
+      <div class="cot-about__grid">
+        <div>
+          <h3>Cite this tool</h3>
+          <div class="cite__body">
+            <div class="cite__row"><p class="cite__style">APA 7</p><p class="cite__text">Spudvilas-Powell, J. (2026). <i>Court observation tool: Structured templates for legal education</i>. Zenodo. https://doi.org/10.5281/zenodo.18659536</p></div>
+            <div class="cite__row"><p class="cite__style">AGLC4</p><p class="cite__text">Jayden Spudvilas-Powell, <i>Court Observation Tool: Structured Templates for Legal Education</i> (Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18659536&gt;.</p></div>
+          </div>
+          <h3>Version history</h3>
+          <p>The current version is <span data-version="court-observation-tool">v1.1</span>, released in December 2026.</p>
+          <details class="cot-more cot-more--small">
+            <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> what changed in each version</span></summary>
+            <ol class="cot-versions" reversed>
+              <li data-version-history><b>v1.1</b><span>December 2026</span><p>Moved from Law &amp; Learning, which has closed, to this site. Fill-in versions of both templates that save in your browser. The courts guide now covers every kind of Australian court and tribunal, not only Canberra&rsquo;s. The worked example was rebuilt from the transcript, because the v1.0 example gave counsel words and an order of argument that the transcript does not show. The methodology now counts ten fields during the hearing, not nine, adds two replication studies and drops one unsupported claim. The printed templates keep the same fields and prompts, with a new header and footer.</p></li>
+              <li data-version-history><b>v1.0</b><span>February 2026</span><p>First release, on Law &amp; Learning.</p></li>
+            </ol>
+          </details>
+        </div>
+        <div>
+          <h3>Reuse</h3>
+          <p>The templates and this page are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY-NC-SA 4.0</a>. You may share and adapt them for non-commercial use if you credit me and share your version on the same terms. The transcript quotations remain the High Court&rsquo;s.</p>
+          <h3>Feedback</h3>
+          <p>After a few court visits, tell me what worked, what didn&rsquo;t, and which fields you always skipped or wished were there: <a href="mailto:jay@jayspudvilas.com">jay@jayspudvilas.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </details>
 </section>
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
   <div class="visually-hidden" aria-live="polite" id="cot-live"></div>
@@ -705,6 +627,6 @@
 <div id="js-footer"><noscript><nav aria-label="Site links"><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/education/">Education</a> · <a href="/cv/">CV</a> · <a href="mailto:jay@jayspudvilas.com">Contact</a> · <a href="/glossary/">Glossary</a> · <a href="/legal/">Use, Privacy &amp; Legal</a> · <a href="https://glasscase.org">GlassCase</a> · <a href="https://lightkey.org">LightKey</a></nav></noscript></div>
 
 <script src="/js/components.js?v=20261203b-links1"></script>
-<script src="/js/court-observation.js?v=20261206b" defer></script>
+<script src="/js/court-observation.js?v=20261206c" defer></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
  * "Clear this template" deletes the saved copy, with an Undo for this visit.
  * "Print this template" prints only that template, with what you typed.
  * "Use this question" puts a question from the bank into the Single-Focus form.
+ * Tabs show one template at a time; a link to a part of the page opens its fold.
  * Text wraps onto the next ruled line by itself, and each box grows to fit
  * what you write, so it never runs out of room.
  */
@@ -210,6 +211,59 @@
       });
     });
   }
+
+  // Tabs: one template at a time. Without this script both templates show.
+  var tablist = document.querySelector('.cot-tabs');
+  var tabs = tablist ? Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]')) : [];
+  function selectTab(tab, moveFocus, remember) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.classList.toggle('is-inactive', !on);
+    });
+    if (moveFocus) tab.focus();
+    if (remember) { try { localStorage.setItem('js-cot-tab', tab.id); } catch (e) { /* not kept */ } }
+  }
+  if (tabs.length) {
+    tablist.hidden = false;
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { selectTab(tab, false, true); });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (event.key === 'Home') next = tabs[0];
+        else if (event.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { event.preventDefault(); selectTab(next, true, true); }
+      });
+    });
+    var first = tabs[0];
+    try {
+      var saved = localStorage.getItem('js-cot-tab');
+      if (saved && document.getElementById(saved)) first = document.getElementById(saved);
+    } catch (e) { /* use the first tab */ }
+    selectTab(first, false, false);
+  }
+
+  // A link to a part of the page opens the tab and the folds it sits in
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    var panel = target.closest('.cot-panel');
+    if (panel) {
+      var tab = document.querySelector('[role="tab"][aria-controls="' + panel.id + '"]');
+      if (tab) selectTab(tab, false, false);
+    }
+    if (target.tagName === 'DETAILS') target.open = true;
+    var fold = target.parentElement && target.parentElement.closest('details');
+    while (fold) { fold.open = true; fold = fold.parentElement && fold.parentElement.closest('details'); }
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (location.hash) reveal();
 
   // When printing, show what was typed as plain text: form fields print unevenly across browsers
   function dropCopies() {
