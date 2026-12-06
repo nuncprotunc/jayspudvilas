@@ -48,3 +48,25 @@ Every new page or element reuses what the site already has, so the sites look an
 ## Folding secondary material
 
 Most readers skip references, source lists, citation lists, methodology detail and the detail of version changes. Keep them, but fold them so they don't push the main content down: use `details.figures` for a short list or table, `details.fold-more` for a "Show …" line inside a section, or `details.fold` for a whole section, with the section's heading in its summary. A link to anything inside a fold should open it: load `js/folds.js`. The same script turns a list of in-page links marked `data-tabs` into tabs that show one panel at a time (the Teaching Achievements years); without scripts every panel shows. Keep in view what a reader needs to trust the page: the current version and its caveats ("Not yet a 1.0"), when the information was last checked, and any limitation that changes how to use the tool. A fold's summary says what is inside and how many ("Show the 9 sources"). Folded content must print: the print styles hide the summary and show the contents.
+
+## Tables, lists and grids
+
+The same rules hold on GlassCase, LightKey and jayspudvilas.com. A shared
+block in each site's `css/style.css` does the work, so a new table or list
+needs no styles of its own.
+
+- **Full width.** Every table, list, card grid and reference list fills the
+  full width of the column it sits in. Never give one its own `max-width`.
+- **One construction.** A heavy rule opens a list or table and means only
+  that: "a list starts here". A light rule sits under every row. Prose
+  sections and feature blocks get no opening rule. Colour does not replace
+  the rule: a special item is marked with its pill, not a coloured rule.
+- **One label column.** Every label-and-value list uses `--kv-label` (180px).
+  On phones the label sits above the value.
+- **One measure.** Only the text inside wraps at `--measure` (66ch), so lines
+  stay under 80 characters (WCAG 1.4.8) while the rules run edge to edge. Cap
+  text with `padding-right: max(0px, calc(100% - var(--measure)))` on a ruled
+  row, or `max-width: var(--measure)` on an unruled paragraph.
+- **Check.** `node scripts/check-widths.js` opens every page with its folds
+  open, at desktop and phone widths, and lists any table, list or grid that
+  ends short of its column, and any ruled row shorter than its list.
