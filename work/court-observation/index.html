@@ -80,7 +80,7 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261206d">
+  <link rel="stylesheet" href="/css/style.css?v=20261206e">
   <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
 </head>
 <body>
@@ -142,6 +142,7 @@
         <div class="cot-cell cot-cell--2"><label for="obs-est">Est</label><input id="obs-est" name="obs-est" type="text" aria-describedby="obs-est-hint"><span class="visually-hidden" id="obs-est-hint">Estimated length of the hearing</span></div>
       </div>
 
+      <div class="cot-secs">
       <fieldset class="cot-sec">
         <legend>Issue &amp; Test</legend>
         <div class="cot-field"><label for="obs-question">Core legal question</label><textarea id="obs-question" name="obs-question" rows="2"></textarea></div>
@@ -170,10 +171,14 @@
         <div class="cot-field"><label for="obs-shift">What shifted energy</label><textarea id="obs-shift" name="obs-shift" rows="2"></textarea></div>
       </fieldset>
 
+      </div>
+
       <fieldset class="cot-sec cot-sec--after">
         <legend>Post-Hearing <span>3 minutes at most. Write it straight away.</span></legend>
-        <div class="cot-field"><label for="obs-technique">1. One technique to copy</label><textarea id="obs-technique" name="obs-technique" rows="2"></textarea></div>
-        <div class="cot-field"><label for="obs-insight">2. One structural insight</label><textarea id="obs-insight" name="obs-insight" rows="2"></textarea></div>
+        <div class="cot-row">
+          <div class="cot-field"><label for="obs-technique">1. One technique to copy</label><textarea id="obs-technique" name="obs-technique" rows="2"></textarea></div>
+          <div class="cot-field"><label for="obs-insight">2. One structural insight</label><textarea id="obs-insight" name="obs-insight" rows="2"></textarea></div>
+        </div>
       </fieldset>
 
       <p class="cot-sheet__foot">Educational observation tool, not legal analysis. Jay Spudvilas, Court Observation Tool, CC BY-NC-SA 4.0.</p>
@@ -214,7 +219,7 @@
 
   <div class="cot-block">
     <h3>Why these fields</h3>
-    <ul class="cur-points">
+    <ul class="cot-help">
       <li><b>Issue &amp; Test</b><span>&ldquo;Governing legal test (my wording)&rdquo; is the most valuable prompt on the page. It makes you state the test while the argument is live, which is the same move an exam answer needs.</span></li>
       <li><b>Authority hierarchy</b><span>Noticing whether counsel leads with High Court authority, Federal Court authority, the statute or policy shows a strategic choice. It changes what you listen for, not just what you write.</span></li>
       <li><b>Judicial Intervention</b><span>Sorting each question from the bench into clarify, challenge or steer trains you to read the bench, where much of a hearing&rsquo;s real information is.</span></li>
@@ -250,21 +255,26 @@
           <p class="cot-hint" id="sf-focus-hint">Choose one from the question bank below, or write your own.</p></div>
       </fieldset>
 
+      <div class="cot-secs cot-secs--sf">
       <fieldset class="cot-sec">
         <legend>Observations <span>This lens only</span></legend>
         <div class="cot-field"><label for="sf-observations" class="visually-hidden">Observations through this lens only</label><textarea id="sf-observations" name="sf-observations" rows="8"></textarea></div>
       </fieldset>
 
       <fieldset class="cot-sec">
-        <legend>Surprise / Exception <span>Anything important that fell outside your focus</span></legend>
-        <div class="cot-field"><label for="sf-surprise" class="visually-hidden">Surprise or exception</label><textarea id="sf-surprise" name="sf-surprise" rows="2"></textarea></div>
+        <legend>Surprise / Exception <span>Anything outside your focus</span></legend>
+        <div class="cot-field"><label for="sf-surprise" class="visually-hidden">Surprise or exception</label><textarea id="sf-surprise" name="sf-surprise" rows="6"></textarea></div>
       </fieldset>
+
+      </div>
 
       <fieldset class="cot-sec cot-sec--after">
         <legend>Debrief <span>5 minutes</span></legend>
-        <div class="cot-field"><label for="sf-pattern">1. What pattern did I see?</label><textarea id="sf-pattern" name="sf-pattern" rows="2"></textarea></div>
-        <div class="cot-field"><label for="sf-exception">2. What was the exception?</label><textarea id="sf-exception" name="sf-exception" rows="2"></textarea></div>
-        <div class="cot-field"><label for="sf-next">3. What would I test next time, or test again somewhere different?</label><textarea id="sf-next" name="sf-next" rows="2"></textarea></div>
+        <div class="cot-row cot-row--3">
+          <div class="cot-field"><label for="sf-pattern">1. What pattern did I see?</label><textarea id="sf-pattern" name="sf-pattern" rows="3"></textarea></div>
+          <div class="cot-field"><label for="sf-exception">2. What was the exception?</label><textarea id="sf-exception" name="sf-exception" rows="3"></textarea></div>
+          <div class="cot-field"><label for="sf-next">3. What would I test next time, or somewhere different?</label><textarea id="sf-next" name="sf-next" rows="3"></textarea></div>
+        </div>
       </fieldset>
 
       <p class="cot-sheet__foot">Educational observation tool, not legal analysis. Jay Spudvilas, Court Observation Tool, CC BY-NC-SA 4.0.</p>
@@ -296,7 +306,9 @@
           <li>can be seen as it happens</li>
           <li>shows a strategic choice.</li>
         </ul>
-        <h3 class="cot-side__sub">Avoid questions that</h3>
+      </div>
+      <div class="cot-side__block">
+        <h3>Avoid questions that</h3>
         <ul class="cot-bullets cot-bullets--avoid">
           <li>need you to know the case law beforehand</li>
           <li>are about the outcome (you won&rsquo;t see the judgment)</li>
@@ -308,51 +320,53 @@
 
   <div class="cot-block" id="question-bank">
     <h3>Focus question bank</h3>
-    <p class="cot-block__lede">Three starter questions, then three examples of the kind you will write yourself. Each has a follow-up question for the debrief.</p>
-    <ul class="cot-bank">
-      <li>
-        <span class="pill">Starter</span>
-        <h4 id="q1-title">Argument structure and roadmapping</h4>
-        <p class="cot-bank__q">How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?</p>
-        <p class="cot-bank__then"><b>Then ask:</b> Why might this structure work, or fail, for this judge?</p>
-        <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?" aria-describedby="q1-title" hidden>Use this question</button>
-      </li>
-      <li>
-        <span class="pill">Starter</span>
-        <h4 id="q2-title">How authority is used</h4>
-        <p class="cot-bank__q">When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?</p>
-        <p class="cot-bank__then"><b>Then ask:</b> How does this connect to the legal test being argued?</p>
-        <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?" aria-describedby="q2-title" hidden>Use this question</button>
-      </li>
-      <li>
-        <span class="pill">Starter</span>
-        <h4 id="q3-title">Reading the bench</h4>
-        <p class="cot-bank__q">What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?</p>
-        <p class="cot-bank__then"><b>Then ask:</b> What strategic choices does this reveal?</p>
-        <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?" aria-describedby="q3-title" hidden>Use this question</button>
-      </li>
-      <li>
-        <span class="pill">Your own: example</span>
-        <h4 id="q4-title">Recovery after an interruption</h4>
-        <p class="cot-bank__q">What does counsel do in the 10 seconds after the bench cuts in?</p>
-        <p class="cot-bank__then"><b>Then ask:</b> Why might that work, or fail?</p>
-        <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What does counsel do in the 10 seconds after the bench cuts in?" aria-describedby="q4-title" hidden>Use this question</button>
-      </li>
-      <li>
-        <span class="pill">Your own: example</span>
-        <h4 id="q5-title">Concessions</h4>
-        <p class="cot-bank__q">When and how does counsel concede a point? What do they give up, and what do they keep?</p>
-        <p class="cot-bank__then"><b>Then ask:</b> How does this connect to their overall position?</p>
-        <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When and how does counsel concede a point? What do they give up, and what do they keep?" aria-describedby="q5-title" hidden>Use this question</button>
-      </li>
-      <li>
-        <span class="pill">Your own: example</span>
-        <h4 id="q6-title">Statutory interpretation, live</h4>
-        <p class="cot-bank__q">How does counsel introduce, read and apply a provision in real time?</p>
-        <p class="cot-bank__then"><b>Then ask:</b> What interpretive moves are they making?</p>
-        <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel introduce, read and apply a provision in real time?" aria-describedby="q6-title" hidden>Use this question</button>
-      </li>
-    </ul>
+    <p class="cot-block__lede">Start with the three starter questions. Once you have used them, write your own, like the three examples. Each question has a follow-up for your debrief.</p>
+    <div class="cot-bankgroup">
+      <h4>Starter questions</h4>
+      <ul class="cot-bank">
+        <li>
+          <h5 id="q1-title">Argument structure and roadmapping</h5>
+          <p class="cot-bank__q">How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?</p>
+          <p class="cot-bank__then"><b>Then ask:</b> Why might this structure work, or fail, for this judge?</p>
+          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?" aria-describedby="q1-title" hidden>Use this question</button>
+        </li>
+        <li>
+          <h5 id="q2-title">How authority is used</h5>
+          <p class="cot-bank__q">When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?</p>
+          <p class="cot-bank__then"><b>Then ask:</b> How does this connect to the legal test being argued?</p>
+          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?" aria-describedby="q2-title" hidden>Use this question</button>
+        </li>
+        <li>
+          <h5 id="q3-title">Reading the bench</h5>
+          <p class="cot-bank__q">What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?</p>
+          <p class="cot-bank__then"><b>Then ask:</b> What strategic choices does this reveal?</p>
+          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?" aria-describedby="q3-title" hidden>Use this question</button>
+        </li>
+      </ul>
+    </div>
+    <div class="cot-bankgroup">
+      <h4>Questions of your own: three examples</h4>
+      <ul class="cot-bank">
+        <li>
+          <h5 id="q4-title">Recovery after an interruption</h5>
+          <p class="cot-bank__q">What does counsel do in the 10 seconds after the bench cuts in?</p>
+          <p class="cot-bank__then"><b>Then ask:</b> Why might that work, or fail?</p>
+          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What does counsel do in the 10 seconds after the bench cuts in?" aria-describedby="q4-title" hidden>Use this question</button>
+        </li>
+        <li>
+          <h5 id="q5-title">Concessions</h5>
+          <p class="cot-bank__q">When and how does counsel concede a point? What do they give up, and what do they keep?</p>
+          <p class="cot-bank__then"><b>Then ask:</b> How does this connect to their overall position?</p>
+          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When and how does counsel concede a point? What do they give up, and what do they keep?" aria-describedby="q5-title" hidden>Use this question</button>
+        </li>
+        <li>
+          <h5 id="q6-title">Statutory interpretation, live</h5>
+          <p class="cot-bank__q">How does counsel introduce, read and apply a provision in real time?</p>
+          <p class="cot-bank__then"><b>Then ask:</b> What interpretive moves are they making?</p>
+          <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel introduce, read and apply a provision in real time?" aria-describedby="q6-title" hidden>Use this question</button>
+        </li>
+      </ul>
+    </div>
     <p class="cot-note">These questions apply research from teaching, medicine and sport to legal education. They have not been tested in legal settings. Keep track of which ones give you insights you use later.</p>
   </div>
 </section>
@@ -384,6 +398,7 @@
       <div class="cot-cell cot-cell--2"><dt>Est</dt><dd>Full day, 9.46&nbsp;am to 4.36&nbsp;pm</dd></div>
     </dl>
 
+    <div class="cot-secs">
     <div class="cot-sec">
       <h4 class="cot-sec__title">Issue &amp; Test</h4>
       <dl class="cot-entries">
@@ -429,6 +444,8 @@
         <dt>What shifted energy</dt>
         <dd>The CJ&rsquo;s three questions. At 4.17&nbsp;pm the Court adjourned to consider. At 4.33&nbsp;pm the CJ gave &ldquo;the order of the Court with which at least a majority agrees&rdquo;: the detention is unlawful, and a writ of habeas corpus issues for his release. Reasons to follow.</dd>
       </dl>
+    </div>
+
     </div>
 
     <div class="cot-sec cot-sec--after">
@@ -544,29 +561,29 @@
     <p class="cot-part__lede">The routine around whichever template you choose. It stays the same every visit.</p>
   </header>
 
-  <div class="cot-protocol">
-    <div>
-      <h3>Before</h3>
-      <ol class="routine__steps">
-        <li><div><b>Check the daily list</b><p>Pick a hearing with sustained argument, estimated at one to three hours. See <a href="#choosing">choosing a hearing</a>.</p></div></li>
-        <li><div><b>Set your focus</b><p>For Single-Focus, write your question before you leave. For the Observation Template, at least decide: &ldquo;Today I&rsquo;m watching for&nbsp;&hellip;&rdquo;. It tells your attention what to pick out.</p></div></li>
-        <li><div><b>Pack light</b><p>The printed template or an A5 notebook, a pen and a spare. Phone on silent.</p></div></li>
+  <div class="cot-phases">
+    <div class="cot-phase">
+      <h3 id="phase-before">Before</h3>
+      <ol class="cot-phase__steps" start="1" aria-labelledby="phase-before">
+        <li><span class="cot-phase__num" aria-hidden="true">1</span><b>Check the daily list</b><p>Pick a hearing with sustained argument, estimated at one to three hours. See <a href="#choosing">choosing a hearing</a>.</p></li>
+        <li><span class="cot-phase__num" aria-hidden="true">2</span><b>Set your focus</b><p>For Single-Focus, write your question before you leave. For the Observation Template, at least decide what you are watching for today.</p></li>
+        <li><span class="cot-phase__num" aria-hidden="true">3</span><b>Pack light</b><p>The printed template or an A5 notebook, a pen and a spare. Phone on silent.</p></li>
       </ol>
     </div>
-    <div>
-      <h3>During</h3>
-      <ol class="routine__steps">
-        <li><div><b>Fill in the header first</b><p>Court, judge, matter, type and estimate. It anchors your notes before the argument starts.</p></div></li>
-        <li><div><b>Summarise, don&rsquo;t transcribe</b><p>Your pen should be still more than it moves. Write structure, not content. Fragments, not sentences.</p></div></li>
-        <li><div><b>Mark turning points</b><p>Draw a star when something shifts: a judge&rsquo;s tone changes, counsel concedes, or an argument lands or visibly fails.</p></div></li>
+    <div class="cot-phase">
+      <h3 id="phase-during">During</h3>
+      <ol class="cot-phase__steps" start="4" aria-labelledby="phase-during">
+        <li><span class="cot-phase__num" aria-hidden="true">4</span><b>Fill in the header first</b><p>Court, judge, matter, type and estimate. It anchors your notes before the argument starts.</p></li>
+        <li><span class="cot-phase__num" aria-hidden="true">5</span><b>Summarise, don&rsquo;t transcribe</b><p>Your pen should be still more than it moves. Write structure, not content. Fragments, not sentences.</p></li>
+        <li><span class="cot-phase__num" aria-hidden="true">6</span><b>Mark turning points</b><p>Draw a star when something shifts: a judge&rsquo;s tone changes, counsel concedes, or an argument lands or visibly fails.</p></li>
       </ol>
     </div>
-    <div>
-      <h3>After</h3>
-      <ol class="routine__steps">
-        <li><div><b>Write the synthesis straight away</b><p>Within about 10 minutes, before you go home. Find a bench or a caf&eacute;. This is where the learning sets in.</p></div></li>
-        <li><div><b>Set the next focus question</b><p>Write down what you would test next time, at the top of the next page.</p></div></li>
-        <li><div><b>Tie it to doctrine within 24 hours</b><p>Look up the statute, the test and the authorities you heard. Connect what you saw to what you are studying.</p></div></li>
+    <div class="cot-phase">
+      <h3 id="phase-after">After</h3>
+      <ol class="cot-phase__steps" start="7" aria-labelledby="phase-after">
+        <li><span class="cot-phase__num" aria-hidden="true">7</span><b>Write the synthesis straight away</b><p>Within about 10 minutes, before you go home. Find a bench or a caf&eacute;. This is where the learning sets in.</p></li>
+        <li><span class="cot-phase__num" aria-hidden="true">8</span><b>Set the next focus question</b><p>Write down what you would test next time, at the top of the next page.</p></li>
+        <li><span class="cot-phase__num" aria-hidden="true">9</span><b>Tie it to doctrine within 24 hours</b><p>Look up the statute, the test and the authorities you heard. Connect what you saw to what you are studying.</p></li>
       </ol>
     </div>
   </div>
@@ -588,6 +605,8 @@
     <p class="cot-part__lede">The templates apply research from cognitive science and education to court observation. I know of no study that tests note-taking methods for watching a hearing, so what follows explains the reasoning. It is not evidence that the templates work.</p>
   </header>
 
+  <details class="cot-more">
+    <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> the research behind each part</span></summary>
   <div class="cot-method">
     <article>
       <h3>Cognitive load</h3>
@@ -614,23 +633,27 @@
     </article>
   </div>
 
-  <div class="cot-block">
-    <h3 id="refs-title">References</h3>
-    <ul class="methods__refs" aria-labelledby="refs-title">
-      <li>Casey, Timothy, &lsquo;Reflective Practice in Legal Education: The Stages of Reflection&rsquo; (2014) 20(2) <i>Clinical Law Review</i> 317</li>
-      <li>Cowan, Nelson, &lsquo;The Magical Number 4 in Short-Term Memory: A Reconsideration of Mental Storage Capacity&rsquo; (2001) 24(1) <i>Behavioral and Brain Sciences</i> 87</li>
-      <li>Ericsson, K Anders, &lsquo;Deliberate Practice and Acquisition of Expert Performance: A General Overview&rsquo; (2008) 15(11) <i>Academic Emergency Medicine</i> 988</li>
-      <li>Ericsson, K Anders, Ralf Th Krampe and Clemens Tesch-R&ouml;mer, &lsquo;The Role of Deliberate Practice in the Acquisition of Expert Performance&rsquo; (1993) 100(3) <i>Psychological Review</i> 363</li>
-      <li>Goodwin, Charles, &lsquo;Professional Vision&rsquo; (1994) 96(3) <i>American Anthropologist</i> 606</li>
-      <li>Morehead, Kayla, John Dunlosky and Katherine A Rawson, &lsquo;How Much Mightier Is the Pen than the Keyboard for Note-Taking? A Replication and Extension of Mueller and Oppenheimer (2014)&rsquo; (2019) 31(3) <i>Educational Psychology Review</i> 753</li>
-      <li>Mueller, Pam A and Daniel M Oppenheimer, &lsquo;The Pen Is Mightier than the Keyboard: Advantages of Longhand over Laptop Note Taking&rsquo; (2014) 25(6) <i>Psychological Science</i> 1159</li>
-      <li>Roediger, Henry L and Andrew C Butler, &lsquo;The Critical Role of Retrieval Practice in Long-Term Retention&rsquo; (2011) 15(1) <i>Trends in Cognitive Sciences</i> 20</li>
-      <li>Sweller, John, &lsquo;Cognitive Load during Problem Solving: Effects on Learning&rsquo; (1988) 12(2) <i>Cognitive Science</i> 257</li>
-      <li>Urry, Heather L et al, &lsquo;Don&rsquo;t Ditch the Laptop Just Yet: A Direct Replication of Mueller and Oppenheimer&rsquo;s (2014) Study 1 Plus Mini Meta-Analyses across Similar Studies&rsquo; (2021) 32(3) <i>Psychological Science</i> 326</li>
-      <li>Wittrock, Merlin C, &lsquo;Generative Processes of Comprehension&rsquo; (1989) 24(4) <i>Educational Psychologist</i> 345</li>
-    </ul>
-    <p class="cot-note">Cases: <i>Al-Kateb v Godwin</i> (2004) 219 CLR 562; <i>Chu Kheng Lim v Minister for Immigration, Local Government and Ethnic Affairs</i> (1992) 176 CLR 1; <i>NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs</i> [2023] HCA 37; transcript [2023] HCATrans 154.</p>
-  </div>
+  </details>
+
+  <details class="cot-more">
+    <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> the 11 references and the cases</span></summary>
+    <h3 class="cot-refs__sub" id="refs-title">References</h3>
+    <dl class="cot-refs" aria-labelledby="refs-title">
+      <div><dt>Casey 2014</dt><dd>Casey, Timothy, &lsquo;Reflective Practice in Legal Education: The Stages of Reflection&rsquo; (2014) 20(2) <i>Clinical Law Review</i> 317</dd></div>
+      <div><dt>Cowan 2001</dt><dd>Cowan, Nelson, &lsquo;The Magical Number 4 in Short-Term Memory: A Reconsideration of Mental Storage Capacity&rsquo; (2001) 24(1) <i>Behavioral and Brain Sciences</i> 87</dd></div>
+      <div><dt>Ericsson 2008</dt><dd>Ericsson, K Anders, &lsquo;Deliberate Practice and Acquisition of Expert Performance: A General Overview&rsquo; (2008) 15(11) <i>Academic Emergency Medicine</i> 988</dd></div>
+      <div><dt>Ericsson et al. 1993</dt><dd>Ericsson, K Anders, Ralf Th Krampe and Clemens Tesch-R&ouml;mer, &lsquo;The Role of Deliberate Practice in the Acquisition of Expert Performance&rsquo; (1993) 100(3) <i>Psychological Review</i> 363</dd></div>
+      <div><dt>Goodwin 1994</dt><dd>Goodwin, Charles, &lsquo;Professional Vision&rsquo; (1994) 96(3) <i>American Anthropologist</i> 606</dd></div>
+      <div><dt>Morehead et al. 2019</dt><dd>Morehead, Kayla, John Dunlosky and Katherine A Rawson, &lsquo;How Much Mightier Is the Pen than the Keyboard for Note-Taking? A Replication and Extension of Mueller and Oppenheimer (2014)&rsquo; (2019) 31(3) <i>Educational Psychology Review</i> 753</dd></div>
+      <div><dt>Mueller &amp; Oppenheimer 2014</dt><dd>Mueller, Pam A and Daniel M Oppenheimer, &lsquo;The Pen Is Mightier than the Keyboard: Advantages of Longhand over Laptop Note Taking&rsquo; (2014) 25(6) <i>Psychological Science</i> 1159</dd></div>
+      <div><dt>Roediger &amp; Butler 2011</dt><dd>Roediger, Henry L and Andrew C Butler, &lsquo;The Critical Role of Retrieval Practice in Long-Term Retention&rsquo; (2011) 15(1) <i>Trends in Cognitive Sciences</i> 20</dd></div>
+      <div><dt>Sweller 1988</dt><dd>Sweller, John, &lsquo;Cognitive Load during Problem Solving: Effects on Learning&rsquo; (1988) 12(2) <i>Cognitive Science</i> 257</dd></div>
+      <div><dt>Urry et al. 2021</dt><dd>Urry, Heather L et al, &lsquo;Don&rsquo;t Ditch the Laptop Just Yet: A Direct Replication of Mueller and Oppenheimer&rsquo;s (2014) Study 1 Plus Mini Meta-Analyses across Similar Studies&rsquo; (2021) 32(3) <i>Psychological Science</i> 326</dd></div>
+      <div><dt>Wittrock 1989</dt><dd>Wittrock, Merlin C, &lsquo;Generative Processes of Comprehension&rsquo; (1989) 24(4) <i>Educational Psychologist</i> 345</dd></div>
+    </dl>
+    <h3 class="cot-refs__sub">Cases</h3>
+    <p class="cot-refs__cases"><i>Al-Kateb v Godwin</i> (2004) 219 CLR 562; <i>Chu Kheng Lim v Minister for Immigration, Local Government and Ethnic Affairs</i> (1992) 176 CLR 1; <i>NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs</i> [2023] HCA 37; transcript [2023] HCATrans 154.</p>
+  </details>
 </section>
 
 <!-- 7. About -->
@@ -640,18 +663,22 @@
 
     <div class="cot-about__grid">
       <div>
-        <h3>Version history</h3>
-        <ol class="cot-versions" reversed>
-          <li data-version-history><b>v1.1</b><span>December 2026</span><p>Moved from Law &amp; Learning, which has closed, to this site. Fill-in versions of both templates that save in your browser. The courts guide now covers every kind of Australian court and tribunal, not only Canberra&rsquo;s. The worked example was rebuilt from the transcript, because the v1.0 example gave counsel words and an order of argument that the transcript does not show. The methodology now counts ten fields during the hearing, not nine, adds two replication studies and drops one unsupported claim. The printed templates keep the same fields and prompts, with a new header and footer.</p></li>
-          <li data-version-history><b>v1.0</b><span>February 2026</span><p>First release, on Law &amp; Learning.</p></li>
-        </ol>
-      </div>
-      <div>
         <h3>Cite this tool</h3>
         <div class="cite__body">
           <div class="cite__row"><p class="cite__style">APA 7</p><p class="cite__text">Spudvilas-Powell, J. (2026). <i>Court observation tool: Structured templates for legal education</i>. Zenodo. https://doi.org/10.5281/zenodo.18659536</p></div>
           <div class="cite__row"><p class="cite__style">AGLC4</p><p class="cite__text">Jayden Spudvilas-Powell, <i>Court Observation Tool: Structured Templates for Legal Education</i> (Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18659536&gt;.</p></div>
         </div>
+        <h3>Version history</h3>
+        <p>The current version is <span data-version="court-observation-tool">v1.1</span>, released in December 2026.</p>
+        <details class="cot-more cot-more--small">
+          <summary><span><span class="cot-more__show">Show</span><span class="cot-more__hide">Hide</span> what changed in each version</span></summary>
+          <ol class="cot-versions" reversed>
+            <li data-version-history><b>v1.1</b><span>December 2026</span><p>Moved from Law &amp; Learning, which has closed, to this site. Fill-in versions of both templates that save in your browser. The courts guide now covers every kind of Australian court and tribunal, not only Canberra&rsquo;s. The worked example was rebuilt from the transcript, because the v1.0 example gave counsel words and an order of argument that the transcript does not show. The methodology now counts ten fields during the hearing, not nine, adds two replication studies and drops one unsupported claim. The printed templates keep the same fields and prompts, with a new header and footer.</p></li>
+            <li data-version-history><b>v1.0</b><span>February 2026</span><p>First release, on Law &amp; Learning.</p></li>
+          </ol>
+        </details>
+      </div>
+      <div>
         <h3>Reuse</h3>
         <p>The templates and this page are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY-NC-SA 4.0</a>. You may share and adapt them for non-commercial use if you credit me and share your version on the same terms. The transcript quotations remain the High Court&rsquo;s.</p>
         <h3>Feedback</h3>
