@@ -103,7 +103,7 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261206e">
+  <link rel="stylesheet" href="/css/style.css?v=20261206f">
   <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
 </head>
 <body data-band="yellow">
@@ -116,7 +116,7 @@
   <h1>Teaching Achievements</h1>
   <div class="page-head__side">
     <p class="page-head__lede">From 2022 to 2025 I taught four upper-primary classes in Victorian government schools. This page shows what that teaching looked like, what changed for each class, one routine you can use, and curriculum I wrote and compiled for whole schools.</p>
-    <p class="page-head__links"><a href="#routine">Try the 10-minute reading routine</a><a href="#results">Explore class results and feedback</a><a href="/education/curriculum/">See the curriculum I designed</a></p>
+    <p class="page-head__links"><a href="#routine-steps">Try the 10-minute reading routine</a><a href="#results">Explore class results and feedback</a><a href="/education/curriculum/">See the curriculum I designed</a></p>
   </div>
 </div>
 
@@ -155,6 +155,8 @@
     <p>In 2024 it took about ten minutes of our 20-minute paired-reading block. Each partner had five minutes as the reader.</p>
   </div>
   <div class="routine__body">
+    <details class="fold-more routine__fold" id="routine-steps">
+    <summary><span><span class="fold-more__show">Show</span><span class="fold-more__hide">Hide</span> the five steps</span></summary>
     <ol class="routine__steps">
       <li><div><b>Pair up</b><p>Match a stronger reader with a less confident one, each with the same text. One reads, the other coaches. The stronger reader usually goes first.</p></div></li>
       <li><div><b>Read a paragraph aloud</b><p>The reader stops at the end of each paragraph.</p></div></li>
@@ -164,6 +166,7 @@
     </ol>
     <p class="routine__credit">The routine comes from Peer-Assisted Learning Strategies (PALS), developed at Vanderbilt University by Douglas Fuchs, Lynn Fuchs and colleagues (<a href="https://doi.org/10.3102/00028312034001174" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Fuchs et al., 1997</a>). The coach&rsquo;s question is quoted from the IRIS Center&rsquo;s PALS module. My part was making it a daily routine and planning groups from assessment results.</p>
     <p class="routine__links"><a href="https://iris.peabody.vanderbilt.edu/module/pals26/cresource/q2/p05/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Step-by-step guide with coaching cards (IRIS Center)</a><a href="https://www.nasponline.org/resources-and-publications/resources-and-podcasts/covid-19-resource-center/return-to-school/reading-intervention-protocol-partner-reading-and-paragraph-shrinking" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">A 20-minute classwide version (NASP)</a></p>
+    </details>
   </div>
 </section>
 
@@ -171,7 +174,7 @@
   <h2 class="section-title" id="results-title">Class results and student feedback</h2>
   <p class="results__intro">Three classes completed reading or maths assessments. One class rated how they experienced my teaching. Choose a year to see what I did and what the evidence shows. Test figures are averages for the students who sat both the first and the last assessment; no individual results are published.</p>
   <nav aria-label="Classes by year">
-<ul class="classes">
+<ul class="classes" data-tabs="years">
 <li><a href="#y2025"><span class="classes__year">2025</span><span class="classes__label">A year of maths and reading</span><span class="classes__meta">Grade 5/6, PAT tests a year apart</span></a></li>
 <li><a href="#y2024"><span class="classes__year">2024</span><span class="classes__label">Paired reading and daily maths</span><span class="classes__meta">Grade 5/6, PAT tests</span></a></li>
 <li><a href="#y2023"><span class="classes__year">2023</span><span class="classes__label">Four months of reading comprehension</span><span class="classes__meta">Grade 6, Maze tests four months apart</span></a></li>
@@ -359,5 +362,6 @@
 <div id="js-footer"><noscript><nav aria-label="Site links"><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/education/">Education</a> · <a href="/cv/">CV</a> · <a href="mailto:jay@jayspudvilas.com">Contact</a> · <a href="/glossary/">Glossary</a> · <a href="/legal/">Use, Privacy &amp; Legal</a> · <a href="https://glasscase.org">GlassCase</a> · <a href="https://lightkey.org">LightKey</a></nav></noscript></div>
 
 <script src="/js/components.js?v=20261203b-links1"></script>
+<script src="/js/folds.js?v=20261206a" defer></script>
 </body>
 </html>
