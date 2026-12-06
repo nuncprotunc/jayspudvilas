@@ -55,26 +55,25 @@ The same rules hold on GlassCase, LightKey and jayspudvilas.com. A shared
 block in each site's `css/style.css` does the work, so a new table or list
 needs no styles of its own.
 
-- **Two widths.** Anything made of running text (paragraphs, label-and-value
-  tables, step lists, logs, version histories, boxes that hold only text) is
-  the reading width, `--measure` (43rem), so its lines stop where its text
-  stops and every right edge lines up. Things set side by side (card grids,
-  two-column references, wide data tables, diagrams) use the full width of
-  their column. Legal pages put "On this page" beside a reading-width column.
+- **Full width.** Every table, list, card grid and reference list fills the
+  full width of the column it sits in. Never give one its own `max-width`.
 - **One construction.** A heavy rule opens a list or table and means only
   that: "a list starts here". A light rule sits under every row. Prose
   sections and feature blocks get no opening rule. Colour does not replace
   the rule: a special item is marked with its pill, not a coloured rule.
 - **One label column.** Every label-and-value list uses `--kv-label` (180px).
   On phones the label sits above the value.
-- **One measure, in rem.** `--measure` is in rem, not ch, so a paragraph and
-  a table beside it end at the same edge whatever their type size. Relaxed
-  reading narrows it so no line passes 80 characters (WCAG 1.4.8).
+- **Text reaches the edge.** Text inside a table, box, fold or legal section
+  runs to the right edge of its row or box. Never shrink a table or box to fit
+  its text, and never hold text back inside one. Only standalone intro
+  paragraphs keep the reading measure (`--measure`).
+- **Relaxed reading.** It narrows text inside tables, boxes and sections to
+  `--measure` too, so no line passes 80 characters there. That setting is how
+  the sites meet WCAG 1.4.8, which allows a mechanism the reader chooses.
 - **Check.** `node scripts/check-widths.js` opens every page with its folds
   open, at desktop and phone widths, and lists any table, list or grid that
-  ends short of its column without stopping at the reading width, any ruled
-  row shorter than its list, and any ruled list or text box whose lines run
-  well past its text.
+  ends short of its column, any ruled row shorter than its list, and any
+  table, box or fold whose text has been given its own narrower width.
 
 ## Footer and logs
 

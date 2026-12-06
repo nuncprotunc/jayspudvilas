@@ -80,7 +80,7 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261206-read2">
+  <link rel="stylesheet" href="/css/style.css?v=20261207-fill3">
   <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
 </head>
 <body>
@@ -237,74 +237,50 @@
       <details class="fold fold--inner" id="question-bank">
         <summary><h3 class="fold__title">Focus question bank</h3><span class="fold__hint">Six questions to start with, and how to write your own</span></summary>
         <div class="fold__body">
-      <ol class="cot-steps" aria-label="How to move through the questions">
-            <li>Use a starter question for two or three hearings.</li>
-            <li>Then write your own, about something you noticed.</li>
-            <li>Try it at two hearings before you change it.</li>
-          </ol>
+      <dl class="qa cot-howto">
+        <dt>How to use them</dt><dd>Use a starter question for two or three hearings. Then write your own about something you noticed, and try it twice before you change it. After each hearing, ask why it worked or failed.</dd>
+        <dt>A good question</dt><dd>Targets one skill, can be seen as it happens, and shows a strategic choice.</dd>
+        <dt>Avoid</dt><dd>Questions that need the case law beforehand, ask about the outcome (you won&rsquo;t see the judgment), or are too broad, like &ldquo;everything about the opening&rdquo;.</dd>
+      </dl>
       <div class="cot-bankgroup">
         <h4>Starter questions</h4>
         <ul class="cot-bank">
           <li>
             <h5 id="q1-title">Argument structure and roadmapping</h5>
             <p class="cot-bank__q">How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?</p>
-            <p class="cot-bank__then"><b>Then ask:</b> Why might this structure work, or fail, for this judge?</p>
             <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel organise their submissions? What is stated up front and what is held back? Does the roadmap match what they actually deliver?" aria-describedby="q1-title" hidden>Use this question</button>
           </li>
           <li>
             <h5 id="q2-title">How authority is used</h5>
             <p class="cot-bank__q">When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?</p>
-            <p class="cot-bank__then"><b>Then ask:</b> How does this connect to the legal test being argued?</p>
             <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When does counsel cite authority? Do they quote or paraphrase? How does the judge respond to each?" aria-describedby="q2-title" hidden>Use this question</button>
           </li>
           <li>
             <h5 id="q3-title">Reading the bench</h5>
             <p class="cot-bank__q">What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?</p>
-            <p class="cot-bank__then"><b>Then ask:</b> What strategic choices does this reveal?</p>
             <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What spoken and unspoken cues does the judge give about how they are receiving the argument? When does counsel adjust to them?" aria-describedby="q3-title" hidden>Use this question</button>
           </li>
         </ul>
       </div>
       <div class="cot-bankgroup">
-        <h4>Questions of your own: three examples</h4>
+        <h4>Your own: three examples</h4>
         <ul class="cot-bank">
           <li>
             <h5 id="q4-title">Recovery after an interruption</h5>
             <p class="cot-bank__q">What does counsel do in the 10 seconds after the bench cuts in?</p>
-            <p class="cot-bank__then"><b>Then ask:</b> Why might that work, or fail?</p>
             <button type="button" class="btn btn-secondary btn-compact" data-cot-use="What does counsel do in the 10 seconds after the bench cuts in?" aria-describedby="q4-title" hidden>Use this question</button>
           </li>
           <li>
             <h5 id="q5-title">Concessions</h5>
             <p class="cot-bank__q">When and how does counsel concede a point? What do they give up, and what do they keep?</p>
-            <p class="cot-bank__then"><b>Then ask:</b> How does this connect to their overall position?</p>
             <button type="button" class="btn btn-secondary btn-compact" data-cot-use="When and how does counsel concede a point? What do they give up, and what do they keep?" aria-describedby="q5-title" hidden>Use this question</button>
           </li>
           <li>
             <h5 id="q6-title">Statutory interpretation, live</h5>
             <p class="cot-bank__q">How does counsel introduce, read and apply a provision in real time?</p>
-            <p class="cot-bank__then"><b>Then ask:</b> What interpretive moves are they making?</p>
             <button type="button" class="btn btn-secondary btn-compact" data-cot-use="How does counsel introduce, read and apply a provision in real time?" aria-describedby="q6-title" hidden>Use this question</button>
           </li>
         </ul>
-      </div>
-      <div class="cot-listpair cot-goodq">
-        <div>
-          <h4 class="fold-more__sub">A good focus question</h4>
-          <ul class="cot-bullets">
-          <li>targets one skill</li>
-          <li>can be seen as it happens</li>
-          <li>shows a strategic choice.</li>
-        </ul>
-        </div>
-        <div>
-          <h4 class="fold-more__sub">Avoid questions that</h4>
-          <ul class="cot-bullets cot-bullets--avoid">
-          <li>need you to know the case law beforehand</li>
-          <li>are about the outcome (you won&rsquo;t see the judgment)</li>
-          <li>are too broad, like &ldquo;everything about the opening&rdquo;.</li>
-        </ul>
-        </div>
       </div>
         </div>
       </details>
