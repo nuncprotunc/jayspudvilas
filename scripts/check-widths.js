@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+/*
+  Checks that every table, list and grid fills the width of the box it sits in
+  (WORKFLOW.md, "Tables, lists and grids").
+
+  Usage:   node scripts/check-widths.js
+  Needs:   Playwright with Chromium (npm i -g playwright && npx playwright install chromium)
+
+  It serves this folder on a free local port, opens every page in sitemap.xml
+  plus 404.html at desktop (1280px) and phone (390px) widths, opens every fold,
+  and reports any list, table, figure or grid that ends short of the right
+  edge of its column (the widest thing beside it), and any ruled row inside
+  one that is narrower than the list. Lists set in two columns on
+  purpose are allowed, and so are pictures (role="img"). To leave anything
+  else out on purpose, give it data-width-ignore.
+*/
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+let chromium;
+try { ({ chromium } = require('playwright')); } catch (e) {
+  try { ({ chromium } = require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright'))); }
+  catch (e2) { console.error('Playwright is not installed. Run: npm i -g playwright && npx playwright install chromium'); process.exit(2); }
+}
+
+const ROOT = path.resolve(__dirname, '..');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif',
+  '.woff2': 'font/woff2', '.woff': 'font/woff', '.json': 'application/json', '.xml': 'application/xml', '.ico': 'image/x-icon', '.csv': 'text/csv' };
+
+function fileFor(urlPath) {
+  const p = decodeURIComponent(urlPath.split(/[?#]/)[0]);
+  for (const c of [p, p + '.html', path.join(p, 'index.html')]) {
+    const f = path.join(ROOT, c);
+    if (f.startsWith(ROOT) && fs.existsSync(f) && fs.statSync(f).isFile()) return f;
+  }
+  return null;
+}
+
+function pages() {
+  const list = new Set();
+  const sm = path.join(ROOT, 'sitemap.xml');
+  if (fs.existsSync(sm)) {
+    for (const m of fs.readFileSync(sm, 'utf8').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
+      const u = new URL(m[1]);
+      if (!/\.(pdf|png|jpe?g|csv|zip)$/i.test(u.pathname)) list.add(u.pathname);
+    }
+  }
+  if (fs.existsSync(path.join(ROOT, '404.html'))) list.add('/404.html');
+  if (!list.size) list.add('/');
+  return [...list];
+}
+
+/* Runs in the page. Returns one line per block that stops short. */
+function measure() {
+  const out = [];
+  const main = document.querySelector('main') || document.body;
+  const inner = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    return r.width - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - parseFloat(s.borderLeftWidth) - parseFloat(s.borderRightWidth); };
+  const name = e => (e.tagName.toLowerCase() + (e.classList.length ? '.' + [...e.classList].join('.') : '')).slice(0, 60);
+  for (const el of main.querySelectorAll('ul, ol, dl, table, figure, [class*="grid"], [class*="table"], [class*="cards"], [class*="list"], .cite__body')) {
+    if (el.closest('nav, header, footer, .site-footer, svg, form, [role="img"], [aria-hidden="true"], [data-width-ignore]')) continue;
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || !el.offsetParent || s.display.startsWith('inline')) continue;
+    if (s.display.includes('flex') && s.flexWrap === 'wrap') continue;          // rows of tags and pills
+    const ps = getComputedStyle(el.parentElement);
+    if (ps.display.includes('grid') || ps.display.includes('flex')) continue;  // the layout sets its width
+    // The column is as wide as the widest thing beside it (or the parent, if alone)
+    const sibs = [...el.parentElement.children].filter(c => c !== el && getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().width > 0);
+    const room = sibs.length ? Math.max(...sibs.map(c => c.getBoundingClientRect().right)) - el.parentElement.getBoundingClientRect().left - parseFloat(ps.paddingLeft) - parseFloat(ps.borderLeftWidth) : inner(el.parentElement);
+    const w = el.getBoundingClientRect().right - el.parentElement.getBoundingClientRect().left - parseFloat(ps.paddingLeft) - parseFloat(ps.borderLeftWidth);
+    const ruled = [...el.children].some(c => parseFloat(getComputedStyle(c).borderBottomWidth) || parseFloat(getComputedStyle(c).borderTopWidth)) || parseFloat(s.borderTopWidth) > 0;
+    // A bulleted list may be indented; it is measured to its right edge, so the indent does not count
+    if (room >= 200 && room - w > 4) out.push(`${name(el)}${ruled ? '' : ' (unruled)'}: ends ${Math.round(room - w)}px short of its column`);
+    if (s.columnCount !== 'auto' || s.columnWidth !== 'auto' || s.display.includes('grid') || s.display.includes('flex')) continue;
+    const own = inner(el);
+    for (const row of el.children) {
+      const rs = getComputedStyle(row);
+      if (rs.display === 'none' || !(parseFloat(rs.borderBottomWidth) || parseFloat(rs.borderTopWidth))) continue;
+      const rw = row.getBoundingClientRect().width;
+      if (own - rw > 4) out.push(`ruled row ${name(row)} in ${name(el)}: ${Math.round(rw)}px of ${Math.round(own)}px`);
+    }
+  }
+  return [...new Set(out)];
+}
+
+(async () => {
+  const server = http.createServer((req, res) => {
+    const f = fileFor(req.url);
+    if (!f) { res.writeHead(404); res.end('Not found'); return; }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream' });
+    fs.createReadStream(f).pipe(res);
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch();
+  const bad = []; let count = 0;
+  for (const width of [1280, 390]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    await ctx.addInitScript(() => { try { localStorage.setItem('analytics_consent', 'declined'); } catch (e) {} });
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.abort());
+    const page = await ctx.newPage();
+    for (const p of pages()) {
+      await page.goto(base + p, { waitUntil: 'load' });
+      await page.evaluate(() => {
+        document.querySelectorAll('details').forEach(d => { d.open = true; });
+        document.querySelectorAll('[role="tabpanel"]').forEach(t => { t.classList.remove('is-inactive'); t.hidden = false; });
+      });
+      count++;
+      for (const line of await page.evaluate(measure)) bad.push(`${p} at ${width}px: ${line}`);
+    }
+    await ctx.close();
+  }
+  await browser.close(); server.close();
+  if (bad.length) { console.log(`Widths failed: ${bad.length} block(s) stop short of their column.\n  ` + bad.join('\n  ')); process.exit(1); }
+  console.log(`Widths passed on ${count / 2} pages: every table, list and grid fills its column.`);
+})();
