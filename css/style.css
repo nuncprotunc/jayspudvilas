@@ -1731,6 +1731,8 @@ figure.cur-anatomy { padding: 0; }
 .fold > summary:hover .fold__title { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .fold__body { padding: 4px 0 44px; }
 .fold__body > p, .fold__lede { margin: 10px 0 0; max-width: var(--measure); font-size: 16px; }
+/* A citation line runs the full width, so it takes fewer lines. Relaxed reading still narrows it. */
+.fold__body > p.cot-small { margin-top: 20px; max-width: none; font-size: 14px; }
 .fold__body > :first-child { margin-top: 0; }
 .fold__sub { margin-top: 40px; font-size: clamp(20px, 2vw, 24px); }
 .fold__sub--first { margin-top: 4px; }
