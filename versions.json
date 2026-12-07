@@ -68,6 +68,7 @@
       "name": "Challenging an FOI Decision",
       "version": "0.1",
       "style": "alpha",
+      "doi": "10.5281/zenodo.24931008",
       "home": "lightkey:pathways/challenging-an-foi-decision/index.html",
       "pdfs": [
         "lightkey:print/challenging-an-foi-decision/*.pdf"
