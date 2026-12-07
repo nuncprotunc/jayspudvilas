@@ -1761,7 +1761,8 @@ figure.cur-anatomy { padding: 0; }
   .cot-cell--6 { grid-column: span 12; }
   .cot-cell { padding: 8px 12px 10px; }
   .cot-sec, .cot-sheet__bar, .cot-actions, .cot-sheet__foot { padding-inline: 16px; }
-  .cot-sheet { box-shadow: 6px 6px 0 var(--green); margin: 0 6px 6px 0; }
+  /* Right and bottom only, so the space above the filled-in example (.cot-sheet--filled) stays */
+  .cot-sheet { box-shadow: 6px 6px 0 var(--green); margin-right: 6px; margin-bottom: 6px; }
   .cot-sec > legend span { display: block; margin: 4px 0 0; }
 }
 
@@ -1771,7 +1772,7 @@ figure.cur-anatomy { padding: 0; }
 :root[data-reading="relaxed"] main .cot-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 @media print {
-  .cot-sheet { box-shadow: none; margin: 0; }
+  .cot-sheet { box-shadow: none; margin-right: 0; margin-bottom: 0; }
   .cot .btn-row, .cot .subnav, .cot-tabs, .cot-actions, .cot-panel > form, .cot-tips__screen, [data-cot-use] { display: none !important; }
   .fold > summary::after { display: none; }
   .fold::details-content { content-visibility: visible; display: block; }
