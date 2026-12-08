@@ -5,18 +5,19 @@
   'use strict';
 
   var GA_ID = 'G-MPQ6XEHTJM';
-  var AHREFS_KEY = 'VFpSvpFz0iNABMBlV7BiQw';
   var STORE = 'analytics_consent';
 
-  /* The analytics setup a visitor is asked about: Google Analytics 4 and Ahrefs
-     Web Analytics, as the legal page describes them. Change this date only when
+  /* The analytics setup a visitor is asked about: Google Analytics 4, as the
+     legal page describes it. Change this date only when
      the analytics expand: a new service, more data, a new purpose or a longer
      retention period. An acceptance counts only for the setup it was given for,
      so after a change nothing loads until the visitor accepts again. A decline
      stays in force whatever the setup. */
   var SETUP = '2026-11-30';
   /* Acceptances saved before setups were dated were all given for this setup:
-     the banner has named Google Analytics and Ahrefs since it was added. */
+     the banner has named Google Analytics since it was added. Removing Ahrefs
+     (8 December 2026) and trimming what Google Analytics collects reduced the
+     setup, so earlier acceptances still stand and the date did not change. */
   var FIRST_SETUP = '2026-11-30';
 
   /* ── state ── */
@@ -63,22 +64,17 @@
       analytics_storage: 'granted'
     });
     gtag('js', new Date());
+    /* The cookie lasts 60 days after the last visit (Google's default is two
+       years), matching the 2-month retention set in the property. */
     gtag('config', GA_ID, {
       allow_google_signals: false,
-      allow_ad_personalization_signals: false
+      allow_ad_personalization_signals: false,
+      cookie_expires: 60 * 24 * 60 * 60
     });
   }
 
-  function loadAhrefs() {
-    if (!AHREFS_KEY || document.querySelector('script[src*="ahrefs"]')) return;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://analytics.ahrefs.com/analytics.js';
-    s.setAttribute('data-key', AHREFS_KEY);
-    document.head.appendChild(s);
-  }
 
-  function loadAll() { loadGA(); loadAhrefs(); }
+  function loadAll() { loadGA(); }
 
   /* ── banner ── */
   function css() {
@@ -141,7 +137,7 @@
     b.setAttribute('aria-label', 'Analytics consent');
     b.innerHTML =
       '<p>' + (changed ? 'The analytics here have changed since you accepted them, so they stay off until you choose again. ' : '') +
-      'This site uses Google Analytics and Ahrefs to see which pages are read, and only if you accept. Google Analytics sets cookies. <a href="/legal/#s5">What is collected</a></p>' +
+      'This site uses Google Analytics to see which pages are read, and only if you accept. It sets cookies. <a href="/legal/#s5">What is collected</a></p>' +
       '<button type="button" class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
       '<button type="button" class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
     document.body.appendChild(b);
