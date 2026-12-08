@@ -74,7 +74,11 @@ Do these in order, for every release (a corrections release such as Alpha 0.1.1 
    - change `version = {…}` in the BibTeX citation;
    - clear any old version in the subtitle.
    Keep the all-versions DOI.
-10. **LinkedIn.** Open Experience, then GlassCase® Founder, then "Selected work". It names the versions of the Consideration Matrix, the Redaction Taxonomy and the Stress Mapper. Update it when one of those changes. The pathways and position papers appear there without version numbers. Turn **Notify network** off before saving, so a version fix is not broadcast.
+10. **LinkedIn.** There are two places to change:
+    - **Publications** (`linkedin.com/in/jayspudvilas/details/publications/`). Every Zenodo item is listed with its version in the title. Edit the item: change the version in the title and set the publication date to the release date.
+    - **Experience, GlassCase® Founder, "Selected work".** It names the versions of the Consideration Matrix, the Redaction Taxonomy and the Stress Mapper. Update it when one of those changes.
+
+    Publications loads further down the profile page, so open the details page above rather than reading the main profile. Turn **Notify network** off before saving an Experience edit, so a version fix is not broadcast.
 11. **Zenodo upload pack.** If Jay is uploading by hand, give him a zip with the files, each guide's CHANGES text and these steps.
 
 ## Folding secondary material
