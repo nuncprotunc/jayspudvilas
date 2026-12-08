@@ -45,6 +45,38 @@ Every new page or element reuses what the site already has, so the sites look an
 - A page that belongs to an item (its home page in `versions.json`) may name only that item's current version in its title, meta tags and JSON-LD.
 - Every Zenodo DOI on the site must be an all-versions DOI in the list.
 
+### Releasing a new version: every place to change
+
+Do these in order, for every release (a corrections release such as Alpha 0.1.1 included). Tick each one off.
+
+1. **`versions.json`.** Change the version in the GlassCase master and copy the file to LightKey and jayspudvilas.com.
+2. **Pages.** Run `python3 scripts/check-versions.py` on all three sites and fix every line it lists. These include the version label on the item's page, its "Cite as" line, the pathways hub, the jayspudvilas.com home page and the citations on its Work page.
+3. **What the check cannot see.** Search all three repos for the old version and change these by hand:
+   - each repo's `README.md` (the version list and the citation);
+   - feedback email subjects, where the version is URL-encoded (`Alpha%200.2`).
+4. **Printouts.** For a pathway, run `node scripts/build-print.js --only=<pathway>` and then `python3 scripts/pdf-contrast.py print/<pathway>/*.pdf`. Every PDF must name the new version. Bump `pathway-print.css?v=` if the scales changed.
+5. **Corrections.** If the release fixes mistakes, list them on `/corrections/` under the rules in "Corrections" above. Name the version that carries the fixes and link to its Zenodo record page (`zenodo.org/records/<id>`). A version DOI fails the version check, which allows only all-versions DOIs.
+6. **Sitemap.** Set `lastmod` for every page that changed.
+7. **Publish the sites.** Commit, open a PR and merge on each site that changed, then check the live pages.
+8. **Zenodo.** Open the item's latest record and select **New version**. Old files do not carry over.
+   - **Files.** Upload the new files, named the way that record already names them:
+     - Challenging an FOI Decision: `act.pdf` … `wa.pdf` plus `README.txt`;
+     - Making an FOI Request: `LightKey_FOI_Pathway_Alpha_<version>_<JX>.pdf`;
+     - Going to a Tribunal: the PDFs for each state and topic plus `README.txt`.
+   - **README.txt.** Update the version, the date, the commit, the "Checked" sentence, a "What changed" section and the citation.
+   - **Form fields.** Set **Version** (`Alpha x.y.z`) and **Publication date** (the release date).
+   - **Description.** Update the "Checked" date and add a "Changes in Alpha x.y.z" paragraph with a link to `/corrections/`.
+   - **Before you publish.** Check that the licence (CC BY 4.0), the author and the related works carried over.
+   - **Publish.** Files cannot be changed after that. The all-versions DOI on the sites stays the same and now opens the new version.
+9. **ORCID** (Jay signs in). Open Works and edit the item's work:
+   - add `(Alpha x.y.z)` to the title;
+   - set the publication date to the release date;
+   - change `version = {…}` in the BibTeX citation;
+   - clear any old version in the subtitle.
+   Keep the all-versions DOI.
+10. **LinkedIn.** Open Experience, then GlassCase® Founder, then "Selected work". It names the versions of the Consideration Matrix, the Redaction Taxonomy and the Stress Mapper. Update it when one of those changes. The pathways and position papers appear there without version numbers. Turn **Notify network** off before saving, so a version fix is not broadcast.
+11. **Zenodo upload pack.** If Jay is uploading by hand, give him a zip with the files, each guide's CHANGES text and these steps.
+
 ## Folding secondary material
 
 Most readers skip references, source lists, citation lists, methodology detail and the detail of version changes. Keep them, but fold them so they don't push the main content down: use `details.figures` for a short list or table, `details.fold-more` for a "Show …" line inside a section, or `details.fold` for a whole section, with the section's heading in its summary. A link to anything inside a fold should open it: load `js/folds.js`. The same script turns a list of in-page links marked `data-tabs` into tabs that show one panel at a time (the Teaching Achievements years); without scripts every panel shows. Keep in view what a reader needs to trust the page: the current version and its caveats ("Not yet a 1.0"), when the information was last checked, and any limitation that changes how to use the tool. A fold's summary says what is inside and how many ("Show the 9 sources"). Folded content must print: the print styles hide the summary and show the contents.
