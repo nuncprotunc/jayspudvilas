@@ -72,11 +72,13 @@ Do these in order, for every release (a corrections release such as Alpha 0.1.1 
    - add `(Alpha x.y.z)` to the title;
    - set the publication date to the release date;
    - change `version = {…}` in the BibTeX citation;
-   - clear any old version in the subtitle.
+   - leave the subtitle empty.
    Keep the all-versions DOI.
 10. **LinkedIn.** There are two places to change:
     - **Publications** (`linkedin.com/in/jayspudvilas/details/publications/`). Every Zenodo item is listed with its version in the title. Edit the item: change the version in the title and set the publication date to the release date.
     - **Experience, GlassCase® Founder, "Selected work".** It names the versions of the Consideration Matrix, the Redaction Taxonomy and the Stress Mapper. Update it when one of those changes.
+
+    **Descriptions on ORCID and LinkedIn** are the same for each work: the one-sentence summary from the jayspudvilas.com Work page, then "Not legal advice." for the pathways, the Consideration Matrix and the Redaction Taxonomy, then "Live version: <url>". No version-change notes. Their dates are the current version's release date. The Work page shows the date each work was first published.
 
     Publications loads further down the profile page, so open the details page above rather than reading the main profile. Turn **Notify network** off before saving an Experience edit, so a version fix is not broadcast.
 11. **Zenodo upload pack.** If Jay is uploading by hand, give him a zip with the files, each guide's CHANGES text and these steps.
