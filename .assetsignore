@@ -1,0 +1,16 @@
+# Files Cloudflare must not serve. Same syntax as .gitignore.
+# Hidden and underscore files and folders (GitHub Pages hid these too).
+# _headers is still read as configuration.
+.*
+_*
+# Repository, build and tooling files
+CNAME
+README.md
+WORKFLOW.md
+wrangler.jsonc
+requirements.txt
+*.py
+scripts/
+src/
+vendor/babel-*
+node_modules/

@@ -1,0 +1,12 @@
+// Cloudflare Workers static hosting for jayspudvilas.
+// The whole repository is the site. Response headers are set in _headers;
+// files that must not be served are listed in .assetsignore.
+{
+  "name": "jayspudvilas",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
