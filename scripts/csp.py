@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Content security policy for every page.
 
-GitHub Pages cannot send response headers, so each page carries its policy
-in a <meta http-equiv="Content-Security-Policy"> near the top of <head>,
-with a referrer policy beside it. Inline scripts are allowed only by their
-SHA-256 hash, so a changed inline script stops running until its page's
-policy is rebuilt.
+The policy is set in two places, and browsers apply both:
+  - each page carries its own policy in a <meta http-equiv="Content-Security-Policy">
+    near the top of <head>, allowing only that page's inline scripts;
+  - _headers sends one policy for the whole site from Cloudflare, allowing
+    every page's inline scripts and adding frame-ancestors, which only works
+    as a header. PDFs are left out of it so browser PDF viewers keep working.
+Both start from default-src 'none' and allow only what the site uses.
+Inline scripts are allowed only by their SHA-256 hash, so a changed inline
+script stops running until the policies are rebuilt.
 
-  python3 scripts/csp.py          rebuild the policy on every page
-  python3 scripts/csp.py --check  fail if any page's policy is out of date
+  python3 scripts/csp.py          rebuild the policy on every page and in _headers
+  python3 scripts/csp.py --check  fail if any policy is out of date
 
 Run the plain command after editing any inline <script>, then commit.
 Inline onclick="…" handlers and javascript: links are blocked: give the
@@ -27,14 +31,14 @@ GA = {
 }
 COMMENTS = SITE == 'glasscase.org'  # giscus comments, loaded only on request
 
-def policy(hashes):
+def policy(hashes, header=False):
     script = ["'self'"] + ["'sha256-%s'" % h for h in hashes] + GA['script']
     frame = ["'self'"]
     if COMMENTS:
         script.append('https://giscus.app')
         frame = ["'self'", 'https://giscus.app']
     return '; '.join([
-        "default-src 'self'",
+        "default-src 'none'",
         'script-src ' + ' '.join(script),
         "style-src 'self' 'unsafe-inline'",
         'img-src ' + ' '.join(["'self'", 'data:'] + GA['img']),
@@ -45,6 +49,7 @@ def policy(hashes):
         "base-uri 'self'",
         "form-action 'self'",
         "manifest-src 'self'",
+    ] + (["frame-ancestors 'self'"] if header else []) + [
         'upgrade-insecure-requests',
     ])
 
@@ -90,6 +95,21 @@ def build(html):
         want = '\n' + want
     return clean[:pos] + want + clean[pos:]
 
+HEADERS = os.path.join(ROOT, '_headers')
+HEADER_RX = re.compile(r'^  Content-Security-Policy: .*\n', re.M)
+PDF_BLOCK = '/*.pdf\n  ! Content-Security-Policy\n'
+
+def build_headers(text, hashes):
+    """Put the site-wide policy in the /* block of _headers, and keep it off PDFs."""
+    text = HEADER_RX.sub('', text)
+    text = text.replace('\n' + PDF_BLOCK, '\n').replace(PDF_BLOCK, '')
+    line = '  Content-Security-Policy: %s\n' % policy(hashes, header=True)
+    m = re.search(r'^/\*\n(?:  .*\n)*', text, re.M)
+    if not m:
+        return None
+    text = text[:m.end()] + line + text[m.end():]
+    return text.rstrip('\n') + '\n' + PDF_BLOCK
+
 def visualiser_ok():
     src = os.path.join(ROOT, 'src/redaction-logic-visualiser.jsx')
     if not os.path.exists(src):
@@ -101,17 +121,31 @@ def visualiser_ok():
 def main():
     check = '--check' in sys.argv
     stale = []
+    site_hashes = []
     for p, rel in pages():
         html = open(p, encoding='utf-8').read()
         new = build(html)
         if new is None:
             continue
+        for h in inline_hashes(new):
+            if h not in site_hashes:
+                site_hashes.append(h)
         if new != html:
             if check:
                 stale.append(rel)
             else:
                 open(p, 'w', encoding='utf-8').write(new)
                 print('updated', rel)
+    old = open(HEADERS, encoding='utf-8').read()
+    new = build_headers(old, sorted(site_hashes))
+    if new is None:
+        stale.append('_headers has no /* block')
+    elif new != old:
+        if check:
+            stale.append('_headers')
+        else:
+            open(HEADERS, 'w', encoding='utf-8').write(new)
+            print('updated _headers')
     if not visualiser_ok():
         stale.append('js/redaction-logic-visualiser.js is older than src/redaction-logic-visualiser.jsx: run node scripts/build-visualiser.js')
     if check:
@@ -120,7 +154,7 @@ def main():
                 print('Content security policy out of date: ' + s)
             print('\nRun python3 scripts/csp.py to rebuild the policies, then commit.')
             sys.exit(1)
-        print('Content security policy: every page is up to date.')
+        print('Content security policy: every page and _headers are up to date.')
 
 if __name__ == '__main__':
     main()
