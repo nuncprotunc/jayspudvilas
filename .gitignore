@@ -1,9 +1,11 @@
-ÿþ__pycache__/
+__pycache__/
 .mypy_cache/
 analysis/
 Default/
 Crashpad/
 *.py
+# The site checks in scripts/ are code the repository needs, so they are kept
+!scripts/*.py
 *.csv
 *.db
 *.sqlite*
