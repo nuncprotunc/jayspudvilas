@@ -57,4 +57,8 @@ jobs:
           code=$(curl -s -o resp.txt -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Length: 0" \
             "https://searchconsole.googleapis.com/webmasters/v3/sites/$site/sitemaps/$map")
           cat resp.txt; echo "HTTP $code"
+          if [ "$code" = 403 ]; then
+            echo "::warning::Search Console refused: sitemap-submit@site-sitemaps.iam.gserviceaccount.com is not yet a user on $PROPERTY (Settings > Users and permissions > Add user, Full)."
+            exit 0
+          fi
           [ "$code" = 200 ] || [ "$code" = 204 ]
