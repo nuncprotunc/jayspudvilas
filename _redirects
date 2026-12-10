@@ -1,0 +1,19 @@
+# Built by scripts/redirects.py; do not edit by hand.
+# Old page addresses go permanently (301) to the clean address.
+/cv/index.html /cv/ 301
+/cv /cv/ 301
+/education/curriculum/index.html /education/curriculum/ 301
+/education/curriculum /education/curriculum/ 301
+/education/index.html /education/ 301
+/education /education/ 301
+/education/methods/index.html /education/methods/ 301
+/education/methods /education/methods/ 301
+/glossary/index.html /glossary/ 301
+/glossary /glossary/ 301
+/index.html / 301
+/legal/index.html /legal/ 301
+/legal /legal/ 301
+/work/court-observation/index.html /work/court-observation/ 301
+/work/court-observation /work/court-observation/ 301
+/work/index.html /work/ 301
+/work /work/ 301
