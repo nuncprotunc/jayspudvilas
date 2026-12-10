@@ -22,3 +22,6 @@ governance/
 
 # Student-level data never goes in the repository
 data/private/
+
+# Wrangler local state
+.wrangler/
