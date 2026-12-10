@@ -79,7 +79,7 @@ const JS_SITE = {
           ${jsMark()}
           <span class="brand__name">Jay Spudvilas</span>
         </a>
-        <button type="button" class="toggle menu-button" aria-expanded="false" aria-controls="siteNav" onclick="toggleMobileMenu()">Menu</button>
+        <button type="button" class="toggle menu-button" aria-expanded="false" aria-controls="siteNav" data-on-click="toggleMobileMenu">Menu</button>
         <nav class="site-nav" id="siteNav" aria-label="Primary">
           <a href="/work/">Work</a>
           <a href="/education/">Education</a>
@@ -130,7 +130,7 @@ const JS_SITE = {
               <h2>More</h2>
               <a href="/glossary/">Glossary</a>
               <a href="/legal/">Use, Privacy &amp; Legal</a>
-              <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>
+              <a href="#" data-on-click="resetAnalyticsConsent">Cookie settings</a>
             </div>
             <div class="site-footer__col">
               <h2>Elsewhere</h2>
@@ -322,3 +322,21 @@ function jsInit() {
 // build the header straight away rather than waiting, to avoid a layout jump.
 if (document.getElementById('js-header') || document.readyState !== 'loading') jsInit();
 else document.addEventListener('DOMContentLoaded', jsInit);
+
+/* Buttons and links name the function they run in a data-on-click,
+   data-on-input or data-on-change attribute. The content security policy
+   blocks inline onclick="…" handlers, so one listener here runs them. */
+(function () {
+  function run(e) {
+    var attr = 'data-on-' + e.type;
+    var el = e.target && e.target.closest ? e.target.closest('[' + attr + ']') : null;
+    if (!el) return;
+    var fn = window[el.getAttribute(attr)];
+    if (typeof fn !== 'function') return;
+    if (e.type === 'click' && el.tagName === 'A') e.preventDefault();
+    fn.call(el, el, e);
+  }
+  ['click', 'input', 'change'].forEach(function (type) {
+    document.addEventListener(type, run);
+  });
+})();

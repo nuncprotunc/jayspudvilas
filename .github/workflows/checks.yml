@@ -18,3 +18,5 @@ jobs:
           python-version: '3.12'
       - name: Check "Last updated", dateModified and sitemap dates
         run: python3 scripts/check-dates.py
+      - name: Every page's content security policy is up to date
+        run: python3 scripts/csp.py --check
