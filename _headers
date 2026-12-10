@@ -1,8 +1,12 @@
 # Security headers for every response (Cloudflare Workers static assets).
-# The Content-Security-Policy is a <meta> tag in each page, built by scripts/csp.py.
+# The Content-Security-Policy line below is built by scripts/csp.py; do not edit it by hand.
+# Each page also carries its own stricter policy in a <meta> tag.
 /*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-4nOOdoJrnL27s4P6iQSZ/ylF7fWcYL6Rly3ilb3W1Qw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+/*.pdf
+  ! Content-Security-Policy
