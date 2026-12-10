@@ -1,0 +1,60 @@
+name: Resubmit sitemap to Google
+
+# Runs after any change to sitemap.xml reaches main (every page change
+# updates its lastmod there), waits until the live site serves the new
+# sitemap, then resubmits it in Search Console. No stored keys: GitHub
+# signs in to Google Cloud project site-sitemaps through workload
+# identity federation, as sitemap-submit@site-sitemaps.iam.gserviceaccount.com,
+# which is a Full user on the Search Console property.
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: resubmit-sitemap
+  cancel-in-progress: true
+
+env:
+  SITEMAP: https://jayspudvilas.com/sitemap.xml
+  PROPERTY: sc-domain:jayspudvilas.com
+
+jobs:
+  resubmit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait until the live sitemap matches this commit
+        run: |
+          want=$(tr -d '[:space:]' < sitemap.xml | sha256sum)
+          for i in $(seq 1 30); do
+            got=$(curl -fsSL "$SITEMAP?v=$GITHUB_SHA-$i" | tr -d '[:space:]' | sha256sum || true)
+            if [ "$got" = "$want" ]; then echo "Live sitemap is up to date."; exit 0; fi
+            sleep 20
+          done
+          echo "::warning::The live sitemap still differs after 10 minutes. Submitting anyway."
+
+      - uses: google-github-actions/auth@v2
+        id: auth
+        with:
+          workload_identity_provider: projects/924536965414/locations/global/workloadIdentityPools/github/providers/nuncprotunc
+          service_account: sitemap-submit@site-sitemaps.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters
+
+      - name: Resubmit the sitemap in Search Console
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          site=$(jq -rn --arg s "$PROPERTY" '$s|@uri')
+          map=$(jq -rn --arg s "$SITEMAP" '$s|@uri')
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Length: 0" \
+            "https://searchconsole.googleapis.com/webmasters/v3/sites/$site/sitemaps/$map")
+          cat resp.txt; echo "HTTP $code"
+          [ "$code" = 200 ] || [ "$code" = 204 ]
