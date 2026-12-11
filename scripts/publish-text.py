@@ -10,7 +10,9 @@ repeats those facts is generated from it, so a version bump changes one file:
   - with --write, every version number that check-versions.py says must be current is set to the
     current version: inside elements marked data-version="ITEM", in the <title>, meta tags and JSON-LD
     of the item's own pages, and on README/CITATION lines that name the item (PDFs still need a rebuild);
-  - on glasscase.org, PUBLISHING.md gets the text to paste into Zenodo, LinkedIn and ORCID.
+  - on glasscase.org, PUBLISHING.md gets the text to paste into Zenodo, LinkedIn and ORCID;
+  - every element marked data-shared="KEY" gets block KEY from shared-text.json (wording the three
+    sites' privacy sections share), with that site's words for {We}, {Site}, {email} and so on.
 
 Usage:
   python3 scripts/publish-text.py            check: fail if any marked element or PUBLISHING.md is stale
@@ -62,7 +64,8 @@ def aglc(it, tag="i", url_class=None):
             f"({it['type']}, {label(it)}, Zenodo, {it['year']}) {url}")
 
 
-START = re.compile(r'<(?P<el>[a-z0-9]+)(?P<attrs>[^>]*\bdata-(?P<kind>cite|summary)="(?P<val>[^"]+)"[^>]*)>')
+START = re.compile(r'<(?P<el>[a-z0-9]+)(?P<attrs>[^>]*\bdata-(?P<kind>cite|summary|shared)="(?P<val>[^"]+)"[^>]*)>')
+SHARED = {}
 
 
 def closing(text, el, pos):
@@ -77,6 +80,14 @@ def closing(text, el, pos):
 
 def generated(m, inner, items, problems, path):
     attrs, key = m.group("attrs"), m.group("val")
+    if m.group("kind") == "shared":
+        block = SHARED.get("blocks", {}).get(key)
+        if block is None:
+            problems.append(f"{path}: data-shared=\"{key}\" is not a block in shared-text.json")
+            return None
+        for name, value in SHARED["sites"][site()].items():
+            block = block.replace("{" + name + "}", value)
+        return block
     if m.group("kind") == "summary":
         if key not in items:
             problems.append(f"{path}: data-summary=\"{key}\" is not an item in versions.json")
@@ -196,6 +207,15 @@ def main():
     write = "--write" in sys.argv
     reg = json.loads((ROOT / "versions.json").read_text(encoding="utf-8"))
     items = reg["items"]
+    shared_file = ROOT / "shared-text.json"
+    if shared_file.exists():
+        SHARED.update(json.loads(shared_file.read_text(encoding="utf-8")))
+        for peer in ("glasscase", "lightkey", "jayspudvilas", "nuncprotunc/jayspudvilas"):
+            for base in (ROOT.parent, ROOT.parent.parent):
+                other = base / peer / "shared-text.json"
+                if other.is_file() and other.resolve() != shared_file.resolve() \
+                        and json.loads(other.read_text(encoding="utf-8")) != SHARED:
+                    problems.append(f"shared-text.json differs from {other}. Copy the master (glasscase) to every site.")
     problems, stale, changed = [], [], []
     for path in sorted(ROOT.rglob("*.html")):
         if set(path.relative_to(ROOT).parts) & SKIP_DIRS:
@@ -203,7 +223,7 @@ def main():
         text = path.read_text(encoding="utf-8")
         rel = path.relative_to(ROOT)
         new = bump_page(text, items, rel.as_posix()) if write else text
-        if "data-cite=" in new or "data-summary=" in new:
+        if "data-cite=" in new or "data-summary=" in new or "data-shared=" in new:
             new = regenerate(new, items, problems, rel)
         if new != text:
             (changed if write else stale).append(str(rel))
@@ -235,7 +255,7 @@ def main():
     if problems or (stale and not write):
         sys.exit(1)
     if not write:
-        print("Publishing text passed: every marked citation and summary matches versions.json.")
+        print("Publishing text passed: every marked citation, summary and shared block matches versions.json and shared-text.json.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,60 @@
+{
+  "about": "Wording shared by the privacy sections of glasscase.org, lightkey.org and jayspudvilas.com. The copy in the GlassCase repo is the master; each site keeps an identical copy. Each block fills every element marked data-shared=\"KEY\" on a site, with {We}, {we}, {us}, {our}, {Our}, {Site}, {host}, {email} and {project} set from that site's line below. Change a block here, copy the file to the other two sites and run python3 scripts/publish-text.py --write on all three. Paragraphs that differ between the sites are not marked and are edited on each page.",
+  "sites": {
+    "glasscase": {
+      "We": "We",
+      "we": "we",
+      "us": "us",
+      "our": "our",
+      "Our": "Our",
+      "host": "glasscase.org",
+      "Site": "GlassCase",
+      "email": "research@glasscase.org",
+      "project": "this project"
+    },
+    "lightkey": {
+      "We": "We",
+      "we": "we",
+      "us": "us",
+      "our": "our",
+      "Our": "Our",
+      "host": "lightkey.org",
+      "Site": "LightKey",
+      "email": "research@glasscase.org",
+      "project": "this project"
+    },
+    "jayspudvilas": {
+      "We": "I",
+      "we": "I",
+      "us": "me",
+      "our": "my",
+      "Our": "My",
+      "host": "jayspudvilas.com",
+      "Site": "this site",
+      "email": "jay@jayspudvilas.com",
+      "project": "me"
+    }
+  },
+  "blocks": {
+    "choice-off": "Analytics are off until you accept them on the banner. If you decline, or leave the banner alone, Google Analytics does not load.",
+    "choice-change": "To change or withdraw your choice, use <button type=\"button\" class=\"legal-cookie-btn\" data-on-click=\"resetAnalyticsConsent\">Cookie settings</button> here or in the footer of any page. It clears your saved choice and this site&rsquo;s Google Analytics cookies, then asks you again. No analytics load while you decide. Your choice applies from then on. It does not delete anything Google has already received.",
+    "analytics-use": "{We} use Google Analytics 4, provided by Google, to see which pages people read and to improve them. {We} do not use it for advertising. {We} do not sell personal data, combine analytics with other data to profile anyone, or try to re-identify people from it. {We} look at aggregate reports only.",
+    "analytics-features": "{We} have turned off every Google Analytics feature {we} do not need. It still records page views, file downloads and how long each page is in view, plus the site you came from and your browser, operating system and language. It records your country and region but not your city, and your device type but not its make, model or screen size. Tracking of scrolling, links to other sites, site search, video and forms is off. So are Google signals, which link visits to signed-in Google accounts, and ad personalisation.",
+    "analytics-cookies": "Google Analytics sets cookies. When a page loads, it uses your IP address to work out your country and region. Google states that Google Analytics 4 does not then log or store the IP address. Google deletes the details of each visit 2 months after it happens, in a clean-up it runs once a month, and the cookies expire 2 months after your last visit. Totals in standard reports, such as how often a page was read, are kept longer.",
+    "analytics-separate": "Each site {we} run (jayspudvilas.com, glasscase.org and lightkey.org) has its own Google Analytics property. There is no cross-site tracking, and {we} do not combine their data.",
+    "security-grade": "On 10 December 2026, this site got the top grade, A+, on two free public tests.",
+    "security-protections": "This site asks your browser to switch on about a dozen protections it already supports, such as stopping another website from secretly showing these pages inside its own. A+ means this site passed every check.",
+    "security-limits": "These tests check settings only. They do not look at everything, such as out-of-date software, so a high grade does not mean a site cannot be attacked. You can run both tests yourself to see today&rsquo;s result:",
+    "automated": "{We} do not use computer programs, including AI, to make decisions about you or anyone else who uses this site. So there is nothing for {us} to list under the new transparency rule for automated decisions in <a href=\"https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\">Australian Privacy Principle 1.7</a>, which starts on 10 December 2026. {We} check this each December, along with the rest of this notice.",
+    "rights-ask": "Wherever you live, you can ask {us} what personal information {we} hold about you, ask {us} to correct or delete it, and withdraw analytics consent at any time. If you think {we} have mishandled your information, you can complain to {us} at <a href=\"mailto:{email}\">{email}</a>. {We} will respond within 30 days.",
+    "rights-commitments": "Where no privacy law gives you these rights against {us}, they are commitments {we} make in running this site, not a claim that a particular law requires them.",
+    "rights-consent": "{We} ask every visitor for consent before analytics load. That is a choice about how this site is run. It is not a statement that any particular law requires it.",
+    "rights-privacy-act": "{We} do not think the <a href=\"https://www.legislation.gov.au/C2004A03712\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\"><em>Privacy Act 1988</em> (Cth)</a> covers {Site}, as at December 2026. {We} rely on two separate grounds, and each depends on the facts:",
+    "rights-gdpr": "Whether the EU or UK GDPR applies to a visit depends on that law&rsquo;s own tests, such as whether a site is established in, offers goods or services to, or monitors people in those places (<a href=\"https://gdpr-info.eu/art-3-gdpr/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\">Article 3<span class=\"visually-hidden\"> of the GDPR</span></a>). It does not turn only on where a visitor lives, and this notice does not decide the question. Where the GDPR does apply, consent is the legal basis for analytics (<a href=\"https://gdpr-info.eu/art-6-gdpr/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\">Article 6(1)(a)<span class=\"visually-hidden\"> of the GDPR</span></a>), you have the rights that law gives you, including access, correction, erasure, restriction, objection and portability, and you can complain to the data protection authority where you live. Separately, EU and UK cookie rules (the ePrivacy Directive and the UK&rsquo;s PECR) can require consent before anything is stored on, or read from, your device. Analytics cookies are set only after you accept.",
+    "rights-breach": "Although the <a href=\"https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\">Notifiable Data Breaches scheme</a> under <a href=\"https://www.legislation.gov.au/C2004A03712\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\">Part IIIC of the <em>Privacy Act</em></a> may not apply to {project} directly, {we} commit to telling affected people about any significant data breach {we} become aware of that is likely to affect their personal information.",
+    "rights-children": "This site is not directed at children under 16, and {we} do not knowingly collect personal information from children.",
+    "rights-security": "{We} take reasonable steps to protect the personal information {we} hold. The site is served over HTTPS and has no user accounts or passwords. No method of sending information over the internet is completely secure.",
+    "changes-notice": "If {we} plan to collect more personal information, use it for a new purpose, share it more widely or keep it for longer, {we} will post a notice on the affected pages at least 30 days before the change takes effect. {We} will explain what is changing, when it starts and what choices you have.",
+    "changes-limits": "If a change goes beyond the analytics choice you previously made, the changed analytics will stay off unless you accept them. Corrections and changes that reduce data collection can take effect immediately. If {we} need to act sooner to protect people or comply with the law, {we} will explain the change as soon as {we} can lawfully do so. The date at the top of this page shows when this notice last changed."
+  }
+}
