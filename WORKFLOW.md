@@ -41,6 +41,10 @@ Every new page or element reuses what the site already has, so the sites look an
 - Edit `_cv/cv.html`, then run `node _cv/build.js`. It prints the page to A4 with Chrome and reports the page count; the CV is designed for two pages.
 - When an entry changes, change it on `/cv/` and in `_cv/cv.html` in the same commit, and check `/work/` and the home page for the same item.
 
+## Corrections
+
+This site has no corrections page of its own. GlassCase and LightKey work is corrected on those sites (see their WORKFLOW.md, "Corrections"): the text is fixed on the canonical site and, for Governance by Design, in the LinkedIn edition; every other copy gets one dated line linking to that site's corrections page. Here, that means updating the Work page entry and its citations to match, with no note. A mistake on this site's own pages (CV, Teaching) is fixed in place; if it could have misled someone, add a dated line to the page.
+
 ## Versions
 
 - `versions.json` is the one list of current versions and DOIs for all three sites. The master is the copy in the GlassCase repo (served at glasscase.org/versions.json); LightKey and jayspudvilas.com keep identical copies.
