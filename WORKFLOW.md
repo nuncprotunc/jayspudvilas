@@ -75,19 +75,10 @@ Do these in order, for every release (a corrections release such as Alpha 0.1.1 
    - **Description.** The first paragraph is in `PUBLISHING.md`. Update the "Checked" date and add a "Changes in Alpha x.y.z" paragraph with a link to `/corrections/`.
    - **Before you publish.** Check that the licence (CC BY 4.0), the author and the related works carried over.
    - **Publish.** Files cannot be changed after that. The all-versions DOI on the sites stays the same and now opens the new version.
-9. **ORCID** (Jay signs in). Open Works and edit the item's work:
-   - add `(Alpha x.y.z)` to the title;
-   - set the publication date to the release date;
-   - change `version = {…}` in the BibTeX citation;
-   - leave the subtitle empty.
-   Keep the all-versions DOI.
-10. **LinkedIn.** There are two places to change:
-    - **Publications** (`linkedin.com/in/jayspudvilas/details/publications/`). Every Zenodo item is listed with its version in the title. Edit the item: change the version in the title and set the publication date to the release date.
-    - **Experience, GlassCase® Founder, "Selected work".** It names the versions of the Consideration Matrix, the Redaction Taxonomy and the Stress Mapper. Update it when one of those changes.
+9. **ORCID and LinkedIn: nothing to change.** Their entries carry no version number, are dated by first release and link to the all-versions DOI, so a new version needs no edit. This covers ORCID Works, LinkedIn Publications, the "Selected work" lines in the GlassCase® Founder Experience entry and the "Available tools" list in the GlassCase page About. Change them only for a new work, a new title or a new description, and then copy the entry from `PUBLISHING.md`. ORCID auto-update through DataCite stays off: it would add a separate entry for every version DOI.
+10. **Zenodo is not linked to GitHub.** Zenodo's GitHub link archives a whole repository as one record, and the GlassCase repo holds four works, so new versions are deposited by hand (step 8) from `PUBLISHING.md`.
 
-    **Descriptions on ORCID and LinkedIn** are the same for each work: the one-sentence summary from the jayspudvilas.com Work page, then "Not legal advice." for the pathways, the Consideration Matrix and the Redaction Taxonomy, then "Live version: <url>". No version-change notes. Their dates are the current version's release date. The Work page shows the date each work was first published.
-
-    Publications loads further down the profile page, so open the details page above rather than reading the main profile. Turn **Notify network** off before saving an Experience edit, so a version fix is not broadcast.
+    Publications loads further down the profile page, so open `linkedin.com/in/jayspudvilas/details/publications/` rather than reading the main profile. Turn **Notify network** off before saving an Experience edit.
 11. **Zenodo upload pack.** If Jay is uploading by hand, give him a zip with the files, each guide's CHANGES text and these steps.
 
 ## Folding secondary material
