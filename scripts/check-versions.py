@@ -214,7 +214,8 @@ def main():
             if any(x in line for x in ignore):
                 continue
             for fam, n, s in versions_in(line):
-                named = [k for k, it in items.items() if it["name"] in line or any(a in line for a in it.get("aliases", []))]
+                low = line.lower()  # APA 7 puts titles in sentence case, so match names in any case
+                named = [k for k, it in items.items() if it["name"].lower() in low or any(a.lower() in low for a in it.get("aliases", []))]
                 if not named:
                     errors.append(f"{path.name}:{i}: says {s} without naming which item it is: {line.strip()[:80]}")
                 for k in named:
