@@ -1,5 +1,5 @@
 {
-  "about": "Wording shared by the privacy sections of glasscase.org, lightkey.org and jayspudvilas.com. The copy in the GlassCase repo is the master; each site keeps an identical copy. Each block fills every element marked data-shared=\"KEY\" on a site, with {We}, {we}, {us}, {our}, {Our}, {Site}, {host}, {email} and {project} set from that site's line below. Change a block here, copy the file to the other two sites and run python3 scripts/publish-text.py --write on all three. Paragraphs that differ between the sites are not marked and are edited on each page.",
+  "about": "Wording shared by the privacy sections of glasscase.org, lightkey.org and jayspudvilas.com. The copy in the GlassCase repo is the master; each site keeps an identical copy. Each block fills every element marked data-shared=\"KEY\" on a site, with {We}, {we}, {us}, {our}, {Our}, {Site}, {host}, {email}, {project}, {ours}, {report}, {from_line} and {extra} set from that site's line below. Change a block here, copy the file to the other two sites and run python3 scripts/publish-text.py --write on all three. Paragraphs that differ between the sites are not marked and are edited on each page.",
   "sites": {
     "glasscase": {
       "We": "We",
@@ -10,7 +10,11 @@
       "host": "glasscase.org",
       "Site": "GlassCase",
       "email": "research@glasscase.org",
-      "project": "this project"
+      "project": "this project",
+      "ours": "ours",
+      "extra": "",
+      "report": "research@glasscase.org",
+      "from_line": "Our emails come only from addresses that end in @glasscase.org. Newsletter emails come through Substack or LinkedIn."
     },
     "lightkey": {
       "We": "We",
@@ -21,7 +25,11 @@
       "host": "lightkey.org",
       "Site": "LightKey",
       "email": "research@glasscase.org",
-      "project": "this project"
+      "project": "this project",
+      "ours": "ours",
+      "report": "research@glasscase.org",
+      "extra": " The lightkey.org address itself sends no email, so services are told to refuse anything that claims to come from it.",
+      "from_line": "Emails from LightKey come only from addresses that end in @glasscase.org."
     },
     "jayspudvilas": {
       "We": "I",
@@ -32,7 +40,11 @@
       "host": "jayspudvilas.com",
       "Site": "this site",
       "email": "jay@jayspudvilas.com",
-      "project": "me"
+      "project": "me",
+      "ours": "mine",
+      "extra": "",
+      "report": "jay@jayspudvilas.com",
+      "from_line": "Emails about this site come only from jay@jayspudvilas.com or an address that ends in @glasscase.org."
     }
   },
   "blocks": {
@@ -55,6 +67,8 @@
     "rights-children": "This site is not directed at children under 16, and {we} do not knowingly collect personal information from children.",
     "rights-security": "{We} take reasonable steps to protect the personal information {we} hold. The site is served over HTTPS and has no user accounts or passwords. No method of sending information over the internet is completely secure.",
     "changes-notice": "If {we} plan to collect more personal information, use it for a new purpose, share it more widely or keep it for longer, {we} will post a notice on the affected pages at least 30 days before the change takes effect. {We} will explain what is changing, when it starts and what choices you have.",
-    "changes-limits": "If a change goes beyond the analytics choice you previously made, the changed analytics will stay off unless you accept them. Corrections and changes that reduce data collection can take effect immediately. If {we} need to act sooner to protect people or comply with the law, {we} will explain the change as soon as {we} can lawfully do so. The date at the top of this page shows when this notice last changed."
+    "changes-limits": "If a change goes beyond the analytics choice you previously made, the changed analytics will stay off unless you accept them. Corrections and changes that reduce data collection can take effect immediately. If {we} need to act sooner to protect people or comply with the law, {we} will explain the change as soon as {we} can lawfully do so. The date at the top of this page shows when this notice last changed.",
+    "email-from-us": "<b>Emails from {us}.</b> {from_line} {We} never ask for a password, a payment, bank or card details, or ID, and {we} do not act for anyone in a legal case. If an email that looks like it is from {us} asks for any of these, or you are not sure it is real, do not click its links or reply to it. Forward it to <a href=\"mailto:{report}\">{report}</a>.",
+    "email-checks": "{Our} email is set up with the three standard checks that email services use to spot fakes. The first lists the only servers allowed to send {our} email. The second adds a digital signature to each real email, so the receiving service can tell it came from {us} and was not changed on the way. The third tells services what to do with an email that fails both: put it in spam. Gmail, Outlook and most large services follow it, and send {us} reports when someone tries to send email in {our} name.{extra} Some smaller services ignore these checks, and none of them can stop an address that only looks like {ours}. That is why the advice above still matters."
   }
 }
