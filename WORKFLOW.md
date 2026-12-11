@@ -138,6 +138,8 @@ needs no styles of its own.
 
 The legal page must describe what the site actually does. Check both together whenever either changes.
 
+- **Shared wording.** Paragraphs that say the same thing on all three sites (analytics, security grades, automated decisions, your rights, changes to the notice and the cookie-settings paragraph) are marked `data-shared="KEY"` and come from `shared-text.json`. The GlassCase copy is the master; each site keeps an identical copy. Change a block there, copy the file to the other two sites and run `python3 scripts/publish-text.py --write` on all three. Each site's line in that file sets its words for {We}, {Site}, {email} and so on (jayspudvilas.com writes "I", "me" and "my"). A paragraph that should differ between sites is left unmarked and edited on its page. `check-versions.py` fails if a marked paragraph or a copy of the file is out of step.
+
 - **Before consent:** no third-party request, no cookie and nothing in browser storage. Settings are saved only when someone picks one.
 - **Analytics:** `js/consent-gate.js` sets Google consent mode (ad storage, ad user data and ad personalisation denied) and `allow_google_signals: false`, `allow_ad_personalization_signals: false`. Keep them.
 - **Google Analytics admin:** keep the GA4 property matching the settings listed under **Analytics review** below. If a setting changes, update the legal page's Google Analytics row and retention sentence the same day.
