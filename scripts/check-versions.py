@@ -279,6 +279,13 @@ def main():
     if not compared:
         notes.append("No other copy of versions.json was found to compare with.")
 
+    # Citations and summaries generated from versions.json (scripts/publish-text.py) must be current.
+    pt = ROOT / "scripts" / "publish-text.py"
+    if pt.exists():
+        r = subprocess.run([sys.executable, str(pt)], capture_output=True, text=True)
+        if r.returncode:
+            errors.append((r.stderr or r.stdout).strip())
+
     for n in notes:
         print("Note: " + n)
     if errors:

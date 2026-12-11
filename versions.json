@@ -1,12 +1,20 @@
 {
-  "about": "The one list of current versions and DOIs for glasscase.org, lightkey.org and jayspudvilas.com. The copy at https://glasscase.org/versions.json is the master. Each site keeps an identical copy. To release a new version: change it here, copy this file to the other two sites, then run python3 scripts/check-versions.py on all three and fix whatever it lists.",
+  "about": "The one list of current versions, DOIs and publishing text for glasscase.org, lightkey.org and jayspudvilas.com. The copy at https://glasscase.org/versions.json is the master. Each site keeps an identical copy. To release a new version: change version (and year, if the year has changed) here, copy this file to the other two sites, run python3 scripts/publish-text.py --write on all three, then python3 scripts/check-versions.py on all three and fix whatever it lists. Summaries mark case names in *asterisks* for italics. PUBLISHING.md (glasscase) is generated from this file: paste from it into Zenodo, LinkedIn and ORCID.",
   "items": {
     "consideration-matrix": {
       "name": "Consideration Matrix",
       "version": "0.4",
       "style": "v",
       "doi": "10.5281/zenodo.18087523",
-      "home": "glasscase:consideration-matrix.html"
+      "home": "glasscase:consideration-matrix.html",
+      "title": "GlassCase Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making",
+      "apa_title": "GlassCase Consideration Matrix: A diagnostic framework for administrative decision-making",
+      "type": "Report",
+      "year": "2026",
+      "released": "2025-12-29",
+      "url": "https://glasscase.org/consideration-matrix",
+      "legal_advice_note": true,
+      "summary": "A diagnostic framework that maps the considerations an Australian administrative decision-maker must or may take into account against whether the decision addressed them, with a worked example on *Peko-Wallsend*."
     },
     "redaction-taxonomy": {
       "name": "Redaction Taxonomy",
@@ -20,7 +28,15 @@
       "also": [
         "glasscase:redaction-logic-visualiser.html",
         "glasscase:glasscase-redaction-logic-visualiser.jsx"
-      ]
+      ],
+      "title": "GlassCase FOI Redaction Taxonomy",
+      "apa_title": "GlassCase FOI Redaction Taxonomy",
+      "type": "Report",
+      "year": "2026",
+      "released": "2025-12-26",
+      "url": "https://glasscase.org/redaction-taxonomy",
+      "legal_advice_note": true,
+      "summary": "A coding scheme for analysing redactions in Australian freedom of information releases, so redaction practice and decision quality can be compared across agencies."
     },
     "stress-mapper": {
       "name": "Stress Mapper",
@@ -30,7 +46,16 @@
       "home": "glasscase:stress-mapper.html",
       "also": [
         "glasscase:stress-mapper-methodology.html"
-      ]
+      ],
+      "title": "GlassCase Institutional Stress Mapper",
+      "apa_title": "GlassCase Institutional Stress Mapper",
+      "type": "Software",
+      "apa_note": "[Computer software]",
+      "year": "2026",
+      "released": "2026-02-08",
+      "url": "https://glasscase.org/stress-mapper",
+      "legal_advice_note": false,
+      "summary": "A browser-based diagnostic that maps signs of institutional stress over time from observable data, scoring five subsystems into a 0–10 index. Data stays in your browser."
     },
     "glasscase-position-paper": {
       "name": "Making Integrity Visible",
@@ -41,7 +66,15 @@
       "pdfs": [
         "glasscase:position/GlassCase_Position_Paper_Light.pdf",
         "glasscase:position/GlassCase_Position_Paper_Dark.pdf"
-      ]
+      ],
+      "title": "Making Integrity Visible: A Position Paper from GlassCase",
+      "apa_title": "Making integrity visible: A position paper from GlassCase",
+      "type": "Position Paper",
+      "year": "2026",
+      "released": "2026-02-28",
+      "url": "https://glasscase.org/position/",
+      "legal_advice_note": false,
+      "summary": "A position paper arguing that compliance reporting is not the same as accountability, and that tools can make the architecture of Australian government decisions visible to the people they affect."
     },
     "lightkey-position-paper": {
       "name": "When the Pathway Is the Barrier",
@@ -52,7 +85,15 @@
       "pdfs": [
         "lightkey:position/LightKey_Position_Paper.pdf",
         "lightkey:position/LightKey_Position_Paper_Dark.pdf"
-      ]
+      ],
+      "title": "When the Pathway Is the Barrier: A Position Paper from LightKey",
+      "apa_title": "When the pathway is the barrier: A position paper from LightKey",
+      "type": "Position Paper",
+      "year": "2026",
+      "released": "2026-02-28",
+      "url": "https://lightkey.org/position/",
+      "legal_advice_note": false,
+      "summary": "A position paper arguing that legal rights are not enough if the pathways to use them can’t be seen, and proposing pathway legibility as infrastructure."
     },
     "foi-request": {
       "name": "Making an FOI Request",
@@ -62,7 +103,15 @@
       "home": "lightkey:pathways/making-an-foi-request/index.html",
       "pdfs": [
         "lightkey:print/making-an-foi-request/*.pdf"
-      ]
+      ],
+      "title": "Making an FOI Request: A LightKey Legal Pathway",
+      "apa_title": "Making an FOI request: A LightKey legal pathway",
+      "type": "Guide",
+      "year": "2026",
+      "released": "2026-05-20",
+      "url": "https://lightkey.org/pathways/making-an-foi-request/",
+      "legal_advice_note": true,
+      "summary": "An interactive, plain-language pathway for making a freedom of information request to any of Australia’s nine governments, with the law, fee, time limit and where to get help for each."
     },
     "challenging-foi": {
       "name": "Challenging an FOI Decision",
@@ -72,7 +121,15 @@
       "home": "lightkey:pathways/challenging-an-foi-decision/index.html",
       "pdfs": [
         "lightkey:print/challenging-an-foi-decision/*.pdf"
-      ]
+      ],
+      "title": "Challenging an FOI Decision: A LightKey Legal Pathway",
+      "apa_title": "Challenging an FOI decision: A LightKey legal pathway",
+      "type": "Guide",
+      "year": "2026",
+      "released": "2026-12-07",
+      "url": "https://lightkey.org/pathways/challenging-an-foi-decision/",
+      "legal_advice_note": true,
+      "summary": "An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review, then an information commissioner or ombudsman, then a tribunal or court, with each deadline."
     },
     "going-to-tribunal": {
       "name": "Going to a Tribunal",
@@ -82,7 +139,15 @@
       "home": "lightkey:pathways/going-to-a-tribunal/index.html",
       "pdfs": [
         "lightkey:print/going-to-a-tribunal/*.pdf"
-      ]
+      ],
+      "title": "Going to a Tribunal: A LightKey Legal Pathway",
+      "apa_title": "Going to a tribunal: A LightKey legal pathway",
+      "type": "Guide",
+      "year": "2026",
+      "released": "2026-12-07",
+      "url": "https://lightkey.org/pathways/going-to-a-tribunal/",
+      "legal_advice_note": true,
+      "summary": "An interactive, plain-language pathway through a case at each of Australia’s eight state and territory civil and administrative tribunals, from checking you can apply to the decision, enforcing it and what comes next."
     },
     "court-observation-tool": {
       "name": "Court Observation Tool",
@@ -92,13 +157,22 @@
       "home": "jayspudvilas:work/court-observation/index.html",
       "pdfs": [
         "jayspudvilas:work/court-observation/*.pdf"
-      ]
+      ],
+      "title": "Court Observation Tool: Structured Templates for Legal Education",
+      "apa_title": "Court observation tool: Structured templates for legal education",
+      "type": "Templates",
+      "year": "2026",
+      "released": "2026-02-16",
+      "url": "https://jayspudvilas.com/work/court-observation/",
+      "legal_advice_note": false,
+      "summary": "Two structured templates that turn watching a court or tribunal hearing into active learning, with a guide and a worked example from the High Court transcript in *NZYQ*. Fill them in on the page or print them."
     }
   },
   "other_pdfs": [
     "jayspudvilas:cv/jayden-spudvilas-powell-cv.pdf"
   ],
   "ignore_in_text_files": [
-    "before v1.0"
+    "before v1.0",
+    "- Version: "
   ]
 }
