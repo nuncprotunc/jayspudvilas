@@ -48,7 +48,8 @@ This site has no corrections page of its own. GlassCase and LightKey work is cor
 ## Versions
 
 - `versions.json` is the one list of current versions and DOIs for all three sites. The master is the copy in the GlassCase repo (served at glasscase.org/versions.json); LightKey and jayspudvilas.com keep identical copies.
-- To release a new version: change it in `versions.json` on GlassCase, copy the file to the other two sites, then run `python3 scripts/check-versions.py` on all three and fix every line it lists. Rebuild any PDF it names.
+- `versions.json` also holds each work's title, APA title, document type, citation year, first-release date, summary and live address. `python3 scripts/publish-text.py --write` writes everything that repeats them: version labels in `data-version` elements and in the item's own title, meta tags and JSON-LD, every `data-cite="apa"`/`"aglc"` citation, every `data-summary` line on the Work page, README lines that name the item, and (on GlassCase) `PUBLISHING.md`, the text to paste into Zenodo, LinkedIn and ORCID. Without `--write` it checks, and `check-versions.py` runs that check too.
+- To release a new version: change it in `versions.json` on GlassCase, copy the file to the other two sites, run `python3 scripts/publish-text.py --write` on all three, then `python3 scripts/check-versions.py` on all three and fix what it still lists (usually a PDF to rebuild).
 - Every version number in a page must sit inside an element marked `data-version="ITEM"` (it states the current version; the check compares it with the list), `data-version-history` (a past version, a dated update box, a correction note or a corrections page) or `data-version-ignore` (not one of ours: WCAG 2.2, a book edition, a glossary example). An unmarked version number fails the check, so a new mention cannot slip through.
 - A page that belongs to an item (its home page in `versions.json`) may name only that item's current version in its title, meta tags and JSON-LD.
 - Every Zenodo DOI on the site must be an all-versions DOI in the list.
@@ -57,11 +58,9 @@ This site has no corrections page of its own. GlassCase and LightKey work is cor
 
 Do these in order, for every release (a corrections release such as Alpha 0.1.1 included). Tick each one off.
 
-1. **`versions.json`.** Change the version in the GlassCase master and copy the file to LightKey and jayspudvilas.com.
-2. **Pages.** Run `python3 scripts/check-versions.py` on all three sites and fix every line it lists. These include the version label on the item's page, its "Cite as" line, the pathways hub, the jayspudvilas.com home page and the citations on its Work page.
-3. **What the check cannot see.** Search all three repos for the old version and change these by hand:
-   - each repo's `README.md` (the version list and the citation);
-   - feedback email subjects, where the version is URL-encoded (`Alpha%200.2`).
+1. **`versions.json`.** Change `version` (and `year`, if the release falls in a new year) in the GlassCase master and copy the file to LightKey and jayspudvilas.com.
+2. **Pages.** Run `python3 scripts/publish-text.py --write` on all three sites. It sets the version labels, the item's title and meta tags, every "Cite as" line, the Work page citations and summaries, the README lines and `PUBLISHING.md` from `versions.json`. Then run `python3 scripts/check-versions.py` on all three and fix what it still lists.
+3. **What the check cannot see.** Search all three repos for the old version and change by hand the feedback email subjects, where the version is URL-encoded (`Alpha%200.2`).
 4. **Printouts.** For a pathway, run `node scripts/build-print.js --only=<pathway>` and then `python3 scripts/pdf-contrast.py print/<pathway>/*.pdf`. Every PDF must name the new version. Bump `pathway-print.css?v=` if the scales changed.
 5. **Corrections.** If the release fixes mistakes, list them on `/corrections/` under the rules in "Corrections" above. Name the version that carries the fixes and link to its Zenodo record page (`zenodo.org/records/<id>`). A version DOI fails the version check, which allows only all-versions DOIs.
 6. **Dates.** For every page that changed, set the "Last updated" line on the page (the corrections page included), its JSON-LD `dateModified`, and its `lastmod` in the sitemap. Change a "Checked" date only if the page was checked against its sources again. `python3 scripts/check-dates.py` finds any date older than the page's last change of text, and `--fix` sets them. It also runs on GitHub for every pull request. Mark a new "Last updated" line with `data-updated="self"`, or `data-updated="/page"` when it gives another page's date (a card on an index).
@@ -72,8 +71,8 @@ Do these in order, for every release (a corrections release such as Alpha 0.1.1 
      - Making an FOI Request: `LightKey_FOI_Pathway_Alpha_<version>_<JX>.pdf`;
      - Going to a Tribunal: the PDFs for each state and topic plus `README.txt`.
    - **README.txt.** Update the version, the date, the commit, the "Checked" sentence, a "What changed" section and the citation.
-   - **Form fields.** Set **Version** (`Alpha x.y.z`) and **Publication date** (the release date).
-   - **Description.** Update the "Checked" date and add a "Changes in Alpha x.y.z" paragraph with a link to `/corrections/`.
+   - **Form fields.** Copy **Title** and **Version** from the item's section of `PUBLISHING.md` (glasscase repo) and set **Publication date** (the release date).
+   - **Description.** The first paragraph is in `PUBLISHING.md`. Update the "Checked" date and add a "Changes in Alpha x.y.z" paragraph with a link to `/corrections/`.
    - **Before you publish.** Check that the licence (CC BY 4.0), the author and the related works carried over.
    - **Publish.** Files cannot be changed after that. The all-versions DOI on the sites stays the same and now opens the new version.
 9. **ORCID** (Jay signs in). Open Works and edit the item's work:
