@@ -2755,6 +2755,10 @@ figure.cur-anatomy { padding: 0; }
       Only standalone intro paragraphs keep the reading measure (--measure).
       Relaxed reading narrows every one of these together, so no line passes
       80 characters there (WCAG 1.4.8 allows a setting the reader chooses).
+   4. One rule per edge. When a list or table starts a section, the section's
+      heavy rule is its opening rule, so the list drops its own. When another
+      heavy rule follows (the next section, or the edge of a fold), the last
+      row drops its light rule. Two lines never stack with nothing between.
    ========================================================================== */
 :root { --measure: 66ch; --kv-label: 180px; }
 :root[data-reading="relaxed"] { --measure: 60ch; --kv-label: 210px; }
@@ -2874,3 +2878,20 @@ figure.cur-anatomy { padding: 0; }
   .flow .flow__line::after { display: none; }
 }
 
+
+/* One rule per edge (rule 4 of the shared construction above). */
+:is(.cv-section__body, .cohort__body) > .qa:first-child { border-top: 0; }
+.cv-section:has(~ .cv-section:not([hidden])) .cv-section__body > :is(.entry, .pub):last-child,
+.cv-section:has(~ .cv-section:not([hidden])) .cv-section__body > :last-child > .entry:last-child,
+.cv-section:has(~ .cv-section:not([hidden])) .cv-section__body > .qa:last-child > div:not([hidden]):not(:has(~ div:not([hidden]))),
+.cv-section:has(~ .cv-section:not([hidden])) .cv-section__body > .qa:not(:has(> div)):last-child > :is(dt, dd):nth-last-child(-n+2) { border-bottom: 0; }
+.gloss__missing { border-top: 0; }
+.qa + .figures { border-top: 0; }
+.cite__body > .cite__row:last-child { border-bottom: 0; }
+.fold-more > .methods__refs:last-child > li:last-child,
+.fold__body > .cot-timeline:last-child > li:last-child,
+.fold__body > .fold-more:last-child { border-bottom: 0; }
+.fold-more:has(> .methods__refs:last-child) { container-type: inline-size; }
+@container (min-width: calc(60em + 28px)) {
+  .fold-more > .methods__refs:last-child > li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+}
