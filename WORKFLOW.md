@@ -11,6 +11,15 @@ Default rule for this repo: whenever a change is made, commit and push immediate
 3. `git commit -m "<message>"`
 4. `git push`
 
+## Every content change is a design change
+
+**Standing rule (Jay, 21 December 2026):** Every content change is potentially a design change. Whenever text is added, removed or materially altered, inspect the complete affected section in its rendered context at desktop and mobile widths. Reconsider its composition, hierarchy, spacing and relationship to neighbouring elements before accepting the change.
+
+- **Look at the section, not the sentence.** After any change of words, open the page at about 1280px and 390px, in both themes, and look at the whole section the words sit in, and the ones above and below it.
+- **Ask whether it still reads as one composition.** Is the main thing to do the most prominent? Is supplementary text set apart from it? Has anything been left stranded, squeezed or floating?
+- **Redesign when the content has outgrown the layout.** Do not append.
+- **Run the checks, then look again.** The checks find candidates. They do not judge whether a section looks composed: a person still looks.
+
 ## Private-content boundary
 
 - `/Users/jsp-16/github-projects/private` is the canonical private workspace.
@@ -130,6 +139,9 @@ needs no styles of its own.
 The legal page must describe what the site actually does. Check both together whenever either changes.
 
 - **Email authentication.** jayspudvilas.com and glasscase.org publish SPF (Google only), DKIM (Google Workspace, selector "google") and DMARC at p=quarantine, with reports to Cloudflare DMARC Management; lightkey.org sends no email (SPF -all, DMARC p=reject). A test from jay@glasscase.org passed SPF, DKIM and DMARC with both aligned on 11 Dec 2026. The "email-checks" block in `shared-text.json` says fakes are put in spam: if DMARC moves to p=reject, change it to say they are refused. Any new service that sends email as one of these domains must be added to SPF and sign with DKIM first, or its mail will go to spam.
+- **Facts check.** `python3 scripts/check-privacy-facts.py` fails if the notice's list of what is saved in the browser (the fold "The technical details of what is saved", rows marked `data-store` and `data-key`) does not match what the site's scripts save, or if the cookie lifetime in the notice is not the one `js/consent-gate.js` sets (`cookie_expires`, 60 days). Run it after any change to a script that uses `localStorage`, `sessionStorage` or cookies, and after any change to the notice.
+- **Cookie lifetime is not data retention.** The cookies are set to expire 60 days after the last visit (a number of days in `js/consent-gate.js`). Google Analytics keeps visit details for 2 months (a setting in the property) and deletes them in a monthly clean-up. Totals in standard reports are kept longer. Keep the three apart in the notice.
+- **History of privacy changes.** The notice has a fold "History of privacy changes" under "Changes to this notice". Add a dated row for every material change, newest first, and tag it as a change to what we do or to what we say. Use the Australian date the change went live.
 - **Shared wording.** Paragraphs that say the same thing on all three sites (analytics, security grades, automated decisions, your rights, changes to the notice and the cookie-settings paragraph) are marked `data-shared="KEY"` and come from `shared-text.json`. The GlassCase copy is the master; each site keeps an identical copy. Change a block there, copy the file to the other two sites and run `python3 scripts/publish-text.py --write` on all three. Each site's line in that file sets its words for {We}, {Site}, {email} and so on (jayspudvilas.com writes "I", "me" and "my"). A paragraph that should differ between sites is left unmarked and edited on its page. `check-versions.py` fails if a marked paragraph or a copy of the file is out of step.
 
 - **Before consent:** no third-party request, no cookie and nothing in browser storage. Settings are saved only when someone picks one.

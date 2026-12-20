@@ -2315,6 +2315,15 @@ figure.cur-anatomy { padding: 0; }
 .legal-fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
 .legal-fold > summary:hover h2 { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .legal-fold[open] > summary { margin-bottom: 18px; }
+/* A small fold inside a section, for detail most readers will not need */
+.legal-more { margin: 18px 0 0; }
+.legal-more > summary { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; list-style: none; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--text); }
+.legal-more > summary::-webkit-details-marker { display: none; }
+.legal-more > summary::before { content: "+"; flex: none; width: 24px; height: 24px; border: 2px solid currentColor; font-size: 18px; font-weight: 700; line-height: 20px; text-align: center; }
+.legal-more[open] > summary::before { content: "\2212"; }
+.legal-more > summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.legal-more > .data-list { margin-top: 10px; }
+.legal-more code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; overflow-wrap: anywhere; }
 @media print {
   .legal-fold > summary::after { display: none; }
   .legal-fold::details-content { content-visibility: visible; display: block; }

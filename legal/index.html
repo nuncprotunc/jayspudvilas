@@ -278,7 +278,7 @@ For permission to use content beyond the scope described above, contact <a href=
 <dt>What</dt><dd>Pages viewed, files you download and how long each page is in view, plus the site you came from, your country and region, and your device type, browser, operating system and language. It sets cookies. It uses your IP address to work out your country and region, and Google states that it does not log or store the address.</dd>
 <dt>Who receives it</dt><dd>Google. I see aggregate reports</dd>
 <dt>Why</dt><dd>To see which pages are read and improve them</dd>
-<dt>Kept for</dt><dd>Visit details: 2 months. Its cookies expire 2 months after your last visit</dd>
+<dt>Kept for</dt><dd>Visit details: 2 months, then Google deletes them in its monthly clean-up. Its cookies are set to expire 60 days after your last visit</dd>
 </dl>
 </div>
 <div class="data-item">
@@ -327,7 +327,7 @@ For permission to use content beyond the scope described above, contact <a href=
 <h3 id="analytics">Analytics</h3>
 <p data-shared="analytics-use">I use Google Analytics 4, provided by Google, to see which pages people read and to improve them. I do not use it for advertising. I do not sell personal data, combine analytics with other data to profile anyone, or try to re-identify people from it. I look at aggregate reports only.</p>
 <p data-shared="analytics-features">I have turned off every Google Analytics feature I do not need. It still records page views, file downloads and how long each page is in view, plus the site you came from and your browser, operating system and language. It records your country and region but not your city, and your device type but not its make, model or screen size. Tracking of scrolling, links to other sites, site search, video and forms is off. So are Google signals, which link visits to signed-in Google accounts, and ad personalisation.</p>
-<p data-shared="analytics-cookies">Google Analytics sets cookies. When a page loads, it uses your IP address to work out your country and region. Google states that Google Analytics 4 does not then log or store the IP address. Google deletes the details of each visit 2 months after it happens, in a clean-up it runs once a month, and the cookies expire 2 months after your last visit. Totals in standard reports, such as how often a page was read, are kept longer.</p>
+<p data-shared="analytics-cookies">Google Analytics sets cookies. When a page loads, it uses your IP address to work out your country and region. Google states that Google Analytics 4 does not then log or store the IP address. I have set Google Analytics to keep the details of each visit for 2 months. Google then deletes them in a clean-up it runs once a month. Totals in standard reports, such as how often a page was read, are kept longer. The cookies are set to expire 60 days after your last visit. Your browser may remove them sooner.</p>
 <p data-shared="analytics-separate">Each site I run (jayspudvilas.com, glasscase.org and lightkey.org) has its own Google Analytics property. There is no cross-site tracking, and I do not combine their data.</p>
 
 <h3 id="hosting">Hosting</h3>
@@ -358,15 +358,101 @@ For permission to use content beyond the scope described above, contact <a href=
 </ul>
 
 <h3 id="storage">Settings saved in your browser</h3>
-<p>This site saves a few settings in your browser&rsquo;s storage: your analytics choice, light or dark theme, Relaxed reading, and the tab you last opened on the Education and Court Observation pages. They stay in this browser, are not sent to me and contain no personal information. Clearing this site&rsquo;s data in your browser removes them. The Education page forgets its tab when you close the browser tab.</p>
+<p>This site saves a few settings in your browser&rsquo;s storage: your analytics choice, light or dark theme, Relaxed reading, and the tab you last opened on the Education and Court Observation pages. They stay in this browser and are not sent to me. They do not ask for your name, email address or contact details. Clearing this site&rsquo;s data in your browser removes them. The Education page forgets its tab when you close the browser tab.</p>
 <h3 id="notes">Notes in the Court Observation Tool</h3>
 <p>The <a href="/work/court-observation/">Court Observation Tool</a> lets you fill in its templates on the page. What you type is saved in your browser&rsquo;s local storage, on your device only. It is not sent to me, to this site&rsquo;s host or to anyone else, and Google Analytics does not record what you type. Your notes stay after you close the tab, until you delete them.</p>
-<p>To delete them, use <b>Clear this template</b> under each template, or clear this site&rsquo;s data in your browser. Anyone else who uses the same browser on the same device can see your notes, so on a shared or public computer, clear them when you finish. Private or incognito windows usually delete them when the window closes.</p>
+<p>To delete them, use <b>Clear this template</b> under each template, or clear this site&rsquo;s data in your browser. Clearing a template removes its saved copy from this browser. While the page stays open, <b>Undo</b> can bring the cleared notes back. <b>Clear for good</b> removes that copy too, and so does closing or reloading the page. Anyone else who uses the same browser on the same device can see your notes, so on a shared or public computer, clear each template and close the tab before you leave. Private or incognito windows usually delete them when the window closes.</p>
+<details class="legal-more" id="storage-details"><summary>The technical details of what is saved</summary>
+<p>This is every item this site&rsquo;s own code saves in your browser, under the name you will see in your browser&rsquo;s storage inspector. Nothing in local or session storage is sent to me. When it starts, the Court Observation Tool also saves a test item, <code>js-cot-test</code>, and removes it at once, to check that saving works.</p>
+<div class="data-list" data-storage-inventory>
+<div class="data-item" data-store="local" data-key="analytics_consent">
+<h4><code>analytics_consent</code></h4>
+<dl>
+<dt>What it is for</dt><dd>Your analytics choice: declined, or accepted with the date of the set-up you agreed to.</dd>
+<dt>Where</dt><dd>Local storage</dd>
+<dt>Kept until</dt><dd>You change your choice or clear it</dd>
+<dt>How to remove it</dt><dd>Use Cookie settings, here or in the footer. Or clear this site&rsquo;s data in your browser</dd>
+</dl>
+</div>
+<div class="data-item" data-store="local" data-key="js-theme">
+<h4><code>js-theme</code></h4>
+<dl>
+<dt>What it is for</dt><dd>Whether you chose the light or the dark theme.</dd>
+<dt>Where</dt><dd>Local storage</dd>
+<dt>Kept until</dt><dd>You clear it</dd>
+<dt>How to remove it</dt><dd>Clear this site&rsquo;s data in your browser</dd>
+</dl>
+</div>
+<div class="data-item" data-store="local" data-key="js-reading">
+<h4><code>js-reading</code></h4>
+<dl>
+<dt>What it is for</dt><dd>Whether Relaxed reading is on.</dd>
+<dt>Where</dt><dd>Local storage</dd>
+<dt>Kept until</dt><dd>You clear it</dd>
+<dt>How to remove it</dt><dd>Clear this site&rsquo;s data in your browser</dd>
+</dl>
+</div>
+<div class="data-item" data-store="local" data-key="js-cot-observation">
+<h4><code>js-cot-observation</code></h4>
+<dl>
+<dt>What it is for</dt><dd>What you type in the Court Observation Tool&rsquo;s observation template.</dd>
+<dt>Where</dt><dd>Local storage</dd>
+<dt>Kept until</dt><dd>You clear the template or clear this site&rsquo;s data</dd>
+<dt>How to remove it</dt><dd>Select Clear this template in the tool. Or clear this site&rsquo;s data in your browser</dd>
+</dl>
+</div>
+<div class="data-item" data-store="local" data-key="js-cot-single-focus">
+<h4><code>js-cot-single-focus</code></h4>
+<dl>
+<dt>What it is for</dt><dd>What you type in the Court Observation Tool&rsquo;s single-focus template.</dd>
+<dt>Where</dt><dd>Local storage</dd>
+<dt>Kept until</dt><dd>You clear the template or clear this site&rsquo;s data</dd>
+<dt>How to remove it</dt><dd>Select Clear this template in the tool. Or clear this site&rsquo;s data in your browser</dd>
+</dl>
+</div>
+<div class="data-item" data-store="local" data-key="js-cot-tab">
+<h4><code>js-cot-tab</code></h4>
+<dl>
+<dt>What it is for</dt><dd>The Court Observation template you last opened.</dd>
+<dt>Where</dt><dd>Local storage</dd>
+<dt>Kept until</dt><dd>You clear it</dd>
+<dt>How to remove it</dt><dd>Clear this site&rsquo;s data in your browser</dd>
+</dl>
+</div>
+<div class="data-item" data-store="session" data-key="js-tab-years">
+<h4><code>js-tab-years</code></h4>
+<dl>
+<dt>What it is for</dt><dd>The year tab you last opened on the Education page.</dd>
+<dt>Where</dt><dd>Session storage</dd>
+<dt>Kept until</dt><dd>You close the browser tab</dd>
+<dt>How to remove it</dt><dd>Close the tab</dd>
+</dl>
+</div>
+<div class="data-item" data-store="cookie" data-key="_ga">
+<h4><code>_ga</code></h4>
+<dl>
+<dt>What it is for</dt><dd>Google Analytics uses it to tell one browser from another.</dd>
+<dt>Where</dt><dd>Cookie. Only if you accept analytics</dd>
+<dt>Kept until</dt><dd>60 days after your last visit, or sooner if your browser removes it</dd>
+<dt>How to remove it</dt><dd>Use Cookie settings, here or in the footer</dd>
+</dl>
+</div>
+<div class="data-item" data-store="cookie" data-key="_ga_MPQ6XEHTJM">
+<h4><code>_ga_MPQ6XEHTJM</code></h4>
+<dl>
+<dt>What it is for</dt><dd>Google Analytics uses it to keep the pages of one visit together.</dd>
+<dt>Where</dt><dd>Cookie. Only if you accept analytics</dd>
+<dt>Kept until</dt><dd>60 days after your last visit, or sooner if your browser removes it</dd>
+<dt>How to remove it</dt><dd>Use Cookie settings, here or in the footer</dd>
+</dl>
+</div>
+</div>
+</details>
 
 <h3 id="email">Email</h3>
 <p>My email runs on Google Workspace, so Google stores your message for me and handles it on my behalf under its Workspace terms. If you email me, I keep the correspondence for up to 24 months. If we work together, I keep what that work needs for as long as it needs it, including records the law requires me to keep. If you ask, I will delete or de-identify what I hold about you, unless I need to keep it for one of those reasons. If I do, I will tell you what I am keeping and why.</p>
 <p data-shared="email-from-us"><b>Emails from me.</b> Emails about this site come only from jay@jayspudvilas.com or an address that ends in @glasscase.org. I never ask for a password, a payment, bank or card details, or ID, and I do not act for anyone in a legal case. If an email that looks like it is from me asks for any of these, or you are not sure it is real, do not click its links or reply to it. Forward it to <a href="mailto:jay@jayspudvilas.com">jay@jayspudvilas.com</a>.</p>
-<p data-shared="email-checks">My email is set up with the three standard checks that email services use to spot fakes. The first lists the only servers allowed to send my email. The second adds a digital signature to each real email, so the receiving service can tell it came from me and was not changed on the way. The third tells services what to do with an email that fails both: put it in spam. Gmail, Outlook and most large services follow it, and send me reports when someone tries to send email in my name. Some smaller services ignore these checks, and none of them can stop an address that only looks like mine. That is why the advice above still matters.</p>
+<p data-shared="email-checks">My email is set up with the three standard checks that email services use to spot fakes. The first lists the only servers allowed to send my email. The second adds a digital signature to each real email, so the receiving service can tell it came from me and was not changed on the way. The third asks services to put an email that fails both in spam. Gmail, Outlook and most large services follow it, though each service decides for itself. Services that take part also send me summary reports. They show which servers sent email in my name and whether it passed the checks, which helps me spot misuse. They do not show every attempt. Some smaller services ignore these checks, and none of them can stop an address that only looks like mine. That is why the advice above still matters.</p>
 
 <h3 id="automated">Automated decisions</h3>
 <p data-shared="automated">I do not use computer programs, including AI, to make decisions about you or anyone else who uses this site. So there is nothing for me to list under the new transparency rule for automated decisions in <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Australian Privacy Principle 1.7</a>, which starts on 10 December 2026. I check this each December, along with the rest of this notice.</p>
@@ -445,6 +531,60 @@ This notice applies to jayspudvilas.com only. Related sites have their own notic
 <h3 id="changes">Changes to this notice</h3>
 <p data-shared="changes-notice">If I plan to collect more personal information, use it for a new purpose, share it more widely or keep it for longer, I will post a notice on the affected pages at least 30 days before the change takes effect. I will explain what is changing, when it starts and what choices you have.</p>
 <p data-shared="changes-limits">If a change goes beyond the analytics choice you previously made, the changed analytics will stay off unless you accept them. Corrections and changes that reduce data collection can take effect immediately. If I need to act sooner to protect people or comply with the law, I will explain the change as soon as I can lawfully do so. The date at the top of this page shows when this notice last changed.</p>
+<details class="legal-more" id="privacy-history"><summary>History of privacy changes</summary>
+<p>Each change says whether what I do changed, or only what I say about it.</p>
+<div class="data-list">
+<div class="data-item">
+<h4>21 December 2026 <span class="legal-tag">What I do and what I say changed</span></h4>
+<dl>
+<dt>Change</dt><dd>The Court Observation Tool gained <b>Clear for good</b>, and this notice now says that <b>Undo</b> can bring cleared notes back while the page stays open.</dd>
+<dt>What it means for you</dt><dd>You can remove cleared notes from the page&rsquo;s memory without closing the tab. Before, the notice did not mention Undo.</dd>
+</dl>
+</div>
+<div class="data-item">
+<h4>21 December 2026 <span class="legal-tag">What I say changed</span></h4>
+<dl>
+<dt>Change</dt><dd>I reworded three things: the analytics cookies are set to expire 60 days after your last visit (I had said 2 months), Google deletes visit details in a monthly clean-up, and email services send me summary reports, not a report on each fake email. I added the item-by-item list of what is saved in your browser, and this history.</dd>
+<dt>What it means for you</dt><dd>Nothing about what is collected changed. The notice is more exact.</dd>
+</dl>
+</div>
+<div class="data-item">
+<h4>21 December 2026 <span class="legal-tag">What I say changed</span></h4>
+<dl>
+<dt>Change</dt><dd>I corrected what I can see in Cloudflare&rsquo;s dashboard. I had said I see only totals. I can also see a sample of single requests, each with its IP address, going back about 30 days.</dd>
+<dt>What it means for you</dt><dd>Cloudflare collected the same information before and after. My earlier description left part of it out.</dd>
+</dl>
+</div>
+<div class="data-item">
+<h4>11 December 2026 <span class="legal-tag">What I do changed</span></h4>
+<dl>
+<dt>Change</dt><dd>The site moved to Cloudflare. It was hosted on GitHub Pages before.</dd>
+<dt>What it means for you</dt><dd>Cloudflare, not GitHub, now receives your IP address and the page you ask for on every visit.</dd>
+</dl>
+</div>
+<div class="data-item">
+<h4>8 December 2026 <span class="legal-tag">What I do changed</span></h4>
+<dl>
+<dt>Change</dt><dd>I removed Ahrefs Web Analytics and cut Google Analytics back: visit details are kept for 2 months, not 14, and its advertising and cross-device features are off.</dd>
+<dt>What it means for you</dt><dd>One analytics service instead of two, and it keeps less for a shorter time. It still loads only if you accept.</dd>
+</dl>
+</div>
+<div class="data-item">
+<h4>7 December 2026 <span class="legal-tag">What I do changed</span></h4>
+<dl>
+<dt>Change</dt><dd>The Court Observation Tool began saving what you type in its templates, in your browser only.</dd>
+<dt>What it means for you</dt><dd>Your notes stay on your device until you clear them. They are not sent to me.</dd>
+</dl>
+</div>
+<div class="data-item">
+<h4>30 November 2026 <span class="legal-tag">What I do changed</span></h4>
+<dl>
+<dt>Change</dt><dd>The site&rsquo;s typefaces are served from this site. They came from Google Fonts before.</dd>
+<dt>What it means for you</dt><dd>Google no longer receives a request from your browser each time a page loads its fonts.</dd>
+</dl>
+</div>
+</div>
+</details>
 </details>
 </section>
 

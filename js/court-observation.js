@@ -2,7 +2,8 @@
  *
  * Saves what you type in each template to this browser's localStorage, under
  * js-cot-observation and js-cot-single-focus. Nothing is sent anywhere.
- * "Clear this template" deletes the saved copy, with an Undo for this visit.
+ * "Clear this template" deletes the saved copy, with an Undo while the page stays
+ * open. "Clear for good" drops the Undo copy as well.
  * "Print this template" prints only that template, with what you typed.
  * "Use this question" puts a question from the bank into the Single-Focus form.
  * Tabs show one template at a time; a link to a part of the page opens its fold.
@@ -68,6 +69,7 @@
     var printBtn = form.querySelector('[data-cot-print]');
     var clearBtn = form.querySelector('[data-cot-clear]');
     var undoBtn = form.querySelector('[data-cot-undo]');
+    var forgetBtn = form.querySelector('[data-cot-forget]');
     var snapshot = null;
     var timer = null;
 
@@ -90,17 +92,22 @@
       status.hidden = false;
     }
 
-    function offerUndo(previous, label) {
+    // The cleared words are kept in this page's memory only (never in storage), so Undo can
+    // put them back. They go when you type again, undo, choose "Clear for good", or close
+    // or reload the page. "Clear for good" is offered after a clear.
+    function offerUndo(previous, label, canForget) {
       snapshot = previous;
       undoBtn.textContent = label;
       undoBtn.hidden = false;
+      if (forgetBtn) forgetBtn.hidden = !canForget;
     }
 
     function dropUndo() {
       if (!snapshot) return;
       snapshot = null;
-      if (document.activeElement === undoBtn) clearBtn.focus();
+      if (document.activeElement === undoBtn || document.activeElement === forgetBtn) clearBtn.focus();
       undoBtn.hidden = true;
+      if (forgetBtn) forgetBtn.hidden = true;
     }
 
     function save() {
@@ -171,9 +178,9 @@
       }
       fill({});
       try { localStorage.removeItem(key); } catch (e) { /* nothing was saved */ }
-      offerUndo(data, 'Undo clear');
-      show('Template cleared and deleted from this browser. Undo brings it back while this page is open.');
-      say('Template cleared. Undo is available.');
+      offerUndo(data, 'Undo clear', true);
+      show('Template cleared and deleted from this browser. Undo brings it back while this page is open. Clear for good removes Undo too.');
+      say('Template cleared. Undo is available. Clear for good removes it.');
     });
 
     undoBtn.addEventListener('click', function () {
@@ -182,8 +189,17 @@
       snapshot = null;
       clearBtn.focus();
       undoBtn.hidden = true;
+      if (forgetBtn) forgetBtn.hidden = true;
       save();
       say('Your notes are back.');
+    });
+
+    if (forgetBtn) forgetBtn.addEventListener('click', function () {
+      if (!snapshot) return;
+      dropUndo();
+      clearBtn.focus();
+      show('Cleared for good. Undo is no longer available for these notes.');
+      say('Cleared for good. Undo is no longer available.');
     });
 
     forms[name] = { values: values, save: save, show: show, offerUndo: offerUndo };
