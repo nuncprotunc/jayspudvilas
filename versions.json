@@ -149,6 +149,40 @@
       "legal_advice_note": true,
       "summary": "An interactive, plain-language pathway through a case at each of Australia’s eight state and territory civil and administrative tribunals, from checking you can apply to the decision, enforcing it and what comes next."
     },
+    "data-breach": {
+      "name": "After a Data Breach",
+      "version": "0.1",
+      "style": "alpha",
+      "home": "lightkey:pathways/after-a-data-breach/index.html",
+      "pdfs": [
+        "lightkey:print/after-a-data-breach/*.pdf"
+      ],
+      "title": "After a Data Breach: A LightKey Legal Pathway",
+      "apa_title": "After a data breach: A LightKey legal pathway",
+      "type": "Guide",
+      "year": "2026",
+      "released": "2026-12-20",
+      "url": "https://lightkey.org/pathways/after-a-data-breach/",
+      "legal_advice_note": true,
+      "summary": "A plain-language pathway for people told their personal information was in a data breach: checking the notice is real, protecting each kind of information taken, banning a credit report, free help and the right to complain."
+    },
+    "privacy-complaint": {
+      "name": "Making a Privacy Complaint",
+      "version": "0.1",
+      "style": "alpha",
+      "home": "lightkey:pathways/making-a-privacy-complaint/index.html",
+      "pdfs": [
+        "lightkey:print/making-a-privacy-complaint/*.pdf"
+      ],
+      "title": "Making a Privacy Complaint: A LightKey Legal Pathway",
+      "apa_title": "Making a privacy complaint: A LightKey legal pathway",
+      "type": "Guide",
+      "year": "2026",
+      "released": "2026-12-20",
+      "url": "https://lightkey.org/pathways/making-a-privacy-complaint/",
+      "legal_advice_note": true,
+      "summary": "An interactive, plain-language pathway for complaining about how a business or government agency handled your personal information, for the federal Privacy Act and each state and territory: the organisation first, then the regulator, then a tribunal or court where one exists, with each time limit."
+    },
     "court-observation-tool": {
       "name": "Court Observation Tool",
       "version": "1.1",
