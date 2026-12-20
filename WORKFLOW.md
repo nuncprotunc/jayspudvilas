@@ -146,6 +146,8 @@ The legal page must describe what the site actually does. Check both together wh
 The accessibility statement on the legal page is a claim about the site as tested, with dates. Keep it true.
 
 - **Before publishing a change:** run `node scripts/check-a11y.js` (every page, both themes, desktop and phone, folds closed and open; on a Level AAA site it also checks that Relaxed reading keeps lines to 80 characters). For a small change, pass the changed pages, such as `node scripts/check-a11y.js /legal/`.
+- **The date of the automated tests.** A pass on every page writes its date to `scripts/a11y-last-run.json`. `scripts/check-dates.py`, which runs before every merge, fails if the statement shows a different date, or if any page changed after that pass. So the statement can only show the date of a real run, and it cannot fall behind the pages. `python3 scripts/check-dates.py --fix` copies the date into the statement.
+- **The script must be able to run.** `check-a11y.js` opens pages with `bypassCSP: true`, because the site's content security policy blocks the test script otherwise. Without it the run stops with an error and no pass is recorded.
 - **Once a year, and after a major change:** repeat the hand checks the statement lists, then update both dates in the paragraph that begins "This is a claim about the site as it was tested".
 - **New outside services** (an embed, a widget, a font from elsewhere): test them before they go live, and say in the statement if they do not conform.
 

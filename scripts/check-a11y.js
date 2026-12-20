@@ -18,6 +18,9 @@
 
   The site is recognised from the CNAME file. Automated tests find only some
   problems: the hand checks listed in the statement still have to be done.
+
+  A pass on every page writes its date to scripts/a11y-last-run.json. The
+  statement on the legal page must show that date (scripts/check-dates.py).
 */
 const http = require('http');
 const fs = require('fs');
@@ -115,7 +118,7 @@ function longLines(limit) {
   const bad = []; const list = pages(); const themesSeen = new Set();
 
   const open = async (width, store) => {
-    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    const ctx = await browser.newContext({ viewport: { width, height: 900 }, bypassCSP: true });
     await ctx.addInitScript(s => { try { localStorage.setItem('analytics_consent', 'declined'); for (const k in s) localStorage.setItem(k, s[k]); } catch (e) {} }, store);
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.abort());
     return ctx;
@@ -162,4 +165,11 @@ function longLines(limit) {
   if (bad.length) { console.log(`Accessibility failed: ${bad.length} finding(s).\n  ` + [...new Set(bad)].join('\n  ')); process.exit(1); }
   console.log(`Accessibility passed on ${list.length} pages: axe-core, WCAG 2.2 Level ${SITE.level} rules, light and dark themes, 1280px and 390px, folds closed and open` +
     (SITE.level === 'AAA' && SITE.relaxed ? '; Relaxed reading keeps every line to 80 characters or fewer.' : '.'));
+  // A pass on every page is recorded, so the date in the accessibility statement can only be the date of a real run.
+  // scripts/check-dates.py compares the statement with this file (WORKFLOW.md, "Accessibility statement and practice").
+  if (!process.argv.slice(2).some(a => a.startsWith('/'))) {
+    const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Melbourne' }).format(new Date());
+    fs.writeFileSync(path.join(__dirname, 'a11y-last-run.json'), JSON.stringify({ date, pages: list.length, level: SITE.level }, null, 1) + '\n');
+    console.log(`Recorded a full pass on ${date} in scripts/a11y-last-run.json.`);
+  }
 })();
