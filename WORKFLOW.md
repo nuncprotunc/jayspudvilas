@@ -89,7 +89,8 @@ Do these in order, for every release (a corrections release such as Alpha 0.1.1 
 10. **Zenodo is not linked to GitHub.** Zenodo's GitHub link archives a whole repository as one record, and the GlassCase repo holds four works, so new versions are deposited by hand (step 8) from `PUBLISHING.md`.
 
     Publications loads further down the profile page, so open `linkedin.com/in/jayspudvilas/details/publications/` rather than reading the main profile. Turn **Notify network** off before saving an Experience edit.
-11. **Zenodo upload pack.** If Jay is uploading by hand, give him a zip with the files, each guide's CHANGES text and these steps.
+11. **Zenodo upload pack.** `python3 scripts/reconcile-publications.py --apply` in the glasscase repository builds it: the files named the way the record names them, `README.txt` and the "what changed" text (kept in glasscase, `release/changes/<item>.md`). If Jay is uploading by hand, give him a zip of the pack and these steps.
+12. **Reconcile.** Before and after a release, run `python3 scripts/reconcile-publications.py --dry-run` in the glasscase repository (or the "Reconcile publications (dry run)" job on GitHub, which has the internet access it needs). It reports what the release has left out of step: the version and files on Zenodo, DOIs, ORCID, the three sites, text changed with no new version, and LinkedIn entries to check. It never publishes. See glasscase `WORKFLOW.md`, "Reconciling a release: one command".
 
 ## Folding secondary material
 
