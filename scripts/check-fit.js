@@ -15,6 +15,8 @@
     - a page wider than the window (sideways scrolling);
     - text cut off by its box;
     - a phone number split across two lines, or one number written two ways on the site;
+    - a line that starts with a comma or full stop, or a no-wrap run (a phone number, a dated
+      phrase) with its punctuation left outside it, where that can happen at some width;
     - a heading, or a block of text of three lines or fewer, whose last line is a stranded
       word or two (at 768px and wider).
   To leave an element out on purpose, give it data-fit-ignore.
@@ -53,6 +55,21 @@ function measure(opts) {
     if (!shown(a)) continue;
     const tops = new Set([...a.getClientRects()].map(r => Math.round(r.top)));
     if (tops.size > 1) say('phone number split across lines', a);
+  }
+  // A line must not start with a comma, a full stop or another closing mark. The site lets a long
+  // word break anywhere (overflow-wrap), so when a no-wrap run (a phone number, a dated phrase) ends
+  // a line, the mark after it drops to the next line. The mark has to sit inside the no-wrap run
+  // (class lk-nb on LightKey, nb on the other two sites): <span class="lk-nb"><a href="tel:…">…</a>.</span>
+  for (const el of document.querySelectorAll('main *, footer *')) {
+    const n = el.nextSibling;
+    if (!n || n.nodeType !== 3 || !/^[,.;:!?)]/.test(n.data) || !shown(el) || !getComputedStyle(el).display.startsWith('inline')) continue;
+    const loose = getComputedStyle(el).whiteSpace === 'nowrap' && getComputedStyle(el.parentElement).whiteSpace !== 'nowrap';
+    const a = [...el.getClientRects()].filter(q => q.width > 0).pop(); if (!a) continue;
+    const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 1);
+    const q = r.getClientRects()[0];
+    const after = 'after "' + el.textContent.trim().slice(-24) + '"';
+    if (q && q.top > a.top + a.height * 0.6) say('a line starts with punctuation', el.parentElement, after);
+    else if (loose) say('punctuation can drop to the next line: put it inside the no-wrap run', el.parentElement, after);
   }
   const lines = el => {
     const r = document.createRange(); r.selectNodeContents(el);
