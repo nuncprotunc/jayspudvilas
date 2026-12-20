@@ -53,15 +53,17 @@ def registered(title):
 def apa(it, tag="i"):
     note = f" {it['apa_note']}" if it.get("apa_note") else ""
     return (f"{AUTHOR_APA} ({it['year']}). <{tag}>{html.escape(it['apa_title'], quote=False)}</{tag}> "
-            f"({label(it)}){note}. Zenodo. https://doi.org/{it['doi']}")
+            + (f"({label(it)}){note}. Zenodo. https://doi.org/{it['doi']}" if it.get("doi")
+               else f"({label(it)}){note}. LightKey. {it['url']}"))
 
 
 def aglc(it, tag="i", url_class=None):
-    url = f"&lt;https://doi.org/{it['doi']}&gt;."
+    # A work with no DOI yet is cited by its web address until it is deposited on Zenodo.
+    url = f"&lt;https://doi.org/{it['doi']}&gt;." if it.get("doi") else f"&lt;{it['url']}&gt;."
     if url_class:
         url = f'<span class="{url_class}">{url}</span>'
     return (f"{AUTHOR_AGLC}, <{tag}>{html.escape(it['title'], quote=False)}</{tag}> "
-            f"({it['type']}, {label(it)}, Zenodo, {it['year']}) {url}")
+            f"({it['type']}, {label(it)}, {'Zenodo, ' if it.get('doi') else ''}{it['year']}) {url}")
 
 
 START = re.compile(r'<(?P<el>[a-z0-9]+)(?P<attrs>[^>]*\bdata-(?P<kind>cite|summary|shared)="(?P<val>[^"]+)"[^>]*)>')
@@ -175,6 +177,20 @@ def publishing(items):
             continue
         nla = " Not legal advice." if it.get("legal_advice_note") else ""
         desc = f"{it['summary'].replace('*', '')}{nla} Live version: {it['url']}"
+        if not it.get("doi"):
+            out += [f"## {it['name']}",
+                    "",
+                    f"Not yet on Zenodo. Make a new upload with the fields below, then add its all-versions DOI to versions.json.",
+                    "",
+                    "**Zenodo (New upload)**",
+                    "",
+                    f"- Title: {registered(it['title'])}",
+                    f"- Version: {short_label(it)}",
+                    f"- Publisher: Zenodo",
+                    f"- Creator: {AUTHOR_APA.split(',')[0]}, Jayden (ORCID {ORCID})",
+                    f"- Description, first paragraph: {desc}",
+                    ""]
+            continue
         out += [f"## {it['name']}",
                 "",
                 f"Current: {it['name']} {label(it)}, all-versions DOI {it['doi']}, first released {it['released']}.",
