@@ -19,6 +19,7 @@ Default rule for this repo: whenever a change is made, commit and push immediate
 - **Ask whether it still reads as one composition.** Is the main thing to do the most prominent? Is supplementary text set apart from it? Has anything been left stranded, squeezed or floating?
 - **Redesign when the content has outgrown the layout.** Do not append.
 - **Run the checks, then look again.** The checks find candidates. They do not judge whether a section looks composed: a person still looks.
+- **Punctuation after a no-wrap run goes inside it.** A phone number, or a link or phrase set not to wrap, keeps its comma or full stop with it: `<span class="nb"><a href="/corrections">All corrections</a>.</span>`. Left outside, the mark can start the next line, because the site lets a long word break anywhere. `node scripts/check-fit.js` fails on it.
 
 ## Private-content boundary
 
