@@ -211,6 +211,41 @@ def fmt(d):
     return f'{d.day} {d.strftime("%B %Y")}'
 
 
+A11Y_STAMP = ROOT / 'scripts' / 'a11y-last-run.json'
+A11Y_SAID = re.compile(r'(The automated tests were last run on every page on )(\d{1,2})(&nbsp;|\s)([A-Z][a-z]+ \d{4})')
+
+
+def a11y_statement(sitemap, fix):
+    """The accessibility statement says when the automated tests last ran on every page.
+    That date must be the date of the last full pass of scripts/check-a11y.js, and that
+    pass must not be older than the newest page. Returns a list of problems."""
+    legal = next((p for p in (ROOT / 'legal' / 'index.html', ROOT / 'legal.html') if p.is_file()), None)
+    if not legal:
+        return []
+    html = legal.read_text(encoding='utf-8')
+    m = A11Y_SAID.search(html)
+    if not m:
+        return []
+    said = parse_date(m[2] + ' ' + m[4])
+    if not A11Y_STAMP.is_file():
+        return ['Accessibility statement: no full pass is recorded. Run `node scripts/check-a11y.js` on every page.']
+    import json
+    ran = parse_date(json.loads(A11Y_STAMP.read_text())['date'])
+    out = []
+    newest = max(sitemap.values(), default=None)
+    if newest and ran < newest:
+        out.append(f'Accessibility statement: a page changed on {fmt(newest)}, after the last full pass of the automated tests '
+                   f'({fmt(ran)}). Run `node scripts/check-a11y.js` on every page, then run this check again.')
+    if said != ran:
+        if fix:
+            legal.write_text(html[:m.start()] + m[1] + str(ran.day) + m[3] + ran.strftime('%B %Y') + html[m.end():], encoding='utf-8')
+            out.append(f'Accessibility statement: set "last run on every page" to {fmt(ran)}, the date of the last full pass.')
+        else:
+            out.append(f'Accessibility statement: it says the automated tests last ran on {fmt(said)}, but the last full pass '
+                       f'recorded is {fmt(ran)}. Set it to {fmt(ran)} (or run with --fix).')
+    return out
+
+
 SHALLOW = git('rev-parse', '--is-shallow-repository').strip() == 'true'
 
 
@@ -256,6 +291,7 @@ def main():
             if later:
                 problems.append(f'{rel}: {label} says {fmt(d)}, but {ref} changed on {fmt(later[0])} ({later[1]}). Set it to {fmt(later[0])}.')
                 fixes.append((rel, kind, target, d, later[0]))
+    problems += a11y_statement(sitemap, '--fix' in sys.argv)
     if problems and '--fix' in sys.argv:
         apply(fixes)
         print('\n'.join(problems))

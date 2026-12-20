@@ -207,6 +207,7 @@ def main():
     write = "--write" in sys.argv
     reg = json.loads((ROOT / "versions.json").read_text(encoding="utf-8"))
     items = reg["items"]
+    problems, stale, changed = [], [], []   # set before the shared-text comparison below, which can add a problem
     shared_file = ROOT / "shared-text.json"
     if shared_file.exists():
         SHARED.update(json.loads(shared_file.read_text(encoding="utf-8")))
@@ -216,7 +217,6 @@ def main():
                 if other.is_file() and other.resolve() != shared_file.resolve() \
                         and json.loads(other.read_text(encoding="utf-8")) != SHARED:
                     problems.append(f"shared-text.json differs from {other}. Copy the master (glasscase) to every site.")
-    problems, stale, changed = [], [], []
     for path in sorted(ROOT.rglob("*.html")):
         if set(path.relative_to(ROOT).parts) & SKIP_DIRS:
             continue
