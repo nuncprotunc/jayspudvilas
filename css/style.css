@@ -2904,3 +2904,11 @@ figure.cur-anatomy { padding: 0; }
 @container (min-width: calc(60em + 28px)) {
   .fold-more > .methods__refs:last-child > li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 }
+
+/* Text that breaks well (21 December 2026). Running text avoids a lone word on its last line;
+   short display copy wraps into even lines; a phone number never splits across two lines. */
+p, li, dd, dt { text-wrap: pretty; }
+h1, h2, h3, h4, summary, figcaption { text-wrap: balance; }
+a[href^="tel:"], .nb { white-space: nowrap; }
+.fold__lede, .page-head__lede, .results__intro { text-wrap: balance; }
+.cur__block > p:not(.cur-source), .cur-text > p:not(.cur-source) { text-wrap: balance; }
