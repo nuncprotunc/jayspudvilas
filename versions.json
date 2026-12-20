@@ -97,7 +97,7 @@
     },
     "foi-request": {
       "name": "Making an FOI Request",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "style": "alpha",
       "doi": "10.5281/zenodo.20302674",
       "home": "lightkey:pathways/making-an-foi-request/index.html",
@@ -115,7 +115,7 @@
     },
     "challenging-foi": {
       "name": "Challenging an FOI Decision",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "style": "alpha",
       "doi": "10.5281/zenodo.24931008",
       "home": "lightkey:pathways/challenging-an-foi-decision/index.html",
@@ -133,7 +133,7 @@
     },
     "going-to-tribunal": {
       "name": "Going to a Tribunal",
-      "version": "0.1",
+      "version": "0.2",
       "style": "alpha",
       "doi": "10.5281/zenodo.24929564",
       "home": "lightkey:pathways/going-to-a-tribunal/index.html",
