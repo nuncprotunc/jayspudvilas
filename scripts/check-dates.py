@@ -63,7 +63,8 @@ class Reader(HTMLParser):
         if tag in VOID:
             return
         a = dict(attrs)
-        skipped = tag in SKIP or bool(self.stack and self.stack[-1][1])
+        # The law-watch light changes when a register changes, not when the page does
+        skipped = tag in SKIP or 'law-watch' in (a.get('class') or '').split() or bool(self.stack and self.stack[-1][1])
         target = a.get('data-updated')
         if target is not None:
             self._upd = [target, '']
