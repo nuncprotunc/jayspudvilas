@@ -88,19 +88,19 @@ const JS_SITE = {
           <span class="site-nav__rule" aria-hidden="true"></span>
           <a href="https://glasscase.org">GlassCase</a>
           <a href="https://lightkey.org">LightKey</a>
-          <span class="site-nav__tools">
-            <button type="button" class="toggle" id="jsReadingToggle"
-                    aria-pressed="false"
-                    title="Wider line spacing for easier reading">
-              <b aria-hidden="true">Aa</b> Relaxed reading
-            </button>
-            <button type="button" class="toggle" id="jsThemeToggle"
-                    aria-pressed="false"
-                    title="Switch between the light and dark themes">
-              Dark
-            </button>
-          </span>
         </nav>
+        <div class="site-header__tools">
+          <button type="button" class="toggle" id="jsReadingToggle"
+                  aria-pressed="false"
+                  title="Wider line spacing for easier reading">
+            <b aria-hidden="true">Aa</b> <span class="toggle__label">Relaxed reading</span>
+          </button>
+          <button type="button" class="toggle" id="jsThemeToggle"
+                  aria-pressed="false"
+                  title="Switch between the light and dark themes">
+            <svg class="toggle__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.6 12.6 A6.8 6.8 0 1 1 7.4 4.4 A5.4 5.4 0 0 0 15.6 12.6 Z" fill="currentColor"/></svg><span class="toggle__label">Dark</span>
+          </button>
+        </div>
       </div>
     </header>
   `,
