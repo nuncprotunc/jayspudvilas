@@ -165,3 +165,26 @@ The accessibility statement on the legal page is a claim about the site as teste
 - **Once a year, and after a major change:** repeat the hand checks the statement lists, then update both dates in the paragraph that begins "This is a claim about the site as it was tested".
 - **New outside services** (an embed, a widget, a font from elsewhere): test them before they go live, and say in the statement if they do not conform.
 
+## Words a reader may not know (WCAG 3.1.3, 3.1.4, 3.1.5)
+
+Every content change is also a vocabulary change. Before a change goes live, run:
+
+```
+python3 scripts/check-vocabulary.py     # every unusual word and abbreviation has a findable meaning
+python3 scripts/check-reading.py        # every section reads at year 9 or under, or has a plain summary
+```
+
+Both read the pages through `scripts/page-text.js` (Playwright), so they see folds, every state view and the cookie notice. `check-vocabulary.py` also needs `pip install wordfreq`.
+
+- **Explain the idea first, then name it.** "Your browser remembers some settings between visits. It keeps them in a place called local storage." Not the other way round.
+- **A new word fails the check until someone decides.** The decision goes in `vocabulary.json`: in the glossary (B), explained where it is used (A, with the explaining words quoted, so the check fails if they are later removed), or ordinary with a reason (E).
+- **Add glossary entries with `python3 scripts/glossary-add.py changes.json`.** It keeps the alphabetical order, the list search engines read, the term count and the A to Z row in step.
+- **One meaning to an entry.** An abbreviation with two meanings on the site gets an entry for each fuller term ("IP address", "IP Australia") and never appears alone.
+- **A section over year 9 needs a plain summary**: a paragraph with the class `plain-summary` and an id, recorded under `reading.summaries` in `vocabulary.json`. Nothing is removed from the full text.
+- **A reading aid added to a published paper's web page is hidden from its PDF** (`.plain-summary, .reading-aid` in `scripts/build-position-pdf.js`), so the PDF stays as published.
+- **The reading method is ours, not W3C's.** The score is the middle one of three formulas (Flesch-Kincaid, ARI, Coleman-Liau), with names removed. A section passes under 10.0, because a text written for year 9 scores 9.0 to 9.9. Parts under 40 words are judged together under their heading. A group still under 40 words is not judged, and the run lists any that score year 10 or above so a person reads them.
+- **A summary is recorded only after someone reads it against the section.** `vocabulary.json` needs a `covers` note saying what the summary takes in. The check fails without it. It cannot tell whether the summary is faithful or complete.
+- **Counting cannot find an everyday word used in a special sense** ("property" in Google Analytics, "determination" in a tribunal). Those go in `phrases` in `vocabulary.json` when a person spots them.
+- **These checks find candidates. They do not show a reader understands.** A formula counts letters and full stops. Do not describe either check as a reading test with people, and do not move the date of the hand checks because they passed.
+
+On 21 December 2026 `check-reading.py` found eight sections above year 9 with no plain summary. Seven now have an In short paragraph and one long sentence was split. Jay approves the wording of anything that describes his own work before it goes live.
