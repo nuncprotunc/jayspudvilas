@@ -9,6 +9,12 @@ Usage:  python3 scripts/check-privacy-facts.py
    an item the code does not save. An item is named by data-key on its row.
 2. Cookie lifetime. The lifetime the consent script sets (cookie_expires) must be the number of
    days the notice states, and the notice must not give the old "2 months" for cookies.
+3. Nothing sensitive in a request. No link on the site may carry a kind of tribunal case in the
+   query string (?case=): a browser sends the query string to the host with the page request. It
+   goes after the # instead (#case-privacy), which is not sent.
+4. No absolute claim the code contradicts. Where a script puts a saved value into the page address
+   (the state or territory, as ?s=), the notice must not say that saved settings are never sent or
+   never received, or promise what a browser history will hold.
 
 It reads files only. It does not open a browser or touch anyone's saved data.
 """
@@ -70,6 +76,16 @@ if m:
     if not re.search(rf'cookies are set to expire {days} days after your last visit', text, re.I): problems.append(f'The consent script sets cookies to last {days} days, but the notice does not say "cookies are set to expire {days} days after your last visit".')
     if re.search(r'cookies expire 2 months', text): problems.append('The notice still says the cookies expire after 2 months. The script sets a number of days.')
     if len(re.findall(rf'expire {days} days after your last visit', text)) < 2: problems.append(f'The cookie lifetime ({days} days) should appear in the summary list and in the Analytics paragraph.')
+# 3. A kind of case must not travel in the query string
+for m in re.finditer(r'href="([^"#]*[?&](?:amp;)?case=[^"]*)"', html_all):
+    problems.append(f'A link carries a kind of case in the query string, which the host receives: {m.group(1)[:70]}. Put it after the #: …/?s=vic#case-privacy.')
+# 4. Claims the code contradicts
+js_all = ''.join(q.read_text(errors='ignore') for q in sorted((ROOT/'js').glob('*.js'))) if (ROOT/'js').is_dir() else ''
+if "searchParams.set('s'" in js_all:
+    plain = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', legal))
+    for phrase in ('are not sent to us', 'does not receive them', 'Nothing in local or session storage is sent', 'so it is not in your browser history'):
+        if phrase in plain:
+            problems.append(f'The notice says "{phrase}", but a saved value (the state or territory) also goes into the page address, which the host receives. Reword it.')
 if problems:
     print('Privacy facts: %d problem(s).\n' % len(problems) + '\n'.join('  ' + p for p in problems)); sys.exit(1)
 print(f'Privacy facts passed: {len(listed)} saved items in the notice match the code ({len([1 for s,_ in listed if s=="cookie"])} cookies, {len([1 for s,_ in listed if s!="cookie"])} storage items), and the cookie lifetime in the notice is the one the consent script sets.')
