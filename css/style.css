@@ -562,8 +562,10 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
   align-items: end;
   gap: 24px 64px;
 }
+/* The heading starts at the top of the row. If the text beside it is taller, the space falls under the heading, not above it. */
 .page-head h1,
 .page-head .hero-name {
+  align-self: start;
   font-size: clamp(56px, 10.4vw, 150px);
   line-height: 0.9;
   letter-spacing: -0.04em;
