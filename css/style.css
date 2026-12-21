@@ -342,6 +342,7 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  margin-left: auto;
   gap: 0 26px;
   font-size: 15px;
   font-weight: 500;
@@ -356,7 +357,9 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
   text-underline-offset: 7px;
 }
 .site-nav__rule { width: 2px; height: 18px; background: var(--line); }
-.site-nav__tools { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Relaxed reading and the theme switch stay in the bar at every width, as on LightKey; the menu
+   button joins them on small screens */
+.site-header__tools { display: flex; align-items: center; gap: 8px; }
 
 .toggle {
   display: inline-block;
@@ -369,15 +372,40 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
   font: 500 14px/1 var(--body);
   cursor: pointer;
 }
-.toggle b { margin-right: calc(6px - 0.236em); font-weight: 600; }  /* 6px with the space */
+.toggle b { font-weight: 600; }
+.toggle b + .toggle__label { margin-left: calc(6px - 0.236em); }  /* 6px with the space */
+/* The theme switch's moon: on phones it stands alone, as Aa does, and the word stays for screen readers */
+.toggle__icon { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; }
+.toggle__icon + .toggle__label { margin-left: 6px; }
 .toggle[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); font-weight: 600; }
 
 .menu-button { display: none; }
 
+/* Where the bar is tight, the two switches show only their marks, Aa and the moon; their names stay
+   for screen readers and in the tooltip. On the narrowest screens the name beside the mark goes too,
+   so the bar stays on one line (the link keeps its name). */
+@media (max-width: 639px) {
+  .toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Shown as marks alone, the two switches are 44px squares (WCAG 2.5.5), so the bar fits a phone */
+  .site-header__tools .toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; }
+}
+@media (max-width: 440px) {
+  .brand__name { font-size: 19px; }
+}
+@media (max-width: 386px) {
+  .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 @media (max-width: 1120px) {
-  .menu-button { display: inline-block; font-weight: 600; }
+  /* The menu button comes straight before the menu in the page, so Tab goes from the button
+     into the open menu (WCAG 2.4.3). It shows left of Aa. */
+  .site-header__inner { column-gap: 8px; }
+  .brand { margin-right: auto; }
+  .menu-button { display: inline-block; order: 1; }
+  .site-header__tools { order: 2; }
   .site-nav {
     display: none;
+    order: 3;
+    margin-left: 0;
     flex: 1 0 100%;
     flex-direction: column;
     align-items: stretch;
@@ -388,7 +416,6 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
   .site-nav.is-open { display: flex; }
   .site-nav a { padding: 13px 0; border-top: 1px solid var(--rule); }
   .site-nav__rule { display: none; }
-  .site-nav__tools { padding-top: 16px; border-top: 1px solid var(--rule); }
 }
 
 .site-footer {
@@ -1304,7 +1331,7 @@ figure.cur-anatomy { padding: 0; }
 .methods-link p { margin: 10px 0 0; color: var(--text-soft); }
 
 /* Methods page */
-.methods { padding-bottom: 24px; overflow-wrap: break-word; }
+.methods { overflow-wrap: break-word; }  /* the footer alone sets the space above it */
 .methods .cv-section__body > * { min-width: 0; }
 .methods__refs li, .qa dd { overflow-wrap: anywhere; }
 .methods > .cv-section:first-child { margin-top: 12px; }
@@ -1480,7 +1507,7 @@ figure.cur-anatomy { padding: 0; }
 
 .cot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; }
 .cot-meta li { display: inline-flex; align-items: center; gap: 10px; }
-.cot-meta a { display: inline-flex; align-items: center; min-height: 44px; }
+.cot-meta a { display: inline-block; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); }  /* 44px from padding, not a flex box: in Safari a flex link makes the new-tab arrow a box of its own, which drifts to the far edge when the words wrap */
 .cot-print-note, .cot-print-value { display: none; }
 
 
@@ -2133,18 +2160,8 @@ figure.cur-anatomy { padding: 0; }
 
 /* 10. Use, Privacy & Legal ------------------------------------------------ */
 
-.legal-updated {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  margin: 18px 0 0;
-  padding: 0 15px;
-  border-radius: 999px;
-  background: #FFFFFF;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
-}
+/* The date the notice last changed: a plain line, as on the GlassCase and LightKey notices */
+.legal-updated { margin: 16px 0 0; font-size: 14px; font-weight: 600; }
 .legal-body { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 
 /* Switch between the three sites' notices */
@@ -2700,22 +2717,22 @@ figure.cur-anatomy { padding: 0; }
 /* Centre a short label in its 44px box only in the desktop row. In the phone
    menu each link fills the width, so the text stays left-aligned. */
 @media (min-width: 1121px) { .site-nav a { text-align: center; } }
-.site-footer__col a { display: flex; align-items: center; min-width: 44px; min-height: 44px; padding-block: 0; }
+.site-footer__col a { display: block; min-width: 44px; min-height: 0; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); }  /* 44px from padding, not a flex box: in Safari a flex link makes the new-tab arrow a box of its own, which drifts to the far edge when the words wrap */
 /* The footer marks the current page as well as the header does (2.4.8) */
 .site-footer__col a[aria-current] { font-weight: 700; text-decoration-thickness: 3px; }
 .site-footer__totop { min-height: 44px; padding-block: 0; margin-top: -11px; }
 @media (max-width: 760px) { .site-footer__totop { margin-top: 4px; } }
 .jump-nav a { min-height: 44px; }
-.path a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
+.path a { display: block; width: fit-content; min-height: 0; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); }
 .classroom__links a,
 .classroom__text a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
-.work-rows__link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -11px; }
+.work-rows__link { display: inline-block; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); margin-block: -10px; margin-block: min(0px, calc((1lh - 44px) / 2)); }
 .cite__copy { min-height: 44px; min-width: 44px; }
-.pub-doi { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+.pub-doi { display: inline-block; min-height: 0; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); }
 .notice-switch a { min-height: 44px; }
 .legal-glance li a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
 .link-list { list-style: none; padding-left: 0; }
-.link-list a { display: inline-flex; align-items: center; min-height: 44px; }
+.link-list a { display: inline-block; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); }
 /* Clear of the tiles above, so the focus ring never sits on them (2.4.13) */
 .cur-twoways__more { margin-top: 8px; }
 .cur-twoways__more a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -2732,7 +2749,7 @@ figure.cur-anatomy { padding: 0; }
   .legal-cookie-btn { min-height: calc(1lh + 7px); padding-block: 0; }
 
   /* Links and labels: same height, trimmed line centred in it */
-  .btn, .jump-nav a, .notice-switch a, .legal-updated,
+  .btn, .jump-nav a, .notice-switch a,
   .skip-link, .pdf-meta, .legal-tag, .lic-chip, .gloss-az button {
     display: inline-block;
     align-content: center;
@@ -2922,3 +2939,54 @@ a[href^="tel:"], .nb { white-space: nowrap; }
 /* Two notes in one answer each get their own line, with a little air on screen; paper keeps them tight */
 .cot-line { display: block; }
 @media screen { .cot-line + .cot-line { margin-top: 6px; } }
+
+/* A tool page opens and ends the way the GlassCase tools and LightKey pathways do. Top: where you
+   are, what it is and its version, the title, what it does, then its DOI and date. End: one
+   Version history block and a line for telling me what is wrong. */
+.js-crumbs { margin: 0 0 10px; font-size: 16px; line-height: 1.5; }
+.js-crumbs ol { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0; padding: 0; list-style: none; }
+.js-crumbs li + li::before { content: "/"; margin-right: 8px; }
+.js-crumbs a { position: relative; }
+.js-crumbs a::after { content: ""; position: absolute; inset: -12px 0; }
+.js-status { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.js-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 18px 0 22px; }
+.js-updated { font-size: 15px; line-height: 1.5; color: var(--text-soft); }
+.doi-badge { display: inline-flex; align-items: center; min-height: 44px; font: 600 12px/1 var(--body); letter-spacing: 0.02em; word-spacing: normal; text-decoration: none; }
+.doi-badge > span:not(.visually-hidden) { padding: 5px 8px 6px; color: #FFFFFF; }
+.doi-badge__k { border-radius: 3px 0 0 3px; background: #4A4A4A; }
+.doi-badge__v { border-radius: 0 3px 3px 0; background: #0A5585; }
+.doi-badge:hover .doi-badge__v { text-decoration: underline; text-underline-offset: 2px; }
+.js-version { margin-top: 56px; }
+.js-version > h2 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+.js-version-grid { display: grid; grid-template-columns: 11rem minmax(0, 1fr); margin: 14px 0 0; padding: 0; border-top: 3px solid var(--line); }
+.js-version-grid > dt, .js-version-grid > dd { margin: 0; padding: 12px 0 13px; border-bottom: 1px solid var(--rule); }
+.js-version-grid > dt { padding-right: 24px; font-size: 15px; font-weight: 700; line-height: 1.6; }
+.js-version-grid > dd { font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.js-version-grid > dd > * { margin: 0; }
+.js-version-grid > dd > * + * { margin-top: 12px; }
+.js-version-grid ul { padding-left: 1.25rem; }
+.js-version-grid li + li { margin-top: 6px; }
+.js-end { margin: 40px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
+@media (max-width: 640px) {
+  .js-version-grid { grid-template-columns: minmax(0, 1fr); }
+  .js-version-grid > dt { padding-bottom: 0; border-bottom: 0; }
+  .js-version-grid > dd { padding-top: 2px; }
+}
+.vh-more { margin-top: 8px; }
+.vh-more > summary { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; list-style: none; cursor: pointer; font-weight: 600; color: var(--text); }
+.vh-more > summary::-webkit-details-marker { display: none; }
+.vh-more > summary::before { content: "+"; flex: none; width: 24px; height: 24px; border: 2px solid currentColor; font-size: 18px; font-weight: 700; line-height: 20px; text-align: center; }
+.vh-more[open] > summary::before { content: "\2212"; }
+.vh-more > summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.vh-more[open] > summary .vh-more__show, .vh-more:not([open]) > summary .vh-more__hide { display: none; }
+.vh-more > :not(summary) { margin-top: 8px; }
+.vh-more[open] > summary + * { margin-top: 16px; }
+.vh-more > :last-child { margin-bottom: 0; }
+@media print {
+  .vh-more > summary { display: none; }
+  .vh-more::details-content { content-visibility: visible; display: block; }
+}
+/* Relaxed reading keeps every line of the Version history block to a readable length (WCAG 1.4.8) */
+:root[data-reading="relaxed"] .js-version-grid { grid-template-columns: 11rem minmax(0, var(--measure)); }
+:root[data-reading="relaxed"] .js-end { max-width: var(--measure); }
+@media (max-width: 640px) { :root[data-reading="relaxed"] .js-version-grid { grid-template-columns: minmax(0, 1fr); } }

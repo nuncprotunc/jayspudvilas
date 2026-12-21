@@ -448,6 +448,10 @@
   "whiteboard": {
    "class": "E",
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "breadcrumb": {
+   "class": "E",
+   "why": "the usual name for the trail of links that shows where a page sits; here it is only the label a screen reader announces for that trail"
   }
  },
  "names": [

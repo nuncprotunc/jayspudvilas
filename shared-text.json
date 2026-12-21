@@ -1,5 +1,5 @@
 {
-  "about": "Wording shared by the privacy sections of glasscase.org, lightkey.org and jayspudvilas.com. The copy in the GlassCase repo is the master; each site keeps an identical copy. Each block fills every element marked data-shared=\"KEY\" on a site, with {We}, {we}, {us}, {our}, {Our}, {Site}, {host}, {email}, {project}, {ours}, {report}, {from_line} and {extra} set from that site's line below. Change a block here, copy the file to the other two sites and run python3 scripts/publish-text.py --write on all three. Paragraphs that differ between the sites are not marked and are edited on each page.",
+  "about": "Wording shared by the privacy sections of glasscase.org, lightkey.org and jayspudvilas.com. The copy in the GlassCase repo is the master; each site keeps an identical copy. Each block fills every element marked data-shared=\"KEY\" on a site, with {We}, {we}, {us}, {our}, {Our}, {Site}, {host}, {email}, {project}, {ours}, {report}, {from_line}, {reader} and {extra} set from that site's line below. Change a block here, copy the file to the other two sites and run python3 scripts/publish-text.py --write on all three. Paragraphs that differ between the sites are not marked and are edited on each page.",
   "sites": {
     "glasscase": {
       "We": "We",
@@ -14,7 +14,8 @@
       "ours": "ours",
       "extra": "",
       "report": "research@glasscase.org",
-      "from_line": "Our emails come only from addresses that end in @glasscase.org. Newsletter emails come through Substack or LinkedIn."
+      "from_line": "Our emails come only from addresses that end in @glasscase.org. Newsletter emails come through Substack or LinkedIn.",
+      "reader": "GlassCase is run by one person, Jayden Spudvilas-Powell. He reads every complaint himself, and no one else reviews his answer."
     },
     "lightkey": {
       "We": "We",
@@ -29,7 +30,8 @@
       "ours": "ours",
       "report": "research@glasscase.org",
       "extra": " The lightkey.org address itself sends no email, so services are told to refuse anything that claims to come from it.",
-      "from_line": "Emails from LightKey come only from addresses that end in @glasscase.org."
+      "from_line": "Emails from LightKey come only from addresses that end in @glasscase.org.",
+      "reader": "LightKey is run by one person, Jayden Spudvilas-Powell. He reads every complaint himself, and no one else reviews his answer."
     },
     "jayspudvilas": {
       "We": "I",
@@ -44,7 +46,8 @@
       "ours": "mine",
       "extra": "",
       "report": "jay@jayspudvilas.com",
-      "from_line": "Emails about this site come only from jay@jayspudvilas.com or an address that ends in @glasscase.org."
+      "from_line": "Emails about this site come only from jay@jayspudvilas.com or an address that ends in @glasscase.org.",
+      "reader": "I run this site on my own. I read every complaint myself, and no one else reviews my answer."
     }
   },
   "blocks": {
@@ -60,8 +63,7 @@
     "security-protections": "This site asks your browser to switch on about a dozen protections it already supports, such as stopping another website from secretly showing these pages inside its own. A+ means this site passed every check.",
     "security-limits": "These tests check settings only. They do not look at everything, such as out-of-date software, so a high grade does not mean a site cannot be attacked. You can run both tests yourself to see today&rsquo;s result:",
     "automated": "{We} do not use computer programs, including AI, to make decisions about you or anyone else who uses this site. So there is nothing for {us} to list under the new transparency rule for automated decisions in <a href=\"https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\">Australian Privacy Principle 1.7</a>, which started on 10 December 2026. {We} check this each December, along with the rest of this notice.",
-    "rights-ask": "Wherever you live, you can ask {us} what personal information {we} hold about you, ask {us} to correct or delete it, and withdraw analytics consent at any time. If you think {we} have mishandled your information, you can complain to {us} at <a href=\"mailto:{email}\">{email}</a>. {We} will respond within 30 days.",
-    "complaint-steps": "When you complain, {we} check what happened. {Our} reply tells you what {we} found and what {we} have done about it. If {we} need more than 30 days to finish, {we} still write to you within the 30 days to say why and when you will hear more. You do not need to send identity documents or your whole file when you first write.",
+    "rights-ask": "Wherever you live, you can ask {us} what personal information {we} hold about you, ask {us} to correct or delete it, and withdraw analytics consent at any time. If you think {we} have mishandled your information, you can complain: see <a href=\"#complaints\">How to complain</a>.",
     "rights-commitments": "Where no privacy law gives you these rights against {us}, they are commitments {we} make in running this site, not a claim that a particular law requires them.",
     "rights-consent": "{We} ask every visitor for consent before analytics load. That is a choice about how this site is run. It is not a statement that any particular law requires it.",
     "rights-privacy-act": "{We} do not think the <a href=\"https://www.legislation.gov.au/C2004A03712\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\"><em>Privacy Act 1988</em> (Cth)</a> covers {Site}, as at December 2026. {We} rely on two separate grounds, and each depends on the facts:",
@@ -72,6 +74,14 @@
     "changes-notice": "If {we} plan to collect more personal information, use it for a new purpose, share it more widely or keep it for longer, {we} will post a notice on the affected pages at least 30 days before the change takes effect. {We} will explain what is changing, when it starts and what choices you have.",
     "changes-limits": "If a change goes beyond the analytics choice you previously made, the changed analytics will stay off unless you accept them. Corrections and changes that reduce data collection can take effect immediately. If {we} need to act sooner to protect people or comply with the law, {we} will explain the change as soon as {we} can lawfully do so. The date at the top of this page shows when this notice last changed.",
     "email-from-us": "<b>Emails from {us}.</b> {from_line} {We} never ask for a password, a payment, bank or card details, or ID, and {we} do not act for anyone in a legal case. If an email that looks like it is from {us} asks for any of these, or you are not sure it is real, do not click its links or reply to it. Forward it to <a href=\"mailto:{report}\">{report}</a>.",
-    "email-checks": "{Our} email is set up with the three standard checks that email services use to spot fakes. The first lists the only computers, called servers, that are allowed to send {our} email. The second adds a digital signature to each real email, so the receiving service can tell it came from {us} and was not changed on the way. The third asks services to put an email that fails both in spam. Gmail, Outlook and most large services follow it, though each service decides for itself. Services that take part also send {us} summary reports. They show which servers sent email in {our} name and whether it passed the checks, which helps {us} spot misuse. They do not show every attempt.{extra} Some smaller services ignore these checks, and none of them can stop an address that only looks like {ours}. That is why the advice above still matters."
+    "email-checks": "{Our} email is set up with the three standard checks that email services use to spot fakes. The first lists the only computers, called servers, that are allowed to send {our} email. The second adds a digital signature to each real email, so the receiving service can tell it came from {us} and was not changed on the way. The third asks services to put an email that fails both in spam. Gmail, Outlook and most large services follow it, though each service decides for itself. Services that take part also send {us} summary reports. They show which servers sent email in {our} name and whether it passed the checks, which helps {us} spot misuse. They do not show every attempt.{extra} Some smaller services ignore these checks, and none of them can stop an address that only looks like {ours}. That is why the advice above still matters.",
+    "complaints-what": "You can complain about anything to do with {Site}: how {we} handle your personal information, something on a page that is wrong or out of date, a barrier that stops you using a page, or how {we} have dealt with you. Each kind of complaint gets the same steps and the same promises.",
+    "complaints-how": "Email <a href=\"mailto:{email}\">{email}</a>. Say what happened and what you would like {us} to do. Someone else, such as a friend, a family member or an advocate, can write for you. You do not need to send identity documents or your whole file when you first write.",
+    "complaints-when": "{We} confirm that {we} have your complaint within 7 days, and reply within 30 days. Most complaints are finished by then. If looking into yours properly takes longer, {our} reply within the 30 days says why and when you will have a final answer.",
+    "complaints-reply": "{We} look into what happened. {Our} reply tells you what {we} found and what {we} have done about it.",
+    "complaints-who": "{reader}",
+    "complaints-further-intro": "If you are not happy with {our} answer, you can take it further:",
+    "complaints-further": "<li>About your personal information: the <a href=\"https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\">Office of the Australian Information Commissioner</a> (OAIC). It decides for itself whether it can deal with your complaint. Above, {we} explain why {we} think the Privacy Act may not cover {Site}.</li><li>About a barrier for a person with disability: the <a href=\"https://humanrights.gov.au/complaints/complaint-areas/disability-discrimination\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\">Australian Human Rights Commission</a>, which takes complaints of disability discrimination.</li><li>If the GDPR applies to you: the privacy regulator where you live, as explained above.</li>",
+    "complaints-record": "Each January, {we} publish a short record here of the complaints {we} received the year before: how many, what they were about in general terms and what changed because of them. It never names anyone or gives details that could identify a person, and it is published in years with no complaints too. The first, for 2026, will be here by 31 January 2027."
   }
 }

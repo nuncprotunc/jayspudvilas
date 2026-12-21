@@ -82,7 +82,7 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>try{var d=document.documentElement;if(localStorage.getItem('js-theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261221-space">
+  <link rel="stylesheet" href="/css/style.css?v=20261221-top">
   <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
 </head>
 <body>
@@ -92,17 +92,20 @@
 <nav class="subnav" aria-label="Work pages"><span class="subnav__label">Work</span><a href="/work/">Selected Work</a><a href="/work/court-observation/" aria-current="page">Court Observation Tool</a></nav>
 
 <div class="page-head page-head--wide cot-head">
-  <h1>Court Observation Tool</h1>
+  <div class="page-head__title">
+    <nav class="js-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Jay Spudvilas</a></li><li><a href="/work/">Work</a></li><li aria-current="page">Court Observation Tool</li></ol></nav>
+    <p class="js-status"><span class="fields fields--overlap" role="img" aria-label="Education and law"><i class="f-edu"></i><i class="f-law"></i></span><span>Tool · <span data-version="court-observation-tool">Version 1.1</span></span></p>
+    <h1>Court Observation Tool</h1>
+  </div>
   <div class="page-head__side">
     <p class="page-head__lede">Two templates for learning from a court or tribunal hearing. Put the legal test in your own words, follow how counsel builds the argument, and leave with one technique to copy.</p>
+    <div class="js-meta">
+      <a class="doi-badge" href="https://doi.org/10.5281/zenodo.18659536" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><span class="doi-badge__k">DOI</span><span class="doi-badge__v">10.5281/zenodo.18659536</span><span class="visually-hidden">: Court Observation Tool on Zenodo</span></a>
+      <span class="js-updated" data-updated="self">Updated 21 December 2026</span>
+    </div>
     <div class="btn-row">
       <a class="btn btn-secondary btn-compact" href="/work/court-observation/court-observation-templates.pdf" download>Download the templates (PDF)</a>
     </div>
-    <ul class="cot-meta" aria-label="About this tool">
-      <li><span class="fields fields--overlap" role="img" aria-label="Education and law"><i class="f-edu"></i><i class="f-law"></i></span><span><span data-version="court-observation-tool">Version 1.1</span>, December 2026</span></li>
-      <li>For any Australian court or tribunal</li>
-      <li><a href="https://doi.org/10.5281/zenodo.18659536" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">DOI 10.5281/zenodo.18659536<span class="visually-hidden">: Court Observation Tool on Zenodo</span></a></li>
-    </ul>
   </div>
 </div>
 
@@ -491,31 +494,33 @@
       </details>
     </div>
   </details>
-  <details class="fold" id="about">
-    <summary><h2 class="fold__title">Versions, citing and reuse</h2><span class="fold__hint">Current version <span data-version="court-observation-tool">v1.1</span>. Licensed CC BY-NC-SA 4.0</span></summary>
-    <div class="fold__body">
-      <h3 class="fold__sub fold__sub--first">Cite and reuse</h3>
-      <dl class="qa">
-        <dt>APA 7</dt><dd data-version="court-observation-tool" data-cite="apa">Spudvilas-Powell, J. (2026). <i>Court observation tool: Structured templates for legal education</i> (Version 1.1). Zenodo. https://doi.org/10.5281/zenodo.18659536</dd>
-        <dt>AGLC4</dt><dd data-version="court-observation-tool" data-cite="aglc">Jayden Spudvilas-Powell, <i>Court Observation Tool: Structured Templates for Legal Education</i> (Templates, Version 1.1, Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18659536&gt;.</dd>
-        <dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY-NC-SA 4.0</a>. Share and change it, but not to make money. Credit me and use the same licence. The transcript quotes still belong to the Court. <a href="/legal/#reuse-example">See what you can and can&rsquo;t do with it</a>.</dd>
-        <dt>Feedback</dt><dd>Tried it in court? Tell me what worked and what didn&rsquo;t: <a href="mailto:jay@jayspudvilas.com">jay@jayspudvilas.com</a>.</dd>
-      </dl>
-
-      <h3 class="fold__sub">Version history</h3>
-      <ol class="cot-timeline" reversed>
-        <li data-version-history><p class="cot-timeline__label"><b>v1.1</b><span>December 2026</span></p><div><p>Moved to jayspudvilas.com, with:</p>
+</section>
+<section class="wrap js-version" id="about" aria-labelledby="version-title">
+  <h2 id="version-title">Version history</h2>
+  <dl class="js-version-grid">
+    <dt>Tool</dt><dd>Court Observation Tool</dd>
+    <dt>Covers</dt><dd>Any Australian court or tribunal</dd>
+    <dt>Status</dt><dd><span data-version="court-observation-tool">Version 1.1</span></dd>
+    <dt>Last updated</dt><dd data-updated="self">21 December 2026</dd>
+    <dt>What changed</dt><dd data-version-history><p><strong>v1.1</strong> (December 2026): Moved to jayspudvilas.com, with fill-in templates, a guide for every kind of court and a rebuilt worked example.</p>
+      <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> what changed in v1.1, and the earlier version</span></summary>
+      <p><strong>v1.1 in detail</strong></p>
+      <p>Moved to jayspudvilas.com, with:</p>
           <ul class="cot-bullets">
             <li>fill-in templates that save as you type</li>
             <li>a guide for every kind of court, not only Canberra</li>
             <li>a worked example rebuilt from the transcript. The v1.0 example gave counsel words and an order of argument that the transcript does not show.</li>
             <li>a methodology that counts ten fields during the hearing, not nine, adds two later studies and drops one unsupported claim.</li>
           </ul>
-          <p>The printed templates keep the same fields, with a new header and footer.</p></div></li>
-        <li data-version-history><p class="cot-timeline__label"><b>v1.0</b><span>February 2026</span></p><div><p>First release.</p></div></li>
-      </ol>
-    </div>
-  </details>
+          <p>The printed templates keep the same fields, with a new header and footer.</p>
+      <p><strong>v1.0</strong> (February 2026): First release.</p>
+      </details></dd>
+    <dt>Cite as</dt><dd data-version="court-observation-tool" data-cite="aglc">Jayden Spudvilas-Powell, <i>Court Observation Tool: Structured Templates for Legal Education</i> (Templates, Version 1.1, Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18659536&gt;.</dd>
+    <dt>Cite as, APA 7</dt><dd data-version="court-observation-tool" data-cite="apa">Spudvilas-Powell, J. (2026). <i>Court observation tool: Structured templates for legal education</i> (Version 1.1). Zenodo. https://doi.org/10.5281/zenodo.18659536</dd>
+    <dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY-NC-SA 4.0</a>. Share and change it, but not to make money. Credit me and use the same licence. The transcript quotes still belong to the Court. <a href="/legal/#reuse-example">See what you can and can&rsquo;t do with it</a>.</dd>
+    <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0000-0945-0380" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">0009-0000-0945-0380<span class="visually-hidden">: Jayden Spudvilas-Powell on ORCID</span></a></dd>
+  </dl>
+  <p class="js-end">Tried it in court, or found something wrong or out of date? <a href="mailto:jay@jayspudvilas.com?subject=Court%20Observation%20Tool">Tell me</a>.</p>
 </section>
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
   <div class="visually-hidden" aria-live="polite" id="cot-live"></div>
@@ -523,7 +528,7 @@
 
 <div id="js-footer"><noscript><nav aria-label="Site links"><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/education/">Education</a> · <a href="/cv/">CV</a> · <a href="mailto:jay@jayspudvilas.com">Contact</a> · <a href="/glossary/">Glossary</a> · <a href="/legal/">Use, Privacy &amp; Legal</a> · <a href="https://glasscase.org">GlassCase</a> · <a href="https://lightkey.org">LightKey</a></nav></noscript></div>
 
-<script src="/js/components.js?v=20261206-foot1"></script>
+<script src="/js/components.js?v=20261221-bar"></script>
 <script src="/js/court-observation.js?v=20261221a" defer></script>
 </body>
 </html>

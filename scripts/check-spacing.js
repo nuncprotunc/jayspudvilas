@@ -14,8 +14,15 @@
       territory picker, for example) sits within 24px of text above it that is not its own heading;
     - an open fold crowding its own button: the first thing shown when a fold (details) opens sits
       within 14px of the "Show / Hide" line that opened it;
+    - a heading between two heavy lines: a heading with a line of 2px or more both above and below it
+      (a double bar), where one line is enough;
     - two items joined by a bare line break: a box or paragraph holds two separate items with only
       <br> between them, so they sit on consecutive lines with no space. Give each its own <p>.
+    - too much space above the footer: the footer's own top margin is the space above it on every
+      page. A container's bottom padding or a last paragraph's margin at the end of the page must not
+      add to it (more than 16px over, measured from the last thing you can see).
+    - a new-tab link built as a flex or grid box: Safari then makes the arrow a box of its own, and when
+      the words wrap it drifts to the far edge. Such a link takes its 44px height from padding instead.
 
   Usage:   node scripts/check-spacing.js            every page in sitemap.xml plus 404.html
            node scripts/check-spacing.js privacy     only pages whose address contains "privacy"
@@ -175,6 +182,20 @@ function measure(lim) {
     if (gap < lim.fold) say('an open fold crowds the line that opened it', nx, Math.max(0, Math.round(gap)) + 'px below "' + label(sm).slice(0, 40) + '"');
   }
 
+  // 2d. A heading between two heavy lines: one line is enough
+  // a bar, not the edge of a box: a box (a line on its left and right too) is not counted
+  const heavy = (el, side) => { const cs = getComputedStyle(el); const on = sd => parseFloat(cs['border' + sd + 'Width']) >= 1 && !/none|hidden/.test(cs['border' + sd + 'Style']);
+    return parseFloat(cs['border' + side + 'Width']) >= 2 && on(side) && !(on('Left') && on('Right')); };
+  const sib = (el, dir) => { let x = el[dir]; while (x && !shown(x)) x = x[dir]; return x; };
+  for (const h of document.querySelectorAll('main h1, main h2, main h3, main h4')) {
+    if (!shown(h)) continue;
+    const r = h.getBoundingClientRect();
+    let above = heavy(h, 'Top'), below = heavy(h, 'Bottom');
+    if (!above) { const pv = sib(h, 'previousElementSibling'); if (pv && heavy(pv, 'Bottom') && r.top - pv.getBoundingClientRect().bottom < 40) above = true; }
+    if (!below) { const nx = sib(h, 'nextElementSibling'); if (nx && heavy(nx, 'Top') && nx.getBoundingClientRect().top - r.bottom < 40) below = true; }
+    if (above && below) say('a heading between two heavy lines: keep one', h, '');
+  }
+
   // 3. Two items joined by a bare line break
   for (const br of document.querySelectorAll('main br, footer br')) {
     if (skip(br)) continue;
@@ -188,6 +209,40 @@ function measure(lim) {
     const prev = br.previousSibling && br.previousSibling.nodeType === 3 && !br.previousSibling.data.trim() ? br.previousSibling.previousSibling : br.previousSibling;
     const endsItem = /[.?!:)]$/.test(before) || (prev && prev.nodeType === 1 && prev.closest && (prev.tagName === 'A' || prev.querySelector && prev.querySelector('a')));
     if (endsItem && before.length >= 20 && after.length >= 20) say('two items joined by a bare line break: give each its own paragraph', blk, 'before "…' + before.slice(-24) + '"');
+  }
+
+  // 4. The space above the footer: the footer's own top margin sets it on every page, and nothing at
+  // the end of the page (a container's bottom padding, a last paragraph's margin) adds to it
+  const foot = [...document.querySelectorAll('footer')].filter(f => !f.closest('main, article, section, aside')).pop();
+  if (foot && foot.getClientRects().length) {
+    const ft = foot.getBoundingClientRect().top;
+    const loose = el => { for (let e = el; e && e !== document.body; e = e.parentElement) { const ps = getComputedStyle(e).position; if (ps === 'fixed' || ps === 'sticky') return true; } return false; };
+    const seen = el => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && !el.closest('details:not([open]) > :not(summary)') && !loose(el);
+    let last = -Infinity, lastEl = null;
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) {
+      const el = n.parentElement;
+      if (!n.data.trim() || foot.contains(el) || !seen(el)) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const rc of rg.getClientRects()) if (rc.width > 2 && rc.height > 2 && rc.bottom <= ft + 1 && rc.bottom > last) { last = rc.bottom; lastEl = el; }
+    }
+    const bodyBg = getComputedStyle(document.body).backgroundColor;
+    for (const el of document.querySelectorAll('body *')) {
+      if (foot.contains(el) || el.contains(foot) || el.tagName === 'MAIN' || !seen(el)) continue;
+      const cs = getComputedStyle(el), rc = el.getBoundingClientRect();
+      if (rc.width < 3 || rc.height < 3 || rc.bottom > ft + 1) continue;
+      const drawn = /^(IMG|svg|INPUT|SELECT|BUTTON|HR|CANVAS|VIDEO|IFRAME|TEXTAREA)$/.test(el.tagName) || (parseFloat(cs.borderBottomWidth) > 0 && cs.borderBottomStyle !== 'none') || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== bodyBg);
+      if (drawn && rc.bottom > last) { last = rc.bottom; lastEl = el; }
+    }
+    const want = parseFloat(getComputedStyle(foot).marginTop), gap = ft - last;
+    if (lastEl && gap > want + 16) say('too much space above the footer: the footer sets it alone', lastEl, Math.round(gap) + 'px, not ' + want + 'px');
+  }
+
+  // 5. A new-tab link built as a flex or grid box. Safari makes the new-tab arrow a box of its own
+  // there, and when the link's words wrap the arrow drifts to the far edge. Get 44px from padding.
+  for (const a of document.querySelectorAll('a[target="_blank"]')) {
+    if (skip(a) || !a.textContent.trim() || a.matches('.doi-badge, :has(> img:only-child)') || !a.getClientRects().length) continue;
+    if (/flex|grid/.test(getComputedStyle(a).display)) say('a new-tab link is a flex box: in Safari its arrow can part from the words', a, getComputedStyle(a).display);
   }
   return out;
 }
