@@ -5,8 +5,8 @@ name: Link watch
 # or has not been readable for four weeks. GitHub emails the owner about the issue, so a problem is
 # heard about without any AI tool. See scripts/link-watch.py.
 # On a pull request it checks only the links on the pages that changed, and fails if one is broken.
-# If the pull request changes the link watch itself, it checks every link and saves link-status.json
-# on that branch.
+# If the pull request changes the link watch itself, it checks every link and prints the results
+# in the job log.
 # It names itself to each site, reads only public pages, skips pages a site's robots.txt asks
 # automated tools to leave alone, and never reads the NSW or ACT registers.
 # Run it by hand from the Actions tab (Link watch > Run workflow) or: gh workflow run link-watch.yml
@@ -72,12 +72,10 @@ jobs:
         run: |
           changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
           if echo "$changed" | grep -qE '^(scripts/link-watch\.py|\.github/workflows/link-watch\.yml)$'; then
-            # The link watch itself changed: check every link and keep the results on this branch.
+            # The link watch itself changed: check every link. The results go in the job log and summary,
+            # not in a commit (a commit by the job would need approval before its own checks could run).
             python3 scripts/link-watch.py --read --write --summary "$GITHUB_STEP_SUMMARY"
-            git config user.name 'Link watch'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add link-status.json
-            git diff --cached --quiet || { git commit -q -m 'Link watch: every link, for this change'; git push; }
+            echo '::group::link-status.json'; cat link-status.json; echo '::endgroup::'
           else
             pages=$(echo "$changed" | grep -E '\.html$' || true)
             [ -z "$pages" ] && { echo 'No pages changed.'; exit 0; }
