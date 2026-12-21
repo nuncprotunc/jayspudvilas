@@ -1,0 +1,83 @@
+name: Link watch
+
+# Once a week: opens every link to another website once, saves what it found in link-status.json,
+# and opens or updates the "Links to check" issue when a link is broken, has moved, has a new title
+# or has not been readable for four weeks. GitHub emails the owner about the issue, so a problem is
+# heard about without any AI tool. See scripts/link-watch.py.
+# On a pull request it checks only the links on the pages that changed, and fails if one is broken.
+# If the pull request changes the link watch itself, it checks every link and prints the results
+# in the job log.
+# It names itself to each site, reads only public pages, skips pages a site's robots.txt asks
+# automated tools to leave alone, and never reads the NSW or ACT registers.
+# Run it by hand from the Actions tab (Link watch > Run workflow) or: gh workflow run link-watch.yml
+on:
+  schedule:
+    - cron: '57 18 * * 1'   # 5:57 am Tuesday in Melbourne in summer, before the weekly review
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '**.html'
+      - 'scripts/link-watch.py'
+      - '.github/workflows/link-watch.yml'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: link-watch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    if: github.event_name != 'pull_request'
+    name: Check every outside link
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Open every outside link
+        run: python3 scripts/link-watch.py --read --write --summary "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the "Links to check" issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/link-watch.py --issue
+      - name: Save what was found
+        run: |
+          git config user.name 'Link watch'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add link-status.json
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          git commit -q -m "Link watch: $(TZ=Australia/Melbourne date +%F)"
+          git pull -q --rebase origin main
+          git push
+
+  changed-pages:
+    if: github.event_name == 'pull_request'
+    name: Links on the changed pages work
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the links
+        run: |
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          if echo "$changed" | grep -qE '^(scripts/link-watch\.py|\.github/workflows/link-watch\.yml)$'; then
+            # The link watch itself changed: check every link. The results go in the job log and summary,
+            # not in a commit (a commit by the job would need approval before its own checks could run).
+            python3 scripts/link-watch.py --read --write --summary "$GITHUB_STEP_SUMMARY"
+            echo '::group::link-status.json'; cat link-status.json; echo '::endgroup::'
+          else
+            pages=$(echo "$changed" | grep -E '\.html$' || true)
+            [ -z "$pages" ] && { echo 'No pages changed.'; exit 0; }
+            python3 scripts/link-watch.py --read --pages $pages --strict --summary "$GITHUB_STEP_SUMMARY"
+          fi
