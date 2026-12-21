@@ -189,3 +189,11 @@ Both read the pages through `scripts/page-text.js` (Playwright), so they see fol
 - **These checks find candidates. They do not show a reader understands.** A formula counts letters and full stops. Do not describe either check as a reading test with people, and do not move the date of the hand checks because they passed.
 
 On 21 December 2026 `check-reading.py` found eight sections above year 9 with no plain summary. Seven now have an In short paragraph and one long sentence was split. Jay approves the wording of anything that describes his own work before it goes live.
+
+## Search and sitemap rules (21 December 2026)
+
+- **A sitemap date is the day the page's text last changed.** `python3 scripts/check-dates.py` fails a `<lastmod>` that is later than the page's last change of text, as well as one that is earlier. A menu, a style, a title or a daily automated reading does not move it.
+- **Every page is reachable by ordinary links.** `node scripts/check-crawl.js` crawls from the home page and compares what it reaches with `sitemap.xml` and the files in the repository. `crawl.json` lists each thing left out on purpose, with the reason.
+- **One searchable edition of each PDF.** Where a paper has a light and a dark PDF, the sitemap lists the light one, and `_headers` gives the dark one a `Link: <…>; rel="canonical"` header that names it.
+- **The page-not-found page never loads analytics and does not pass its address on.** Its `<html>` carries the site's `data-…-no-analytics` mark, and its referrer policy is `no-referrer`. The privacy notice says so; keep the two in step.
+- **Search titles say what the page covers.** The `<title>` is written for someone who has never heard of the site. The heading on the page keeps its formal name, edition and version.

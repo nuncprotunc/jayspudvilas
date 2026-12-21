@@ -74,7 +74,11 @@
   }
 
 
-  function loadAll() { loadGA(); }
+  function loadAll() {
+    // The page-not-found page never loads analytics: a mistyped or old address can hold something private.
+    if (document.documentElement.hasAttribute('data-js-no-analytics')) return;
+    loadGA();
+  }
 
   /* ── banner ── */
   function css() {

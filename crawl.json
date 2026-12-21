@@ -1,0 +1,12 @@
+{
+  "not_in_sitemap": {
+    "cv/jayden-spudvilas-powell-cv.pdf": "the CV page is the one to index; the PDF is its download"
+  },
+  "not_linked": {
+    "404.html": "the page-not-found page",
+    "_cv/": "the source the CV PDF is built from",
+    "_court-observation/": "the source the templates PDF is built from",
+    "_layouts/": "page layouts",
+    "email/": "email templates"
+  }
+}

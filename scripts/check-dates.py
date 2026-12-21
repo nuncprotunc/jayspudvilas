@@ -16,6 +16,9 @@ that change fails. A change counts on the earlier of its date where it was made 
 Melbourne, so time zones never ask for a date that had not come yet. A date more than a day in
 the future also fails.
 
+A sitemap date must also not run ahead: <lastmod> later than the page's last change of text
+fails, because a sitemap date tells search engines the page itself changed.
+
 A page whose text has not changed since its stated date passes, whatever else changed in
 it (its <head>, its menus, a stylesheet version). So does a page whose text has not changed
 since it was added: its dates may come from where it was first published.
@@ -292,6 +295,15 @@ def main():
             if later:
                 problems.append(f'{rel}: {label} says {fmt(d)}, but {ref} changed on {fmt(later[0])} ({later[1]}). Set it to {fmt(later[0])}.')
                 fixes.append((rel, kind, target, d, later[0]))
+    # A sitemap date is the day the page's text last changed, not the day a menu, a style or a
+    # daily automated reading last touched the file: search engines read it as "this page changed"
+    for rel, d in sorted(sitemap.items()):
+        if (rel, d) in [(f[0], f[4]) for f in fixes if f[1] == 'sitemap'] or any(f[0] == rel and f[1] == 'sitemap' for f in fixes):
+            continue
+        last = change_after(rel, dt.date(2000, 1, 1))
+        if last and d > last[0] + SLACK:
+            problems.append(f'{rel}: sitemap lastmod says {fmt(d)}, but the page\'s text last changed on {fmt(last[0])} ({last[1]}). Set it to {fmt(last[0])}.')
+            fixes.append((rel, 'sitemap', None, d, last[0]))
     problems += a11y_statement(sitemap, '--fix' in sys.argv)
     if problems and '--fix' in sys.argv:
         apply(fixes)
@@ -300,7 +312,7 @@ def main():
         return
     if problems:
         print('\n'.join(problems))
-        print(f'\n{len(problems)} date problem(s). A page\'s dates must not be older than its last change of text.')
+        print(f'\n{len(problems)} date problem(s). A page\'s dates must not be older than its last change of text, and its sitemap date must not be newer.')
         sys.exit(1)
     print(f'Dates passed: {checked} dates on {len(pages)} pages keep up with each page\'s last change of text.')
 

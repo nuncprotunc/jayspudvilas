@@ -117,8 +117,9 @@ def menu_order_errors(pages):
 
 def sitemap_errors(pages):
     """sitemap.xml lists every page that search engines may index, and nothing that is not
-    there; each <lastmod> is no earlier than the last change to that page's file. A file with
-    changes not yet committed counts as changed today."""
+    there. A page's <lastmod> is checked by scripts/check-dates.py (the day its text last
+    changed). For other files, such as PDFs, <lastmod> is no earlier than the file's last change;
+    a file with changes not yet committed counts as changed today."""
     import datetime
     import subprocess
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -153,6 +154,11 @@ def sitemap_errors(pages):
             errors.append(f"sitemap.xml: {url} is listed, but there is no such file")
             continue
         listed.add(path.resolve())
+        # A page's date is checked by scripts/check-dates.py against its last change of TEXT, so a
+        # menu, a style or a daily automated reading does not make every page look newly changed.
+        # Other files (PDFs) have no text to compare: their date follows the file.
+        if path.suffix == ".html":
+            continue
         when = changed(path)
         if when and entries.get(url, "") < when:
             errors.append(f"sitemap.xml: {url} has lastmod {entries.get(url)}, but the page changed on {when}")
