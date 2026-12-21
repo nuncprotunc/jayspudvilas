@@ -245,8 +245,11 @@ function jsInitThemeToggle() {
     if (themeMeta && !document.body.getAttribute('data-band')) themeMeta.setAttribute('content', dark ? '#0E1326' : lightColour);
   }
 
-  // The <head> of each page sets data-theme before first paint; mirror it here.
+  // The <head> of each page sets data-theme before first paint; mirror it here. Until someone
+  // picks a theme, that is the device's light or dark setting, and the page keeps following it.
   apply(root.getAttribute('data-theme') === 'dark');
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (!jsStore('js-theme')) apply(e.matches); });
   btn.addEventListener('click', function () {
     const dark = root.getAttribute('data-theme') !== 'dark';
     apply(dark);
