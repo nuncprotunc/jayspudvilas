@@ -36,8 +36,20 @@ WHAT IT MEASURES
 
 WHAT COUNTS AS SUPPORT
   A group over the limit passes only if vocabulary.json names a plain summary for it: the id of a
-  block on the same page that says the same thing in words at or under the limit. The summary is
-  measured too. That is a text summary under technique G86. Nothing is removed from the full text.
+  block on the same page, with a note ("covers") of what the summary takes in. Someone writes that
+  note after reading the summary against the section. The check measures the summary's reading
+  level and fails if the note is missing. It cannot tell whether the summary says what the section
+  says. That is a text summary under technique G86. Nothing is removed from the full text.
+
+THE METHOD, AND ITS LIMITS
+  - The pass mark is this site's own method, not a W3C figure: the middle of three formulas, under
+    10.0. The criterion itself names no formula.
+  - Parts under 40 words are judged together with the other small parts under the same heading.
+    A group still under 40 words is not judged. Any such group that scores at year 10 or above is
+    listed at the end of every run, so a person reads it.
+  - A formula rewards short words and short sentences. A short sentence built on an idea the
+    reader has not met scores as easy. The count of specialist terms is shown to help a person
+    spot that, and it does not change the result.
 
 WHAT IT CANNOT TELL
   Whether a real reader in year 8 or 9 understands the section. A formula counts letters and
@@ -136,6 +148,7 @@ for (page, sid, name), ss in groups.items():
     if g['words'] < SMALL: state = 'short'; short += 1
     elif g['grade'] > LIMIT:
         sup = SUPPORT.get(key)
+        if sup and not str(sup.get('covers', '')).strip(): state = 'over'; problems.append(f'{key}: a plain summary is recorded with no note of what it covers. Read it against the section and write the note ("covers")'); sup = None; rows.append((page, name, g, state, key)); continue
         if not sup: state = 'over'; problems.append(f'{key} "{name}": year {g["grade"]:.1f} ({g["words"]} words), over year {YEAR}, and no plain summary is recorded for it')
         else:
             ss2 = by_id.get((page, sup.get('by', '')))
@@ -161,6 +174,8 @@ if hard:
         if g and g['words'] >= 12: scored.append((g['grade'], page, sec, s))
     for gr, page, sec, s in sorted(scored, reverse=True)[:hard]: print(f'  year {gr:4.1f}  {page} › {sec[:40]}: {s[:230]}')
 
+for page, name, g, state, key in rows:
+    if state == 'short' and g['grade'] >= YEAR + 1: print(f'read by hand: {page} "{name}" is too short to judge ({g["words"]} words) and scores year {g["grade"]:.1f}')
 judged = [r for r in rows if r[3] != 'short']
 over = [r for r in judged if r[2]['grade'] > LIMIT]
 if '--list' in args:
@@ -172,4 +187,4 @@ if problems:
     sys.exit(1)
 print(f'Reading level check passed: {len(judged)} sections measured on {len(data["pages"])} pages ({short} more were too short to judge). '
       f'{len(judged) - len(over)} read at year {YEAR} or under on the middle of three formulas. {len(over)} read above it and each has a plain summary at year {YEAR} or under. '
-      'These are formula results. They do not show that a reader understands the ideas: a person judges that.')
+      'These are formula results. They do not show that a reader understands the ideas, or that a summary says what its section says: a person judges both.')

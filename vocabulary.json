@@ -579,13 +579,9 @@
    "class": "A",
    "near": "can tell it came from"
   },
-  "Google Analytics property": {
-   "class": "A",
-   "near": "a separate set of visit records"
-  },
   "non-exclusive jurisdiction": {
    "class": "A",
-   "near": "does not stop a court somewhere else"
+   "near": "Other courts may also hear them"
   },
   "cognitive fatigue": {
    "class": "B",
@@ -651,6 +647,10 @@
    "pages": [
     "/legal/"
    ]
+  },
+  "different property": {
+   "class": "A",
+   "near": "each separate collection of data"
   }
  },
  "senses": {
@@ -668,20 +668,60 @@
   "summaries": {
    "/cv/#profile-title": {
     "by": "cv-plain",
-    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words."
+    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words.",
+    "covers": "The whole CV in brief: twelve years of teaching and leading in schools, then law study, and the work published since."
    },
    "/cv/#outputs-title": {
     "by": "cv-plain",
-    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words."
+    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words.",
+    "covers": "The whole CV in brief: twelve years of teaching and leading in schools, then law study, and the work published since."
    },
    "/cv/#outcomes": {
     "by": "cv-plain",
-    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words."
+    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words.",
+    "covers": "The whole CV in brief: twelve years of teaching and leading in schools, then law study, and the work published since."
    },
    "/cv/#experience-title": {
     "by": "cv-plain",
-    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words."
+    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words.",
+    "covers": "The whole CV in brief: twelve years of teaching and leading in schools, then law study, and the work published since."
+   },
+   "/#work-title": {
+    "by": "work-plain",
+    "covers": "The kinds of work listed and what they have in common. The one-line note on each item is unchanged.",
+    "why": "Each note is one dense line written for people who know the field."
+   },
+   "/work/#short:All work": {
+    "by": "work-plain",
+    "covers": "What the list holds, its order and its common subject. The note on each of the 19 items is unchanged.",
+    "why": "Each note is one dense line written for people who know the field."
+   },
+   "/education/curriculum/#assessment › ShowHide how a rubric is built": {
+    "by": "rubric-plain",
+    "covers": "What a rubric is, how it is built from skill to signs to steps, and the three points beside the figure: matched to experience, built on five evidence principles, one source among several.",
+    "why": "The fold quotes curriculum wording and names an assessment framework."
+   },
+   "/education/curriculum/#teachers-title": {
+    "by": "teachers-plain",
+    "covers": "The roles described: training and coaching teachers, leading the rollout, leading the teams that updated the documents, and the privacy checks on classroom apps.",
+    "why": "The entries keep job titles and the terms schools use."
+   },
+   "/education/methods/#limits-title": {
+    "by": "limits-plain",
+    "covers": "No comparison group, what a standardised gain is not, why it looks larger than study results, and the three things growth depends on.",
+    "why": "The section has to use the statistical terms to be exact."
+   },
+   "/education/methods/#measures-title": {
+    "by": "measures-plain",
+    "covers": "The five sources of figures and what kind of thing each one is.",
+    "why": "Each entry names a test and quotes its publisher."
+   },
+   "/education/methods/#changes-title › Show the 5 corrections": {
+    "by": "changes-plain",
+    "covers": "The two kinds of correction: claims removed, and figures and a description fixed.",
+    "why": "The list names each statistic that changed."
    }
-  }
+  },
+  "note": "A summary is recorded here only after someone has read it against the section and written down what it covers. The check measures the summary's reading level. It cannot tell whether the summary says the same thing as the section."
  }
 }
