@@ -56,7 +56,7 @@ def policy(hashes, header=False):
 INLINE = re.compile(r'<script(?![^>]*\ssrc=)([^>]*)>(.*?)</script>', re.S)
 DATA_TYPES = ('application/ld+json', 'application/json', 'text/template', 'text/plain')
 META_RX = re.compile(r'\n?[ \t]*<meta http-equiv="Content-Security-Policy" content="[^"]*">\n?'
-                     r'(?:[ \t]*<meta name="referrer" content="[^"]*">\n?)?')
+                     r'(?:[ \t]*<meta name="referrer" content="[^"]*">\n?)*')
 
 def inline_hashes(html):
     out = []
@@ -81,8 +81,12 @@ def pages():
 
 def build(html):
     clean = META_RX.sub('\n', html, count=1)
+    # One referrer instruction for each page. A page about a sensitive subject
+    # (<html data-lk-no-analytics>) sends no referrer at all.
+    sensitive = re.search(r'<html\b[^>]*\bdata-lk-no-analytics\b', clean)
     want = ('<meta http-equiv="Content-Security-Policy" content="%s">\n'
-            '<meta name="referrer" content="strict-origin-when-cross-origin">\n') % policy(inline_hashes(clean))
+            '<meta name="referrer" content="%s">\n') % (policy(inline_hashes(clean)),
+                                                        'no-referrer' if sensitive else 'strict-origin-when-cross-origin')
     head = re.search(r'<head[^>]*>\n?', clean)
     if not head:
         return None
