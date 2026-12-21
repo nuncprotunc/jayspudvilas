@@ -1425,6 +1425,8 @@ figure.cur-anatomy { padding: 0; }
 .cite__row { grid-template-columns: var(--kv-label) minmax(0, 1fr) max-content; }
 .cite__style { margin: 0; padding-top: 1px; font-size: 14px; font-weight: 700; }
 .cite__text { margin: 0; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+/* Room between a citation and its Copy button, so a long address never runs into it */
+.cite__copy { margin-left: 18px; }
 .cite__copy {
   min-height: 36px;
   padding: 2px 14px;
