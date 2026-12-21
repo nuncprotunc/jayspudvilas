@@ -2481,7 +2481,7 @@ figure.cur-anatomy { padding: 0; }
 .nf-title { font-size: clamp(52px, 8.6vw, 124px); line-height: 0.92; letter-spacing: -0.035em; }
 .nf-copy { margin: 26px 0 0; max-width: 600px; font-size: 19px; line-height: 1.5; }
 .nf-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
-.nf-note { margin: 22px 0 0; font-size: 15px; color: var(--text-soft); }
+.nf-note { margin: 22px 0 0; max-width: 600px; font-size: 15px; color: var(--text-soft); }
 .nf-main .mark { flex: 1 1 260px; max-width: 380px; min-width: 0; margin: 0 auto; aspect-ratio: 1; }
 .nf-main .mark .mark-gap { fill: var(--bg); }
 
