@@ -949,7 +949,7 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .page-head__links { margin: 12px 0 0; }
 .week { margin: 0; }
 .week__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin-top: 20px; }
-.week h3 { margin: 0 0 4px; font-family: var(--body); font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--text-soft); }
+.week h3 { margin: 0 0 10px; font-family: var(--body); font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--text-soft); }
 .week__list { list-style: none; margin: 0; padding: 0; }
 .week__list li { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid var(--rule); }
 .week__list li > span:last-child { font-size: 16px; font-weight: 500; line-height: 1.35; }
@@ -2918,3 +2918,7 @@ h1, h2, h3, h4, summary, figcaption { text-wrap: balance; }
 a[href^="tel:"], .nb { white-space: nowrap; }
 .fold__lede, .page-head__lede, .results__intro { text-wrap: balance; }
 .cur__block > p:not(.cur-source), .cur-text > p:not(.cur-source) { text-wrap: balance; }
+
+/* Two notes in one answer each get their own line, with a little air on screen; paper keeps them tight */
+.cot-line { display: block; }
+@media screen { .cot-line + .cot-line { margin-top: 6px; } }
