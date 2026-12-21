@@ -2211,7 +2211,9 @@ figure.cur-anatomy { padding: 0; }
 }
 .legal-glance li:first-child { border-top: 0; }
 .legal-glance li p { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.4; text-wrap: pretty; }
-.legal-glance li a { justify-self: start; padding: 6px 0; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.legal-glance li > a { justify-self: start; padding: 6px 0; font-size: 15px; font-weight: 600; white-space: nowrap; }
+/* a long link name wraps on the narrowest phones rather than widening the page */
+@media (max-width: 420px) { .legal-glance li a { white-space: normal; } }
 .legal-toc__list { margin-top: 16px; border-top: 3px solid var(--line); display: grid; column-gap: 32px; }
 .legal-toc a {
   display: flex;
@@ -2730,7 +2732,8 @@ figure.cur-anatomy { padding: 0; }
 .cite__copy { min-height: 44px; min-width: 44px; }
 .pub-doi { display: inline-block; min-height: 0; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); }
 .notice-switch a { min-height: 44px; }
-.legal-glance li a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
+/* The link under each line is a 44px target; a link inside the sentence stays in the sentence */
+.legal-glance li > a { display: block; width: fit-content; min-height: 0; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); }
 .link-list { list-style: none; padding-left: 0; }
 .link-list a { display: inline-block; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); }
 /* Clear of the tiles above, so the focus ring never sits on them (2.4.13) */
@@ -2990,3 +2993,16 @@ a[href^="tel:"], .nb { white-space: nowrap; }
 :root[data-reading="relaxed"] .js-version-grid { grid-template-columns: 11rem minmax(0, var(--measure)); }
 :root[data-reading="relaxed"] .js-end { max-width: var(--measure); }
 @media (max-width: 640px) { :root[data-reading="relaxed"] .js-version-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Where information goes sits clear of the list above it */
+#overseas { margin-top: 22px; }
+/* A field-colour header's mark sits on a 40px disc, so on a phone the name gives way a little
+   sooner and the bar stays on one line */
+@media (max-width: 440px) {
+  .site-header.band .brand { gap: 8px; }
+  .site-header.band .brand .mark { width: 36px; height: 36px; padding: 3px; }
+  .site-header.band .brand__name { font-size: 18px; }
+}
+@media (max-width: 386px) {
+  .site-header.band .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
