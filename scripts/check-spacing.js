@@ -14,6 +14,8 @@
       territory picker, for example) sits within 24px of text above it that is not its own heading;
     - an open fold crowding its own button: the first thing shown when a fold (details) opens sits
       within 14px of the "Show / Hide" line that opened it;
+    - a heading between two heavy lines: a heading with a line of 2px or more both above and below it
+      (a double bar), where one line is enough;
     - two items joined by a bare line break: a box or paragraph holds two separate items with only
       <br> between them, so they sit on consecutive lines with no space. Give each its own <p>.
 
@@ -173,6 +175,20 @@ function measure(lim) {
     const a = glyphs(sm, false), b = glyphs(nx, true); if (!a || !b) continue;
     const gap = b.top - a.bottom;
     if (gap < lim.fold) say('an open fold crowds the line that opened it', nx, Math.max(0, Math.round(gap)) + 'px below "' + label(sm).slice(0, 40) + '"');
+  }
+
+  // 2d. A heading between two heavy lines: one line is enough
+  // a bar, not the edge of a box: a box (a line on its left and right too) is not counted
+  const heavy = (el, side) => { const cs = getComputedStyle(el); const on = sd => parseFloat(cs['border' + sd + 'Width']) >= 1 && !/none|hidden/.test(cs['border' + sd + 'Style']);
+    return parseFloat(cs['border' + side + 'Width']) >= 2 && on(side) && !(on('Left') && on('Right')); };
+  const sib = (el, dir) => { let x = el[dir]; while (x && !shown(x)) x = x[dir]; return x; };
+  for (const h of document.querySelectorAll('main h1, main h2, main h3, main h4')) {
+    if (!shown(h)) continue;
+    const r = h.getBoundingClientRect();
+    let above = heavy(h, 'Top'), below = heavy(h, 'Bottom');
+    if (!above) { const pv = sib(h, 'previousElementSibling'); if (pv && heavy(pv, 'Bottom') && r.top - pv.getBoundingClientRect().bottom < 40) above = true; }
+    if (!below) { const nx = sib(h, 'nextElementSibling'); if (nx && heavy(nx, 'Top') && nx.getBoundingClientRect().top - r.bottom < 40) below = true; }
+    if (above && below) say('a heading between two heavy lines: keep one', h, '');
   }
 
   // 3. Two items joined by a bare line break
