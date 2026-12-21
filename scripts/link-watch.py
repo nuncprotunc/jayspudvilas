@@ -55,6 +55,9 @@ SKIP_DIRS = {".git", "node_modules", "print", "new-logos", "badges", "fonts", "t
 NOT_FOUND = re.compile(r"\b(?:page not found|file not found|content not found|404 not found|error 404|404 error|"
                        r"page (?:cannot|can't|could not) be found|page (?:does not|doesn't) exist|"
                        r"page (?:is )?no longer available)\b|^\s*(?:404|not found)\b", re.I)
+# Pages a site shows to automated visitors instead of the real page (bot checks). Not a change to the page.
+CHALLENGE = re.compile(r"^(?:client challenge|just a moment\.*|attention required|access denied|pardon our interruption|"
+                       r"are you a robot\??|security check|request rejected|forbidden)\b", re.I)
 # Sites that turn away automated readers. We do not try: these links are checked by hand.
 BY_HAND = {
     "legislation.nsw.gov.au": "the NSW register turns away automated readers: checked by hand",
@@ -66,6 +69,9 @@ BY_HAND = {
     "www.linkedin.com": "LinkedIn turns away automated readers: checked by hand",
     "jade.io": "Jade needs a sign-in: checked by hand",
 }
+# Persistent identifiers redirect by design, and the identifier is the link to keep.
+PERSISTENT = {"doi.org", "dx.doi.org", "orcid.org", "hdl.handle.net"}
+BY_HAND_FILE = ROOT / "links-by-hand.json"   # links someone opened in a browser: {url: {"checked", "result", "title"}}
 PAUSE = 1.5      # seconds between two requests to the same site
 TIMEOUT = 25
 
@@ -199,16 +205,23 @@ def check(url):
         out.update(state="unread", why=f"could not read it ({type(e).__name__})")
     if record.hops:
         out["hops"] = record.hops
+    if out.get("state") == "unread" and host in PERSISTENT and record.hops:
+        # The identifier resolved: that is the link we keep. The publisher's own page refusing us does not matter.
+        out.update(state="ok", why="the identifier resolves; the publisher's page refuses automated visits")
     if "state" in out:
         return out
     final, title = out["final"], out.get("title", "")
-    if title and NOT_FOUND.search(title):
+    if title and CHALLENGE.search(title):
+        out.update(state="unread", why=f"the site showed a check for automated visitors (\"{title}\")")
+    elif title and NOT_FOUND.search(title):
         out.update(state="broken", why=f"the page says \"{title}\"")
     elif not same_page(url, final) and home_page(final) and not home_page(url):
         out.update(state="broken", why="the site sends this address to its home page")
     elif url.lower().endswith(".pdf") and "html" in out.get("type", ""):
         out.update(state="moved" if not same_page(url, final) else "changed",
                    why="a PDF was expected but a web page opened")
+    elif host in PERSISTENT:
+        out["state"] = "ok"
     elif not same_page(url, final):
         permanent = any(code in (301, 308) for code, _ in record.hops)
         out.update(state="moved", why=("moved for good" if permanent else "redirects") + f" to {final}")
@@ -228,6 +241,19 @@ def read(urls):
             if i:
                 time.sleep(PAUSE)
             results.append(check(url))
+        # If a site's own home page is "not found" too, the site is down (VCAT was, overnight on
+        # 21 December 2026): its 404s say nothing about our links, so they count as unread this week.
+        if any(r.get("state") == "broken" and r.get("code") in (404, 410) for r in results):
+            parts = urllib.parse.urlsplit(host_urls[0])
+            root = f"{parts.scheme}://{parts.netloc}/"
+            home = next((r for r in results if r["url"] == root), None)
+            if home is None:
+                time.sleep(PAUSE)
+                home = check(root)
+            if home.get("state") not in ("ok", "moved"):
+                for r in results:
+                    if r.get("state") == "broken":
+                        r.update(state="unread", why="the whole site was down: even its home page was not found")
         return results
 
     results = {}
@@ -246,7 +272,7 @@ def compare_titles(results, recorded):
 
 
 ISSUE_TITLE = "Links to check"
-HAND_AFTER = 28   # days a link can stay unreadable before it is listed for a look by hand
+HAND_AFTER = 35   # days a link can go unread, with no check by hand, before the issue lists it
 
 
 def github(method, path, body=None):
@@ -259,14 +285,23 @@ def github(method, path, body=None):
         return json.loads(r.read() or b"null")
 
 
+def by_hand():
+    return json.loads(BY_HAND_FILE.read_text()) if BY_HAND_FILE.exists() else {}
+
+
 def problems(links, today):
     """The links someone needs to act on, with what to do about each."""
-    rows = []
+    rows, hand = [], by_hand()
+    now = datetime.date.fromisoformat(today)
     for url, r in sorted(links.items()):
         state, since = r.get("state"), r.get("since", today)
-        stuck = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(since)).days
-        if state in ("broken", "moved", "changed") or (state == "unread" and stuck >= HAND_AFTER):
+        if state in ("broken", "moved", "changed"):
             rows.append((state, url, r.get("why", ""), r.get("pages", []), since))
+        elif state in ("unread", "hand"):
+            last = (hand.get(url) or {}).get("checked")
+            fresh = last and (now - datetime.date.fromisoformat(last)).days < HAND_AFTER
+            if not fresh and (now - datetime.date.fromisoformat(since)).days >= HAND_AFTER:
+                rows.append(("unread", url, r.get("why", ""), r.get("pages", []), last or since))
     return rows
 
 
@@ -277,7 +312,8 @@ def update_issue(links, today):
     what = {"broken": "Broken: the page has gone. Find where it went, or remove the link.",
             "moved": "Moved: the page has a new address. Change the link to it.",
             "changed": "Title changed: open the page and check it still says what we cite it for.",
-            "unread": f"Could not be read for {HAND_AFTER} days or more: open it in a browser and check it by hand."}
+            "unread": f"Not checked for {HAND_AFTER} days or more, because the site refuses automated checks. "
+                      "Open these in a browser, then record the date in links-by-hand.json."}
     open_issues = [i for i in github("GET", "/issues?state=open&per_page=100")
                    if i["title"] == ISSUE_TITLE and "pull_request" not in i]
     issue = open_issues[0] if open_issues else None
@@ -289,10 +325,17 @@ def update_issue(links, today):
     lines = [f"@{owner} The weekly link check on {today} found {len(rows)} link{'s' if len(rows) != 1 else ''} to look at.", ""]
     for state in ("broken", "moved", "changed", "unread"):
         mine = [r for r in rows if r[0] == state]
-        if mine:
-            lines += [f"**{what[state]}**", ""]
+        if not mine:
+            continue
+        lines += [f"**{what[state]}**", ""]
+        if state == "unread":   # one line per site: these come in blocks
+            sites = {}
+            for _, url, why, pages, since in mine:
+                sites.setdefault(urllib.parse.urlsplit(url).hostname, []).append(url)
+            lines += [f"- {host}: {len(urls)} link{'s' if len(urls) != 1 else ''}" for host, urls in sorted(sites.items())]
+        else:
             lines += [f"- {url}  \n  {why}. On: {', '.join(pages)}. Since {since}." for _, url, why, pages, since in mine]
-            lines.append("")
+        lines.append("")
     lines.append("This issue updates itself each week and closes once every link works. "
                  "Run `python3 scripts/link-watch.py` for the full list.")
     urls = sorted(r[1] for r in rows)
