@@ -1,0 +1,687 @@
+{
+ "about": "Decisions about the unusual words, abbreviations and specialist phrases on this site, for WCAG 2.2 success criteria 3.1.3, 3.1.4 and 3.1.5. Read by scripts/check-vocabulary.py and scripts/check-reading.py. Classes: A explained where it is used (\"near\" quotes the explaining words, which must stay on the page). B in the glossary (\"entry\" is the glossary id). E ordinary, with the reason. A word not listed here and not in the glossary fails the check until someone decides.",
+ "reviewed": {
+  "date": "2026-12-21",
+  "by": "Claude (an AI tool), at Jay Spudvilas's request. A first pass. Not a reading test with people."
+ },
+ "words": {
+  "abbreviation": {
+   "class": "E",
+   "why": "taught in primary school; the glossary heading says what it lists"
+  },
+  "afterthought": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "aloud": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "amici": {
+   "class": "B",
+   "entry": "g-amicus-curiae"
+  },
+  "analysing": {
+   "class": "E",
+   "why": "British spelling of an everyday word"
+  },
+  "answerable": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "appositives": {
+   "class": "B",
+   "entry": "g-appositive"
+  },
+  "bead": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "biweekly": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "bookmark": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "braille": {
+   "class": "E",
+   "why": "the name of a reading system, widely known"
+  },
+  "brightness": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "cascading": {
+   "class": "E",
+   "why": "part of a full name (Cascading Style Sheets) that its own glossary entry explains"
+  },
+  "CERN": {
+   "class": "A",
+   "near": "the European physics laboratory"
+  },
+  "checklists": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "citable": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "classmate": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "commas": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "concede": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "conforms": {
+   "class": "B",
+   "entry": "g-conformance"
+  },
+  "converge": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "courtroom": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "crept": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "cyberbullying": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "debrief": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "embedding": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "encrypted": {
+   "class": "B",
+   "entry": "g-encryption"
+  },
+  "encrypts": {
+   "class": "B",
+   "entry": "g-encryption"
+  },
+  "eprivacy": {
+   "class": "A",
+   "near": "cookie rules"
+  },
+  "erasure": {
+   "class": "A",
+   "near": "have it erased"
+  },
+  "ethernet": {
+   "class": "E",
+   "why": "the usual name of a network cable, listed with Chromebooks and Wi-Fi as examples of classroom equipment"
+  },
+  "expire": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "familiarity": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "foreseeable": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "hypertext": {
+   "class": "E",
+   "why": "part of a full name (HyperText Markup Language) that its own glossary entry explains"
+  },
+  "II": {
+   "class": "E",
+   "why": "a Roman numeral (2) in the title of a published paper"
+  },
+  "IIIC": {
+   "class": "E",
+   "why": "a Part number in the Privacy Act (Part IIIC), written as the Act writes it"
+  },
+  "imaginative": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "incognito": {
+   "class": "A",
+   "near": "Private or incognito windows"
+  },
+  "infer": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "influencer": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "integers": {
+   "class": "B",
+   "entry": "g-integer"
+  },
+  "interruption": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "learners": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "legible": {
+   "class": "B",
+   "entry": "g-legibility"
+  },
+  "lmj": {
+   "class": "E",
+   "why": "part of a DOI, a code copied exactly"
+  },
+  "magnifiers": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "mailbox": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "mishandled": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "misuse": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "narrower": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "navigable": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "observable": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "organise": {
+   "class": "E",
+   "why": "British spelling of an everyday word"
+  },
+  "organising": {
+   "class": "E",
+   "why": "British spelling of an everyday word"
+  },
+  "overruled": {
+   "class": "B",
+   "entry": "g-overrule"
+  },
+  "oversaw": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "paraphrase": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "PECR": {
+   "class": "A",
+   "near": "Privacy and Electronic Communications Regulations"
+  },
+  "personalisation": {
+   "class": "A",
+   "near": "choose the ads you see"
+  },
+  "persuasion": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "phonemic": {
+   "class": "B",
+   "entry": "g-phonemic-awareness"
+  },
+  "planner": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "plural": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "portability": {
+   "class": "A",
+   "near": "take a copy elsewhere"
+  },
+  "practicable": {
+   "class": "B",
+   "entry": "g-as-soon-as-practicable"
+  },
+  "practise": {
+   "class": "E",
+   "why": "British spelling of an everyday word"
+  },
+  "practised": {
+   "class": "E",
+   "why": "British spelling of an everyday word"
+  },
+  "practising": {
+   "class": "E",
+   "why": "British spelling of an everyday word"
+  },
+  "printable": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "quotation": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "readability": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "redesign": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "reframes": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "reframing": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "regroup": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "reloading": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "reopen": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "reopening": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "resilient": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "reuse": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "reviewable": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "reworded": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "rewritten": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "roadmap": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "roadmapping": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "rollout": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "S28": {
+   "class": "E",
+   "why": "part of the court's file number for a case (S28/2023)"
+  },
+  "scalable": {
+   "class": "E",
+   "why": "part of a full name (Scalable Vector Graphics) that its own glossary entry explains"
+  },
+  "scramble": {
+   "class": "E",
+   "why": "everyday word, used as the plain explanation of encryption"
+  },
+  "sender": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "shorten": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "smiley": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "specialised": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "spreadsheet": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "statutorily": {
+   "class": "B",
+   "entry": "g-statutory"
+  },
+  "subsystems": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "summarised": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "timescale": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "tiredness": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "underpinning": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "unexplained": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "unleash": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "unspoken": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "unsupported": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "vitae": {
+   "class": "B",
+   "entry": "g-cv"
+  },
+  "walkthrough": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "weakest": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "wellbeing": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "wellness": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  },
+  "whiteboard": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
+  }
+ },
+ "names": [
+  "Acadience",
+  "Agarwal",
+  "Bowen",
+  "Busch",
+  "Chetty",
+  "Coe",
+  "Cowan",
+  "Dehaene",
+  "Dickinson",
+  "Gallistel",
+  "Gmail",
+  "Goodwin",
+  "Goss",
+  "Grattan",
+  "Guilford",
+  "Hanushek",
+  "Hattie",
+  "Jossey",
+  "Kilpatrick",
+  "Kratochwill",
+  "Neuman",
+  "Roediger",
+  "Routledge",
+  "Scarborough",
+  "Shinn",
+  "Souers",
+  "Springer",
+  "Substack",
+  "Tasmania",
+  "Timperley",
+  "Torgesen",
+  "VanDerHeyden",
+  "Wiliam",
+  "Wittrock"
+ ],
+ "phrases": {
+  "local storage": {
+   "class": "B",
+   "entry": "g-local-storage"
+  },
+  "session storage": {
+   "class": "B",
+   "entry": "g-session-storage"
+  },
+  "storage inspector": {
+   "class": "B",
+   "entry": "g-storage-inspector"
+  },
+  "cross-site tracking": {
+   "class": "B",
+   "entry": "g-cross-site-tracking"
+  },
+  "content blocker": {
+   "class": "B",
+   "entry": "g-content-blocker",
+   "also": [
+    "content blockers"
+   ]
+  },
+  "dashboard": {
+   "class": "B",
+   "entry": "g-dashboard"
+  },
+  "script": {
+   "class": "B",
+   "entry": "g-script",
+   "also": [
+    "scripts"
+   ]
+  },
+  "single requests": {
+   "class": "B",
+   "entry": "g-request"
+  },
+  "profiling": {
+   "class": "B",
+   "entry": "g-profiling"
+  },
+  "automated decisions": {
+   "class": "B",
+   "entry": "g-automated-decision"
+  },
+  "servers": {
+   "class": "B",
+   "entry": "g-server"
+  },
+  "third-party": {
+   "class": "B",
+   "entry": "g-third-party",
+   "also": [
+    "third party"
+   ]
+  },
+  "liable": {
+   "class": "B",
+   "entry": "g-liability",
+   "also": [
+    "liability"
+   ]
+  },
+  "warranty": {
+   "class": "B",
+   "entry": "g-warranty"
+  },
+  "aggregate reports": {
+   "class": "A",
+   "near": "add everyone’s visits together"
+  },
+  "re-identify": {
+   "class": "A",
+   "near": "work out who a visitor is"
+  },
+  "de-identify": {
+   "class": "A",
+   "near": "remove the details that show it is about you"
+  },
+  "legal basis": {
+   "class": "A",
+   "near": "what allows analytics"
+  },
+  "data protection authority": {
+   "class": "A",
+   "near": "the privacy regulator"
+  },
+  "digital signature": {
+   "class": "A",
+   "near": "can tell it came from"
+  },
+  "Google Analytics property": {
+   "class": "A",
+   "near": "a separate set of visit records"
+  },
+  "non-exclusive jurisdiction": {
+   "class": "A",
+   "near": "does not stop a court somewhere else"
+  },
+  "cognitive fatigue": {
+   "class": "B",
+   "entry": "g-cognitive-fatigue"
+  },
+  "consumer guarantee": {
+   "class": "B",
+   "entry": "g-consumer-guarantee"
+  },
+  "fair dealing": {
+   "class": "B",
+   "entry": "g-fair-dealing"
+  },
+  "repository": {
+   "class": "B",
+   "entry": "g-repository",
+   "also": [
+    "repositories"
+   ]
+  },
+  "page address": {
+   "class": "B",
+   "entry": "g-page-address"
+  },
+  "browser history": {
+   "class": "B",
+   "entry": "g-browser-history"
+  },
+  "referrer": {
+   "class": "B",
+   "entry": "g-referrer"
+  },
+  "self-hosted": {
+   "class": "B",
+   "entry": "g-self-hosted"
+  },
+  "JavaScript": {
+   "class": "B",
+   "entry": "g-javascript"
+  },
+  "assistive technology": {
+   "class": "B",
+   "entry": "g-assistive-technology"
+  },
+  "operating system": {
+   "class": "B",
+   "entry": "g-operating-system"
+  },
+  "device type": {
+   "class": "A",
+   "near": "phone, tablet or computer",
+   "pages": [
+    "/legal/"
+   ]
+  },
+  "turnover": {
+   "class": "B",
+   "entry": "g-turnover"
+  },
+  "express": {
+   "class": "A",
+   "near": "stated outright",
+   "pages": [
+    "/legal/"
+   ]
+  }
+ },
+ "senses": {
+  "IP": {
+   "only_in": {
+    "IP address": "g-ip-address",
+    "IP Australia": "g-ip-australia",
+    "Intellectual property (IP)": "g-intellectual-property-ip",
+    "IP (internet protocol) address": "g-ip-address"
+   }
+  }
+ },
+ "reading": {
+  "limit": 9,
+  "summaries": {
+   "/cv/#profile-title": {
+    "by": "cv-plain",
+    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words."
+   },
+   "/cv/#outputs-title": {
+    "by": "cv-plain",
+    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words."
+   },
+   "/cv/#outcomes": {
+    "by": "cv-plain",
+    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words."
+   },
+   "/cv/#experience-title": {
+    "by": "cv-plain",
+    "why": "The CV keeps the wording employers expect. The In short paragraph at the top of the page gives the same story in plain words."
+   }
+  }
+ }
+}

@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+/*
+  Reads the words on every page the way a browser builds them, and prints them as JSON.
+  check-vocabulary.py and check-reading.py use it. It is the same file on jayspudvilas.com,
+  glasscase.org and lightkey.org.
+
+  Usage:   node scripts/page-text.js            every page in sitemap.xml plus 404.html
+           node scripts/page-text.js legal      only pages whose address contains "legal"
+  Needs:   Playwright with Chromium (npm i -g playwright && npx playwright install chromium)
+
+  It serves this folder on a free local port and opens each page with scripts running, so it
+  reads what the scripts add too: the menu, the footer, the cookie notice and the view switch.
+  It reads text whether or not it is showing, so every fold, every state and territory view and
+  every screen-reader label is included. For each block of text it records the box it sits in,
+  the heading it sits under, the part of the page (main, nav, header, footer or notice) and the
+  words, with a second copy that leaves out anything set as code. It also records every
+  accessible name (aria-label, alt, title, placeholder) and every link to the glossary.
+
+  On the glossary page it then tests the search for real: it types each term into the search
+  box and checks that the term's own entry is showing, and presses each letter that has an entry.
+*/
+const http = require('http'), fs = require('fs'), path = require('path');
+let chromium;
+try { ({ chromium } = require('playwright')); } catch (e) {
+  try { ({ chromium } = require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright'))); }
+  catch (e2) { console.error('Playwright is not installed. Run: npm i -g playwright && npx playwright install chromium'); process.exit(2); }
+}
+const ROOT = path.resolve(__dirname, '..');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.xml': 'application/xml', '.pdf': 'application/pdf' };
+function fileFor(u) { const p = decodeURIComponent(u.split(/[?#]/)[0]); for (const c of [p, p + '.html', path.join(p, 'index.html')]) { const f = path.join(ROOT, c); if (f.startsWith(ROOT) && fs.existsSync(f) && fs.statSync(f).isFile()) return f; } return null; }
+const only = process.argv.slice(2).find(a => !a.startsWith('--')) || '';
+const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+const site = (sm.match(/<loc>https?:\/\/[^/]+/) || [''])[0].replace('<loc>', '');
+const PAGES = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(site, '') || '/').concat(['/404.html']).filter(p => (!/\.[a-z0-9]{2,5}$/i.test(p) || /\.html$/.test(p)) && p.includes(only));
+
+function read() {
+  // A block is the nearest box that starts on its own line: anything that is not laid out inline.
+  // Text set side by side in separate boxes (a step number beside its title, a name beside its
+  // phone number) must not run together into one word, so each box is read on its own.
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT']);
+  const SVGBLOCK = new Set(['text', 'title', 'desc']);
+  const CODE = 'code, kbd, samp, pre, var';
+  const shape = new WeakMap();
+  const kind = el => {            // 'block', 'island' (an inline box that still needs a space round it) or 'inline'
+    let k = shape.get(el); if (k) return k;
+    if (el.namespaceURI === 'http://www.w3.org/2000/svg') k = SVGBLOCK.has(el.tagName) ? 'block' : el.tagName === 'tspan' ? 'island' : 'inline';
+    else { const d = getComputedStyle(el).display; k = d === 'inline' || d === 'contents' ? 'inline' : /^inline-/.test(d) ? 'island' : 'block'; }
+    shape.set(el, k); return k;
+  };
+  const blocks = [], index = new Map();
+  let section = '', sectionId = '', h2 = '';
+  const region = el => { const r = el.closest('nav, header, footer, main, [role="dialog"], [role="alertdialog"]'); if (!r) return 'page'; if (r.matches('main')) return 'main'; if (r.matches('nav')) return 'nav'; if (r.matches('footer')) return 'footer'; if (r.matches('header')) return r.closest('main') ? 'main' : 'header'; return 'notice'; };
+  const record = b => {
+    let rec = index.get(b);
+    if (!rec) {
+      const fold = b.closest('details'); const sum = fold && fold.querySelector('summary');
+      rec = { tag: b.tagName.toLowerCase(), id: b.id || '', cls: (b.getAttribute('class') || '').trim(), section, sectionId, h2, region: region(b), fold: sum ? sum.textContent.replace(/\s+/g, ' ').trim() : '', cite: !!b.closest('[data-cite], cite'), text: '', prose: '', last: null };
+      index.set(b, rec); blocks.push(rec);
+    }
+    return rec;
+  };
+  const home = node => { let b = node, island = null; while (b && b !== document.body) { const k = kind(b); if (k === 'block') break; if (k === 'island' && !island) island = b; b = b.parentElement; } return [b || document.body, island]; };
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.nodeType === 1 && SKIP.has(n.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (n.nodeType === 1) {
+      if (/^H[1-3]$/.test(n.tagName)) { section = n.textContent.replace(/\s+/g, ' ').trim(); sectionId = n.id || (n.closest('section[id]') || {}).id || ''; if (n.tagName !== 'H3') h2 = section; }
+      if (n.tagName === 'BR' && n.parentElement) { const rec = index.get(home(n.parentElement)[0]); if (rec) { rec.text += ' '; rec.prose += ' '; } }
+      continue;
+    }
+    const t = n.nodeValue.replace(/\u00ad/g, ''); if (!t.trim()) { const rec = index.get(home(n.parentElement)[0]); if (rec) { rec.text += ' '; rec.prose += ' '; } continue; }
+    const [b, island] = home(n.parentElement);
+    const rec = record(b);
+    const gap = rec.text && island !== rec.last ? ' ' : '';
+    rec.last = island;
+    rec.text += gap + t;
+    rec.prose += gap + (n.parentElement.closest(CODE) ? ' \u2063 ' : t);
+  }
+  for (const r of blocks) { r.text = r.text.replace(/\s+/g, ' ').trim(); r.prose = r.prose.replace(/\s+/g, ' ').trim(); delete r.last; }
+  const names = [];
+  for (const el of document.querySelectorAll('[aria-label], [alt], [title], [placeholder]')) {
+    for (const a of ['aria-label', 'alt', 'title', 'placeholder']) { const v = el.getAttribute(a); if (v && v.trim()) names.push({ attr: a, tag: el.tagName.toLowerCase(), text: v.replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim() }); }
+  }
+  const links = [...document.querySelectorAll('a[href]')].map(a => ({ href: a.getAttribute('href'), text: a.textContent.replace(/\s+/g, ' ').trim() })).filter(l => /glossary/.test(l.href) || /^#g-/.test(l.href));
+  const abbr = [...document.querySelectorAll('abbr')].map(a => ({ text: a.textContent.trim(), title: a.getAttribute('title') || '' }));
+  const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+  return { title: document.title, lang: document.documentElement.lang, blocks: blocks.filter(r => r.text), names, links, abbr, ids };
+}
+
+async function glossary(page) {
+  // Is each entry reachable through the search box and through its letter?
+  return page.evaluate(async () => {
+    const input = document.getElementById('gloss-q'); const out = { search: !!input, entries: [], unreachable: [], letters: [] };
+    const entries = [...document.querySelectorAll('.gloss > div')];
+    const fire = v => { input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); };
+    const buttons = new Map([...document.querySelectorAll('.gloss-az button[data-letter]')].map(b => [b.getAttribute('data-letter'), b]));
+    for (const e of entries) {
+      const dt = e.querySelector('dt'), dd = e.querySelector('dd'); if (!dt) continue;
+      const term = dt.textContent.replace(/\s+/g, ' ').trim(), letter = e.getAttribute('data-letter') || '';
+      const rec = { id: dt.id || '', term, letter, section: (e.closest('section') || {}).id || '', text: dd ? dd.textContent.replace(/\s+/g, ' ').trim() : '', links: dd ? [...dd.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)) : [] };
+      out.entries.push(rec);
+      if (input) {
+        fire(term); if (e.hidden) out.unreachable.push({ term, how: 'typing its name in the search box' });
+        fire('');
+        const b = buttons.get(letter);
+        if (!b) out.unreachable.push({ term, how: 'the A to Z row has no button for ' + (letter || 'its letter') });
+        else { b.click(); if (e.hidden) out.unreachable.push({ term, how: 'pressing the letter ' + letter }); (buttons.get('') || b).click(); }
+      }
+    }
+    out.letters = [...buttons.keys()].filter(Boolean);
+    return out;
+  });
+}
+
+(async () => {
+  const server = http.createServer((req, res) => { const f = fileFor(req.url); if (!f) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.route(u => !u.href.startsWith(base), r => r.abort());   // nothing leaves this machine
+  const out = { site, pages: {}, glossary: null };
+  for (const pg of PAGES) {
+    const page = await ctx.newPage();
+    await page.goto(base + pg, { waitUntil: 'load' });
+    await page.waitForTimeout(250);
+    out.pages[pg] = await page.evaluate(read);
+    if (/^\/glossary/.test(pg)) out.glossary = Object.assign({ page: pg }, await glossary(page));
+    await page.close();
+  }
+  await browser.close(); server.close();
+  process.stdout.write(JSON.stringify(out));
+})().catch(e => { console.error(e); process.exit(2); });
