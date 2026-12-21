@@ -153,6 +153,7 @@
       "name": "After a Data Breach",
       "version": "0.1",
       "style": "alpha",
+      "doi": "10.5281/zenodo.25470805",
       "home": "lightkey:pathways/after-a-data-breach/index.html",
       "pdfs": [
         "lightkey:print/after-a-data-breach/*.pdf"
@@ -170,6 +171,7 @@
       "name": "Making a Privacy Complaint",
       "version": "0.1",
       "style": "alpha",
+      "doi": "10.5281/zenodo.25470809",
       "home": "lightkey:pathways/making-a-privacy-complaint/index.html",
       "pdfs": [
         "lightkey:print/making-a-privacy-complaint/*.pdf"
