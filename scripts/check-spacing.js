@@ -12,6 +12,8 @@
       keep their own rhythm and are not measured against each other;
     - choices too close to the text above them: a set of three or more buttons or tiles (the state and
       territory picker, for example) sits within 24px of text above it that is not its own heading;
+    - an open fold crowding its own button: the first thing shown when a fold (details) opens sits
+      within 14px of the "Show / Hide" line that opened it;
     - two items joined by a bare line break: a box or paragraph holds two separate items with only
       <br> between them, so they sit on consecutive lines with no space. Give each its own <p>.
 
@@ -44,6 +46,7 @@ const WIDTHS = [390, 768, 1280];
 const RULE_GAP = 10;   // px between a separating line and the text beside it
 const BOX_GAP = 11;    // px between a box and the text or box above or below it
 const CHOICE_GAP = 24; // px between a set of choices (state tiles, view buttons) and the text above it
+const FOLD_GAP = 14;   // px between an open fold's Show / Hide line and the first thing it shows
 
 function measure(lim) {
   const out = [];
@@ -155,6 +158,23 @@ function measure(lim) {
     if (near.B && !heading(near.B.el) && near.d < lim.choices) say('choices too close to the text above them', c, Math.max(0, Math.round(near.d)) + 'px below "' + label(near.B.el).slice(0, 40) + '"');
   }
 
+  // 2c. An open fold: what it shows must not crowd the Show / Hide line that opened it
+  const glyphs = (el, first) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.data.trim() && n.parentElement && getComputedStyle(n.parentElement).display !== 'none' && n.parentElement.getClientRects().length ? 1 : 3 });
+    const ns = []; let n; while ((n = w.nextNode())) ns.push(n);
+    const t = first ? ns[0] : ns[ns.length - 1]; if (!t) return null;
+    const r = document.createRange(); r.selectNodeContents(t); const rs = [...r.getClientRects()].filter(x => x.height);
+    return rs.length ? (first ? rs[0] : rs[rs.length - 1]) : null;
+  };
+  for (const d of document.querySelectorAll('main details[open], footer details[open]')) {
+    const sm = d.querySelector(':scope > summary'); if (!sm || skip(sm) || !shown(sm)) continue;
+    let nx = sm.nextElementSibling; while (nx && !shown(nx)) nx = nx.nextElementSibling;
+    if (!nx || nx.closest('[data-spacing-ok]')) continue;
+    const a = glyphs(sm, false), b = glyphs(nx, true); if (!a || !b) continue;
+    const gap = b.top - a.bottom;
+    if (gap < lim.fold) say('an open fold crowds the line that opened it', nx, Math.max(0, Math.round(gap)) + 'px below "' + label(sm).slice(0, 40) + '"');
+  }
+
   // 3. Two items joined by a bare line break
   for (const br of document.querySelectorAll('main br, footer br')) {
     if (skip(br)) continue;
@@ -178,7 +198,7 @@ function measure(lim) {
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch();
   const found = new Map(); let views = 0;
-  const lim = { rule: RULE_GAP, headRule: 6, box: BOX_GAP, headBox: 8, choices: CHOICE_GAP };
+  const lim = { rule: RULE_GAP, headRule: 6, box: BOX_GAP, headBox: 8, choices: CHOICE_GAP, fold: FOLD_GAP };
   const add = (pg, w, where, items) => { for (const it of items) { const k = pg + '|' + it.kind + '|' + it.text; if (!found.has(k)) found.set(k, { pg, kind: it.kind, text: it.text, extra: it.extra, at: [] }); found.get(k).at.push(w + 'px' + (where ? ' ' + where : '')); } };
   for (const pg of PAGES) {
     for (const width of WIDTHS) {
