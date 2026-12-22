@@ -452,6 +452,10 @@
   "breadcrumb": {
    "class": "E",
    "why": "the usual name for the trail of links that shows where a page sits; here it is only the label a screen reader announces for that trail"
+  },
+  "worksheet": {
+   "class": "E",
+   "why": "ordinary: a page you fill in step by step"
   }
  },
  "names": [
