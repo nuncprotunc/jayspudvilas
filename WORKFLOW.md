@@ -62,6 +62,7 @@ Every new page or element reuses what the site already has, so the sites look an
 `/cv/jayden-spudvilas-powell-cv.pdf` is built from `_cv/cv.html` (the underscore keeps that folder off the published site).
 
 - Edit `_cv/cv.html`, then run `node _cv/build.js`. It prints the page to A4 with Chrome and reports the page count; the CV is designed for two pages.
+- Page 2 starts at the section marked `page-top`. If page 1 grows or shrinks, move that class to another section, so that a divider is never the last thing on a page. Added 22 December 2026, after Jay found one stranded at the foot of page 1.
 - When an entry changes, change it on `/cv/` and in `_cv/cv.html` in the same commit, and check `/work/` and the home page for the same item.
 
 ## Corrections

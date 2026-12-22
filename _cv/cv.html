@@ -37,6 +37,8 @@
   /* Sections: the heading on the left, the entries on the right */
   section { display: grid; grid-template-columns: 35.6mm minmax(0, 1fr); column-gap: 0; padding: 3mm 0 2.6mm; border-top: 1.4pt solid var(--heavy); }
   section.first { border-top: 0; }
+  /* Starts page 2: a set break, with no divider left at the foot of page 1 or the top of page 2 */
+  section.page-top { break-before: page; border-top: 0; }
   section > h2 { break-after: avoid; }
   .awards { break-inside: avoid; }
   section > h2 { font: 800 11.8pt/1.12 var(--display); letter-spacing: -0.02em; }
@@ -173,7 +175,7 @@
   </div>
 </section>
 
-<section>
+<section class="page-top">
   <h2>Parliamentary Submissions</h2>
   <div class="body">
     <div class="entry">
