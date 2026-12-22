@@ -11,6 +11,10 @@ wrangler.jsonc
 requirements.txt
 *.py
 scripts/
+# What each page is for, read by scripts/check-depth.js
+page-order.json
+# The register of cases, read by scripts/check-citations.py
+citations.json
 src/
 vendor/babel-*
 node_modules/
