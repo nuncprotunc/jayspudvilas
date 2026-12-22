@@ -16,11 +16,11 @@ Default rule for this repo: whenever a change is made, commit and push immediate
 **Standing rule (Jay, 22 December 2026).** From 10 to 22 December 2026 the job that sends the sitemap to Google showed a green tick 45 times on three sites. Google had refused every one. The job had been told to treat the refusal as a warning, and nobody went back to it.
 
 - **A refusal is a failure.** A job goes red when the thing it exists to do did not happen. Never turn an error into a warning to clear a red tick: fix the cause, or leave it red.
-- **Prove the result, not the setup.** Where the other side keeps a record, read it back: `scripts/submit-sitemap.py` submits, then reads Google's own record and fails if this submission is not in it. A file that exists, or a job that ran, is not proof.
+- **Prove the result, not the setup.** Where the other side keeps a record, read it before and after: the record has to change because of what was just done. A recent time is not proof, because it could belong to an earlier run (GPT found this hole in the first version of the fix, 22 December 2026). `scripts/submit-sitemap.py` compares Google's record from just before the submission with the one after it, on Google's own clock. A file that exists, or a job that ran, is not proof.
 - **An early finish needs its reason.** `scripts/check-jobs.py` fails on `exit 0`, `|| true`, `continue-on-error`, `set +e` and `::warning` in a workflow unless the line above says `# may pass:` and why. It runs on every pull request.
 - **Test the refusals.** `scripts/test-submit-sitemap.py` tries every kind of answer Google can give. A new job that talks to an outside service gets the same.
 - **A check that needs history gets history.** `scripts/check-dates.py` compares pages with their past versions, so it stops if the copy it is given has only the latest commit, or if a git command fails. An empty answer is never read as "nothing changed". Any job that runs it sets `fetch-depth: 0`.
-- **Say what is known.** "Submitted", "crawled" and "indexed" are three different things. Report the one that was checked.
+- **Say what is known.** The sitemap job reports accepted, confirmed, pending and processed, and never one as another. After that, a page can be crawled, indexed and shown in searches: three more things, each with its own evidence. Report the one that was checked.
 - **A step only a person can do is not done until it is done.** Say so plainly at the time, and keep it on the open list.
 
 ## Every content change is a design change
