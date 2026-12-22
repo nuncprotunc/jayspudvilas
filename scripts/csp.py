@@ -82,8 +82,9 @@ def pages():
 def build(html):
     clean = META_RX.sub('\n', html, count=1)
     # One referrer instruction for each page. A page about a sensitive subject
-    # (<html data-lk-no-analytics>) sends no referrer at all.
-    sensitive = re.search(r'<html\b[^>]*\bdata-lk-no-analytics\b', clean)
+    # (<html data-lk-no-analytics>, or data-gc- or data-js- on the sister sites)
+    # sends no referrer at all, as the privacy notice says.
+    sensitive = re.search(r'<html\b[^>]*\bdata-\w+-no-analytics\b', clean)
     want = ('<meta http-equiv="Content-Security-Policy" content="%s">\n'
             '<meta name="referrer" content="%s">\n') % (policy(inline_hashes(clean)),
                                                         'no-referrer' if sensitive else 'strict-origin-when-cross-origin')
