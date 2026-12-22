@@ -1,0 +1,223 @@
+{
+ "about": "The one order for every menu, footer and list of guides or tools on glasscase.org, lightkey.org and jayspudvilas.com. Each site keeps an identical copy: change it here, copy it to the other two, then run python3 scripts/check-order.py on all three. The check fails when a page disagrees with this file. See WORKFLOW.md, \"One order everywhere\".",
+ "sites": {
+  "glasscase.org": {
+   "menu": [
+    [
+     "Tools",
+     "/tools"
+    ],
+    [
+     "Findings",
+     "/findings"
+    ],
+    [
+     "Commentary",
+     "/commentary"
+    ],
+    [
+     "Submissions",
+     "/submissions"
+    ],
+    [
+     "Position Paper",
+     "/position"
+    ]
+   ],
+   "more": [
+    [
+     "Glossary",
+     "/glossary"
+    ],
+    [
+     "Corrections",
+     "/corrections"
+    ],
+    [
+     "Use, Privacy & Legal",
+     "/legal"
+    ]
+   ],
+   "others": [
+    [
+     "LightKey",
+     "https://lightkey.org"
+    ]
+   ]
+  },
+  "lightkey.org": {
+   "menu": [
+    [
+     "Freedom of Information",
+     "/foi"
+    ],
+    [
+     "Privacy Rights",
+     "/privacy"
+    ],
+    [
+     "Pathways",
+     "/pathways"
+    ],
+    [
+     "Position Paper",
+     "/position"
+    ]
+   ],
+   "more": [
+    [
+     "Glossary",
+     "/glossary"
+    ],
+    [
+     "Corrections",
+     "/corrections"
+    ],
+    [
+     "Use, Privacy & Legal",
+     "/legal"
+    ]
+   ],
+   "others": [
+    [
+     "GlassCase",
+     "https://glasscase.org"
+    ]
+   ]
+  },
+  "jayspudvilas.com": {
+   "menu": [
+    [
+     "Work",
+     "/work"
+    ],
+    [
+     "Education",
+     "/education"
+    ],
+    [
+     "CV",
+     "/cv"
+    ],
+    [
+     "Contact",
+     "mailto:jay@jayspudvilas.com"
+    ]
+   ],
+   "more": [
+    [
+     "Glossary",
+     "/glossary"
+    ],
+    [
+     "Use, Privacy & Legal",
+     "/legal"
+    ]
+   ],
+   "others": [
+    [
+     "GlassCase",
+     "https://glasscase.org"
+    ],
+    [
+     "LightKey",
+     "https://lightkey.org"
+    ]
+   ]
+  }
+ },
+ "columns": [
+  "Site",
+  "Pathways",
+  "More",
+  "Elsewhere"
+ ],
+ "family": [
+  "Jay Spudvilas",
+  "GlassCase",
+  "LightKey"
+ ],
+ "elsewhere": [
+  "LinkedIn",
+  "ORCID",
+  "Substack",
+  "Bluesky"
+ ],
+ "guides": {
+  "why": "By topic, in the order of LightKey's header: freedom of information, then privacy. The tribunal guide comes last because both topics can lead to it.",
+  "site": "lightkey.org",
+  "folder": "pathways",
+  "complete": [
+   "index.html",
+   "pathways/index.html"
+  ],
+  "order": [
+   [
+    "Making an FOI Request",
+    "making-an-foi-request"
+   ],
+   [
+    "Challenging an FOI Decision",
+    "challenging-an-foi-decision"
+   ],
+   [
+    "After a Data Breach",
+    "after-a-data-breach"
+   ],
+   [
+    "Making a Privacy Complaint",
+    "making-a-privacy-complaint"
+   ],
+   [
+    "Going to a Tribunal",
+    "going-to-a-tribunal"
+   ]
+  ]
+ },
+ "tools": {
+  "why": "The order of GlassCase's Tools page.",
+  "site": "glasscase.org",
+  "complete": [
+   "tools.html"
+  ],
+  "order": [
+   [
+    "Consideration Matrix",
+    "consideration-matrix"
+   ],
+   [
+    "Redaction Taxonomy",
+    "redaction-taxonomy"
+   ],
+   [
+    "Redaction Logic Visualiser",
+    "redaction-logic-visualiser"
+   ],
+   [
+    "Institutional Stress Mapper",
+    "stress-mapper"
+   ]
+  ]
+ },
+ "legal": [
+  "Not legal advice",
+  "About LightKey",
+  "Accuracy",
+  "Education data",
+  "Copyright and reuse",
+  "Privacy and cookies",
+  "Accessibility",
+  "External links",
+  "Complaints, changes and contact"
+ ],
+ "newest_first": [
+  "corr-log",
+  "work-index"
+ ],
+ "own_order": {
+  "rv-flow": "the steps of one process, in the order they happen"
+ },
+ "no_menu": {
+  "glasscase.org/redaction-logic-visualiser.html": "A full-screen tool that draws its own page, with its own link back to GlassCase."
+ }
+}
