@@ -19,6 +19,7 @@ Default rule for this repo: whenever a change is made, commit and push immediate
 - **Prove the result, not the setup.** Where the other side keeps a record, read it back: `scripts/submit-sitemap.py` submits, then reads Google's own record and fails if this submission is not in it. A file that exists, or a job that ran, is not proof.
 - **An early finish needs its reason.** `scripts/check-jobs.py` fails on `exit 0`, `|| true`, `continue-on-error`, `set +e` and `::warning` in a workflow unless the line above says `# may pass:` and why. It runs on every pull request.
 - **Test the refusals.** `scripts/test-submit-sitemap.py` tries every kind of answer Google can give. A new job that talks to an outside service gets the same.
+- **A check that needs history gets history.** `scripts/check-dates.py` compares pages with their past versions, so it stops if the copy it is given has only the latest commit, or if a git command fails. An empty answer is never read as "nothing changed". Any job that runs it sets `fetch-depth: 0`.
 - **Say what is known.** "Submitted", "crawled" and "indexed" are three different things. Report the one that was checked.
 - **A step only a person can do is not done until it is done.** Say so plainly at the time, and keep it on the open list.
 

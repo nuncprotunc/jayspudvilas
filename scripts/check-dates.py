@@ -48,8 +48,13 @@ VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'met
 TEMPLATES = re.compile(r'(^|/)(template[^/]*|new-page)\.html$')
 
 
-def git(*args):
-    return subprocess.run(['git', '-C', str(ROOT), *args], capture_output=True, text=True).stdout
+def git(*args, missing_ok=False):
+    """What git answers. A failed command stops the check: an empty answer would read as "nothing changed".
+    With missing_ok, a name that does not exist gives an empty answer, which is what the caller asks about."""
+    r = subprocess.run(['git', '-C', str(ROOT), *args], capture_output=True, text=True)
+    if r.returncode and not (missing_ok and r.returncode == 1 and not r.stderr.strip()):
+        sys.exit(f"git {' '.join(args)} failed ({r.returncode}): {r.stderr.strip()[:300]}\nNothing was checked.")
+    return r.stdout
 
 
 class Reader(HTMLParser):
@@ -125,7 +130,7 @@ _TEXT = {}
 
 def text_of(spec):
     """The visible text of a file at a commit, read once per version of the file."""
-    blob = git('rev-parse', '-q', '--verify', spec).strip()
+    blob = git('rev-parse', '-q', '--verify', spec, missing_ok=True).strip()
     if not blob:
         return None
     if blob not in _TEXT:
@@ -150,8 +155,6 @@ def change_after(rel, after):
         when = min(stamp.date(), stamp.astimezone(TZ).date())
         if when <= after:
             continue
-        if SHALLOW and not git('rev-parse', '--verify', '-q', f'{sha}^1'):
-            return None  # the clone's history stops here
         older = text_of(f'{sha}^1:{rel}')
         if older is None:
             for row in git('diff', '-M', '--name-status', f'{sha}^1', sha).splitlines():
@@ -256,8 +259,8 @@ SHALLOW = git('rev-parse', '--is-shallow-repository').strip() == 'true'
 def main():
     listing = '--list' in sys.argv
     if SHALLOW:
-        print('Note: this clone has only part of its history (run `git fetch --unshallow`). '
-              'Pages whose last change is older than that are not checked.')
+        sys.exit('This clone has only part of its history, so page dates cannot be checked against it. Run '
+                 '`git fetch --unshallow`, or give the job `fetch-depth: 0`.')
     pages = [p for p in git('ls-files', '*.html').split() if not TEMPLATES.search(p)]
     sitemap = sitemap_dates()
     cache, problems, checked, fixes = {}, [], 0, []
