@@ -7,7 +7,10 @@
 //   node scripts/check-404.js                          this folder, served the way the live site serves it
 //   node scripts/check-404.js https://example.org      the live site: run it after every change to 404.html
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('playwright');
+let chromium;
+try { ({ chromium } = require('playwright')); } catch (e) {                  // installed for the whole computer
+  ({ chromium } = require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')));
+}
 const ROOT = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 
