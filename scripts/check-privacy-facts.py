@@ -86,6 +86,14 @@ if "searchParams.set('s'" in js_all:
     for phrase in ('are not sent to us', 'does not receive them', 'Nothing in local or session storage is sent', 'so it is not in your browser history'):
         if phrase in plain:
             problems.append(f'The notice says "{phrase}", but a saved value (the state or territory) also goes into the page address, which the host receives. Reword it.')
+# 5. Pages with no analytics also tell the browser not to pass their address on, before any script loads
+for q in sorted(ROOT.rglob('*.html')):
+    if 'node_modules' in q.parts: continue
+    h = q.read_text(errors='ignore')
+    if not re.search(r'<html\b[^>]*\bdata-\w+-no-analytics\b', h): continue
+    r, first = re.search(r'<meta name="referrer" content="no-referrer">', h), re.search(r'<script\b', h)
+    if not r: problems.append(f'{q.relative_to(ROOT)} must carry <meta name="referrer" content="no-referrer">: the notice says it does not pass its address on. Run python3 scripts/csp.py.')
+    elif first and first.start() < r.start(): problems.append(f'{q.relative_to(ROOT)}: a script loads before the no-referrer instruction. Move the script below it.')
 if problems:
     print('Privacy facts: %d problem(s).\n' % len(problems) + '\n'.join('  ' + p for p in problems)); sys.exit(1)
 print(f'Privacy facts passed: {len(listed)} saved items in the notice match the code ({len([1 for s,_ in listed if s=="cookie"])} cookies, {len([1 for s,_ in listed if s!="cookie"])} storage items), and the cookie lifetime in the notice is the one the consent script sets.')
