@@ -22,6 +22,10 @@ jobs:
         run: python3 scripts/csp.py --check
       - name: Old page addresses redirect permanently
         run: python3 scripts/redirects.py --check
+      - name: No automatic job hides its own failure
+        run: python3 scripts/check-jobs.py
+      - name: The sitemap job fails on every kind of refusal
+        run: python3 scripts/test-submit-sitemap.py
       - name: Every case citation matches the register
         run: python3 scripts/check-citations.py
 
@@ -36,5 +40,9 @@ jobs:
           node-version: '22'
       - name: Install the browser the check uses
         run: npm install -g playwright@1.63.0 && playwright install --with-deps chromium
+      - name: The page-not-found page never passes a missing address on
+        run: node scripts/check-404.js
+      - name: Google Analytics is never told a private part of an address
+        run: node scripts/check-analytics.js
       - name: Phone screens to the main part, and keyboard order
         run: node scripts/check-depth.js --list

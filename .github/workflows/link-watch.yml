@@ -50,6 +50,7 @@ jobs:
           git config user.name 'Link watch'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add link-status.json
+          # may pass: the reading succeeded and found nothing new to save
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
           git commit -q -m "Link watch: $(TZ=Australia/Melbourne date +%F)"
           git pull -q --rebase origin main
@@ -77,7 +78,9 @@ jobs:
             python3 scripts/link-watch.py --read --write --summary "$GITHUB_STEP_SUMMARY"
             echo '::group::link-status.json'; cat link-status.json; echo '::endgroup::'
           else
+            # may pass: grep exits 1 when no page changed, which is not an error
             pages=$(echo "$changed" | grep -E '\.html$' || true)
+            # may pass: there are no links to check
             [ -z "$pages" ] && { echo 'No pages changed.'; exit 0; }
             python3 scripts/link-watch.py --read --pages $pages --strict --summary "$GITHUB_STEP_SUMMARY"
           fi

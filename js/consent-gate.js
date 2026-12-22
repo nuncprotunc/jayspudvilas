@@ -65,14 +65,27 @@
     });
     gtag('js', new Date());
     /* The cookie lasts 60 days after the last visit (Google's default is two
-       years), matching the 2-month retention set in the property. */
+       years), matching the 2-month retention set in the property.
+       Google gets each page's address with nothing after it: a ?query or a
+       #part can hold something private. It gets only the name of the website
+       a visitor came from, never the page there, and nothing at all about the
+       page before on this site. scripts/check-analytics.js reads what would
+       be sent and fails if any of that gets through. */
     gtag('config', GA_ID, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      cookie_expires: 60 * 24 * 60 * 60
+      cookie_expires: 60 * 24 * 60 * 60,
+      page_location: location.origin + location.pathname,
+      page_referrer: cameFrom()
     });
   }
 
+  function cameFrom() {
+    try {
+      var from = new URL(document.referrer).origin;
+      return from === location.origin ? '' : from + '/';
+    } catch (e) { return ''; }
+  }
 
   function loadAll() {
     // The page-not-found page never loads analytics: a mistyped or old address can hold something private.
