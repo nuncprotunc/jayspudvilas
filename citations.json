@@ -1,0 +1,497 @@
+{
+ "about": "Every case cited on glasscase.org, lightkey.org and jayspudvilas.com, once. The copy in the glasscase repository is the master; the other two keep an identical copy. Read by scripts/check-citations.py. The parts are stored separately so that a new edition of the Australian Guide to Legal Citation is one change here and one pass over the pages. \"paragraphs\" gives the report page each paragraph is on: null means the page has not been confirmed, and an empty string means the case is not reported, so a paragraph number is enough. Never fill a page in from memory, a search result or an automated summary. \"checked\" says what was actually read. This file is not legal advice, and a correct citation does not mean the case says what the page says it does.",
+ "style": "AGLC4",
+ "updated": "2026-12-22",
+ "cases": [
+  {
+   "key": "al-kateb",
+   "name": "Al-Kateb v Godwin",
+   "year": 2004,
+   "volume": 219,
+   "series": "CLR",
+   "page": 562,
+   "medium_neutral": null,
+   "link": null,
+   "checked": "as cited on the page; not opened again in this audit and no page or paragraph is relied on"
+  },
+  {
+   "key": "buadromo",
+   "name": "Minister for Home Affairs v Buadromo",
+   "year": 2018,
+   "volume": 267,
+   "series": "FCR",
+   "page": 320,
+   "medium_neutral": "[2018] FCAFC 151",
+   "link": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2018/2018fcafc0151",
+   "paragraphs": {
+    "[42]": null,
+    "[45]": null
+   },
+   "judges": {
+    "[42]": "Besanko, Barker and Bromwich JJ",
+    "[45]": "Besanko, Barker and Bromwich JJ"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "davis",
+   "name": "Major Transport Infrastructure Authority v Davis",
+   "medium_neutral": "[2022] VCAT 123",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/vic/VCAT/2022/123.html",
+   "paragraphs": {
+    "[47]–[49]": "",
+    "[64]": "",
+    "[79]–[86]": ""
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "drake",
+   "name": "Drake v Minister for Immigration and Ethnic Affairs",
+   "year": 1979,
+   "volume": 46,
+   "series": "FLR",
+   "page": 409,
+   "medium_neutral": null,
+   "link": null,
+   "pages": [
+    "419"
+   ],
+   "judges": {
+    "419": "Bowen CJ and Deane J"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "hossain",
+   "name": "Hossain v Minister for Immigration and Border Protection",
+   "year": 2018,
+   "volume": 264,
+   "series": "CLR",
+   "page": 123,
+   "medium_neutral": "[2018] HCA 34",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2018/34.html",
+   "checked": "report citation matches how the High Court cites it in a judgment on file, December 2026"
+  },
+  {
+   "key": "li",
+   "name": "Minister for Immigration and Citizenship v Li",
+   "year": 2013,
+   "volume": 249,
+   "series": "CLR",
+   "page": 332,
+   "medium_neutral": "[2013] HCA 18",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/18.html",
+   "paragraphs": {
+    "[66]": "363",
+    "[68]": "364",
+    "[76]": "367"
+   },
+   "judges": {
+    "[66]": "Hayne, Kiefel and Bell JJ",
+    "[68]": "Hayne, Kiefel and Bell JJ",
+    "[76]": "Hayne, Kiefel and Bell JJ"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "lim",
+   "name": "Chu Kheng Lim v Minister for Immigration, Local Government and Ethnic Affairs",
+   "year": 1992,
+   "volume": 176,
+   "series": "CLR",
+   "page": 1,
+   "medium_neutral": null,
+   "link": null,
+   "checked": "as cited on the page; not opened again in this audit and no page or paragraph is relied on"
+  },
+  {
+   "key": "lpdt",
+   "name": "LPDT v Minister for Immigration, Citizenship, Migrant Services and Multicultural Affairs",
+   "short": "LPDT",
+   "year": 2024,
+   "volume": 280,
+   "series": "CLR",
+   "page": 321,
+   "medium_neutral": "[2024] HCA 12",
+   "link": "https://www.hcourt.gov.au/showCase/2024/HCA/12",
+   "paragraphs": {
+    "[2]–[7]": "325–7",
+    "[6]": "327",
+    "[14]": "328–9"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "m1",
+   "name": "Plaintiff M1/2021 v Minister for Home Affairs",
+   "year": 2022,
+   "volume": 275,
+   "series": "CLR",
+   "page": 582,
+   "medium_neutral": "[2022] HCA 17",
+   "link": "https://www.hcourt.gov.au/showCase/2022/HCA/17",
+   "paragraphs": {
+    "[23]": "598",
+    "[24]": "598–9",
+    "[25]": "599",
+    "[26]": "599–600"
+   },
+   "judges": {
+    "[23]": "Kiefel CJ, Keane, Gordon and Steward JJ",
+    "[24]": "Kiefel CJ, Keane, Gordon and Steward JJ",
+    "[25]": "Kiefel CJ, Keane, Gordon and Steward JJ",
+    "[26]": "Kiefel CJ, Keane, Gordon and Steward JJ"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "mcqueen",
+   "name": "Minister for Immigration, Citizenship and Multicultural Affairs v McQueen",
+   "year": 2024,
+   "volume": 282,
+   "series": "CLR",
+   "page": 1,
+   "medium_neutral": "[2024] HCA 11",
+   "link": "https://www.hcourt.gov.au/showCase/2024/HCA/11",
+   "paragraphs": {
+    "[28]": null,
+    "[36]": null
+   },
+   "judges": {
+    "[28]": "Gageler CJ, Gordon, Edelman, Steward and Gleeson JJ",
+    "[36]": "Gageler CJ, Gordon, Edelman, Steward and Gleeson JJ"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "meneling",
+   "name": "R v Toohey; Ex parte Meneling Station Pty Ltd",
+   "year": 1982,
+   "volume": 158,
+   "series": "CLR",
+   "page": 327,
+   "medium_neutral": "[1982] HCA 69",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1982/69.html",
+   "checked": "as cited on the page; not opened again in this audit and no page or paragraph is relied on"
+  },
+  {
+   "key": "mpwerempwer",
+   "name": "Mpwerempwer Aboriginal Corporation RNTBC v Minister for Territory Families and Urban Housing as delegate of the Minister for the Environment",
+   "medium_neutral": "[2026] HCA 23",
+   "link": "https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/mpwerempwer-aboriginal-corporation-rntbc-v-minister-territory-families-and-urban-housing-delegate-minister-environment",
+   "paragraphs": {
+    "[60]–[61]": "",
+    "[64]": ""
+   },
+   "judges": {
+    "[60]–[61]": "Gordon, Steward, Gleeson and Beech-Jones JJ",
+    "[64]": "Gordon, Steward, Gleeson and Beech-Jones JJ"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "mzzzw",
+   "name": "MZZZW v Minister for Immigration and Border Protection",
+   "year": 2015,
+   "volume": 234,
+   "series": "FCR",
+   "page": 154,
+   "medium_neutral": "[2015] FCAFC 133",
+   "link": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2015/2015fcafc0133",
+   "paragraphs": {
+    "[31]": "163",
+    "[66]": "172–3",
+    "[69]": null
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "nzyq",
+   "name": "NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs",
+   "year": 2023,
+   "volume": 280,
+   "series": "CLR",
+   "page": 137,
+   "medium_neutral": "[2023] HCA 37",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2023/37.html",
+   "paragraphs": {
+    "[23]": null,
+    "[39]": "157",
+    "[45]": null
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "nzyq-transcript",
+   "name": "Transcript of Proceedings, NZYQ v Minister for Immigration, Citizenship and Multicultural Affairs",
+   "medium_neutral": "[2023] HCATrans 154",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/other/HCATrans/2023/154.html",
+   "checked": "as cited on the page; not opened again in this audit and no page or paragraph is relied on"
+  },
+  {
+   "key": "osmond",
+   "name": "Public Service Board (NSW) v Osmond",
+   "year": 1986,
+   "volume": 159,
+   "series": "CLR",
+   "page": 656,
+   "medium_neutral": "[1986] HCA 7",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/7.html",
+   "checked": "as cited on the page; not opened again in this audit and no page or paragraph is relied on"
+  },
+  {
+   "key": "patrick-ag",
+   "name": "Attorney-General (Cth) v Patrick",
+   "year": 2024,
+   "volume": 305,
+   "series": "FCR",
+   "page": 1,
+   "medium_neutral": "[2024] FCAFC 126",
+   "link": null,
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "patrick-no2",
+   "name": "Patrick v Australian Information Commissioner (No 2)",
+   "medium_neutral": "[2023] FCA 530",
+   "link": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2023/2023fca0530",
+   "paragraphs": {
+    "[5]": "",
+    "[6]": "",
+    "[7]": "",
+    "[5]–[7]": ""
+   },
+   "judges": {
+    "[5]–[7]": "Wheelahan J"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "patrick-appeal",
+   "name": "Patrick v Australian Information Commissioner",
+   "year": 2024,
+   "volume": 304,
+   "series": "FCR",
+   "page": 1,
+   "medium_neutral": "[2024] FCAFC 93",
+   "link": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2024/2024fcafc0093",
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "peko",
+   "name": "Minister for Aboriginal Affairs v Peko-Wallsend Ltd",
+   "year": 1986,
+   "volume": 162,
+   "series": "CLR",
+   "page": 24,
+   "medium_neutral": "[1986] HCA 40",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html",
+   "pages": [
+    "39–40"
+   ],
+   "judges": {
+    "39–40": "Mason J"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "second-territory",
+   "name": "Queensland v Commonwealth",
+   "year": 1977,
+   "volume": 139,
+   "series": "CLR",
+   "page": 585,
+   "medium_neutral": null,
+   "link": null,
+   "checked": "as cited on the page; not opened again in this audit and no page or paragraph is relied on"
+  },
+  {
+   "key": "smeaton-accs",
+   "name": "Smeaton v Accident Compensation Conciliation Service",
+   "medium_neutral": "[2010] VCAT 1236",
+   "link": "https://jade.io/article/197124",
+   "judges": {
+    "all": "Deputy President Macnamara"
+   },
+   "checked": "as cited on the page; not opened again in this audit and no page or paragraph is relied on"
+  },
+  {
+   "key": "smeaton-wca",
+   "name": "Smeaton v Victorian WorkCover Authority",
+   "medium_neutral": "[2009] VCAT 1977",
+   "link": "https://jade.io/article/118060",
+   "judges": {
+    "all": "Member Proctor"
+   },
+   "checked": "as cited on the page; not opened again in this audit and no page or paragraph is relied on"
+  },
+  {
+   "key": "szmta",
+   "name": "Minister for Immigration and Border Protection v SZMTA",
+   "year": 2019,
+   "volume": 264,
+   "series": "CLR",
+   "page": 421,
+   "medium_neutral": "[2019] HCA 3",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2019/3.html",
+   "checked": "report citation matches how the High Court cites it in a judgment on file, December 2026"
+  },
+  {
+   "key": "wingfoot",
+   "name": "Wingfoot Australia Partners Pty Ltd v Kocak",
+   "year": 2013,
+   "volume": 252,
+   "series": "CLR",
+   "page": 480,
+   "medium_neutral": "[2013] HCA 43",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/43.html",
+   "paragraphs": {
+    "[43]": "497–8"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "wsl",
+   "name": "Minister for Immigration and Ethnic Affairs v Wu Shan Liang",
+   "year": 1996,
+   "volume": 185,
+   "series": "CLR",
+   "page": 259,
+   "medium_neutral": "[1996] HCA 6",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1996/6.html",
+   "pages": [
+    "272"
+   ],
+   "judges": {
+    "272": "Brennan CJ, Toohey, McHugh and Gummow JJ"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "yf",
+   "name": "‘YF’ and Services Australia (Freedom of Information)",
+   "short": "“YF” and Services Australia",
+   "medium_neutral": "[2021] AICmr 59",
+   "link": "https://classic.austlii.edu.au/au/cases/cth/AICmr/2021/59.html",
+   "checked": "not opened again in this audit"
+  },
+  {
+   "key": "yusuf",
+   "name": "Minister for Immigration and Multicultural Affairs v Yusuf",
+   "year": 2001,
+   "volume": 206,
+   "series": "CLR",
+   "page": 323,
+   "medium_neutral": "[2001] HCA 30",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2001/30.html",
+   "paragraphs": {
+    "[69]": "346",
+    "[74]": "348"
+   },
+   "judges": {
+    "[69]": "McHugh, Gummow and Hayne JJ",
+    "[74]": "McHugh, Gummow and Hayne JJ"
+   },
+   "checked": "read in the judgment or a court source, December 2026"
+  }
+ ],
+ "allowed": [
+  {
+   "site": "glasscase.org",
+   "page": "consideration-matrix.html",
+   "cite": "[2024] HCA 11",
+   "why": "Inside the title of an article, which is quoted as published."
+  },
+  {
+   "site": "glasscase.org",
+   "page": "consideration-matrix.html",
+   "cite": "[2024] HCA 12",
+   "why": "Inside the title of an article, and in the version history, which records what version 0.4 said."
+  },
+  {
+   "site": "glasscase.org",
+   "page": "consideration-matrix.html",
+   "cite": "(2024) 418 ALR 133",
+   "why": "Inside the title of an article, which is quoted as published."
+  },
+  {
+   "site": "glasscase.org",
+   "page": "commentary/edition-1-deemed-refusals.html",
+   "cite": "[2024] FCAFC 126",
+   "why": "A correction note repeats the citation as it was first printed."
+  },
+  {
+   "site": "glasscase.org",
+   "page": "corrections.html",
+   "cite": "[2024] FCAFC 126",
+   "why": "A correction note repeats the citation as it was first printed."
+  },
+  {
+   "site": "glasscase.org",
+   "page": "glossary.html",
+   "cite": "*",
+   "why": "Shows what a citation looks like."
+  },
+  {
+   "site": "jayspudvilas.com",
+   "page": "glossary/index.html",
+   "cite": "*",
+   "why": "Shows what a citation looks like."
+  }
+ ],
+ "later_references": {
+  "about": "Pages that give a paragraph number on its own after naming the case, and which case it belongs to.",
+  "glasscase.org": {
+   "commentary/edition-2-reasons-decisions.html": "yf",
+   "commentary/edition-3-when-review-cant-reach.html": "patrick-no2",
+   "consideration-matrix.html": "mzzzw",
+   "corrections.html": "yusuf"
+  },
+  "jayspudvilas.com": {
+   "work/court-observation/index.html": "nzyq"
+  }
+ },
+ "unresolved": [
+  {
+   "case": "mcqueen",
+   "needs": "The report pages for [28] and [36].",
+   "where": "Commonwealth Law Reports, on Westlaw"
+  },
+  {
+   "case": "yusuf",
+   "needs": "Confirm [74] is at 348. It was worked out from the paragraphs either side, not read on the page.",
+   "where": "Commonwealth Law Reports, on Westlaw"
+  },
+  {
+   "case": "peko",
+   "needs": "The page where Mason J says “correct, update or elucidate” (44 or 45). The site quotes it with no page.",
+   "where": "Commonwealth Law Reports, on Westlaw"
+  },
+  {
+   "case": "mzzzw",
+   "needs": "The report page for [69].",
+   "where": "Federal Court Reports, on Westlaw"
+  },
+  {
+   "case": "buadromo",
+   "needs": "The report pages for [42] and [45].",
+   "where": "Federal Court Reports, on Westlaw"
+  },
+  {
+   "case": "nzyq",
+   "needs": "The report pages for [23] and [45].",
+   "where": "Commonwealth Law Reports, on Westlaw"
+  },
+  {
+   "case": "smeaton-accs",
+   "needs": "Paragraph numbers for the points Edition 5 takes from this decision and from Smeaton v Victorian WorkCover Authority.",
+   "where": "The two decisions"
+  },
+  {
+   "case": "mpwerempwer",
+   "needs": "Whether it has been reported yet. If so, replace the medium neutral citation.",
+   "where": "Commonwealth Law Reports, on Westlaw"
+  }
+ ]
+}

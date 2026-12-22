@@ -22,3 +22,19 @@ jobs:
         run: python3 scripts/csp.py --check
       - name: Old page addresses redirect permanently
         run: python3 scripts/redirects.py --check
+      - name: Every case citation matches the register
+        run: python3 scripts/check-citations.py
+
+  main-part-first:
+    name: The main part of every page comes first on a phone
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the browser the check uses
+        run: npm install -g playwright@1.63.0 && playwright install --with-deps chromium
+      - name: Phone screens to the main part, and keyboard order
+        run: node scripts/check-depth.js --list

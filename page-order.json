@@ -1,0 +1,48 @@
+{
+ "about": "What each page is for, and how far down a phone screen that part may start. Read by scripts/check-depth.js. See WORKFLOW.md, \"The main part comes first\". 'main' finds the part, 'what' names it in plain words. A page over the limit has its own 'max' and a 'why'.",
+ "limit": 1.5,
+ "pages": {
+  "/": {
+   "main": "#paths-title",
+   "what": "where to go"
+  },
+  "/cv/": {
+   "main": "#education-title",
+   "what": "education",
+   "max": 2.6,
+   "why": "The profile and capabilities come first by convention, and the PDF button is in the first screen."
+  },
+  "/work/": {
+   "main": "main h3",
+   "what": "the first work"
+  },
+  "/work/court-observation/": {
+   "main": "h2:has-text(\"Observation Template\")",
+   "what": "the template"
+  },
+  "/education/": {
+   "main": "main h2",
+   "what": "the teaching"
+  },
+  "/education/curriculum/": {
+   "main": "main h2",
+   "what": "the curriculum"
+  },
+  "/education/methods/": {
+   "main": "main h2",
+   "what": "the methods"
+  },
+  "/glossary/": {
+   "main": "main input",
+   "what": "the search box"
+  },
+  "/legal/": {
+   "main": "h2:has-text(\"At a glance\")",
+   "what": "the summary"
+  },
+  "/404.html": {
+   "main": "main a",
+   "what": "a way back"
+  }
+ }
+}
