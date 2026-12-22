@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<script src="/js/consent-gate.js?v=20261221-notfound" defer></script>
+<script src="/js/consent-gate.js?v=20261222-lesstogoogle" defer></script>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7Tito8d2lU5q+QETHKsgCFkDnbUp5NX9tU5yuelSl8w=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -335,7 +335,7 @@ For permission to use content beyond the scope described above, contact <a href=
 
 <h3 id="analytics">Analytics</h3>
 <p data-shared="analytics-use">I use Google Analytics 4, provided by Google, to see which pages people read and to improve them. I do not use it for advertising. I do not sell personal data. I do not combine analytics with other data to build up a picture of any one person, which is called profiling. I do not try to work out who a visitor is (re-identify them). I look only at reports that add everyone&rsquo;s visits together (aggregate reports).</p>
-<p data-shared="analytics-features">I have turned off every Google Analytics feature I do not need. It still records page views, file downloads and how long each page is in view, plus the site you came from, your browser, your operating system (such as Windows or iOS) and your language. It records your country and region but not your city. It records your device type (phone, tablet or computer) but not its make, model or screen size. Tracking of scrolling, links to other sites, site search, video and forms is off. So is Google signals, a feature that links visits to signed-in Google accounts. So is ad personalisation, which uses what you do online to choose the ads you see.</p>
+<p data-shared="analytics-features">I have turned off every Google Analytics feature I do not need. It still records page views, file downloads and how long each page is in view, plus the site you came from, your browser, your operating system (such as Windows or iOS) and your language. It gets each page&rsquo;s address without anything after a ? or a #, and only the name of the site you came from, never the page there. It records your country and region but not your city. It records your device type (phone, tablet or computer) but not its make, model or screen size. Tracking of scrolling, links to other sites, site search, video and forms is off. So is Google signals, a feature that links visits to signed-in Google accounts. So is ad personalisation, which uses what you do online to choose the ads you see.</p>
 <p data-shared="analytics-cookies">Google Analytics sets cookies. When a page loads, it uses your IP address to work out your country and region. Google states that Google Analytics 4 does not then log or store the IP address. I have set Google Analytics to keep the details of each visit for 2 months. Google then deletes them in a clean-up it runs once a month. Totals in standard reports, such as how often a page was read, are kept longer. The cookies are set to expire 60 days after your last visit. Your browser may remove them sooner.</p>
 <p data-shared="analytics-separate">Google Analytics calls each separate collection of data a property. I use a different property for each of my three websites (jayspudvilas.com, glasscase.org and lightkey.org). I do not follow you from one site to another, which is called cross-site tracking, and I do not combine their data.</p>
 <p data-shared="analytics-notfound">Google Analytics never loads on my page-not-found page, whatever you chose on the banner. A wrong or old address can hold something private. For the same reason, that page tells your browser not to pass its address on to the next page you open.</p>
@@ -555,15 +555,29 @@ This notice applies to jayspudvilas.com only. Related sites have their own notic
 <h3 id="changes">Changes to this notice</h3>
 <p data-shared="changes-notice">If I plan to collect more personal information, use it for a new purpose, share it more widely or keep it for longer, I will post a notice on the affected pages at least 30 days before the change takes effect. I will explain what is changing, when it starts and what choices you have.</p>
 <p data-shared="changes-limits">If a change goes beyond the analytics choice you previously made, the changed analytics will stay off unless you accept them. Corrections and changes that reduce data collection can take effect immediately. If I need to act sooner to protect people or comply with the law, I will explain the change as soon as I can lawfully do so. The date at the top of this page shows when this notice last changed.</p>
-<p class="legal-latest" data-latest-change><b>Latest change to what I do (21 December 2026).</b> Google Analytics no longer loads on my page-not-found page, and that page now tells your browser not to pass its address on. If you open a wrong or old address, that address is not sent to Google, and it is not passed to the next page you open.</p>
+<p class="legal-latest" data-latest-change><b>Latest change to what I do (22 December 2026).</b> I found that when someone followed a link on this site from my page-not-found page, their browser could carry the address they had tried to the next page. If they had accepted analytics, Google Analytics could also receive that address. This notice had said since 21 December that this did not happen. I corrected it and tested the change on the live site. A wrong or old address is no longer passed on. I have not established whether any personal information was sent to Google this way before the fix.</p>
 <details class="legal-more" id="privacy-history"><summary>History of privacy changes</summary>
 <p>Each change says whether what I do changed, or only what I say about it.</p>
 <div class="data-list">
 <div class="data-item">
+<h4>22 December 2026 <span class="legal-tag">What I do changed</span></h4>
+<dl>
+<dt>Change</dt><dd>I found that when someone followed a link on this site from my page-not-found page, their browser could carry the address they had tried to the next page. If they had accepted analytics, Google Analytics could also receive that address. This notice had said since 21 December that this did not happen. I corrected it and tested the change on the live site.</dd>
+<dt>What it means for you</dt><dd>A wrong or old address is no longer passed on. I have not established whether any personal information was sent to Google this way before the fix.</dd>
+</dl>
+</div>
+<div class="data-item">
+<h4>22 December 2026 <span class="legal-tag">What I do changed</span></h4>
+<dl>
+<dt>Change</dt><dd>I now send Google Analytics less. It gets a page&rsquo;s address without anything after a ? or a #, and only the name of the website you came from, not the page there.</dd>
+<dt>What it means for you</dt><dd>If you accept analytics, anything private in those parts of an address is no longer sent to Google.</dd>
+</dl>
+</div>
+<div class="data-item">
 <h4>21 December 2026 <span class="legal-tag">What I do changed</span></h4>
 <dl>
 <dt>Change</dt><dd>Google Analytics no longer loads on my page-not-found page, and that page now tells your browser not to pass its address on.</dd>
-<dt>What it means for you</dt><dd>If you open a wrong or old address, that address is not sent to Google, and it is not passed to the next page you open.</dd>
+<dt>What it means for you</dt><dd>If you open a wrong or old address, that address is not sent to Google, and it is not passed to the next page you open. On this site the part about the next page did not work until 22 December: see that entry.</dd>
 </dl>
 </div>
 <div class="data-item">

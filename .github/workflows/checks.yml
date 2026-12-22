@@ -42,5 +42,7 @@ jobs:
         run: npm install -g playwright@1.63.0 && playwright install --with-deps chromium
       - name: The page-not-found page never passes a missing address on
         run: node scripts/check-404.js
+      - name: Google Analytics is never told a private part of an address
+        run: node scripts/check-analytics.js
       - name: Phone screens to the main part, and keyboard order
         run: node scripts/check-depth.js --list
