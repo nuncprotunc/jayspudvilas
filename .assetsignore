@@ -13,6 +13,8 @@ requirements.txt
 scripts/
 # What each page is for, read by scripts/check-depth.js
 page-order.json
+# The one order for menus and lists, read by scripts/check-order.py
+site-order.json
 # The register of cases, read by scripts/check-citations.py
 citations.json
 src/

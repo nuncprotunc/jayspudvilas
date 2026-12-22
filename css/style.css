@@ -3007,3 +3007,7 @@ a[href^="tel:"], .nb { white-space: nowrap; }
 
 /* Paper is white in the dark theme too: Chrome colours the page margins from the colour scheme */
 @media print { html:root { color-scheme: light; } html, body { background: #fff !important; } }
+
+/* Site links for a browser without JavaScript. js/components.js puts the full header in their place. */
+.nav-fallback { max-width: var(--max); margin-inline: auto; padding: 14px var(--gutter); line-height: 2; }
+.nav-fallback a { display: inline-block; }

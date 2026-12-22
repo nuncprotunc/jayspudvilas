@@ -22,6 +22,14 @@ jobs:
         run: python3 scripts/csp.py --check
       - name: Old page addresses redirect permanently
         run: python3 scripts/redirects.py --check
+      - name: Menus, footers and lists follow the one order
+        run: python3 scripts/check-order.py
+      - name: The order check fails on every kind of disorder
+        run: python3 scripts/test-check-order.py
+      - name: Links, menus and the sitemap are complete
+        run: python3 scripts/check-link-targets.py
+      - name: Wording the three sites share matches its master copy
+        run: python3 scripts/publish-text.py
       - name: No automatic job hides its own failure
         run: python3 scripts/check-jobs.py
       - name: The sitemap job fails on every kind of refusal
