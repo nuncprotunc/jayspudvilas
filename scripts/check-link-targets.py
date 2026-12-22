@@ -144,8 +144,8 @@ def sitemap_errors(pages):
                 return datetime.date.today().isoformat()
             return subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=ROOT,
                                   capture_output=True, text=True, check=True).stdout.strip() or None
-        except (OSError, subprocess.CalledProcessError):
-            return None
+        except (OSError, subprocess.CalledProcessError) as e:
+            sys.exit(f'git could not say when {rel} last changed: {e}')
 
     listed = set()
     for url in locs:

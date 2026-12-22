@@ -1,15 +1,15 @@
 name: Resubmit sitemap to Google
 
-# Runs after any change to sitemap.xml reaches main (every page change
-# updates its lastmod there), waits until the live site serves the new
-# sitemap, then resubmits it in Search Console. No stored keys: GitHub
-# signs in to Google Cloud project site-sitemaps through workload
-# identity federation, as sitemap-submit@site-sitemaps.iam.gserviceaccount.com,
-# which is a Full user on the Search Console property.
+# Runs after any change to sitemap.xml reaches main (every page change updates its lastmod there).
+# It waits until the live site serves the new sitemap, resubmits it in Search Console, then reads
+# Google's own record back. It turns red if any of those three steps does not happen: a refusal is
+# never downgraded to a warning (WORKFLOW.md, "A check must never pass by hiding its failure").
+# No stored keys: GitHub signs in to the Google Cloud project site-sitemaps through workload identity
+# federation, as sitemap-submit@site-sitemaps.iam.gserviceaccount.com, a Full user on the property.
 on:
   push:
     branches: [main]
-    paths: [sitemap.xml]
+    paths: [sitemap.xml, scripts/submit-sitemap.py, .github/workflows/resubmit-sitemap.yml]
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,7 @@ env:
 jobs:
   resubmit:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -34,11 +35,19 @@ jobs:
         run: |
           want=$(tr -d '[:space:]' < sitemap.xml | sha256sum)
           for i in $(seq 1 30); do
-            got=$(curl -fsSL "$SITEMAP?v=$GITHUB_SHA-$i" | tr -d '[:space:]' | sha256sum || true)
-            if [ "$got" = "$want" ]; then echo "Live sitemap is up to date."; exit 0; fi
+            # A failed download counts as "not matching yet", and is reported if it never matches
+            if live=$(curl -fsSL "$SITEMAP?v=$GITHUB_SHA-$i"); then
+              got=$(printf '%s' "$live" | tr -d '[:space:]' | sha256sum)
+              # may pass: the live sitemap is the one in this commit, which is what this step waits for
+              if [ "$got" = "$want" ]; then echo "Live sitemap is up to date."; exit 0; fi
+              why="it is live, but differs from this commit"
+            else
+              why="it could not be downloaded"
+            fi
             sleep 20
           done
-          echo "::warning::The live sitemap still differs after 10 minutes. Submitting anyway."
+          echo "::error::The live sitemap is not the one in this commit after 10 minutes: $why. Nothing was submitted."
+          exit 1
 
       - uses: google-github-actions/auth@v2
         id: auth
@@ -48,17 +57,7 @@ jobs:
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/webmasters
 
-      - name: Resubmit the sitemap in Search Console
+      - name: Submit the sitemap, then confirm it with Google's own record
         env:
           TOKEN: ${{ steps.auth.outputs.access_token }}
-        run: |
-          site=$(jq -rn --arg s "$PROPERTY" '$s|@uri')
-          map=$(jq -rn --arg s "$SITEMAP" '$s|@uri')
-          code=$(curl -s -o resp.txt -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Length: 0" \
-            "https://searchconsole.googleapis.com/webmasters/v3/sites/$site/sitemaps/$map")
-          cat resp.txt; echo "HTTP $code"
-          if [ "$code" = 403 ]; then
-            echo "::warning::Search Console refused: sitemap-submit@site-sitemaps.iam.gserviceaccount.com is not yet a user on $PROPERTY (Settings > Users and permissions > Add user, Full)."
-            exit 0
-          fi
-          [ "$code" = 200 ] || [ "$code" = 204 ]
+        run: python3 scripts/submit-sitemap.py --site "$PROPERTY" --sitemap "$SITEMAP"
