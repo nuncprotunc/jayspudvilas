@@ -62,9 +62,6 @@
 
   .sub { margin: 0 0 1mm; font: 600 9pt/1.35 var(--body); }
   .sub + ul { margin-bottom: 2.2mm; }
-  ul.dots { list-style: none; }
-  ul.dots li { position: relative; padding-left: 3.6mm; margin-top: 0.3mm; }
-  ul.dots li::before { content: ""; position: absolute; left: 0.6mm; top: 0.62em; width: 1.4mm; height: 1.4mm; border-radius: 50%; background: var(--pink); }
 
   /* Experience: each employer on a yellow band, roles under a yellow rule */
   .band { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; padding: 2mm 3mm 2.2mm; background: var(--yellow); }
@@ -75,7 +72,9 @@
   .band + p { margin: 2mm 0 2.8mm; }
   .roles-label { margin: 2.2mm 0 1mm; font: 500 7.8pt/1.3 var(--body); color: var(--soft); }
   .roles { list-style: none; border-left: 0.9pt solid var(--yellow); padding-left: 3.6mm; }
-  .roles li { display: flex; justify-content: space-between; gap: 6mm; margin-top: 0.9mm; }
+  .roles li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 5mm; margin-top: 0.9mm; break-inside: avoid; }
+  .roles li > span:first-child { flex: 1 1 0; }
+  .roles .did { flex: 1 0 100%; font-size: 8.4pt; }
   .roles li:first-child { margin-top: 0; }
   .band + .roles { margin-top: 2.2mm; }  /* the first role sits clear of the band above it */
   .roles b { font-weight: 600; }
@@ -84,6 +83,7 @@
   .awards p { margin-top: 1.6mm; }
   .awards p:first-child { margin-top: 0; }
   .awards b { font-weight: 600; font-size: 9pt; margin-right: 1.2mm; }
+  i, h2, .entry__title { word-spacing: 0.08em; } /* word gaps */
 </style>
 </head>
 <body>
@@ -109,7 +109,7 @@
 <section class="first">
   <h2>Profile</h2>
   <div class="body">
-    <p>Governance and legal-design practitioner with 12 years&rsquo; leadership in Victorian public education and a Juris Doctor begun at ANU in 2026 and being completed at Melbourne Law School (expected 2028). Founder of GlassCase&reg; and LightKey, producing open-access tools and parliamentary submissions on FOI, administrative process, record integrity and public-sector accountability. Background combines statutory compliance, governance systems and evidence design at scale &mdash; building toward work where institutional design, transparency obligations and individual rights converge.</p>
+    <p>Juris Doctor student, begun at ANU in 2026 and being completed at Melbourne Law School (expected 2028). Twelve years in Victorian public education as a classroom teacher, learning specialist, acting assistant principal and elected health and safety representative. Founder of GlassCase&reg; and LightKey, which publish open research, tools and guides on administrative law, freedom of information and privacy. Author of submissions to two Senate inquiries, one of them cited in the committee&rsquo;s report. Interested in how governments make decisions and how people can check them.</p>
     <div class="chips"><span>FOI &amp; Information Law</span><span>Administrative Process</span><span>Governance Design</span><span>Public-Sector Compliance</span></div>
   </div>
 </section>
@@ -119,7 +119,7 @@
   <div class="body">
     <div class="entry">
       <div class="entry__top"><span class="entry__title">Juris Doctor <span class="at">&mdash; University of Melbourne</span></span><span class="entry__date">2026 &ndash; 2028</span></div>
-      <p>Began at the Australian National University in 2026; completing at Melbourne Law School. <em>In progress.</em></p>
+      <p>Began at the Australian National University in 2026; completing at Melbourne Law School. <i>In progress.</i></p>
     </div>
     <div class="entry">
       <div class="entry__top"><span class="entry__title">Master of Instructional Leadership <span class="at">&mdash; University of Melbourne</span></span><span class="entry__date">2018 &ndash; 2019</span></div>
@@ -141,6 +141,28 @@
 </section>
 
 <section>
+  <h2>Experience</h2>
+  <div class="body">
+    <div class="band stack"><b>Independent Research and Governance Design</b><span>Founder &middot; Oct 2025 &ndash; present</span></div>
+    <p>Research, diagnostic tools and guides on administrative law and public-sector accountability, through GlassCase and LightKey. All open access, each with a DOI.</p>
+    <div class="band stack"><b>Department of Education (Victoria)</b><span>Jan 2014 &ndash; Jan 2027 &middot; On leave from January 2026 to study law</span></div>
+        <ul class="roles">
+      <li><span><b>Classroom Teacher &amp; Digital Technologies Leader</b> &mdash; Melton West Primary School</span><span class="when">Jan 2025 &ndash; Jan 2026</span><p class="did">Elected Health &amp; Safety Representative: led compliance under the <i>Occupational Health and Safety Act 2004</i> (Vic) and the <i>Disability Standards for Education 2005</i> (Cth). Class gains over 12 months averaged 11.29 points in PAT Maths and 9.59 in PAT Reading.</p></li>
+      <li><span><b>Classroom Teacher</b> &mdash; Keelonith Primary School &mdash; a Supported Inclusion School</span><span class="when">Oct 2023 &ndash; Jan 2025</span></li>
+    </ul>
+    <p class="roles-label">Earlier roles</p>
+    <ul class="roles">
+      <li><span><b>Learning Specialist</b> &mdash; Springside Primary School</span><span class="when">Jan 2023 &ndash; Oct 2023</span></li>
+      <li><span><b>Learning Specialist</b> &mdash; Melton West Primary School &mdash; incl. Acting Assistant Principal, Term 4 2021</span><span class="when">Jan 2018 &ndash; Jan 2023</span><p class="did">Scaled a 1:1 device program from ~90 to 580+ students, with full procurement and audit documentation. Grade 5 Reading NAPLAN bottom-two bands fell from 44% to 20% and Writing high-growth rose from 15% to 30% (2017&ndash;2019).</p></li>
+      <li><span><b>Leading Teacher</b> &mdash; Melton West Primary School</span><span class="when">Jan 2017 &ndash; Jan 2018</span><p class="did">Cut average absences from 22 to 18 days and unexplained absences from 14 to 6 (2017&ndash;2018).</p></li>
+      <li><span><b>Classroom Teacher &amp; STEM Coach</b> &mdash; Melton West Primary School</span><span class="when">Jan 2016 &ndash; Jan 2017</span></li>
+      <li><span><b>Classroom Teacher</b> &mdash; Tarneit P&ndash;9 College</span><span class="when">Jan 2014 &ndash; Jan 2016</span></li>
+    </ul>
+    <p class="note">Class results, method and limits: <a href="https://jayspudvilas.com/education/">jayspudvilas.com/education</a>.</p>
+  </div>
+</section>
+
+<section class="page-top">
   <h2>Selected Legal &amp;&nbsp;Governance Outputs</h2>
   <div class="body">
     <div class="entry">
@@ -149,7 +171,7 @@
     </div>
     <div class="entry">
       <div class="entry__top"><span class="entry__title">Making an FOI Request: A LightKey Legal Pathway</span><span class="entry__date">May 2026</span></div>
-      <p>Interactive, plain-language pathway for FOI requests to all nine Australian governments, with the fee, time limit and help for each. Companion pathways: FOI reviews, tribunals, privacy and data breaches. A daily reading of the official registers shows on each whether its legislation has changed. <a class="doi" href="https://doi.org/10.5281/zenodo.20302674">DOI 10.5281/zenodo.20302674</a></p>
+      <p>Plain-language pathway for FOI requests to all nine Australian governments. Companion pathways cover FOI reviews, tribunals, privacy complaints and data breaches. Each shows whether its legislation has changed. <a class="doi" href="https://doi.org/10.5281/zenodo.20302674">DOI 10.5281/zenodo.20302674</a></p>
     </div>
     <div class="entry">
       <div class="entry__top"><span class="entry__title">Making Integrity Visible: A Position Paper from GlassCase</span><span class="entry__date">Feb 2026</span></div>
@@ -165,17 +187,21 @@
     </div>
     <div class="entry">
       <div class="entry__top"><span class="entry__title">GlassCase Consideration Matrix</span><span class="entry__date">Dec 2025</span></div>
-      <p>Sorts what a decision-maker must, may and must not consider, then checks what they did. Built on <em>Peko-Wallsend</em> and later High Court decisions. <a class="doi" href="https://doi.org/10.5281/zenodo.18087523">DOI 10.5281/zenodo.18087523</a></p>
+      <p>Sorts what a decision-maker must, may and must not consider, then checks what they did. Built on <i>Peko-Wallsend</i> and later High Court decisions. <a class="doi" href="https://doi.org/10.5281/zenodo.18087523">DOI 10.5281/zenodo.18087523</a></p>
     </div>
     <div class="entry">
       <div class="entry__top"><span class="entry__title">GlassCase FOI Redaction Taxonomy</span><span class="entry__date">Dec 2025</span></div>
       <p>Statute-aligned analysis of exemption claims and redaction logic; mapped to OAIC FOI Guidelines (Part 6). <a class="doi" href="https://doi.org/10.5281/zenodo.18062442">DOI 10.5281/zenodo.18062442</a></p>
+    </div>
+    <div class="entry">
+      <div class="entry__top"><span class="entry__title">Governance by Design <span class="at">&middot; LinkedIn newsletter</span></span><span class="entry__date">Biweekly</span></div>
+      <p>Essays on administrative process, FOI, reasons for decisions, review pathways and public-sector accountability.</p>
       <p class="note">Full list with citations at <a href="https://jayspudvilas.com/work/">jayspudvilas.com/work</a> and <a href="https://orcid.org/0009-0000-0945-0380">ORCID 0009-0000-0945-0380</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="page-top">
+<section>
   <h2>Parliamentary Submissions</h2>
   <div class="body">
     <div class="entry">
@@ -186,56 +212,6 @@
       <div class="entry__top"><span class="entry__title">Freedom of Information Amendment Bill 2025 <small>(Submission 38)</small></span><span class="entry__date">Oct 2025</span></div>
       <p><a href="https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Submissions">Senate Legal and Constitutional Affairs Committee</a>. Identified design risks in the identity-verification and access-friction provisions. Cited in the committee&rsquo;s report (Chapter 2, para 2.16).</p>
     </div>
-  </div>
-</section>
-
-<section>
-  <h2>Newsletter</h2>
-  <div class="body">
-    <div class="entry">
-      <div class="entry__top"><span class="entry__title">Governance by Design <span class="at">&middot; LinkedIn newsletter</span></span></div>
-      <p>Biweekly essays on administrative process, FOI, reasons for decisions, review pathways and public-sector accountability.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Experience</h2>
-  <div class="body">
-    <div class="band stack"><b>Independent Legal-Design &amp; Governance Research Practice</b><span>Founder &middot; Oct 2025 &ndash; present</span></div>
-    <p>Applied research and open, statute-aligned diagnostic tools for administrative law and public-sector accountability, spanning GlassCase and LightKey &mdash; all outputs open-access, DOI-linked and published with ORCID integration.</p>
-    <div class="band stack"><b>Department of Education (Victoria)</b><span>Jan 2014 &ndash; Jan 2027</span></div>
-        <ul class="roles">
-      <li><span><b>Classroom Teacher &amp; Digital Technologies Leader</b> &mdash; Melton West Primary School</span><span class="when">Jan 2025 &ndash; Jan 2026</span></li>
-      <li><span><b>Classroom Teacher</b> &mdash; Keelonith Primary School &mdash; a Supported Inclusion School</span><span class="when">Oct 2023 &ndash; Jan 2025</span></li>
-    </ul>
-    <p class="roles-label">Earlier roles</p>
-    <ul class="roles">
-      <li><span><b>Learning Specialist</b> &mdash; Springside Primary School</span><span class="when">Jan 2023 &ndash; Oct 2023</span></li>
-      <li><span><b>Learning Specialist</b> &mdash; Melton West Primary School &mdash; incl. Acting Assistant Principal, Term 4 2021</span><span class="when">Jan 2018 &ndash; Jan 2023</span></li>
-      <li><span><b>Leading Teacher</b> &mdash; Melton West Primary School</span><span class="when">Jan 2017 &ndash; Jan 2018</span></li>
-      <li><span><b>Classroom Teacher &amp; STEM Coach</b> &mdash; Melton West Primary School</span><span class="when">Jan 2016 &ndash; Jan 2017</span></li>
-      <li><span><b>Classroom Teacher</b> &mdash; Tarneit P&ndash;9 College</span><span class="when">Jan 2014 &ndash; Jan 2016</span></li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Selected Outcomes</h2>
-  <div class="body">
-    <p class="sub">Evidence &amp; learning impact</p>
-    <ul class="dots">
-      <li>2025 class: PAT Maths up 11.29 points and PAT Reading up 9.59 on average over 12 months.</li>
-      <li>Student survey (Pivot, 2022): ratings averaged 5.37 of 6, half a point above the school&rsquo;s.</li>
-      <li>NAPLAN: reduced Grade 5 Reading bottom-two bands 44% &rarr; 20%; lifted Writing high-growth 15% &rarr; 30% (2017&ndash;2019).</li>
-    </ul>
-    <p class="sub">Systems &amp; compliance</p>
-    <ul class="dots">
-      <li>Elected Health &amp; Safety Representative; led compliance under the <em>Occupational Health and Safety Act 2004</em> (Vic) and the <em>Disability Standards for Education 2005</em> (Cth).</li>
-      <li>Scaled a 1:1 device program from ~90 to 580+ students with full procurement and audit documentation.</li>
-      <li>Attendance: cut average absences 22 &rarr; 18 days, unexplained absences 14 &rarr; 6 (2017&ndash;2018).</li>
-    </ul>
-    <p class="note">Class-level results, method and limits on <a href="https://jayspudvilas.com/education/">jayspudvilas.com/education</a>. Curriculum case studies on <a href="https://jayspudvilas.com/education/curriculum/">jayspudvilas.com/education/curriculum</a>.</p>
   </div>
 </section>
 
