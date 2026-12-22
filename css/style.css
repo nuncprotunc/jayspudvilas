@@ -1485,11 +1485,14 @@ figure.cur-anatomy { padding: 0; }
   .work-tools__filter > .work-tools__label { margin-top: 10px; }
   .work-tools__count { justify-self: start; }
 }
-/* Phone: squares, date and type on one line; the item runs full width under them */
+/* Phone: squares, date and type run as one line from the left edge. A long type moves whole to the
+   next line rather than wrapping under itself, and the squares take only the room they need, so an
+   item with one square has no gap before its date. The item runs full width under them. */
 @media (max-width: 600px) {
   .work-index { column-gap: 12px; }
-  .work-item { padding-top: 18px; }
-  .work-item__main { grid-column: 1 / -1; }
+  .work-item { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 4px; padding-top: 20px; }
+  .work-item .fields { margin-top: 3px; align-self: start; }
+  .work-item__main { order: 1; flex: 0 0 100%; margin-top: 10px; }
   .work-item__kind { white-space: normal; }
   .work-item__title { font-size: 21px; }
   .cite__row { grid-template-columns: minmax(0, 1fr) max-content; }
