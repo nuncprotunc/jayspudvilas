@@ -161,6 +161,27 @@ function measure() {
       Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) > 4 && (q.left >= r.right - 1 || q.right <= r.left + 1));
     if (!beside) out.push(`${name(t)} is squeezed to ${Math.round(r.width)}px of ${Math.round(mainW)}px with nothing beside it: "${t.textContent.trim().slice(0, 40)}"`);
   }
+  // Running text cut short: a sentence that wraps because of its own max-width or text-wrap: balance, with
+  // empty page beside it. And a heavy bar above an ordinary section heading (a bar only opens a list or table).
+  // Neither can be switched off with data-width-ignore. The short line under a page title is display copy.
+  if (window.innerWidth >= 1024) {
+    for (const t of main.querySelectorAll('p, li, dd, blockquote, figcaption')) {
+      if (!t.offsetParent || t.closest('.page-head, .home-hero, .hero, .nf-main, .visually-hidden, [role="img"]')) continue;
+      const words = t.textContent.replace(/\s+/g, ' ').trim(); if (words.length < 70) continue;
+      const cs = getComputedStyle(t), par = t.parentElement, ps = getComputedStyle(par);
+      const room = par.getBoundingClientRect().right - parseFloat(ps.paddingRight) - t.getBoundingClientRect().left;
+      const side = /grid|flex/.test(ps.display) && ps.flexDirection !== 'column';
+      const wraps = t.getBoundingClientRect().height > parseFloat(cs.lineHeight) * 1.6; if (!wraps) continue;
+      const held = !side && cs.maxWidth !== 'none' && t.getBoundingClientRect().width < room * 0.85;
+      if (held) out.push(`${name(t)}: running text cut short at ${Math.round(t.getBoundingClientRect().width)}px of ${Math.round(room)}px (max-width ${cs.maxWidth}): "${words.slice(0, 40)}"`);
+      else if (cs.textWrapStyle === 'balance' || /balance/.test(cs.textWrap || '')) out.push(`${name(t)}: running text balanced into short lines (text-wrap: balance): "${words.slice(0, 40)}"`);
+    }
+    for (const h of main.querySelectorAll('h2, h3')) {
+      // a heading at the top of one column in a row opens that column's list
+      let inRow = false; for (let x = h; x !== main && x.parentElement; x = x.parentElement) if (/grid|flex/.test(getComputedStyle(x.parentElement).display) && x.parentElement.children.length > 1 && x.getBoundingClientRect().width < main.getBoundingClientRect().width * 0.6) inRow = true;
+      if (!inRow && h.offsetParent && parseFloat(getComputedStyle(h).borderTopWidth) >= 2) out.push(`${name(h)}: a heavy bar above a section heading: "${h.textContent.trim().slice(0, 40)}"`);
+    }
+  }
   return [...new Set(out)];
 }
 

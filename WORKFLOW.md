@@ -107,14 +107,17 @@ needs no styles of its own.
   full width of the column it sits in. Never give one its own `max-width`.
 - **One construction.** A heavy rule opens a list or table and means only
   that: "a list starts here". A light rule sits under every row. Prose
-  sections and feature blocks get no opening rule. Colour does not replace
-  the rule: a special item is marked with its pill, not a coloured rule.
+  sections and feature blocks get no opening rule: a heading and the space
+  above it are enough. Colour does not replace the rule: a special item is
+  marked with its pill, not a coloured rule.
 - **One label column.** Every label-and-value list uses `--kv-label` (180px).
   On phones the label sits above the value.
-- **Text reaches the edge.** Text inside a table, box, fold or legal section
-  runs to the right edge of its row or box. Never shrink a table or box to fit
-  its text, and never hold text back inside one. Only standalone intro
-  paragraphs keep the reading measure (`--measure`).
+- **Text reaches the edge.** Running text (any sentence that wraps) runs to
+  the right edge of its section, table, box or fold. Never give it its own
+  `max-width`, and never use `text-wrap: balance` on it: balance breaks a
+  paragraph into short, even lines with half the page empty beside them.
+  Balance is for headings and labels. This is a design rule, not an
+  accessibility one. The 80-character limit belongs to Relaxed reading, below.
 - **Relaxed reading.** It narrows text inside tables, boxes and sections to
   `--measure` too, so no line passes 80 characters there. That setting is how
   the sites meet WCAG 1.4.8, which allows a mechanism the reader chooses.
