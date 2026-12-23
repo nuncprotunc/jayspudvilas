@@ -288,9 +288,11 @@
    "medium_neutral": "[1986] HCA 40",
    "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html",
    "pages": [
+    "31",
     "39–40"
    ],
    "judges": {
+    "31": "Gibbs CJ",
     "39–40": "Mason J"
    },
    "checked": "read in the judgment or a court source, December 2026"
@@ -466,6 +468,11 @@
   {
    "case": "peko",
    "needs": "The page where Mason J says “correct, update or elucidate” (44 or 45). The site quotes it with no page.",
+   "where": "Commonwealth Law Reports, on Westlaw"
+  },
+  {
+   "case": "peko",
+   "needs": "Read on the page where Mason J gives the Minister’s appointment, the decision date and the brief’s words (thought to be 36), and where Brennan J says the Minister could refuse to consider a fact kept from the Commissioner (thought to be 62–3). The Matrix diagrams name the judge with no page.",
    "where": "Commonwealth Law Reports, on Westlaw"
   },
   {
