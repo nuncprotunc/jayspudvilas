@@ -187,7 +187,7 @@
     },
     "money-owed": {
       "name": "Someone Owes You Money or Broke an Agreement",
-      "version": "0.1",
+      "version": "0.1.1",
       "style": "alpha",
       "doi": "10.5281/zenodo.25593893",
       "home": "lightkey:pathways/someone-owes-you-money/index.html",

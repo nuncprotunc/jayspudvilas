@@ -1,7 +1,7 @@
 {
  "about": "Every case cited on glasscase.org, lightkey.org and jayspudvilas.com, once. The copy in the glasscase repository is the master; the other two keep an identical copy. Read by scripts/check-citations.py. The parts are stored separately so that a new edition of the Australian Guide to Legal Citation is one change here and one pass over the pages. \"paragraphs\" gives the report page each paragraph is on: null means the page has not been confirmed, and an empty string means the case is not reported, so a paragraph number is enough. Never fill a page in from memory, a search result or an automated summary. \"checked\" says what was actually read. This file is not legal advice, and a correct citation does not mean the case says what the page says it does.",
  "style": "AGLC4",
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "cases": [
   {
    "key": "al-kateb",
@@ -63,6 +63,17 @@
    "checked": "read in the judgment or a court source, December 2026"
   },
   {
+   "key": "haller",
+   "name": "Haller v Ayre",
+   "year": 2005,
+   "volume": 2,
+   "series": "Qd R",
+   "page": 410,
+   "medium_neutral": "[2005] QCA 224",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/qld/QCA/2005/224.html",
+   "checked": "paragraphs [2] and [15]–[22] read on Jade, and [2] again on AustLII, 24 December 2026. Printed as [2005] 2 Qd R 410, because Queensland Reports volumes run by year; the check does not read that form. The report citation is as Jade gives it and the report itself was not opened. No page or paragraph is relied on"
+  },
+  {
    "key": "hossain",
    "name": "Hossain v Minister for Immigration and Border Protection",
    "year": 2018,
@@ -72,6 +83,13 @@
    "medium_neutral": "[2018] HCA 34",
    "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2018/34.html",
    "checked": "report citation matches how the High Court cites it in a judgment on file, December 2026"
+  },
+  {
+   "key": "jani",
+   "name": "Jani v Joshi",
+   "medium_neutral": "[2018] VCAT 1706",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/vic/VCAT/2018/1706.html",
+   "checked": "order and reasons read on Jade, and the order and the last paragraphs again on AustLII, 24 December 2026: a claim for a $20,000 private loan was dismissed for want of jurisdiction. No paragraph is given on the page"
   },
   {
    "key": "li",
@@ -338,6 +356,13 @@
    "medium_neutral": "[2019] HCA 3",
    "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2019/3.html",
    "checked": "report citation matches how the High Court cites it in a judgment on file, December 2026"
+  },
+  {
+   "key": "truong",
+   "name": "Truong v Mai",
+   "medium_neutral": "[2026] VCAT 669",
+   "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/vic/VCAT/2026/669.html",
+   "checked": "read in full on Jade, and [9]–[12] again on AustLII, 24 December 2026. No paragraph is given on the page"
   },
   {
    "key": "wingfoot",
