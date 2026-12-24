@@ -1,0 +1,11 @@
+{
+  "attribution": {
+    "commit": "Assisted-by: Claude (Anthropic)",
+    "pr": "Assisted by Claude (Anthropic).",
+    "sessionUrl": false
+  },
+  "env": {
+    "GIT_AUTHOR_NAME": "Jayden Spudvilas-Powell",
+    "GIT_AUTHOR_EMAIL": "jay@glasscase.org"
+  }
+}
