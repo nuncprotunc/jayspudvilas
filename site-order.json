@@ -144,7 +144,7 @@
   "Bluesky"
  ],
  "guides": {
-  "why": "By topic, in the order of LightKey's header: freedom of information, then privacy. The tribunal guide comes last because both topics can lead to it.",
+  "why": "By topic, in the order of LightKey's header: freedom of information, then privacy, then money and agreements, which has no page in the header yet. The tribunal guide comes last because every topic can lead to it.",
   "site": "lightkey.org",
   "folder": "pathways",
   "complete": [
@@ -167,6 +167,10 @@
    [
     "Making a Privacy Complaint",
     "making-a-privacy-complaint"
+   ],
+   [
+    "Someone Owes You Money or Broke an Agreement",
+    "someone-owes-you-money"
    ],
    [
     "Going to a Tribunal",
