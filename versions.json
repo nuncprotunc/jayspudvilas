@@ -97,7 +97,7 @@
     },
     "foi-request": {
       "name": "Making an FOI Request",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "style": "alpha",
       "doi": "10.5281/zenodo.20302674",
       "home": "lightkey:pathways/making-an-foi-request/index.html",
