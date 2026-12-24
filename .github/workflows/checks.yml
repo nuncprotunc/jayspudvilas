@@ -30,6 +30,10 @@ jobs:
         run: python3 scripts/check-link-targets.py
       - name: Wording the three sites share matches its master copy
         run: python3 scripts/publish-text.py
+      - name: Jay is the author of every new commit
+        run: python3 scripts/check-authors.py
+      - name: The author check fails on every wrong form
+        run: python3 scripts/test-check-authors.py
       - name: No automatic job hides its own failure
         run: python3 scripts/check-jobs.py
       - name: The sitemap job fails on every kind of refusal

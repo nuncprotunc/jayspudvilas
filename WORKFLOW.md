@@ -11,6 +11,20 @@ Default rule for this repo: whenever a change is made, commit and push immediate
 3. `git commit -m "<message>"`
 4. `git push`
 
+## Who is the author of a commit (24 December 2026)
+
+Jay is the author of this project. Git keeps two names on every commit and they mean different things.
+
+- **Author:** `Jayden Spudvilas-Powell <jay@glasscase.org>`, on every commit, including those an AI tool makes at Jay's direction.
+- **Committer:** whoever pushed it. When Claude pushes, leave the workspace's own name and signature here, so GitHub can still verify the commit.
+- **Last line of the message:** `Assisted-by: Claude (Anthropic)`, or the name of the tool that helped. Never `Co-Authored-By` for a tool and never a link to a session.
+
+In a fresh copy, set it once: `git config author.name "Jayden Spudvilas-Powell"` and `git config author.email jay@glasscase.org`. `.claude/settings.json` sets the same names for Claude sessions that read it.
+
+`scripts/check-authors.py` fails a pull request if a new commit breaks this rule. The daily and weekly jobs (Law watch, Link watch, Search watch) keep their own names.
+
+Commits from before this rule keep the names they have. Do not rewrite the history: corrections entries and files on Zenodo point to exact commits, and pull request pages would still show the old names.
+
 ## A check must never pass by hiding its failure (22 December 2026)
 
 **Standing rule (Jay, 22 December 2026).** From 10 to 22 December 2026 the job that sends the sitemap to Google showed a green tick 45 times on three sites. Google had refused every one. The job had been told to treat the refusal as a warning, and nobody went back to it.

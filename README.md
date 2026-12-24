@@ -33,3 +33,7 @@ Code: MIT (see [LICENSE](LICENSE)). Content: CC BY 4.0, except the Court Observa
 ## Author
 
 Jay Spudvilas (Jayden Spudvilas-Powell) — ORCID [0009-0000-0945-0380](https://orcid.org/0009-0000-0945-0380)
+
+Jay decides what work is done, approves what goes live and is responsible for what this site says. AI tools, including Claude by Anthropic, help build, check and update the site at Jay's direction. See [How I use AI](https://jayspudvilas.com/legal/#ai).
+
+Commits that Claude pushed between 30 November and 24 December 2026 list Claude as the author. That was the default setting of the workspace they were pushed from. It shows which tool made the commit, not who directed or approved the work. Since then the author is Jay and the commit says "Assisted-by: Claude".
