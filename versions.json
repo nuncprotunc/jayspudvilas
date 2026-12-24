@@ -185,6 +185,24 @@
       "legal_advice_note": true,
       "summary": "An interactive, plain-language pathway for complaining about how a business or government agency handled your personal information. It covers the federal Privacy Act and each state and territory. You start with the organisation, then go to the regulator, then to a tribunal or court where one exists. Each step shows its time limit."
     },
+    "money-owed": {
+      "name": "Someone Owes You Money or Broke an Agreement",
+      "version": "0.1.1",
+      "style": "alpha",
+      "doi": "10.5281/zenodo.25593893",
+      "home": "lightkey:pathways/someone-owes-you-money/index.html",
+      "pdfs": [
+        "lightkey:print/someone-owes-you-money/*.pdf"
+      ],
+      "title": "Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway",
+      "apa_title": "Someone owes you money or broke an agreement: A LightKey legal pathway",
+      "type": "Guide",
+      "year": "2026",
+      "released": "2026-12-24",
+      "url": "https://lightkey.org/pathways/someone-owes-you-money/",
+      "legal_advice_note": true,
+      "summary": "An interactive, plain-language pathway for getting back money you are owed, or dealing with a broken agreement. It covers small disputes between people and businesses in every state and territory. Each step shows where a claim goes, how long you have and what to try first. It ends with what to do if they still do not pay."
+    },
     "court-observation-tool": {
       "name": "Court Observation Tool",
       "version": "1.1",
