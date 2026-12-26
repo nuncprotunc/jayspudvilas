@@ -1,7 +1,7 @@
 {
  "about": "Every case cited on glasscase.org, lightkey.org and jayspudvilas.com, once. The copy in the glasscase repository is the master; the other two keep an identical copy. Read by scripts/check-citations.py. The parts are stored separately so that a new edition of the Australian Guide to Legal Citation is one change here and one pass over the pages. \"paragraphs\" gives the report page each paragraph is on: null means the page has not been confirmed, and an empty string means the case is not reported, so a paragraph number is enough. Never fill a page in from memory, a search result or an automated summary. \"checked\" says what was actually read. This file is not legal advice, and a correct citation does not mean the case says what the page says it does.",
  "style": "AGLC4",
- "updated": "2026-12-24",
+ "updated": "2026-12-26",
  "cases": [
   {
    "key": "al-kateb",
@@ -162,6 +162,33 @@
     "[26]": "Kiefel CJ, Keane, Gordon and Steward JJ"
    },
    "checked": "read in the judgment or a court source, December 2026"
+  },
+  {
+   "key": "mach-energy",
+   "name": "MACH Energy Australia Pty Ltd v Denman Aberdeen Muswellbrook Scone Healthy Environment Group Inc",
+   "medium_neutral": "[2026] HCA 35",
+   "link": "https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/mach-energy-australia-pty-ltd-v-denman-aberdeen-muswellbrook-scone-healthy-environment-group-inc",
+   "paragraphs": {
+    "[66]–[71]": "",
+    "[182]–[191]": "",
+    "[225]": "",
+    "[230]–[234]": "",
+    "[239]": "",
+    "[306]–[310]": "",
+    "[314]": "",
+    "[318]": ""
+   },
+   "judges": {
+    "[66]–[71]": "Gageler CJ and Jagot J",
+    "[182]–[191]": "Gordon J",
+    "[225]": "Edelman J",
+    "[230]–[234]": "Edelman J",
+    "[239]": "Edelman J",
+    "[306]–[310]": "Beech-Jones J",
+    "[314]": "Beech-Jones J",
+    "[318]": "Beech-Jones J"
+   },
+   "checked": "wording read in the High Court's own file of the judgment, 26 December 2026; paragraph numbers from the open High Court dataset, matched to the pinpoints in MinterEllison's note on the case"
   },
   {
    "key": "mcqueen",
