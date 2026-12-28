@@ -17,3 +17,7 @@
 /work/court-observation /work/court-observation/ 301
 /work/index.html /work/ 301
 /work /work/ 301
+# The page-not-found page's own addresses answer with that page and a real 404.
+/404 /page-not-found 200
+/404/ /page-not-found 200
+/404.html /page-not-found 200

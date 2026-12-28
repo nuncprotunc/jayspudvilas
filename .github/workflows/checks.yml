@@ -20,8 +20,10 @@ jobs:
         run: python3 scripts/check-dates.py
       - name: Every page's content security policy is up to date
         run: python3 scripts/csp.py --check
-      - name: Old page addresses redirect permanently
+      - name: Old page addresses redirect permanently, and nothing we want found is shut out of search engines
         run: python3 scripts/redirects.py --check
+      - name: That check fails on every way of shutting a page out
+        run: python3 scripts/test-redirects.py
       - name: Menus, footers and lists follow the one order
         run: python3 scripts/check-order.py
       - name: The order check fails on every kind of disorder
@@ -54,6 +56,8 @@ jobs:
         run: npm install -g playwright@1.63.0 && playwright install --with-deps chromium
       - name: The page-not-found page never passes a missing address on
         run: node scripts/check-404.js
+      - name: No page tells search engines to stay away once its scripts have run
+        run: node scripts/check-search-tags.js
       - name: Google Analytics is never told a private part of an address
         run: node scripts/check-analytics.js
       - name: Phone screens to the main part, and keyboard order
