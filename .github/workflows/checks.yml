@@ -20,8 +20,10 @@ jobs:
         run: python3 scripts/check-dates.py
       - name: Every page's content security policy is up to date
         run: python3 scripts/csp.py --check
-      - name: Old page addresses redirect permanently
+      - name: Old page addresses redirect permanently, and nothing we want found is shut out of search engines
         run: python3 scripts/redirects.py --check
+      - name: That check fails on every way of shutting a page out
+        run: python3 scripts/test-redirects.py
       - name: Menus, footers and lists follow the one order
         run: python3 scripts/check-order.py
       - name: The order check fails on every kind of disorder
