@@ -61,7 +61,11 @@ BREAK = [  # what is planted, and the words the check must give
     ('another page named as the main address', tag('<link rel="canonical" href="https://example.org/">'), 'about.html says "main address: https://example.org/"'),
     ('robots.txt keeping everyone off a page', robots('User-agent: *\nDisallow: /about\n'), 'robots.txt keeps search engines off part of the site: Disallow: /about'),
     ('robots.txt keeping Google off, in a group of two', robots('User-agent: *\nAllow: /\n\nUser-Agent: other\nuser-agent: Googlebot\n disallow : / # all\n'), 'robots.txt keeps'),
-    # GPT got the first two of these past an earlier version, on 28 December 2026
+    # GPT got the first of these past the check on 28 December 2026
+    ('a script in the page that adds the tag', tag('<script>const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.append(m)</script>'), 'about.html says "a script in the page mentions "noindex""'),
+    ('a script file that adds the tag', lambda d: put(d, 'site.js', "document.querySelector('meta[name=robots]').content = 'none';"), 'the script site.js mentions "robots"'),
+    ('a script inside a tag', tag('<link rel="stylesheet" href="/a.css" onload="this.name=\'googlebot\'">'), 'about.html says "a script in the page mentions "googlebot""'),
+    # and the first two of these past an earlier version, the same day
     ('a shut page listed with a prefix', hidden('<sm:urlset xmlns:sm="http://www.sitemaps.org/schemas/sitemap/0.9">%s</sm:urlset>' % FOUR.replace('<', '<sm:').replace('<sm:/', '</sm:')), 'about.html says "robots: noindex"'),
     ('a shut page listed inside CDATA', hidden(MAP % FOUR.replace(ABOUT, '<url><loc><![CDATA[https://example.org/about]]></loc></url>')), 'about.html says "robots: noindex"'),
     ('a shut page listed with letters as codes', hidden(MAP % FOUR.replace(ABOUT, '<url><loc>https://example.org/ab&#111;ut</loc></url>')), 'about.html says "robots: noindex"'),
@@ -82,6 +86,7 @@ FINE = [
     ('the word in a comment', tag('<!-- <meta name="robots" content="noindex"> -->')),
     ('the word in another tag', tag('<meta name="description" content="What noindex means">')),
     ('the workers.dev copies kept out', header('')),
+    ('a script that has nothing to do with it', tag('<script>document.title = "Robots at work"; if (false) none();</script>')),
     ('a limit on pictures only', tag('<meta name="robots" content="index, max-image-preview:none">')),
     ('its own address as the main one', tag('<link rel="canonical" href="https://example.org/about">')),
     ('robots.txt keeping out crawlers that are not for search', robots('User-agent: GPTBot\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: *\nDisallow:\n')),

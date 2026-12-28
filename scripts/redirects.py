@@ -11,9 +11,11 @@ before it looks for a file.
   python3 scripts/redirects.py --check  fail if _redirects is out of date
 
 Both also fail if anything here tells search engines to leave a page out: a "noindex" tag, a rule in
-_headers or robots.txt, or a page that names another page as its main address. They fail as well if
-nobody can tell: the sitemap cannot be read, or the file behind an address was not found. The files
-here are not the whole story: Cloudflare could add a header of its own. The weekly search watch in
+_headers or robots.txt, a page that names another page as its main address, or a script that so much
+as mentions such a tag (Google reads a page after its scripts have run). They fail as well if nobody
+can tell: the sitemap cannot be read, or the file behind an address was not found. A script could
+still build the word from pieces: check-search-tags.js opens every page in a real browser for that.
+The files here are not the whole story: Cloudflare could add a header of its own. The weekly search watch in
 the glasscase repository reads the live pages of all three sites for that.
 Tested by scripts/test-redirects.py.
 
@@ -38,17 +40,28 @@ class Head(HTMLParser):
     """What a page tells search engines, however it is written: spaces, no quotes, capitals or a crawler's own name."""
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
-        self.robots, self.main, self.titles = [], [], 0
+        self.robots, self.main, self.titles, self.code, self.files, self.inside = [], [], 0, [], [], False
         self.feed(text)
         self.close()
+
+    def handle_data(self, data):
+        if self.inside:
+            self.code.append(data)
+
+    def handle_endtag(self, tag):
+        self.inside = self.inside and tag != 'script'
 
     def handle_starttag(self, tag, attrs):
         a = {}
         for k, v in attrs:
             a.setdefault(k, v or '')            # browsers keep the first of a repeated attribute
         name = a.get('name', '').strip().lower()
+        self.code += [v for k, v in a.items() if k.startswith('on')]     # a script can sit in onload="..." too
         if tag == 'title':
             self.titles += 1
+        elif tag == 'script':
+            self.inside = True
+            self.files += [a['src'].strip()] if a.get('src') else []
         elif tag == 'link' and 'canonical' in a.get('rel', '').lower().split():
             self.main.append(a.get('href', '').strip())
         elif tag == 'meta' and (name == 'robots' or re.fullmatch(r'[a-z-]*bot(-[a-z]+)?', name)):
@@ -61,11 +74,19 @@ def stay_out(words):
     return bool({'noindex', 'none', 'unavailable_after'} & set(re.split(r'[^a-z_]+', words)))
 
 
+def code_that_shuts(code):
+    """The words in a script that could shut a page once it has loaded. None of our scripts needs any of
+    them, so one mention is enough to stop."""
+    return sorted({w.lower() for w in re.findall(r'noindex|unavailable_after|x-robots-tag|googlebot|(?<=["\'`=])robots(?=["\'`\]])', code, re.I)})
+
+
 def tags_that_shut(text, address=None):
-    """What a page's code says that keeps it out: a robots tag, or another page named as the main one."""
+    """What a page's code says that keeps it out: a robots tag, another page named as the main one, or a
+    script in the page that mentions such a tag."""
     p = Head(text)
     return (['%s: %s' % t for t in p.robots if stay_out(t[1])]
-            + ['main address: %s' % m for m in p.main if address and m != address])
+            + ['main address: %s' % m for m in p.main if address and m != address]
+            + ['a script in the page mentions "%s"' % w for w in code_that_shuts(' '.join(p.code))])
 
 
 def is_page(text):
@@ -167,6 +188,10 @@ def shut_out():
             out.append('%s is in sitemap.xml, but the file behind it was not found, so nobody can say what it tells search engines' % loc)
         elif f.endswith('.html'):
             out += ['%s is in sitemap.xml, but %s says "%s"' % (loc, f, t) for t in tags_that_shut(read(f), loc)]
+    for p in sorted(glob.glob(os.path.join(ROOT, '**', '*.js'), recursive=True)):
+        rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if not rel.startswith(('.', 'node_modules/', 'scripts/')):
+            out += ['the script %s mentions "%s", and it runs on pages we want found' % (rel, w) for w in code_that_shuts(read(rel))]
     if os.path.exists(os.path.join(ROOT, 'robots.txt')):
         out += ['robots.txt keeps search engines off part of the site: %s' % x for x in kept_off(read('robots.txt'))]
     where = ''
