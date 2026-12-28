@@ -10,8 +10,9 @@ before it looks for a file.
   python3 scripts/redirects.py          rebuild _redirects
   python3 scripts/redirects.py --check  fail if _redirects is out of date
 
-Both also fail if a page in sitemap.xml, or a rule in _headers, tells search engines to leave it
-out ("noindex"), or if nobody can tell because the file behind an address was not found. The files
+Both also fail if anything here tells search engines to leave a page out: a "noindex" tag, a rule in
+_headers or robots.txt, or a page that names another page as its main address. They fail as well if
+nobody can tell: the sitemap cannot be read, or the file behind an address was not found. The files
 here are not the whole story: Cloudflare could add a header of its own. The weekly search watch in
 the glasscase repository reads the live pages of all three sites for that.
 Tested by scripts/test-redirects.py.
@@ -19,6 +20,7 @@ Tested by scripts/test-redirects.py.
 Run the plain command after adding, moving or deleting a page, then commit.
 """
 import glob, os, re, sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,34 +34,81 @@ NOWHERE = '/page-not-found'
 NOT_FOUND = [(a, NOWHERE, 200) for a in ('/404', '/404/', '/404.html')]
 
 
-class Robots(HTMLParser):
-    """Every robots tag on a page, however it is written: spaces, no quotes, capitals or a crawler's own name."""
-    def __init__(self):
+class Head(HTMLParser):
+    """What a page tells search engines, however it is written: spaces, no quotes, capitals or a crawler's own name."""
+    def __init__(self, text):
         super().__init__(convert_charrefs=True)
-        self.said = []
+        self.robots, self.main, self.titles = [], [], 0
+        self.feed(text)
+        self.close()
 
     def handle_starttag(self, tag, attrs):
-        if tag != 'meta':
-            return
         a = {}
         for k, v in attrs:
             a.setdefault(k, v or '')            # browsers keep the first of a repeated attribute
         name = a.get('name', '').strip().lower()
-        if name == 'robots' or re.fullmatch(r'[a-z-]*bot(-[a-z]+)?', name):
-            self.said.append((name, a.get('content', '')))
+        if tag == 'title':
+            self.titles += 1
+        elif tag == 'link' and 'canonical' in a.get('rel', '').lower().split():
+            self.main.append(a.get('href', '').strip())
+        elif tag == 'meta' and (name == 'robots' or re.fullmatch(r'[a-z-]*bot(-[a-z]+)?', name)):
+            self.robots.append((name, a.get('content', '')))
 
 
 def stay_out(words):
     """Do these words, from a robots tag or an X-Robots-Tag header, tell a search engine to leave a page out?"""
-    return bool({'noindex', 'none', 'unavailable_after'} & set(re.split(r'[\s,:]+', words.lower())))
+    words = re.sub(r'max-image-preview\s*:\s*none', '', words.lower())      # only about pictures
+    return bool({'noindex', 'none', 'unavailable_after'} & set(re.split(r'[^a-z_]+', words)))
 
 
-def tags_that_shut(text):
-    """The robots tags in a page's code that tell a search engine to leave it out."""
-    p = Robots()
-    p.feed(text)
-    p.close()
-    return ['%s: %s' % t for t in p.said if stay_out(t[1])]
+def tags_that_shut(text, address=None):
+    """What a page's code says that keeps it out: a robots tag, or another page named as the main one."""
+    p = Head(text)
+    return (['%s: %s' % t for t in p.robots if stay_out(t[1])]
+            + ['main address: %s' % m for m in p.main if address and m != address])
+
+
+def is_page(text):
+    """Every page has a title. Without one, this is not a page we can read, and its silence means nothing."""
+    return Head(text).titles > 0
+
+
+def addresses(text):
+    """Every address in a sitemap. It is read as XML, so it does not matter how an address is written.
+    Raises ValueError if anything in the file could hide a page from us."""
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as e:
+        raise ValueError('it is not sound XML (%s)' % e)
+    if root.tag != ns + 'urlset':
+        raise ValueError('it is not a sitemap of pages, it starts with %s' % root.tag)
+    out = []
+    for n, entry in enumerate(root, 1):
+        found = [''.join(x.itertext()).strip() for x in entry.findall(ns + 'loc')]
+        if entry.tag != ns + 'url' or len(found) != 1 or not re.fullmatch(r'https://[^/\s]+/\S*', found[0]):
+            raise ValueError('entry %d does not give one https address: %s' % (n, found))
+        out += found
+    if not out:
+        raise ValueError('it lists no addresses')
+    if len({u.split('/')[2] for u in out}) > 1:
+        raise ValueError('it lists more than one site')
+    return out
+
+
+def kept_off(text):
+    """The lines of a robots.txt that keep every crawler, or Google's, off some part of a site."""
+    out, names, ruled = [], [], False
+    for line in text.splitlines():
+        key, _, value = (x.strip() for x in line.split('#')[0].partition(':'))
+        key = key.lower()
+        if key == 'user-agent':
+            names, ruled = ([] if ruled else names) + [value.lower()], False
+        elif key in ('allow', 'disallow'):
+            ruled = True
+            if key == 'disallow' and value and any(n == '*' or n.startswith('googlebot') for n in names):
+                out.append('%s for %s' % (line.strip(), ', '.join(names)))
+    return out
 
 
 def read(*name):
@@ -101,10 +150,15 @@ def build():
 
 def shut_out():
     """What tells search engines to leave us out, and every address nobody could check."""
-    out = []
-    listed = re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', read('sitemap.xml'))
-    if not listed:
-        out.append('sitemap.xml lists no addresses, so nothing could be checked')
+    out, listed = [], []
+    try:
+        listed = addresses(read('sitemap.xml'))
+        # The other checks (accessibility, dates, links, spacing) look for a plain <loc>address</loc>. A page
+        # listed in any other way would be left out of every one of them, without a word
+        if re.findall(r'<loc>([^<\s]+)</loc>', read('sitemap.xml')) != listed:
+            out.append('sitemap.xml has an address the other checks would miss. Write each one plainly: <loc>address</loc>')
+    except ValueError as e:
+        out.append('sitemap.xml could not be read, so nothing could be checked: %s' % e)
     for loc in listed:
         path = re.sub(r'^https?://[^/]+/?', '', loc)
         tries = [f for f in (path, path + '.html', path + 'index.html', path.rstrip('/') + '/index.html') if f]
@@ -112,7 +166,9 @@ def shut_out():
         if not f:
             out.append('%s is in sitemap.xml, but the file behind it was not found, so nobody can say what it tells search engines' % loc)
         elif f.endswith('.html'):
-            out += ['%s is in sitemap.xml, but %s says "%s"' % (loc, f, t) for t in tags_that_shut(read(f))]
+            out += ['%s is in sitemap.xml, but %s says "%s"' % (loc, f, t) for t in tags_that_shut(read(f), loc)]
+    if os.path.exists(os.path.join(ROOT, 'robots.txt')):
+        out += ['robots.txt keeps search engines off part of the site: %s' % x for x in kept_off(read('robots.txt'))]
     where = ''
     for line in read('_headers').splitlines():
         if line[:1] not in ('', ' ', '\t', '#'):

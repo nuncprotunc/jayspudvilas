@@ -7,7 +7,9 @@ import os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = '<!doctype html><html lang="en"><head><meta charset="utf-8">%s<title>T</title></head><body><p>noindex is a word on this page.</p></body></html>'
-MAP = '<urlset>%s</urlset>'
+NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+MAP = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset ' + NS + '>%s</urlset>'
+FOUR = ''.join('<url><loc>https://example.org%s</loc></url>' % p for p in ('/', '/about', '/legal/', '/paper.pdf'))
 HEADERS = '/*\n  X-Content-Type-Options: nosniff\nhttps://:host.example.workers.dev/*\n  X-Robots-Tag: noindex\n'
 
 
@@ -17,7 +19,7 @@ def site():
     shutil.copy(os.path.join(HERE, 'redirects.py'), os.path.join(d, 'scripts'))
     put(d, 'index.html', PAGE % ''); put(d, 'about.html', PAGE % '<meta name="robots" content="index, follow, max-image-preview:large">')
     put(d, 'legal/index.html', PAGE % ''); put(d, '404.html', PAGE % '<meta name="robots" content="noindex">'); put(d, 'paper.pdf', '%PDF')
-    put(d, 'sitemap.xml', MAP % ''.join('<url><loc>https://example.org%s</loc></url>' % p for p in ('/', '/about', '/legal/', '/paper.pdf')))
+    put(d, 'sitemap.xml', MAP % FOUR); put(d, 'robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n')
     put(d, '_headers', HEADERS)
     run(d)
     return d
@@ -35,6 +37,11 @@ def run(d, *a):
 
 def tag(t): return lambda d: put(d, 'about.html', PAGE % t)
 def header(t): return lambda d: put(d, '_headers', HEADERS + t)
+def robots(t): return lambda d: put(d, 'robots.txt', t)
+def listed(t): return lambda d: put(d, 'sitemap.xml', t)
+def hidden(t):          # the page is shut, and the sitemap writes its address in a way a simple search misses
+    return lambda d: (put(d, 'about.html', PAGE % '<meta name="robots" content="noindex">'), put(d, 'sitemap.xml', t))
+ABOUT = '<url><loc>https://example.org/about</loc></url>'
 
 
 BREAK = [  # what is planted, and the words the check must give
@@ -50,6 +57,22 @@ BREAK = [  # what is planted, and the words the check must give
     ('a header for every page', header('/legal/*\n  X-Robots-Tag: noindex\n'), '_headers says "noindex" for /legal/*'),
     ('a header for one crawler, oddly spaced', header('/about\n\tx-robots-tag :  googlebot: noindex\n'), '_headers says'),
     ('an address with no file behind it', lambda d: os.remove(os.path.join(d, 'about.html')), 'the file behind it was not found'),
+    ('a tag with other marks between its words', tag('<meta name="robots" content="nofollow;noindex">'), 'about.html says'),
+    ('another page named as the main address', tag('<link rel="canonical" href="https://example.org/">'), 'about.html says "main address: https://example.org/"'),
+    ('robots.txt keeping everyone off a page', robots('User-agent: *\nDisallow: /about\n'), 'robots.txt keeps search engines off part of the site: Disallow: /about'),
+    ('robots.txt keeping Google off, in a group of two', robots('User-agent: *\nAllow: /\n\nUser-Agent: other\nuser-agent: Googlebot\n disallow : / # all\n'), 'robots.txt keeps'),
+    # GPT got the first two of these past an earlier version, on 28 December 2026
+    ('a shut page listed with a prefix', hidden('<sm:urlset xmlns:sm="http://www.sitemaps.org/schemas/sitemap/0.9">%s</sm:urlset>' % FOUR.replace('<', '<sm:').replace('<sm:/', '</sm:')), 'about.html says "robots: noindex"'),
+    ('a shut page listed inside CDATA', hidden(MAP % FOUR.replace(ABOUT, '<url><loc><![CDATA[https://example.org/about]]></loc></url>')), 'about.html says "robots: noindex"'),
+    ('a shut page listed with letters as codes', hidden(MAP % FOUR.replace(ABOUT, '<url><loc>https://example.org/ab&#111;ut</loc></url>')), 'about.html says "robots: noindex"'),
+    ('a shut page listed with a detail in the tag', hidden(MAP % FOUR.replace(ABOUT, '<url><loc xml:space="preserve">https://example.org/about</loc></url>')), 'about.html says "robots: noindex"'),
+    ('an address the other checks would miss, on a page that is fine', listed(MAP % FOUR.replace(ABOUT, '<url><loc>\n https://example.org/about\n</loc></url>')), 'the other checks would miss'),
+    ('an address in a comment', listed(MAP % (FOUR + '<!-- <loc>https://example.org/old</loc> -->')), 'the other checks would miss'),
+    ('an entry with no address', listed(MAP % (FOUR + '<url><lastmod>2026-12-28</lastmod></url>')), 'entry 5 does not give one https address'),
+    ('an entry with two', listed(MAP % (FOUR + '<url><loc>https://example.org/a</loc><loc>https://example.org/b</loc></url>')), 'entry 5 does not give one https address'),
+    ('an address on another site', listed(MAP % (FOUR + '<url><loc>https://example.com/about</loc></url>')), 'more than one site'),
+    ('a sitemap that lists other sitemaps', listed('<sitemapindex ' + NS + '><sitemap><loc>https://example.org/a.xml</loc></sitemap></sitemapindex>'), 'not a sitemap of pages'),
+    ('a sitemap cut off half way', listed((MAP % FOUR)[:-30]), 'not sound XML'),
     ('an empty sitemap', lambda d: put(d, 'sitemap.xml', MAP % ''), 'lists no addresses'),
     ('a page at the address that must not exist', lambda d: put(d, 'page-not-found.html', PAGE % ''), 'would open it as an ordinary page'),
     ('a new page with no redirect yet', lambda d: put(d, 'new.html', PAGE % ''), '_redirects is out of date'),
@@ -59,6 +82,10 @@ FINE = [
     ('the word in a comment', tag('<!-- <meta name="robots" content="noindex"> -->')),
     ('the word in another tag', tag('<meta name="description" content="What noindex means">')),
     ('the workers.dev copies kept out', header('')),
+    ('a limit on pictures only', tag('<meta name="robots" content="index, max-image-preview:none">')),
+    ('its own address as the main one', tag('<link rel="canonical" href="https://example.org/about">')),
+    ('robots.txt keeping out crawlers that are not for search', robots('User-agent: GPTBot\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: *\nDisallow:\n')),
+    ('a picture listed beside a page', listed(MAP.replace(NS, NS + ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"') % (FOUR.replace(ABOUT, ABOUT[:-6] + '<image:image><image:loc>https://example.org/a.png</image:loc></image:image></url>')))),
 ]
 
 fails = 0
