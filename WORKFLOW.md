@@ -185,7 +185,7 @@ needs no styles of its own.
 
 - **Footer.** The same on all three sites: contact block; then three short
   columns (Site = the header's pages; More = Glossary, Corrections, Use,
-  Privacy & Legal, Cookie settings; Elsewhere = social links, or Pathways on
+  Privacy & Legal, Cookie Settings; Elsewhere = social links, or Pathways on
   LightKey); then the three-sites strip with "Back to top"; then the legal
   lines. Keep each column to six links or fewer. On phones the mark is hidden
   and the columns sit two across.

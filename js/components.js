@@ -130,7 +130,7 @@ const JS_SITE = {
               <h2>More</h2>
               <a href="/glossary/">Glossary</a>
               <a href="/legal/">Use, Privacy &amp; Legal</a>
-              <a href="#" data-on-click="resetAnalyticsConsent">Cookie settings</a>
+              <a href="#" data-on-click="resetAnalyticsConsent">Cookie Settings</a>
             </div>
             <div class="site-footer__col">
               <h2>Elsewhere</h2>
