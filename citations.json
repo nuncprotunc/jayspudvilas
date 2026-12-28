@@ -1,7 +1,7 @@
 {
  "about": "Every case cited on glasscase.org, lightkey.org and jayspudvilas.com, once. The copy in the glasscase repository is the master; the other two keep an identical copy. Read by scripts/check-citations.py. The parts are stored separately so that a new edition of the Australian Guide to Legal Citation is one change here and one pass over the pages. \"paragraphs\" gives the report page each paragraph is on: null means the page has not been confirmed, and an empty string means the case is not reported, so a paragraph number is enough. Never fill a page in from memory, a search result or an automated summary. \"checked\" says what was actually read. This file is not legal advice, and a correct citation does not mean the case says what the page says it does.",
  "style": "AGLC4",
- "updated": "2026-12-26",
+ "updated": "2026-12-28",
  "cases": [
   {
    "key": "al-kateb",
@@ -72,6 +72,23 @@
    "medium_neutral": "[2005] QCA 224",
    "link": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/qld/QCA/2005/224.html",
    "checked": "paragraphs [2] and [15]–[22] read on Jade, and [2] again on AustLII, 24 December 2026. Printed as [2005] 2 Qd R 410, because Queensland Reports volumes run by year; the check does not read that form. The report citation is as Jade gives it and the report itself was not opened. No page or paragraph is relied on"
+  },
+  {
+   "key": "harris-v-rowland",
+   "name": "Harris v Rowland",
+   "medium_neutral": "[2024] NTSC 97",
+   "link": "https://supremecourt.nt.gov.au/__data/assets/pdf_file/0011/1463456/NTSC-97-Kel2410-Harris-v-Rowland-and-Anor-22-Nov.pdf",
+   "paragraphs": {
+    "[5]": "",
+    "[6]": "",
+    "[7]": ""
+   },
+   "judges": {
+    "[5]": "Kelly J",
+    "[6]": "Kelly J",
+    "[7]": "Kelly J"
+   },
+   "checked": "paragraphs 5 to 8 read in the court's own PDF through a page reader, 28 December 2026"
   },
   {
    "key": "hossain",
