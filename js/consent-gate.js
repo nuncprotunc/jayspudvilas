@@ -167,7 +167,7 @@
     });
   }
 
-  /* ── public: footer "Cookie settings" link ── */
+  /* ── public: footer "Cookie Settings" link ── */
   window.resetAnalyticsConsent = function () {
     try { localStorage.removeItem(STORE); } catch (e) {}
     clearGaCookies();

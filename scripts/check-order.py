@@ -141,7 +141,7 @@ def check(root):
     guides = order['guides']
     for c, n in zip(cols, names):
         if n == 'Site': same('js/components.js', links(c), [('Home', '/')] + want_menu, 'the footer\'s Site column')
-        if n == 'More': same('js/components.js', links(c, False), [tuple(x) for x in me['more']] + [('Cookie settings', '#')], 'the footer\'s More column')
+        if n == 'More': same('js/components.js', links(c, False), [tuple(x) for x in me['more']] + [('Cookie Settings', '#')], 'the footer\'s More column')
         if n == 'Pathways': same('js/components.js', links(c), [(t, f'/{guides["folder"]}/{s}') for t, s in guides['order']], 'the footer\'s Pathways column')
         if n == 'Elsewhere': ranked('js/components.js', [t for t, _ in links(c)], order['elsewhere'], 'the footer\'s Elsewhere column')
     strip = next((n for n in foot.walk() if 'family' in n.cls()), None)
