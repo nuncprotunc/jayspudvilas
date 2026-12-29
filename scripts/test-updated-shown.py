@@ -50,6 +50,8 @@ cases = [
     ('a month-only history naming the wrong month', guide('27 December 2026', [('v0.5 (November 2026)', 'New worked example for the second stage.')]), None, 'newest change'),
     ('a guide whose deadline changed with no note', guide('21 December 2026', G_OLD, body='Ask within 60 days.'), G_BASE, 'its text changed'),
     ('a date shown in the text without the mark', '<main><p>Last updated: 5 January 2027</p></main>', None, 'without the data-updated'),
+    ('a page that drops its date line and its history to get out of the check', '<main><p>We now sell your details.</p></main>', BASE, 'shows no date now'),
+    ('a page that keeps its history and drops only the date line', BASE.replace(' data-updated="self"', '').replace('Last updated: 24 December 2026. ', ''), BASE, 'shows no date now'),
     # pages that must pass
     ('an unchanged page', BASE, BASE, None),
     ('a new dated entry for a change of text', legal('5 January 2027', [('5 January 2027', 'The footer link was renamed for every page.')] + OLD, body='New text.'), BASE, None),

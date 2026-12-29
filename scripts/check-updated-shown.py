@@ -22,6 +22,8 @@ to these rules.
   6. Against the main branch: if the page's text changed, the history has a new or longer entry with
      the "Last updated" date. This holds even for a second change on the same day.
   7. A page that shows "Last updated" in its text without the mark fails, so a new page cannot skip this.
+  8. Against the main branch: a page that showed its date there still shows it. A page cannot leave this
+     check by dropping its date line.
 
 A history that gives only the month ("v0.5 (December 2026)") is accepted for pages last updated on or
 before 30 December 2026, when this check began. After that, each change needs its day.
@@ -103,6 +105,8 @@ def check_page(rel, t, read, base=None, allowed=(), today=None):
     """Problems for one page. base is the same page on the main branch, or None for a new page."""
     today = today or (TODAY.year, TODAY.month, TODAY.day)
     top, line = own_date(t)
+    if top is None and base is not None and own_date(base)[0]:
+        return [f'{rel}: showed "Last updated: {show(own_date(base)[0])}" on the main branch and shows no date now. A page does not leave this check by dropping its date. Put the line and its history back']
     if top is None:
         # a card that shows another page's date (data-updated="/that-page") is checked by check-dates.py
         rest = words(re.sub(r'<(script|style|template)\b.*?</\1>', ' ', CARD.sub(' ', t), flags=re.S)) if 'Last updated' in t else ''
