@@ -62,6 +62,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install the browser the check uses
         run: npm install -g playwright@1.63.0 && playwright install --with-deps chromium
       - name: The page-not-found page never passes a missing address on
