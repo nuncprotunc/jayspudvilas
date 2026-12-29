@@ -30,10 +30,6 @@ jobs:
         run: python3 scripts/test-privacy-protection.py
       - name: The line above the history names the newest change to what we do
         run: python3 scripts/check-latest-change.py
-      - name: The word list the vocabulary check reads
-        run: pip install wordfreq==3.1.1
-      - name: Every unusual word is in the glossary or explained where it is used
-        run: python3 scripts/check-vocabulary.py
       - name: Old page addresses redirect permanently, and nothing we want found is shut out of search engines
         run: python3 scripts/redirects.py --check
       - name: That check fails on every way of shutting a page out
@@ -78,5 +74,9 @@ jobs:
         run: node scripts/check-protected-pages.js
       - name: A protected page with its locks taken off fails in a real browser
         run: python3 scripts/test-privacy-protection.py --browser
+      - name: The word list the vocabulary check reads
+        run: pip install wordfreq==3.1.1
+      - name: Every unusual word is in the glossary or explained where it is used
+        run: python3 scripts/check-vocabulary.py
       - name: Phone screens to the main part, and keyboard order
         run: node scripts/check-depth.js --list
