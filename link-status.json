@@ -1,5 +1,5 @@
 {
- "read": "2026-12-22",
+ "read": "2026-12-29",
  "links": {
   "https://acadiencelearning.org/acadience-reading/reading-k-6/": {
    "url": "https://acadiencelearning.org/acadience-reading/reading-k-6/",
@@ -12,7 +12,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://classic.csunplugged.org/activities/routing-and-deadlock/": {
    "url": "https://classic.csunplugged.org/activities/routing-and-deadlock/",
@@ -24,7 +24,7 @@
     "education/curriculum/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://cloud.google.com/terms/data-processing-addendum/": {
    "url": "https://cloud.google.com/terms/data-processing-addendum/",
@@ -37,7 +37,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://creativecommons.org/licenses/by-nc-sa/4.0/": {
    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
@@ -51,7 +51,7 @@
     "work/court-observation/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://creativecommons.org/licenses/by-nc/3.0/au/": {
    "url": "https://creativecommons.org/licenses/by-nc/3.0/au/",
@@ -65,7 +65,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://creativecommons.org/licenses/by/4.0/": {
    "url": "https://creativecommons.org/licenses/by/4.0/",
@@ -78,7 +78,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://cybersafetyproject.com/wp-content/uploads/2025/05/Pivot-Cyber-Safety-Project-Evidence-and-Impact-Report-2025-New-Insights-into-Effective-Online-Safety-Education.pdf": {
    "url": "https://cybersafetyproject.com/wp-content/uploads/2025/05/Pivot-Cyber-Safety-Project-Evidence-and-Impact-Report-2025-New-Insights-into-Effective-Online-Safety-Education.pdf",
@@ -90,7 +90,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://developer.mozilla.org/en-US/observatory/analyze?host=jayspudvilas.com": {
    "url": "https://developer.mozilla.org/en-US/observatory/analyze?host=jayspudvilas.com",
@@ -103,7 +103,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://dibels.uoregon.edu/sites/default/files/2026-07/dibels8_admin_scoring_guide.pdf": {
    "url": "https://dibels.uoregon.edu/sites/default/files/2026-07/dibels8_admin_scoring_guide.pdf",
@@ -115,7 +115,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.1002/9781394259502": {
    "url": "https://doi.org/10.1002/9781394259502",
@@ -133,38 +133,25 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.1007/978-1-4419-8126-4": {
    "url": "https://doi.org/10.1007/978-1-4419-8126-4",
-   "code": 200,
-   "final": "https://link.springer.com/book/10.1007/978-1-4419-8126-4?error=cookies_not_supported&code=c3bd4748-2749-44b8-a538-1ef217938b67",
-   "type": "text/html",
-   "title": "Cognitive Load Theory | Springer Nature Link",
+   "code": 503,
+   "final": "https://link.springer.com/book/10.1007/978-1-4419-8126-4",
+   "state": "ok",
+   "why": "the identifier resolves; the publisher's page refuses automated visits",
    "hops": [
     [
      302,
      "https://link.springer.com/book/10.1007/978-1-4419-8126-4"
-    ],
-    [
-     303,
-     "https://idp.springer.com/authorize?response_type=cookie&client_id=springerlink&redirect_uri=https%3A%2F%2Flink.springer.com%2Fbook%2F10.1007%2F978-1-4419-8126-4"
-    ],
-    [
-     302,
-     "https://idp.springer.com/transit?redirect_uri=https%3A%2F%2Flink.springer.com%2Fbook%2F10.1007%2F978-1-4419-8126-4&code=c3bd4748-2749-44b8-a538-1ef217938b67"
-    ],
-    [
-     302,
-     "https://link.springer.com/book/10.1007/978-1-4419-8126-4?error=cookies_not_supported&code=c3bd4748-2749-44b8-a538-1ef217938b67"
     ]
    ],
-   "state": "ok",
    "pages": [
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.1016/S0022-4405(01)00092-9": {
    "url": "https://doi.org/10.1016/S0022-4405(01)00092-9",
@@ -183,7 +170,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.1016/S1364-6613(99)01424-2": {
    "url": "https://doi.org/10.1016/S1364-6613(99)01424-2",
@@ -202,7 +189,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.1016/j.econedurev.2010.12.006": {
    "url": "https://doi.org/10.1016/j.econedurev.2010.12.006",
@@ -221,7 +208,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.1016/j.jsp.2006.11.004": {
    "url": "https://doi.org/10.1016/j.jsp.2006.11.004",
@@ -240,7 +227,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.1257/aer.104.9.2633": {
    "url": "https://doi.org/10.1257/aer.104.9.2633",
@@ -258,7 +245,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.24049/lmj-032-126-07": {
    "url": "https://doi.org/10.24049/lmj-032-126-07",
@@ -278,7 +265,7 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.3102/00028312034001174": {
    "url": "https://doi.org/10.3102/00028312034001174",
@@ -297,7 +284,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.3102/0091732X07308968": {
    "url": "https://doi.org/10.3102/0091732X07308968",
@@ -315,7 +302,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.4324/9780203887332": {
    "url": "https://doi.org/10.4324/9780203887332",
@@ -338,7 +325,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.4324/9780429485480": {
    "url": "https://doi.org/10.4324/9780429485480",
@@ -361,7 +348,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.4324/9780429490767": {
    "url": "https://doi.org/10.4324/9780429490767",
@@ -384,7 +371,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18062442": {
    "url": "https://doi.org/10.5281/zenodo.18062442",
@@ -408,12 +395,12 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18087523": {
    "url": "https://doi.org/10.5281/zenodo.18087523",
    "code": 200,
-   "final": "https://zenodo.org/records/24889938",
+   "final": "https://zenodo.org/records/25550321",
    "type": "text/html",
    "title": "GlassCase® Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making | Zenodo",
    "hops": [
@@ -423,7 +410,7 @@
     ],
     [
      302,
-     "https://zenodo.org/records/24889938"
+     "https://zenodo.org/records/25550321"
     ]
    ],
    "state": "ok",
@@ -433,7 +420,7 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18522838": {
    "url": "https://doi.org/10.5281/zenodo.18522838",
@@ -457,7 +444,7 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18659536": {
    "url": "https://doi.org/10.5281/zenodo.18659536",
@@ -483,7 +470,7 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18814498": {
    "url": "https://doi.org/10.5281/zenodo.18814498",
@@ -508,7 +495,7 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18814593": {
    "url": "https://doi.org/10.5281/zenodo.18814593",
@@ -532,12 +519,12 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.20302674": {
    "url": "https://doi.org/10.5281/zenodo.20302674",
    "code": 200,
-   "final": "https://zenodo.org/records/25470214",
+   "final": "https://zenodo.org/records/25593371",
    "type": "text/html",
    "title": "Making an FOI Request: A LightKey Legal Pathway | Zenodo",
    "hops": [
@@ -547,7 +534,7 @@
     ],
     [
      302,
-     "https://zenodo.org/records/25470214"
+     "https://zenodo.org/records/25593371"
     ]
    ],
    "state": "ok",
@@ -557,7 +544,7 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.24929564": {
    "url": "https://doi.org/10.5281/zenodo.24929564",
@@ -580,7 +567,7 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.24931008": {
    "url": "https://doi.org/10.5281/zenodo.24931008",
@@ -603,7 +590,76 @@
     "work/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://doi.org/10.5281/zenodo.25470805": {
+   "url": "https://doi.org/10.5281/zenodo.25470805",
+   "code": 200,
+   "final": "https://zenodo.org/records/25470806",
+   "type": "text/html",
+   "title": "After a Data Breach: A LightKey Legal Pathway | Zenodo",
+   "hops": [
+    [
+     302,
+     "https://zenodo.org/doi/10.5281/zenodo.25470805"
+    ],
+    [
+     302,
+     "https://zenodo.org/records/25470806"
+    ]
+   ],
+   "state": "ok",
+   "pages": [
+    "work/index.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://doi.org/10.5281/zenodo.25470809": {
+   "url": "https://doi.org/10.5281/zenodo.25470809",
+   "code": 200,
+   "final": "https://zenodo.org/records/25470810",
+   "type": "text/html",
+   "title": "Making a Privacy Complaint: A LightKey Legal Pathway | Zenodo",
+   "hops": [
+    [
+     302,
+     "https://zenodo.org/doi/10.5281/zenodo.25470809"
+    ],
+    [
+     302,
+     "https://zenodo.org/records/25470810"
+    ]
+   ],
+   "state": "ok",
+   "pages": [
+    "work/index.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://doi.org/10.5281/zenodo.25593893": {
+   "url": "https://doi.org/10.5281/zenodo.25593893",
+   "code": 200,
+   "final": "https://zenodo.org/records/25597455",
+   "type": "text/html",
+   "title": "Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway | Zenodo",
+   "hops": [
+    [
+     302,
+     "https://zenodo.org/doi/10.5281/zenodo.25593893"
+    ],
+    [
+     302,
+     "https://zenodo.org/records/25597455"
+    ]
+   ],
+   "state": "ok",
+   "pages": [
+    "work/index.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://eric.ed.gov/?id=ED540960": {
    "url": "https://eric.ed.gov/?id=ED540960",
@@ -616,7 +672,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://eric.ed.gov/?id=ED559263": {
    "url": "https://eric.ed.gov/?id=ED559263",
@@ -629,7 +685,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://eric.ed.gov/?id=ED564120": {
    "url": "https://eric.ed.gov/?id=ED564120",
@@ -642,7 +698,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://eric.ed.gov/?id=ED595139": {
    "url": "https://eric.ed.gov/?id=ED595139",
@@ -655,7 +711,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://eric.ed.gov/?id=EJ971753": {
    "url": "https://eric.ed.gov/?id=EJ971753",
@@ -668,7 +724,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://gdpr-info.eu/art-3-gdpr/": {
    "url": "https://gdpr-info.eu/art-3-gdpr/",
@@ -681,7 +737,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://gdpr-info.eu/art-6-gdpr/": {
    "url": "https://gdpr-info.eu/art-6-gdpr/",
@@ -694,7 +750,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://github.com/nuncprotunc/jayspudvilas": {
    "url": "https://github.com/nuncprotunc/jayspudvilas",
@@ -707,7 +763,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://github.com/nuncprotunc/jayspudvilas/blob/main/LICENSE": {
    "url": "https://github.com/nuncprotunc/jayspudvilas/blob/main/LICENSE",
@@ -720,7 +776,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://github.com/nuncprotunc/jayspudvilas/blob/main/data/compute_effect_sizes.R": {
    "url": "https://github.com/nuncprotunc/jayspudvilas/blob/main/data/compute_effect_sizes.R",
@@ -733,7 +789,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://github.com/nuncprotunc/jayspudvilas/blob/main/data/results.json": {
    "url": "https://github.com/nuncprotunc/jayspudvilas/blob/main/data/results.json",
@@ -746,7 +802,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://github.com/nuncprotunc/jayspudvilas/blob/main/data/survey_2022.csv": {
    "url": "https://github.com/nuncprotunc/jayspudvilas/blob/main/data/survey_2022.csv",
@@ -759,7 +815,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://glasscase.substack.com/": {
    "url": "https://glasscase.substack.com/",
@@ -771,7 +827,7 @@
     "index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://grattan.edu.au/report/targeted-teaching-how-better-use-of-data-can-improve-student-learning/": {
    "url": "https://grattan.edu.au/report/targeted-teaching-how-better-use-of-data-can-improve-student-learning/",
@@ -784,7 +840,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://humanrights.gov.au/complaints/complaint-areas/disability-discrimination": {
    "url": "https://humanrights.gov.au/complaints/complaint-areas/disability-discrimination",
@@ -796,7 +852,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://iris.peabody.vanderbilt.edu/module/pals26/cresource/q2/p05/": {
    "url": "https://iris.peabody.vanderbilt.edu/module/pals26/cresource/q2/p05/",
@@ -810,7 +866,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://journals.flvc.org/leading-and-managing/article/view/140573": {
    "url": "https://journals.flvc.org/leading-and-managing/article/view/140573",
@@ -823,7 +879,7 @@
     "work/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://linkedin.com/in/jayspudvilas/": {
    "url": "https://linkedin.com/in/jayspudvilas/",
@@ -834,22 +890,53 @@
     "index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://orcid.org/0009-0000-0945-0380": {
    "url": "https://orcid.org/0009-0000-0945-0380",
-   "code": 200,
+   "code": 403,
    "final": "https://orcid.org/0009-0000-0945-0380",
-   "type": "text/html",
-   "title": "ORCID",
-   "state": "ok",
+   "state": "unread",
+   "why": "the site answered 403",
    "pages": [
     "cv/index.html",
     "index.html",
     "work/court-observation/index.html"
    ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://ovic.vic.gov.au/privacy/privacy-impact-assessment": {
+   "url": "https://ovic.vic.gov.au/privacy/privacy-impact-assessment",
+   "code": 200,
+   "final": "https://ovic.vic.gov.au/privacy/resources-for-organisations/privacy-impact-assessment/",
+   "type": "text/html",
+   "title": "Privacy Impact Assessment Guide – Office of the Victorian Information Commissioner",
+   "hops": [
+    [
+     301,
+     "https://ovic.vic.gov.au/privacy/resources-for-organisations/privacy-impact-assessment/"
+    ]
+   ],
+   "state": "moved",
+   "why": "moved for good to https://ovic.vic.gov.au/privacy/resources-for-organisations/privacy-impact-assessment/",
+   "pages": [
+    "glossary/index.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://ovic.vic.gov.au/wp-content/uploads/2020/08/Examination-into-the-use-of-digital-learning-tools-in-Victorian-government-primary-schools-August-2020.pdf": {
+   "url": "https://ovic.vic.gov.au/wp-content/uploads/2020/08/Examination-into-the-use-of-digital-learning-tools-in-Victorian-government-primary-schools-August-2020.pdf",
+   "code": 200,
+   "final": "https://ovic.vic.gov.au/wp-content/uploads/2020/08/Examination-into-the-use-of-digital-learning-tools-in-Victorian-government-primary-schools-August-2020.pdf",
+   "type": "application/pdf",
+   "state": "ok",
+   "pages": [
+    "cv/index.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://policies.google.com/privacy": {
    "url": "https://policies.google.com/privacy",
@@ -862,7 +949,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://schoolsupport.acer.org/hc/en-au/articles/22532539769241-Using-the-Progress-report": {
    "url": "https://schoolsupport.acer.org/hc/en-au/articles/22532539769241-Using-the-Progress-report",
@@ -875,7 +962,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://schoolsupport.acer.org/hc/en-au/articles/28296236744601-Predicting-scale-score-gain-in-PAT-Reading-and-PAT-Maths": {
    "url": "https://schoolsupport.acer.org/hc/en-au/articles/28296236744601-Predicting-scale-score-gain-in-PAT-Reading-and-PAT-Maths",
@@ -888,7 +975,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://search.ipaustralia.gov.au/trademarks/search/view/2622499": {
    "url": "https://search.ipaustralia.gov.au/trademarks/search/view/2622499",
@@ -901,7 +988,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://studio.code.org/courses/coursec-2023/units/1/lessons/15": {
    "url": "https://studio.code.org/courses/coursec-2023/units/1/lessons/15",
@@ -914,7 +1001,7 @@
     "education/curriculum/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://studio.code.org/courses/k5-unplugged/units/1/lessons/4": {
    "url": "https://studio.code.org/courses/k5-unplugged/units/1/lessons/4",
@@ -927,7 +1014,7 @@
     "education/curriculum/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.acer.org/au/pat/assessments": {
    "url": "https://www.acer.org/au/pat/assessments",
@@ -940,7 +1027,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.apa.org/pubs/books/4317402": {
    "url": "https://www.apa.org/pubs/books/4317402",
@@ -953,7 +1040,19 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Report/Chapter_2_-_Key_issues": {
+   "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Report/Chapter_2_-_Key_issues",
+   "code": 403,
+   "final": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Report/Chapter_2_-_Key_issues",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "cv/index.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Submissions": {
    "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Submissions",
@@ -967,7 +1066,7 @@
     "work/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/NED48/Submissions": {
    "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/NED48/Submissions",
@@ -981,7 +1080,7 @@
     "work/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2023/37.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2023/37.html",
@@ -993,7 +1092,7 @@
     "work/court-observation/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/other/HCATrans/2023/154.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/other/HCATrans/2023/154.html",
@@ -1006,7 +1105,7 @@
     "work/court-observation/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.cloudflare.com/privacypolicy/": {
    "url": "https://www.cloudflare.com/privacypolicy/",
@@ -1019,7 +1118,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.edresearch.edu.au/sites/default/files/2023-11/how-students-learn-best-aa_0.pdf": {
    "url": "https://www.edresearch.edu.au/sites/default/files/2023-11/how-students-learn-best-aa_0.pdf",
@@ -1033,7 +1132,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.education.gov.au/download/17488/aero-evidence-based-teaching-practices/35503/document/pdf": {
    "url": "https://www.education.gov.au/download/17488/aero-evidence-based-teaching-practices/35503/document/pdf",
@@ -1043,7 +1142,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.guilford.com/books/Self-Determination-Theory/Ryan-Deci/9781462538966": {
    "url": "https://www.guilford.com/books/Self-Determination-Theory/Ryan-Deci/9781462538966",
@@ -1056,7 +1155,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.legislation.gov.au/C2004A03712": {
    "url": "https://www.legislation.gov.au/C2004A03712",
@@ -1069,7 +1168,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.legislation.gov.au/Series/C1968A00063": {
    "url": "https://www.legislation.gov.au/Series/C1968A00063",
@@ -1082,7 +1181,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.legislation.gov.au/terms-of-use": {
    "url": "https://www.legislation.gov.au/terms-of-use",
@@ -1095,7 +1194,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7406229724332679168": {
    "url": "https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7406229724332679168",
@@ -1106,7 +1205,7 @@
     "work/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.mathfactlab.com/": {
    "url": "https://www.mathfactlab.com/",
@@ -1119,7 +1218,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.nasponline.org/resources-and-publications/resources-and-podcasts/covid-19-resource-center/return-to-school/reading-intervention-protocol-partner-reading-and-paragraph-shrinking": {
    "url": "https://www.nasponline.org/resources-and-publications/resources-and-podcasts/covid-19-resource-center/return-to-school/reading-intervention-protocol-partner-reading-and-paragraph-shrinking",
@@ -1133,7 +1232,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/": {
    "url": "https://www.oaic.gov.au/",
@@ -1145,7 +1244,33 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.oaic.gov.au/__data/assets/pdf_file/0033/269646/INDIVIDUAL-11.pdf": {
+   "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0033/269646/INDIVIDUAL-11.pdf",
+   "code": 403,
+   "final": "https://www.oaic.gov.au/__data/assets/pdf_file/0033/269646/INDIVIDUAL-11.pdf",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "cv/index.html",
+    "index.html",
+    "work/index.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://www.oaic.gov.au/engage-with-us/consultations/consultation-on-guidance-for-transparency-in-automated-decision-making": {
+   "url": "https://www.oaic.gov.au/engage-with-us/consultations/consultation-on-guidance-for-transparency-in-automated-decision-making",
+   "code": 403,
+   "final": "https://www.oaic.gov.au/engage-with-us/consultations/consultation-on-guidance-for-transparency-in-automated-decision-making",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "work/index.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information": {
    "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information",
@@ -1157,7 +1282,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme": {
    "url": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme",
@@ -1169,7 +1294,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us": {
    "url": "https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us",
@@ -1181,7 +1306,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/handling-personal-information/de-identification-and-the-privacy-act": {
    "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/handling-personal-information/de-identification-and-the-privacy-act",
@@ -1193,7 +1318,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business": {
    "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business",
@@ -1205,7 +1330,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.penguinrandomhouse.com/books/547653/the-knowledge-gap-by-natalie-wexler/": {
    "url": "https://www.penguinrandomhouse.com/books/547653/the-knowledge-gap-by-natalie-wexler/",
@@ -1218,7 +1343,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.penguinrandomhouse.com/books/579922/how-we-learn-by-stanislas-dehaene/": {
    "url": "https://www.penguinrandomhouse.com/books/579922/how-we-learn-by-stanislas-dehaene/",
@@ -1231,7 +1356,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.pivotpl.com/": {
    "url": "https://www.pivotpl.com/",
@@ -1244,7 +1369,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.pivotpl.com/pivot-cyber-safety-project---evidence-and-impact-report-2025.pdf": {
    "url": "https://www.pivotpl.com/pivot-cyber-safety-project---evidence-and-impact-report-2025.pdf",
@@ -1256,7 +1381,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.proedaust.com.au/making-sense-of-interventions-for-children-with-developmental-disorders-3": {
    "url": "https://www.proedaust.com.au/making-sense-of-interventions-for-children-with-developmental-disorders-3",
@@ -1269,7 +1394,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.routledge.com/Implementing-Response-to-Intervention-in-Elementary-and-Secondary-Schools-Procedures-to-Assure-Scientific-Based-Practices-Second-Edition/Burns-Gibbons/p/book/9780415500722": {
    "url": "https://www.routledge.com/Implementing-Response-to-Intervention-in-Elementary-and-Secondary-Schools-Procedures-to-Assure-Scientific-Based-Practices-Second-Edition/Burns-Gibbons/p/book/9780415500722",
@@ -1282,7 +1407,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.routledge.com/The-Science-of-Learning-99-Studies-That-Every-Teacher-Needs-to-Know/Watson-Busch/p/book/9780367620790": {
    "url": "https://www.routledge.com/The-Science-of-Learning-99-Studies-That-Every-Teacher-Needs-to-Know/Watson-Busch/p/book/9780367620790",
@@ -1295,7 +1420,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.routledge.com/Visible-Learning-for-Teachers/Hattie/p/book/9780415690157": {
    "url": "https://www.routledge.com/Visible-Learning-for-Teachers/Hattie/p/book/9780415690157",
@@ -1308,7 +1433,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.solutiontree.com/embedded-formative-assessment-second-ed.html": {
    "url": "https://www.solutiontree.com/embedded-formative-assessment-second-ed.html",
@@ -1321,7 +1446,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.solutiontree.com/embedding-formative-assessment.html": {
    "url": "https://www.solutiontree.com/embedding-formative-assessment.html",
@@ -1334,7 +1459,7 @@
     "education/methods/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.ssllabs.com/ssltest/analyze.html?d=jayspudvilas.com": {
    "url": "https://www.ssllabs.com/ssltest/analyze.html?d=jayspudvilas.com",
@@ -1344,7 +1469,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.vic.gov.au/": {
    "url": "https://www.vic.gov.au/",
@@ -1357,7 +1482,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.w3.org/TR/WCAG22/": {
    "url": "https://www.w3.org/TR/WCAG22/",
@@ -1367,7 +1492,7 @@
     "legal/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   }
  }
 }
