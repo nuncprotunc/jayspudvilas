@@ -133,7 +133,7 @@
     },
     "going-to-tribunal": {
       "name": "Going to a Tribunal",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "style": "alpha",
       "doi": "10.5281/zenodo.24929564",
       "home": "lightkey:pathways/going-to-a-tribunal/index.html",
