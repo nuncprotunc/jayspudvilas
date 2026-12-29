@@ -87,9 +87,10 @@ def block(t, line):
 
 
 def entries(b):
-    """The entries of a history, newest wherever it sits: [(date, words)]. A month-only history gives day 0."""
+    """The entries of a history: [(date, words)]. An entry that gives only its month ("v1.1 (December 2026)") has day 0.
+    A history can hold both kinds: older versions by the month, newer changes by the day."""
     at = [(m.start(), day(m)) for m in DATE.finditer(b) if START.search(b[max(0, m.start() - 40):m.start()])]
-    if not at: at = [(m.start(), (int(m.group(2)), MONTHS[m.group(1)], 0)) for m in MONTH.finditer(b)]
+    at = sorted(at + [(m.start(), (int(m.group(2)), MONTHS[m.group(1)], 0)) for m in MONTH.finditer(b)])
     return [(d, words(b[i:(at[n + 1][0] if n + 1 < len(at) else len(b))])) for n, (i, d) in enumerate(at)]
 
 
