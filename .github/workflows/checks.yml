@@ -18,6 +18,10 @@ jobs:
           python-version: '3.12'
       - name: Check "Last updated", dateModified and sitemap dates
         run: python3 scripts/check-dates.py
+      - name: Every "Last updated" date has a change with the same date
+        run: python3 scripts/check-updated-shown.py
+      - name: The check on "Last updated" dates catches what it should
+        run: python3 scripts/test-updated-shown.py
       - name: Every page's content security policy is up to date
         run: python3 scripts/csp.py --check
       - name: Old page addresses redirect permanently, and nothing we want found is shut out of search engines
