@@ -18,7 +18,7 @@ Run the plain command after editing any inline <script>, then commit.
 Inline onclick="…" handlers and javascript: links are blocked: give the
 element data-on-click="functionName" instead (js/components.js runs it).
 """
-import base64, glob, hashlib, os, re, sys
+import base64, glob, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = open(os.path.join(ROOT, 'CNAME')).read().strip()
@@ -30,9 +30,15 @@ GA = {
                 'https://*.googletagmanager.com'],
 }
 COMMENTS = SITE == 'glasscase.org'  # giscus comments, loaded only on request
+# Pages that must never load analytics. The list is privacy-protected.json, not a mark on the page:
+# a page that lost its mark would otherwise also lose its no-referrer instruction, and nothing would notice.
+PROTECTED = set(json.load(open(os.path.join(ROOT, 'privacy-protected.json'), encoding='utf-8'))['pages'])
 
-def policy(hashes, header=False):
-    script = ["'self'"] + ["'sha256-%s'" % h for h in hashes] + GA['script']
+def policy(hashes, header=False, analytics=True):
+    # analytics=False: a protected page. Its own policy leaves Google out, so the browser itself refuses
+    # to load analytics there even if the script that decides were ever to try.
+    ga = GA if analytics else {'script': [], 'img': [], 'connect': []}
+    script = ["'self'"] + ["'sha256-%s'" % h for h in hashes] + ga['script']
     frame = ["'self'"]
     if COMMENTS:
         script.append('https://giscus.app')
@@ -41,9 +47,9 @@ def policy(hashes, header=False):
         "default-src 'none'",
         'script-src ' + ' '.join(script),
         "style-src 'self' 'unsafe-inline'",
-        'img-src ' + ' '.join(["'self'", 'data:'] + GA['img']),
+        'img-src ' + ' '.join(["'self'", 'data:'] + ga['img']),
         "font-src 'self'",
-        'connect-src ' + ' '.join(["'self'"] + GA['connect']),
+        'connect-src ' + ' '.join(["'self'"] + ga['connect']),
         'frame-src ' + ' '.join(frame),
         "object-src 'none'",
         "base-uri 'self'",
@@ -79,14 +85,13 @@ def pages():
             continue
         yield p, rel
 
-def build(html):
+def build(html, rel=''):
     clean = META_RX.sub('\n', html, count=1)
-    # One referrer instruction for each page. A page about a sensitive subject
-    # (<html data-lk-no-analytics>, or data-gc- or data-js- on the sister sites)
-    # sends no referrer at all, as the privacy notice says.
-    sensitive = re.search(r'<html\b[^>]*\bdata-\w+-no-analytics\b', clean)
+    # One referrer instruction for each page. A protected page (privacy-protected.json) sends no
+    # referrer at all and gets a policy with no Google in it, as the privacy notice says.
+    sensitive = rel.replace(os.sep, '/') in PROTECTED
     want = ('<meta http-equiv="Content-Security-Policy" content="%s">\n'
-            '<meta name="referrer" content="%s">\n') % (policy(inline_hashes(clean)),
+            '<meta name="referrer" content="%s">\n') % (policy(inline_hashes(clean), analytics=not sensitive),
                                                         'no-referrer' if sensitive else 'strict-origin-when-cross-origin')
     head = re.search(r'<head[^>]*>\n?', clean)
     if not head:
@@ -127,9 +132,12 @@ def main():
     check = '--check' in sys.argv
     stale = []
     site_hashes = []
+    for rel in sorted(PROTECTED):
+        if not os.path.exists(os.path.join(ROOT, rel)):
+            stale.append('privacy-protected.json lists %s, which is not on the site' % rel)
     for p, rel in pages():
         html = open(p, encoding='utf-8').read()
-        new = build(html)
+        new = build(html, rel)
         if new is None:
             continue
         for h in inline_hashes(new):

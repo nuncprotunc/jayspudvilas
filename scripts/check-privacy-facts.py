@@ -16,7 +16,17 @@ Usage:  python3 scripts/check-privacy-facts.py
    (the state or territory, as ?s=), the notice must not say that saved settings are never sent or
    never received, or promise what a browser history will hold.
 
+5. Protected pages. Every page in privacy-protected.json carries the mark that switches analytics off
+   and tells the browser not to pass its address on, before any script loads. A page with the mark
+   that is not in the list fails too, and so does a page that was in the list on the main branch and
+   has gone from it without a dated reason. The notice must name each protected page.
+
+6. No promise the browser can break. A page must not say that something saved in the browser stays
+   until the reader clears or deletes it, unless the same sentence says the browser can remove it too.
+   Entries already published in the history are left as they were written.
+
 It reads files only. It does not open a browser or touch anyone's saved data.
+scripts/check-protected-pages.js opens each protected page in a browser and watches what it sends.
 """
 import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -86,14 +96,67 @@ if "searchParams.set('s'" in js_all:
     for phrase in ('are not sent to us', 'does not receive them', 'Nothing in local or session storage is sent', 'so it is not in your browser history'):
         if phrase in plain:
             problems.append(f'The notice says "{phrase}", but a saved value (the state or territory) also goes into the page address, which the host receives. Reword it.')
-# 5. Pages with no analytics also tell the browser not to pass their address on, before any script loads
+# 5. Protected pages. The list is privacy-protected.json. A page does not decide for itself whether it is protected.
+import json, subprocess
+MARK_RX = r'<html\b[^>]*\b(data-\w+-no-analytics)\b'
+reg_file = ROOT/'privacy-protected.json'
+if not reg_file.is_file():
+    problems.append('privacy-protected.json is missing. It lists the pages that must never load analytics.')
+else:
+    reg = json.loads(reg_file.read_text(encoding='utf-8')); mark = reg.get('mark', ''); protected = reg.get('pages', {}); removed = reg.get('removed', {})
+    notice_plain = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', LEGAL.read_text(errors='ignore'))).replace('&nbsp;', ' ')
+    if not protected: problems.append('privacy-protected.json lists no page. The page-not-found page, at least, must never load analytics.')
+    for rel, entry in protected.items():
+        q = ROOT/rel
+        if not isinstance(entry, dict) or not str(entry.get('why', '')).strip():
+            problems.append(f'privacy-protected.json: {rel} needs "why", the reason it is protected.'); entry = entry if isinstance(entry, dict) else {}
+        if not q.is_file():
+            problems.append(f'{rel} is in privacy-protected.json but is not on the site. If the page moved, list its new address. A protected page is not dropped by deleting it from the list.'); continue
+        h = q.read_text(errors='ignore')
+        if not re.search(r'<html\b[^>]*\b' + re.escape(mark) + r'\b', h):
+            problems.append(f'{rel} must never load analytics, and its <html> does not carry {mark}, the mark that switches analytics off. Put the mark back.')
+        r, first = re.search(r'<meta name="referrer" content="no-referrer">', h), re.search(r'<script\b', h)
+        if not r: problems.append(f'{rel} must carry <meta name="referrer" content="no-referrer">: the notice says it does not pass its address on. Run python3 scripts/csp.py.')
+        elif first and first.start() < r.start(): problems.append(f'{rel}: a script loads before the no-referrer instruction. Move the script below it.')
+        says = str(entry.get('notice', '')).strip()
+        if not says: problems.append(f'privacy-protected.json: {rel} needs "notice", the words the privacy notice uses for this page.')
+        elif says not in notice_plain: problems.append(f'{rel} is protected, but the privacy notice does not say so: "{says}" is not in it. Say so in the notice, or correct "notice" in privacy-protected.json.')
+    for q in sorted(ROOT.rglob('*.html')):
+        rel = q.relative_to(ROOT).as_posix()
+        if 'node_modules' in q.parts or rel in protected: continue
+        if re.search(MARK_RX, q.read_text(errors='ignore')):
+            problems.append(f'{rel} carries the no-analytics mark but is not in privacy-protected.json. Add it there with the reason, so the checks keep watching it.')
+    for rel, gone in removed.items():
+        if not isinstance(gone, dict) or not str(gone.get('date', '')).strip() or not str(gone.get('reason', '')).strip():
+            problems.append(f'privacy-protected.json: the removed page {rel} needs a date and a reason.')
+    # The floor: a page that was protected on the main branch is still protected, or is in "removed" with its reason
+    base = None
+    if '--base-register' in sys.argv:
+        base = json.loads(pathlib.Path(sys.argv[sys.argv.index('--base-register') + 1]).read_text(encoding='utf-8'))
+    else:
+        git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+        head = git('rev-parse', 'HEAD').stdout.strip()
+        mb = next((m for m in (git('merge-base', 'HEAD', ref).stdout.strip() for ref in ('origin/main', 'main')) if m), '')
+        if mb and mb == head: mb = git('rev-parse', '-q', '--verify', 'HEAD^1').stdout.strip()
+        shown = git('show', f'{mb}:privacy-protected.json') if mb else None
+        if shown is not None and shown.returncode == 0: base = json.loads(shown.stdout)
+        elif not mb: problems.append('The main branch could not be found, so nothing checked that every page protected there is still protected. Fetch it (git fetch origin main) and run again.')
+    for rel in (base or {}).get('pages', {}):
+        if rel not in protected and rel not in removed:
+            problems.append(f'{rel} was protected on the main branch and is not in privacy-protected.json now. Put it back, or move it to "removed" with a date and a reason.')
+# 6. A browser can remove what a site saved (a private window, or a browser that clears sites not opened for a while),
+#    so no page may promise that it stays until the reader clears it
+import html as _html
 for q in sorted(ROOT.rglob('*.html')):
-    if 'node_modules' in q.parts: continue
-    h = q.read_text(errors='ignore')
-    if not re.search(r'<html\b[^>]*\bdata-\w+-no-analytics\b', h): continue
-    r, first = re.search(r'<meta name="referrer" content="no-referrer">', h), re.search(r'<script\b', h)
-    if not r: problems.append(f'{q.relative_to(ROOT)} must carry <meta name="referrer" content="no-referrer">: the notice says it does not pass its address on. Run python3 scripts/csp.py.')
-    elif first and first.start() < r.start(): problems.append(f'{q.relative_to(ROOT)}: a script loads before the no-referrer instruction. Move the script below it.')
+    rel = q.relative_to(ROOT).as_posix()
+    if any(part in SKIP or part.startswith('_') for part in q.relative_to(ROOT).parts[:-1]): continue
+    h = re.sub(r'<(script|style|template)\b.*?</\1>', ' ', q.read_text(errors='ignore'), flags=re.S)
+    k = h.find('id="privacy-history"')
+    if k >= 0: h = h[:k] + h[(h.find('</details>', k) if h.find('</details>', k) > 0 else len(h)):]
+    plain = re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', h)))
+    for m in re.finditer(r'[^.!?]*\b(?:until you (?:clear|delete|remove) (?:it|them)|stays? until you)\b[^.!?]*[.!?]', plain):
+        if not re.search(r'browser (?:can|may|removes?)', m.group(0)):
+            problems.append(f'{rel} promises that something saved in the browser stays until the reader clears it: "{m.group(0).strip()[:110]}". A browser can remove it too. Say so in the same sentence.')
 if problems:
     print('Privacy facts: %d problem(s).\n' % len(problems) + '\n'.join('  ' + p for p in problems)); sys.exit(1)
 print(f'Privacy facts passed: {len(listed)} saved items in the notice match the code ({len([1 for s,_ in listed if s=="cookie"])} cookies, {len([1 for s,_ in listed if s!="cookie"])} storage items), and the cookie lifetime in the notice is the one the consent script sets.')
