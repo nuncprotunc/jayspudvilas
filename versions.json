@@ -115,7 +115,7 @@
     },
     "challenging-foi": {
       "name": "Challenging an FOI Decision",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "style": "alpha",
       "doi": "10.5281/zenodo.24931008",
       "home": "lightkey:pathways/challenging-an-foi-decision/index.html",
