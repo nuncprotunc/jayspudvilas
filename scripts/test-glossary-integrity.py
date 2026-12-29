@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Breaks the glossary on purpose, on a copy of the site, and expects each check to fail.
+
+  python3 scripts/test-glossary-integrity.py
+
+The glossary has two promises. The list search engines read (JSON-LD) says exactly what the page says for
+every term. And the page shows when it last changed, with an entry for each change. An outside review on
+30 December 2026 found definitions whose search-engine copy had lost a later condition, and no date or
+history on any glossary. A case counts as caught only when the check gives the reason it was written for.
+Nothing here changes the site: every case runs on a copy in a temporary folder or on the page's text.
+"""
+import importlib.util, json, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+REL = next(f for f in ('glossary/index.html', 'glossary.html') if (ROOT / f).exists())
+tmp = Path(tempfile.mkdtemp(prefix='glossary-test-')); SITE = tmp / 'site'
+shutil.copytree(ROOT, SITE, ignore=shutil.ignore_patterns('.git', 'node_modules', 'print', 'downloads', '__pycache__', '*.pdf'))
+PAGE = SITE / REL; ORIGINAL = PAGE.read_text(encoding='utf-8')
+def vocabulary():
+    r = subprocess.run(['python3', 'scripts/check-vocabulary.py'], cwd=SITE, capture_output=True, text=True); return r.returncode, r.stdout + r.stderr
+results = []
+def case(name, new_text, want, check=vocabulary):
+    PAGE.write_text(new_text, encoding='utf-8')
+    try:
+        code, out = check(); ok = (code == 0) if want is None else (code != 0 and want in out)
+        results.append((ok, name, '' if ok else out.strip()[-300:]))
+    finally: PAGE.write_text(ORIGINAL, encoding='utf-8')
+m = re.search(r'("hasDefinedTerm"\s*:\s*)(\[.*?\])(\s*\})', ORIGINAL, re.S); terms = json.loads(m.group(2))
+long = next(t for t in terms if t['description'].count('. ') >= 1)                      # a definition with more than one sentence
+def with_terms(ts): return ORIGINAL[:m.start(2)] + json.dumps(ts, ensure_ascii=False) + ORIGINAL[m.end(2):]
+case('the glossary as it is', ORIGINAL, None)
+case(f'the search-engine copy of "{long["name"]}" loses its last sentence', with_terms([dict(t, description=t['description'].split('. ')[0] + '.') if t is long else t for t in terms]), 'one way on the page and another way')
+case('a term is left out of the search-engine copy', with_terms(terms[1:]), 'is on the page but not in the list')
+case('the search-engine copy lists a term the page does not have', with_terms(terms + [{'@type': 'DefinedTerm', 'name': 'Zzz made-up term', 'description': 'Nothing.'}]), 'but not on the page')
+# the date and history: the same rules as any dated page, tried on the real glossary
+spec = importlib.util.spec_from_file_location('c', ROOT / 'scripts' / 'check-updated-shown.py'); c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
+read = c.page_text(); top = c.own_date(ORIGINAL)[0]
+def shown(new_text):
+    def run():
+        got = c.check_page(REL, new_text, read, ORIGINAL, [], (top[0], top[1], top[2]))
+        return (1 if got else 0), '\n'.join(got)
+    return run
+dd = re.search(r'(<dt id="g-[^"]+">[^<]+</dt>\s*<dd>)([^<]{30,}?)(</dd>)', ORIGINAL)
+changed = ORIGINAL[:dd.start(2)] + 'It means something else now, and nobody was told.' + ORIGINAL[dd.end(2):]
+for name, text, want in (
+    ('the glossary page as it is, against itself', ORIGINAL, None),
+    ('a definition is changed and the history says nothing', changed, 'its text changed'),
+    ('the date line is taken off the glossary', re.sub(r'<p class="gloss__updated"[^>]*>.*?</p>', '', ORIGINAL, flags=re.S), 'shows no date now'),
+    ('the history is emptied', re.sub(r'(<details class="gloss-changes"[^>]*>.*?<ul>).*?(</ul>)', r'\1\2', ORIGINAL, flags=re.S), 'holds no dated change'),
+    ('a published history entry is reworded', re.sub(r'(<details class="gloss-changes"[^>]*>.*?<li>\d+ \w+ \d{4}: )[^<]{20}', r'\1Nothing worth noting was ', ORIGINAL, count=1, flags=re.S), 'changed or removed after it was published'),
+):
+    code, out = shown(text)(); ok = (code == 0) if want is None else (code != 0 and want in out)
+    results.append((ok, name, '' if ok else out[-300:]))
+shutil.rmtree(tmp, ignore_errors=True)
+for ok, name, out in results: print(('ok   ' if ok else 'WRONG'), name, '' if ok else f'\n      {out}')
+good = sum(1 for ok, _, _ in results if ok)
+print(f'\n{good} of {len(results)} cases as expected.')
+sys.exit(0 if good == len(results) else 1)

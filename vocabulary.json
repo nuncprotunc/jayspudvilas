@@ -141,6 +141,10 @@
    "class": "E",
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
   },
+  "glossary": {
+   "class": "E",
+   "why": "the name of the page; its first line says what it is"
+  },
   "hypertext": {
    "class": "E",
    "why": "part of a full name (HyperText Markup Language) that its own glossary entry explains"
