@@ -133,7 +133,7 @@
     },
     "going-to-tribunal": {
       "name": "Going to a Tribunal",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "style": "alpha",
       "doi": "10.5281/zenodo.24929564",
       "home": "lightkey:pathways/going-to-a-tribunal/index.html",
@@ -187,7 +187,7 @@
     },
     "money-owed": {
       "name": "Someone Owes You Money or Broke an Agreement",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "style": "alpha",
       "doi": "10.5281/zenodo.25593893",
       "home": "lightkey:pathways/someone-owes-you-money/index.html",
