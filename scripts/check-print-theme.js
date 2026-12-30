@@ -136,6 +136,7 @@ function compare(a, b, sayA, sayB) {
       if (n > 4) out.push(`and ${n - 4} more part(s)`);
       return { out, theme: document.documentElement.getAttribute('data-theme'), ground: getComputedStyle(document.body).backgroundColor };
     });
+    const held = await page.evaluate(() => [...document.querySelectorAll('iframe[src]')].map(f => { try { return new URL(f.getAttribute('src'), location.href).pathname; } catch (e) { return ''; } }).filter(Boolean));
     const start = await remember();
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
     await page.waitForTimeout(150);
@@ -194,11 +195,12 @@ function compare(a, b, sayA, sayB) {
       if (d.length) faults.push({ when: 'on paper', what: d });
     }
     looked++;
+    const framed = [...new Set(held.map(h => /\.[a-z0-9]+$|\/$/i.test(h) ? h : h + '.html'))].filter(h => PAPER_EXCEPT[h]);
     if (faults.length) {
       failed++;
       console.log(`FAIL  ${p}`);
       for (const f of faults) { console.log(`      ${f.when}:`); for (const w of f.what) console.log(`        - ${w}`); }
-    } else console.log(`ok    ${p}${except ? '   (paper not compared: ' + except + ')' : ''}`);
+    } else console.log(`ok    ${p}${except ? '   (paper not compared: ' + except + ')' : ''}${framed.length ? '   (it shows ' + framed.join(', ') + ' in a frame: that part is not compared)' : ''}`);
   }
   await browser.close();
   if (!looked) { console.log('No pages looked at.'); process.exit(1); }
