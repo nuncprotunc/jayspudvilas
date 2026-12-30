@@ -223,7 +223,7 @@ if gfile:
             for t in sorted(set(listed) - set(on_page)): problems.append(f'glossary: "{t}" is in the list search engines read (JSON-LD) but not on the page')
             for t in sorted(set(listed) & set(on_page)):
                 # The page may add a closing sentence that sends the reader to another page
-                if not on_page[t].startswith(listed[t]): problems.append(f'glossary: "{t}" is defined one way on the page and another way in the list search engines read (JSON-LD)')
+                if on_page[t] != listed[t]: problems.append(f'glossary: "{t}" is defined one way on the page and another way in the list search engines read (JSON-LD)')
         except ValueError: problems.append('glossary: the list search engines read (JSON-LD) could not be read')
 for page, v in data['pages'].items():
     for l in v['links']:

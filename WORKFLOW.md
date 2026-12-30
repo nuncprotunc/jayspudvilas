@@ -252,6 +252,7 @@ Both read the pages through `scripts/page-text.js` (Playwright), so they see fol
 
 - **Explain the idea first, then name it.** "Your browser remembers some settings between visits. It keeps them in a place called local storage." Not the other way round.
 - **A new word fails the check until someone decides.** The decision goes in `vocabulary.json`: in the glossary (B), explained where it is used (A, with the explaining words quoted, so the check fails if they are later removed), or ordinary with a reason (E).
+- **After a page changes what it says, read the glossary entries for its legal words.** Does each meaning still fit how the page now uses the word, and does a new phrase have an entry? The check finds new single words only. It cannot tell when a meaning has gone out of date.
 - **Add glossary entries with `python3 scripts/glossary-add.py changes.json`.** It keeps the alphabetical order, the list search engines read, the term count and the A to Z row in step.
 - **One meaning to an entry.** An abbreviation with two meanings on the site gets an entry for each fuller term ("IP address", "IP Australia") and never appears alone.
 - **A section over year 9 needs a plain summary**: a paragraph with the class `plain-summary` and an id, recorded under `reading.summaries` in `vocabulary.json`. Nothing is removed from the full text.
