@@ -85,3 +85,5 @@ jobs:
         run: python3 scripts/test-glossary-integrity.py
       - name: Phone screens to the main part, and keyboard order
         run: node scripts/check-depth.js --list
+      - name: Printing leaves the screen's theme alone, and paper is the same from either theme
+        run: node scripts/check-print-theme.js
