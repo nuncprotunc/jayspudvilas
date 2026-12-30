@@ -3,7 +3,7 @@
 
 The line marked data-latest-change says when what the site DOES last changed (the newest
 entry tagged "do changed") and when the PAGE last changed (the newest entry of any kind).
-Those are different dates most of the time. Until 30 December 2026 the line was a full copy
+Those are different dates most of the time. Until 31 December 2026 the line was a full copy
 of the newest "do changed" entry, under its own date, and sat directly above a list whose
 first entry carried a later date. It read as a mistake, and it repeated the list.
 
