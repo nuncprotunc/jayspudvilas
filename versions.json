@@ -59,7 +59,7 @@
     },
     "glasscase-position-paper": {
       "name": "Making Integrity Visible",
-      "version": "1.3",
+      "version": "1.3.1",
       "style": "v",
       "doi": "10.5281/zenodo.18814498",
       "home": "glasscase:position/index.html",
@@ -78,7 +78,7 @@
     },
     "lightkey-position-paper": {
       "name": "When the Pathway Is the Barrier",
-      "version": "1.2",
+      "version": "1.2.1",
       "style": "v",
       "doi": "10.5281/zenodo.18814593",
       "home": "lightkey:position/index.html",
@@ -129,11 +129,11 @@
       "released": "2026-12-07",
       "url": "https://lightkey.org/pathways/challenging-an-foi-decision/",
       "legal_advice_note": true,
-      "summary": "An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review, then an information commissioner or ombudsman, then a tribunal or court, with each deadline."
+      "summary": "An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review where there is one, then an information commissioner or ombudsman, then a tribunal or court, with each deadline."
     },
     "going-to-tribunal": {
       "name": "Going to a Tribunal",
-      "version": "0.2.2",
+      "version": "0.2.4",
       "style": "alpha",
       "doi": "10.5281/zenodo.24929564",
       "home": "lightkey:pathways/going-to-a-tribunal/index.html",
@@ -151,7 +151,7 @@
     },
     "data-breach": {
       "name": "After a Data Breach",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "style": "alpha",
       "doi": "10.5281/zenodo.25470805",
       "home": "lightkey:pathways/after-a-data-breach/index.html",

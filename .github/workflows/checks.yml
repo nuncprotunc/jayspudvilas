@@ -18,8 +18,18 @@ jobs:
           python-version: '3.12'
       - name: Check "Last updated", dateModified and sitemap dates
         run: python3 scripts/check-dates.py
+      - name: Every "Last updated" date has a change with the same date
+        run: python3 scripts/check-updated-shown.py
+      - name: The check on "Last updated" dates catches what it should
+        run: python3 scripts/test-updated-shown.py
       - name: Every page's content security policy is up to date
         run: python3 scripts/csp.py --check
+      - name: The privacy notice matches the code, and every protected page is still protected
+        run: python3 scripts/check-privacy-facts.py
+      - name: Taking the protection off a private page makes the checks fail
+        run: python3 scripts/test-privacy-protection.py
+      - name: The line above the history names the newest change to what we do
+        run: python3 scripts/check-latest-change.py
       - name: Old page addresses redirect permanently, and nothing we want found is shut out of search engines
         run: python3 scripts/redirects.py --check
       - name: That check fails on every way of shutting a page out
@@ -52,6 +62,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install the browser the check uses
         run: npm install -g playwright@1.63.0 && playwright install --with-deps chromium
       - name: The page-not-found page never passes a missing address on
@@ -60,5 +73,17 @@ jobs:
         run: node scripts/check-search-tags.js
       - name: Google Analytics is never told a private part of an address
         run: node scripts/check-analytics.js
+      - name: Protected pages send nothing to another website, in a real browser
+        run: node scripts/check-protected-pages.js
+      - name: A protected page with its locks taken off fails in a real browser
+        run: python3 scripts/test-privacy-protection.py --browser
+      - name: The word list the vocabulary check reads
+        run: pip install wordfreq==3.1.1
+      - name: Every unusual word is in the glossary or explained where it is used
+        run: python3 scripts/check-vocabulary.py
+      - name: Breaking the glossary on purpose makes the checks fail
+        run: python3 scripts/test-glossary-integrity.py
       - name: Phone screens to the main part, and keyboard order
         run: node scripts/check-depth.js --list
+      - name: Printing leaves the screen's theme alone, and paper is the same from either theme
+        run: node scripts/check-print-theme.js

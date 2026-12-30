@@ -62,15 +62,16 @@ if dupes: sys.exit('Two entries share an id: ' + ', '.join(dupes))
 for m in re.finditer(r'href="#(g-[\w-]+)"', src):
     if m.group(1) not in ids: sys.exit(f'A definition links to #{m.group(1)}, which is not an entry.')
 
-# The list search engines read: same terms as the page. A shorter description already there is
-# kept when it is the start of the definition (the page may add a sentence that only points on).
+# The list search engines read: the same terms as the page, each with its whole definition. A shorter
+# description was once kept when it was the start of the definition. That dropped conditions added later
+# (the NSW Christmas closedown in "Business days", for one), so the two are now always the same words.
 jm = re.search(r'("hasDefinedTerm"\s*:\s*)(\[.*?\])(\s*\})', src, re.S)
 if jm:
     old = {plain(t['name']): t.get('description', '') for t in json.loads(jm.group(2))}
     new = []
     for _, _, term, text in entries:
         d = old.get(term, '')
-        new.append({'@type': 'DefinedTerm', 'name': term, 'description': d if d and text.startswith(plain(d)) else text})
+        new.append({'@type': 'DefinedTerm', 'name': term, 'description': text})
     indent = re.search(r'\n(\s*)"hasDefinedTerm"', src).group(1)
     body = json.dumps(new, indent=2, ensure_ascii=False).replace('\n', '\n' + indent)
     src = src[:jm.start(2)] + body + src[jm.end(2):]

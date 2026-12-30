@@ -101,6 +101,9 @@ def read(html):
     text = re.sub(r'\s+', ' ', ' '.join(r.text)).strip()
     # A "Last updated" line is a date, not content, whether or not it is marked yet
     text = re.sub(r'Last updated:?\s*(\d{1,2} [A-Z][a-z]+ \d{4}( \([^)]*\))?\.?)?', ' ', text)
+    # The date of the last accessibility tests is written by the test run, not by an edit: like the
+    # law-watch light, it changes when a machine runs, so it must not move "Last updated"
+    text = re.sub(r'(The automated tests were last run on every page on)\s\d{1,2}\s[A-Z][a-z]+\s\d{4}', r'\1', text)
     return re.sub(r'\s+', ' ', text).strip(), r.updated
 
 
@@ -198,7 +201,8 @@ def apply(fixes):
             p = ROOT / 'sitemap.xml'
             t = p.read_text()
             url = rel[:-len('index.html')] if rel.endswith('index.html') else rel[:-len('.html')]
-            t = re.sub(r'(<loc>https?://[^<]*/' + re.escape(url) + r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',
+            # the host, one slash, then this page's own path: the home page's path is empty, and must not match every folder
+            t = re.sub(r'(<loc>https?://[^/<]+/' + re.escape(url) + r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',
                        lambda m: m[1] + new.isoformat() + m[2], t)
             p.write_text(t)
             continue

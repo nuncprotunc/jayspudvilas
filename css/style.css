@@ -78,22 +78,28 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --bg: var(--midnight);
-  --text: var(--paper);
-  --text-soft: #D6D3DC;
-  --line: var(--paper);
-  --rule: rgba(246, 246, 242, 0.3);
-  --track: rgba(246, 246, 242, 0.34);
-  --card: #171D3A;
-  --tint: #2A2740;
-  --btn-bg: var(--paper);
-  --btn-text: #15121C;
-  --link-line: var(--yellow);
-  --focus: var(--yellow);
-  --core: var(--paper);
-  --footer-bg: #090D19;
-  color-scheme: dark;
+/* The dark theme is for the screen only: on paper a page is always printed light. Until
+   30 December 2026 these colours also reached paper, and a page printed from the dark theme came
+   out with black words on dark panels. Any new dark-theme rule goes inside @media screen.
+   scripts/check-print-theme.js checks that paper is the same from either theme. */
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: var(--midnight);
+    --text: var(--paper);
+    --text-soft: #D6D3DC;
+    --line: var(--paper);
+    --rule: rgba(246, 246, 242, 0.3);
+    --track: rgba(246, 246, 242, 0.34);
+    --card: #171D3A;
+    --tint: #2A2740;
+    --btn-bg: var(--paper);
+    --btn-text: #15121C;
+    --link-line: var(--yellow);
+    --focus: var(--yellow);
+    --core: var(--paper);
+    --footer-bg: #090D19;
+    color-scheme: dark;
+  }
 }
 
 /* A band is a block of field colour. It carries its own text colours, so it
@@ -868,7 +874,7 @@ figure.panel { flex: 1.5 1 460px; min-width: 0; margin: 0; }
 .bars__grid { position: absolute; top: 34px; bottom: 0; border-left: 1px dashed var(--track); }
 .bars__tick { position: absolute; top: 14px; padding-left: 6px; font-size: 12px; color: var(--text-soft); }
 .bars__tick--hinge { left: 15.38%; padding-left: 7px; font-weight: 600; color: var(--text); }
-:root[data-theme="dark"] .bars__hinge { border-left-color: #7C9BFF; }
+@media screen { :root[data-theme="dark"] .bars__hinge { border-left-color: #7C9BFF; } }
 .bars__tick b { font-weight: 600; color: var(--text); }
 .bars--lg { gap: clamp(10px, 2vw, 28px); }
 .bars--lg .bars__labels, .bars--lg .bars__values, .bars--lg .bars__plot { padding-top: 58px; }
@@ -2073,7 +2079,7 @@ figure.cur-anatomy { padding: 0; }
 .c-track { fill: var(--track); }
 .c-hinge { stroke: var(--blue); }
 .range-line text { font-family: var(--body); fill: currentColor; }
-:root[data-theme="dark"] .c-hinge { stroke: #7C9BFF; }
+@media screen { :root[data-theme="dark"] .c-hinge { stroke: #7C9BFF; } }
 .chart-caveat {
   margin: 20px 0 0;
   padding: 20px 24px;
@@ -2437,7 +2443,7 @@ figure.cur-anatomy { padding: 0; }
 /* "Ask first" is a caution, not a no: the site's yellow with ink, as on the "Whatever you choose" tag.
    The ink ring keeps the circle's edge clear on the white card in the light theme. */
 .worked-example__steps--verdicts li.is-ask::before { content: "!" / ""; background: var(--yellow); box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); font-size: 17px; }
-:root[data-theme="dark"] .worked-example__steps--verdicts li.is-ask::before { box-shadow: none; }
+@media screen { :root[data-theme="dark"] .worked-example__steps--verdicts li.is-ask::before { box-shadow: none; } }
 .we-doc { fill: var(--card); stroke: var(--line); stroke-width: 2; }
 .we-doc__head { fill: var(--line); }
 .we-doc__line line { stroke: var(--track); stroke-width: 2; stroke-linecap: round; }
@@ -2534,7 +2540,8 @@ figure.cur-anatomy { padding: 0; }
 
 @media print {
   :root, :root[data-theme="dark"] { --bg: #FFFFFF; --text: #000000; --text-soft: #333333; --line: #000000; --card: #FFFFFF; --core: #000000; }
-  .site-nav, .menu-button, .skip-link, #cg-banner, .year-tabs, .cv-download { display: none !important; }
+  /* The header's two buttons do nothing on paper, and the Dark one printed as pressed */
+  .site-nav, .menu-button, .skip-link, #cg-banner, .site-header__tools, .year-tabs, .cv-download { display: none !important; }
   .site-footer { margin-top: 32px; background: none; color: #000000; --text: #000; --text-soft: #333; --core: #000; }
   .year-view[hidden] { display: block !important; }
   details.data-toggle > summary { display: none; }
@@ -3011,3 +3018,10 @@ a[href^="tel:"], .nb { white-space: nowrap; }
 /* Site links for a browser without JavaScript. js/components.js puts the full header in their place. */
 .nav-fallback { max-width: var(--max); margin-inline: auto; padding: 14px var(--gutter); line-height: 2; }
 .nav-fallback a { display: inline-block; }
+
+/* When the glossary last changed, and what changed (30 December 2026) */
+.gloss__updated { margin: 16px 0 0; font-size: 17px; }
+.gloss-changes { margin-top: 4px; font-size: 17px; }
+.gloss-changes > summary { cursor: pointer; padding: 10px 0; min-height: 44px; box-sizing: border-box; font-weight: 600; }
+.gloss-changes ul { margin: 4px 0 0; padding-left: 1.2em; }
+.gloss-changes li + li { margin-top: 10px; }
