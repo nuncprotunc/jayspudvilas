@@ -201,7 +201,8 @@ def apply(fixes):
             p = ROOT / 'sitemap.xml'
             t = p.read_text()
             url = rel[:-len('index.html')] if rel.endswith('index.html') else rel[:-len('.html')]
-            t = re.sub(r'(<loc>https?://[^<]*/' + re.escape(url) + r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',
+            # the host, one slash, then this page's own path: the home page's path is empty, and must not match every folder
+            t = re.sub(r'(<loc>https?://[^/<]+/' + re.escape(url) + r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',
                        lambda m: m[1] + new.isoformat() + m[2], t)
             p.write_text(t)
             continue
