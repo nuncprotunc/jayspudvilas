@@ -62,6 +62,12 @@ Commits from before this rule keep the names they have. Do not rewrite the histo
 - **An exception needs a reason.** A page that cannot meet the limit gets its own `max` and a `why` in `page-order.json`. Move, fold or shorten first. Never raise a limit just to make the check pass.
 - **Check it:** `node scripts/check-depth.js` measures every page in the sitemap and fails if one is over its limit, is missing from `page-order.json`, or jumps back up for a keyboard. `--list` prints every figure: run it before and after a change of order and put both in the pull request. It also runs on GitHub on every pull request. It measures distance, not whether the right thing comes first: a person judges that.
 
+## Paper is light, and printing leaves the screen alone (30 December 2026)
+
+- **Rule:** the dark theme is for the screen only. Every dark-theme rule in `css/style.css` sits inside `@media screen`, so a page printed from the dark theme comes out exactly as it does from the light one. A script never switches the theme while a page prints: the browser redraws the page behind the print dialog, and the reader sees it change.
+- **Why:** until this date the dark colours reached paper. A page printed from the dark theme had black words on dark panels (the worked example's "Post-Hearing" box, the curriculum page's "What to have on hand"), and the observation template printed with a black frame, because Chrome colours the page margins from the colour scheme.
+- **Check it:** `node scripts/check-print-theme.js` opens every page in the dark theme, starts printing from the browser and from each print button, and fails if the screen's colours change. It then lays each page out for paper from both themes and fails if any part differs. GitHub runs it on every pull request. It cannot see Safari.
+
 ## Private-content boundary
 
 - `/Users/jsp-16/github-projects/private` is the canonical private workspace.
