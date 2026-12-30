@@ -30,6 +30,8 @@ jobs:
         run: python3 scripts/test-privacy-protection.py
       - name: The line above the history names the newest change to what we do
         run: python3 scripts/check-latest-change.py
+      - name: The jump links at the top of the legal page use the words of the headings they open
+        run: python3 scripts/check-jump-links.py && python3 scripts/test-jump-links.py
       - name: Old page addresses redirect permanently, and nothing we want found is shut out of search engines
         run: python3 scripts/redirects.py --check
       - name: That check fails on every way of shutting a page out
