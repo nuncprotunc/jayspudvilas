@@ -110,7 +110,15 @@ function measure(partNames) {
     link: type(plain), family_label: type(q('.family__label', f)), family_link: type(q('.family a:not(.site-footer__totop)', f)), back_to_top: type(q('.site-footer__totop', f)),
     copyright: type(q('.site-footer__copyright', f)), legal: type(q('.site-footer__legal', f)),
     inner_padding: `${ci.paddingTop} ${ci.paddingBottom} ${ci.paddingLeft}`, inner_max: ci.maxWidth, top_gap: ct.gap, columns_gap: cc.gap,
-    family_spacing: `${cf.marginTop} ${cf.paddingTop} ${cf.gap}`, bottom_margin: cb.marginTop, stripe: getComputedStyle(q('.stripe', f)).height };
+    family_spacing: `${cf.marginTop} ${cf.paddingTop} ${cf.gap}`, bottom_margin: cb.marginTop, stripe: getComputedStyle(q('.stripe', f)).height,
+    /* where the left side's lines start, counted from the top of the footer: the same on all three sites */
+    brand_offsets: ['.site-footer__title', '.site-footer__email', '.site-footer__tagline', '.site-footer__wcag'].map(sel => Math.round(q(sel, f).getBoundingClientRect().top - base.top)).join(' ') + ' to ' + Math.round(top.firstElementChild.getBoundingClientRect().bottom - base.top),
+    /* the square the mark takes in the layout (not the size it is drawn at), or "hidden" on phones */
+    mark_slot: (m => !m || getComputedStyle(m).display === 'none' ? 'hidden' : `${m.offsetWidth === undefined ? m.clientWidth : m.offsetWidth}x${m.offsetHeight === undefined ? m.clientHeight : m.offsetHeight}`)(q('.site-footer__top .mark', f)),
+    title_spacing: getComputedStyle(q('.site-footer__title', f)).marginTop + ' ' + getComputedStyle(q('.site-footer__title', f)).letterSpacing,
+    /* a column's widest: a measured width between the phone layout and 1280px, so one long link name cannot squeeze the others */
+    column_max: getComputedStyle(cols[0]).maxWidth,
+    family_logo: (i => i ? `${Math.round(i.getBoundingClientRect().width)}x${Math.round(i.getBoundingClientRect().height)}` : 'none')(q('.family img, .family svg', f)) };
   const text = el => el.innerText.replace(/\s+/g, ' ').trim();
   const notice = q('.page-notice'); let noticeInfo = null;
   if (notice) {
@@ -129,7 +137,8 @@ function compare(m, ref, width, where) {
   if (m.order !== SPEC.parts.join('>') && m.order !== SPEC.parts.filter(p => p !== 'site-footer__wcag-badge').join('>')) out.push(`${where}: the footer's parts are out of order or one is missing (found ${m.order}).`);
   if (m.badge === m.comments) out.push(`${where}: the conformance logo is ${m.badge ? 'shown on a page with a comments box' : 'missing'}.`);
   for (const k of Object.keys(ref.layout)) if (m.layout[k] !== ref.layout[k]) out.push(`${where}: ${k} sits at ${m.layout[k]} here and at ${ref.layout[k]} on ${ref.page}. The footer must not change shape between pages.`);
-  const want = SPEC.styles[String(width)];
+  const want = SPEC.styles[String(width)] || {};
+  if (!SPEC.styles[String(width)]) out.push(`scripts/footer-spec.json has no sizes for ${width}px. Run with --measure and record them.`);
   for (const k of Object.keys(want)) if (m.styles[k] !== want[k]) out.push(`${where}: ${k} is "${m.styles[k]}"; the shared footer design says "${want[k]}".`);
   if (m.titleWeight !== SITE.title_weight) out.push(`${where}: the footer title's weight is ${m.titleWeight}; this site's heading weight is ${SITE.title_weight}.`);
   if (m.currentWeight && m.currentWeight !== m.plainWeight) out.push(`${where}: the link for the current page has its own weight (${m.currentWeight}). It must match the other links, or its width changes the layout.`);
@@ -171,7 +180,8 @@ function compare(m, ref, width, where) {
   };
   const look = async (page, p) => { await page.goto(origin + p, { waitUntil: 'load' }); await page.evaluate(() => document.fonts && document.fonts.ready); return page.evaluate(measure, SPEC.parts); };
 
-  for (const width of SPEC.widths) for (const theme of ['light', 'dark']) {
+  /* Layout does not depend on the theme, so every width is measured in the light theme and the dark theme at three of them */
+  for (const width of SPEC.widths) for (const theme of (SPEC.theme_widths.includes(width) ? ['light', 'dark'] : ['light'])) {
     const ctx = await open(width, theme); const page = await ctx.newPage(); let ref = null;
     for (const p of list) {
       const m = await look(page, p); looks++;
@@ -198,6 +208,9 @@ function compare(m, ref, width, where) {
       ['a changed legal line', null, () => { document.querySelector('.site-footer__legal').firstChild.textContent = 'Legal advice. '; }],
       ['a changed copyright year', null, () => { const c = document.querySelector('.site-footer__copyright'); c.innerHTML = c.innerHTML.replace(/20\d\d(?!.*20\d\d)/, '2031'); }],
       ['a second footer written into the page', null, () => { document.body.insertAdjacentHTML('beforeend', '<footer class="site-footer"><p>Another footer</p></footer>'); }],
+      ['a mark that takes its own space, moving "Get in touch"', '.site-footer .site-footer__top .mark { width: 90px !important; height: 90px !important; }', null],
+      ['a footer title with its own top margin', '.site-footer .site-footer__title { margin-top: 26px !important; }', null],
+      ['columns with no measured width at 1024px, where one long link name squeezed all three', '.site-footer .site-footer__col { max-width: none !important; }', null, 1024],
     ];
     const ctx = await open(1280, 'light'); const page = await ctx.newPage();
     const ref = await look(page, list[0]); ref.page = list[0];
@@ -205,11 +218,15 @@ function compare(m, ref, width, where) {
     let withCurrent = list[0];
     for (const p of list) { if (p !== list[0] && (await look(page, p)).currentWeight) { withCurrent = p; break; } }
     let caught = 0;
-    for (const [name, css, mutate] of faults) {
+    const refs = { 1280: ref };
+    for (const [name, css, mutate, at] of faults) {
+      const width = at || 1280;
+      await page.setViewportSize({ width, height: 900 });
+      if (!refs[width]) { refs[width] = await look(page, list[0]); refs[width].page = list[0]; }
       await page.goto(origin + withCurrent, { waitUntil: 'load' });
       if (css) await page.addStyleTag({ content: css });
       if (mutate) await page.evaluate(mutate);
-      const found = compare(await page.evaluate(measure, SPEC.parts), ref, 1280, 'self-test');
+      const found = compare(await page.evaluate(measure, SPEC.parts), refs[width], width, 'self-test');
       if (found.length) caught++; else problems.push(`Self-test: the check did not notice ${name}.`);
     }
     console.log(`Self-test: ${caught} of ${faults.length} planted faults were caught.`);
@@ -224,5 +241,5 @@ function compare(m, ref, width, where) {
     console.error(`\n${uniq.length} footer problem(s) on ${HOST}.`);
     process.exit(1);
   }
-  console.log(`Footer passed on ${HOST}: ${list.length} pages, light and dark, at ${SPEC.widths.join(', ')}px (${looks} looks). One footer, the same shape on every page, matching the shared design.`);
+  console.log(`Footer passed on ${HOST}: ${list.length} pages at ${SPEC.widths.join(', ')}px, and in the dark theme at ${SPEC.theme_widths.join(', ')}px (${looks} looks). One footer, the same shape on every page, matching the shared design.`);
 })();
