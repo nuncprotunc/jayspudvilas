@@ -379,6 +379,25 @@ def _(root, lock, base):
     return code, out.getvalue()
 
 
+@case("the lock is deleted", "no published file is protected")
+def _(root, lock, base):
+    (root / "base-lock.json").write_text(json.dumps(base))
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = pl.main(["--root", str(root), "--base", str(root / "base-lock.json"), "--offline"])
+    return code, out.getvalue()
+
+
+@case("a deposited work's PDF is taken off its list in versions.json, to be changed as a loose file", "has been removed at the same version")
+def _(root, lock, base):
+    reg = json.loads((root / "versions.json").read_text())
+    reg["items"]["guide"]["pdfs"] = []
+    (root / "versions.json").write_text(json.dumps(reg))
+    new = copy.deepcopy(lock)
+    new["other"]["position/guide.pdf"] = new["works"]["guide"]["files"].pop("position/guide.pdf")
+    return run(root, new, base, ["--offline"])
+
+
 @case("a fresh build gives the same files", None)
 def _(root, lock, base):
     shutil.copytree(root / "print", root.parent / "built" / "print")
