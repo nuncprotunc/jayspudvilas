@@ -352,7 +352,7 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
   font-size: 15px;
   font-weight: 500;
 }
-.site-nav a { padding: 12px 0; text-decoration: none; }
+.site-nav a { padding: 12px 0; line-height: 1.5; text-decoration: none; }  /* 1.5, as on GlassCase and LightKey: the header is 74.5px tall on all three */
 .site-nav a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .site-nav a[aria-current] {
   font-weight: 600;
@@ -679,7 +679,7 @@ body[data-band="blue"] #js-header { background: var(--blue-ground); }
 @media (max-width: 560px) {
   .home-hero__actions { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "portrait buttons" "links links"; gap: 18px; }
   .home-hero__buttons { align-self: center; flex-direction: column; gap: 10px; }
-  .home-hero__buttons .btn { width: 100%; min-height: 48px; padding-inline: 16px; }
+  .home-hero__buttons .btn { width: 100%; min-height: 50px; padding-inline: 16px; }  /* full width beside the photo, so less side padding; the height stays the shared 50px */
 }
 
 /* Portrait: a round photo inside a thin yellow ring */
@@ -2752,7 +2752,7 @@ figure.cur-anatomy { padding: 0; }
 @supports (text-box: trim-both cap alphabetic) {
   /* Buttons centre their own content */
   .toggle, .chip, .cite__copy, .work-empty__reset, .legal-cookie-btn { text-box: trim-both cap alphabetic; }
-  .legal-cookie-btn { min-height: calc(1lh + 7px); padding-block: 0; }
+  .legal-cookie-btn { min-height: calc(1lh + 9px); padding-block: 0; }
 
   /* Links and labels: same height, trimmed line centred in it */
   .btn, .jump-nav a, .notice-switch a,
