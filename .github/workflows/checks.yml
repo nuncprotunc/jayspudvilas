@@ -75,6 +75,8 @@ jobs:
         run: node scripts/check-search-tags.js
       - name: Google Analytics is never told a private part of an address
         run: node scripts/check-analytics.js
+      - name: An acceptance of analytics ends after 12 months, and a decline does not
+        run: node scripts/check-consent-expiry.js
       - name: Protected pages send nothing to another website, in a real browser
         run: node scripts/check-protected-pages.js
       - name: A protected page with its locks taken off fails in a real browser
