@@ -102,7 +102,14 @@ def vkey(text):
 
 
 # ---------------------------------------------------------------- the words on a page
-# The same reading as scripts/reconcile-publications.py on glasscase.org, so the two agree.
+# The same reading as scripts/reconcile-publications.py on glasscase.org, with one thing more left
+# out: the law-watch light. The daily law watch rewrites that light on a work's page by itself
+# ("No change to the legislation it relies on" becomes "The legislation it relies on has changed").
+# It is a status, not the work's words, and it is not printed. If it counted, the watch would
+# break the lock on every deposited work the day a law changed.
+#
+# Changing what is left out changes every work's checksum. That is a change to the check: send it
+# alone, and say so, because each deposited work then needs its words recorded again.
 
 BLOCKS = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "section", "tr", "td", "th", "dt", "dd",
           "summary", "figcaption", "label", "button", "option", "br", "article", "header", "footer",
@@ -110,11 +117,13 @@ BLOCKS = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "section", "tr",
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 LEAVE_OUT_TAGS = {"script", "style", "template", "noscript", "nav"}
 LEAVE_OUT_ATTRS = {"data-cite", "data-version-history", "data-updated"}
+LEAVE_OUT_CLASSES = {"vh-more", "law-watch"}
 
 
 class Visible(HTMLParser):
     """The words a reader sees in the page body, one line per block. Left out: site menus, and text
-    that is generated or dated on purpose (citations, version history, "Last updated" lines)."""
+    that is generated or dated on purpose (citations, version history, "Last updated" lines, the
+    law-watch light)."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -134,7 +143,7 @@ class Visible(HTMLParser):
         if tag in VOID:
             return
         a = dict(attrs)
-        out = tag in LEAVE_OUT_TAGS or bool(LEAVE_OUT_ATTRS & set(a)) or "vh-more" in (a.get("class") or "").split()
+        out = tag in LEAVE_OUT_TAGS or bool(LEAVE_OUT_ATTRS & set(a)) or bool(LEAVE_OUT_CLASSES & set((a.get("class") or "").split()))
         self.stack.append((tag, out))
         self.skip += out
 

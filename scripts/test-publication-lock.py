@@ -50,6 +50,7 @@ def pdf(words, by=PIN, day="20261231", font=None):
 
 
 PAGE = """<!doctype html><html><body><nav>Menu</nav><main><h1>{name}</h1><p>{words}</p>
+<p class="lk-checked">Checked 24 December 2026 <span class="law-watch"><a class="law-watch__s law-watch--ok">No change to the legislation it relies on</a></span></p>
 <dl><dt>What changed</dt><dd data-version-history><h3>{label} {version}, 31 December 2026</h3></dd></dl></main></body></html>"""
 
 
@@ -297,6 +298,22 @@ def _(root, lock, base):
 def _(root, lock, base):
     page = root / "guide" / "index.html"
     page.write_text(page.read_text().replace("<nav>Menu</nav>", "<nav>Menu, with a new link</nav>"))
+    return run(root, lock, base, ["--offline"])
+
+
+@case("the law watch changes its light on a deposited work's page: a status, not the work's words, so allowed", None)
+def _(root, lock, base):
+    page = root / "guide" / "index.html"
+    page.write_text(page.read_text().replace('law-watch--ok">No change to the legislation it relies on',
+                                             'law-watch--changed">The legislation it relies on has changed. We are checking this page'))
+    assert "has changed. We are checking" in page.read_text()
+    return run(root, lock, base, ["--offline"])
+
+
+@case("the date a deposited work was last checked is changed: that is the work's own line, so it needs a version", "the words on its pages are not the words the lock records")
+def _(root, lock, base):
+    page = root / "guide" / "index.html"
+    page.write_text(page.read_text().replace("Checked 24 December 2026", "Checked 31 December 2026"))
     return run(root, lock, base, ["--offline"])
 
 

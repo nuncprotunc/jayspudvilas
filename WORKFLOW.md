@@ -167,7 +167,7 @@ Do these in order, for every release (a corrections release such as Alpha 0.1.1 
 - **A pull request cannot loosen its own marking.** GitHub also runs the copy of the check that is already on main, with main's pinned browser, against the pull request's files (`.github/workflows/publication-lock.yml`). To change `scripts/publication-lock.py`, the pinned browser or that workflow, send that change alone. It marks the pull requests that come after it.
 - **Kept as lodged.** A file under "kept" in the lock never changes and never leaves.
 - **It fails on purpose when broken.** `python3 scripts/test-publication-lock.py` makes a small site and breaks it in every way the check is meant to stop, including changing a published PDF and the lock together, changing the lock's list of Zenodo's files to match, and deleting the lock.
-- **What it cannot do.** It cannot tell who wrote a ruling. It reads the words of a page the way `reconcile-publications.py` always has: menus, citations, version history and dated lines are left out, so new words placed inside those are not seen. And until required checks are switched on in the repository's settings, which only Jay can do, a failed check does not by itself stop a merge.
+- **What it cannot do.** It cannot tell who wrote a ruling. It reads the words of a page the way `reconcile-publications.py` always has: menus, citations, version history, dated lines and the law-watch light are left out, so new words placed inside those are not seen. (The law watch rewrites its light by itself the day a law changes. That is a status, not the work's words.) And until required checks are switched on in the repository's settings, which only Jay can do, a failed check does not by itself stop a merge.
 
 ## Folding secondary material
 
