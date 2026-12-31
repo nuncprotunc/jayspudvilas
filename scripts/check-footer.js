@@ -149,7 +149,11 @@ function compare(m, ref, width, where) {
 (async () => {
   const problems = staticProblems();
   let chromium;
-  try { ({ chromium } = require('playwright')); } catch (e) { console.error('Playwright is not installed. Run: npm i -g playwright && npx playwright install chromium'); process.exit(2); }
+  try { ({ chromium } = require('playwright')); } catch (e) {
+    // Installed with "npm install -g", Node does not look in the global folder by itself.
+    try { ({ chromium } = require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright'))); }
+    catch (e2) { console.error('Playwright is not installed. Run: npm i -g playwright && npx playwright install chromium'); process.exit(2); }
+  }
   const server = http.createServer((req, res) => {
     const f = fileFor(req.url);
     if (!f) { res.writeHead(404); res.end('Not found'); return; }
