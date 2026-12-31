@@ -10,7 +10,7 @@ commercially, provided you give appropriate credit.
 - Full legal text: <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">https://creativecommons.org/licenses/by/4.0/legalcode</a>
 - Plain-language summary: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">https://creativecommons.org/licenses/by/4.0/</a>
 
-Copyright (c) 2026 Jayden Spudvilas-Powell.
+Copyright (c) 2026-2027 Jayden Spudvilas-Powell.
 
 The portrait photograph and other personal images are **not** covered by this
 licence and remain all rights reserved.
