@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" data-js-no-analytics>
 <head>
-<script src="/js/consent-gate.js?v=20261222-lesstogoogle" defer></script>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7Tito8d2lU5q+QETHKsgCFkDnbUp5NX9tU5yuelSl8w=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7Tito8d2lU5q+QETHKsgCFkDnbUp5NX9tU5yuelSl8w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<script src="/js/consent-gate.js?v=20261231-quiet" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Court Observation Tool for Law Students | Jay Spudvilas</title>
   <meta name="description" content="Two templates for learning from a court or tribunal hearing. Fill them in here or print them. With a worked example from the High Court of Australia.">
@@ -58,7 +58,7 @@
       "identifier": "https://doi.org/10.5281/zenodo.18659536",
       "sameAs": "https://doi.org/10.5281/zenodo.18659536",
       "version": "1.1",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "datePublished": "2026-02-16",
       "inLanguage": "en-AU",
       "learningResourceType": ["Template", "Worked example"],
@@ -82,7 +82,7 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
   <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('js-theme');if(t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))d.setAttribute('data-theme','dark');if(g('js-reading')==='relaxed')d.setAttribute('data-reading','relaxed')})()</script>
-  <link rel="stylesheet" href="/css/style.css?v=20261222-backup">
+  <link rel="stylesheet" href="/css/style.css?v=20261231-school">
   <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
 </head>
 <body>
@@ -101,7 +101,7 @@
     <p class="page-head__lede">Two templates for learning from a court or tribunal hearing. Put the legal test in your own words, follow how counsel builds the argument, and leave with one technique to copy.</p>
     <div class="js-meta">
       <a class="doi-badge" href="https://doi.org/10.5281/zenodo.18659536" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><span class="doi-badge__k">DOI</span><span class="doi-badge__v">10.5281/zenodo.18659536</span><span class="visually-hidden">: Court Observation Tool on Zenodo</span></a>
-      <span class="js-updated" data-updated="self">Updated 30 December 2026</span>
+      <span class="js-updated" data-updated="self">Updated 31 December 2026</span>
     </div>
     <div class="btn-row">
       <a class="btn btn-secondary btn-compact" href="/work/court-observation/court-observation-templates.pdf" download>Download the templates (PDF)</a>
@@ -110,6 +110,15 @@
 </div>
 
 <section class="wrap cot-tool" id="templates" aria-label="Templates">
+  <details class="fold-more cot-school cot-tips__screen" id="school">
+    <summary><span>Using this for Legal Studies?</span></summary>
+    <div class="fold-more__body">
+      <p>You can use this tool without giving me your name, your school or your email address. What you type is saved in this browser only. I cannot see it.</p>
+      <p>On a shared computer, the next person could read your notes. Before you leave, select <b>Clear this template</b> under each template, then <b>Clear for good</b>.</p>
+      <p>Write about the legal arguments. Leave out personal details about the people in the case. Some cases have orders against naming people, so do not post or share your notes.</p>
+      <p>This page has no analytics and does not ask you about them. <a href="/legal/#under-18">If you are under 18</a> has more.</p>
+    </div>
+  </details>
   <div class="cot-tabs" role="tablist" aria-label="Choose a template" hidden>
     <button type="button" role="tab" id="tab-observation" aria-controls="observation-template" aria-selected="true">Observation Template<small>Any hearing with argument</small></button>
     <button type="button" role="tab" id="tab-single-focus" aria-controls="single-focus" aria-selected="false" tabindex="-1">Single-Focus Template<small>One question, in depth</small></button>
@@ -501,8 +510,8 @@
     <dt>Tool</dt><dd>Court Observation Tool</dd>
     <dt>Covers</dt><dd>Any Australian court or tribunal</dd>
     <dt>Status</dt><dd><span data-version="court-observation-tool">Version 1.1</span></dd>
-    <dt>Last updated</dt><dd data-updated="self">30 December 2026</dd>
-    <dt>What changed</dt><dd data-version-history><p>30 December 2026: this page now says that your browser can remove saved notes, and to print what you want to keep. The tool did not change.</p><p><strong>v1.1</strong> (December 2026): Moved to jayspudvilas.com, with fill-in templates, a guide for every kind of court and a rebuilt worked example.</p>
+    <dt>Last updated</dt><dd data-updated="self">31 December 2026</dd>
+    <dt>What changed</dt><dd data-version-history><p>31 December 2026: this page has a new note for school students. It no longer loads Google Analytics and no longer shows the analytics banner. The tool did not change.</p><p>30 December 2026: this page now says that your browser can remove saved notes, and to print what you want to keep. The tool did not change.</p><p><strong>v1.1</strong> (December 2026): Moved to jayspudvilas.com, with fill-in templates, a guide for every kind of court and a rebuilt worked example.</p>
       <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> what changed in v1.1, and the earlier version</span></summary>
       <p><strong>v1.1 in detail</strong></p>
       <p>Moved to jayspudvilas.com, with:</p>

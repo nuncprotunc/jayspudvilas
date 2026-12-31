@@ -8,6 +8,8 @@
 //   2. no Google script may be added to the page
 //   3. following a link to another website must send no Referer header
 //   4. the next page on this site must not be able to read the address it came from
+//   5. where privacy-protected.json sets "banner": "only on request", a first visit must show no analytics
+//      banner, and Cookie Settings must still bring it up
 // Every request to another website is stopped here before it leaves, so the check needs no network.
 // It also opens one ordinary page with analytics accepted and expects Google to be asked for there.
 // That shows the watching works: a check that sees nothing anywhere would prove nothing.
@@ -64,6 +66,14 @@ function serve() {
       await page.waitForTimeout(1200);
       for (const a of away.slice(before)) bad.push(`${name}: the page asked ${a.host} for something`);
       if (await page.evaluate(() => !!document.querySelector('script[src*="googletagmanager"], script[src*="google-analytics"]'))) bad.push(`${name}: a Google script was added to the page`);
+      if (reg.banner === 'only on request' && !consent) {
+        if (await page.locator('#cg-banner').count()) bad.push(`${name}: the page opened with the analytics banner, but privacy-protected.json says protected pages ask only on request`);
+        await page.evaluate(() => window.resetAnalyticsConsent && window.resetAnalyticsConsent()); await page.waitForTimeout(400);
+        if (!await page.locator('#cg-banner').count()) bad.push(`${name}: Cookie Settings did not bring up the analytics banner`);
+        if (await page.evaluate(() => !!document.querySelector('script[src*="googletagmanager"]'))) bad.push(`${name}: a Google script was added after Cookie Settings was used`);
+        else { await page.locator('#cg-accept').click().catch(() => {}); await page.waitForTimeout(600);
+          if (await page.evaluate(() => !!document.querySelector('script[src*="googletagmanager"]'))) bad.push(`${name}: accepting analytics on a protected page loaded Google there`); }
+      }
       // a link to another website: no Referer header may go with it
       const n = away.length;
       await page.evaluate(() => { const a = document.createElement('a'); a.href = 'https://example.org/next'; a.id = 'lk-away'; a.textContent = 'Away'; document.body.prepend(a); });
