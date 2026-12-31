@@ -31,11 +31,36 @@
   function get()  { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(STORE, v); }    catch (e) {} }
 
-  /* 'declined', 'accepted:<setup date>' or nothing. A plain 'accepted' is an
-     older save, made for the first setup. */
+  /* An acceptance counts for 12 months from the day it was given. After that
+     nothing loads until the visitor accepts again. Twelve months is the longest
+     the Children's Online Privacy Code lets a consent be relied on (s 18(4)); this
+     site does not ask anyone's age, so it uses that limit for every visitor. A
+     decline has no end date: it stays until the visitor changes it. */
+  function today() { return new Date().toISOString().slice(0, 10); }      /* the day in UTC, the same wherever the visitor is */
+  function ended(day) {
+    var m = /^(\d{4})-(\d{2}-\d{2})$/.exec(day || '');
+    if (!m || day > today()) return true;                                  /* no day, or a day still to come: ask again */
+    return today() >= (Number(m[1]) + 1) + '-' + m[2];                      /* the same day a year on */
+  }
+
+  /* What is saved: 'declined', or 'accepted:<setup date>:<day accepted>'.
+     Saves made before 31 December 2026 carry no day. They are counted from
+     the setup date, the earliest day they can have been given, so they end
+     sooner than 12 months and never later. A plain 'accepted' is older still,
+     made for the first setup.
+     Returns 'accepted', 'declined', 'changed' (accepted for an earlier setup),
+     'ended' (its 12 months have run, counted from the day saved or, for an
+     older save with no day, from the setup date) or 'none'. The banner then
+     says the choice has expired and names no length of time, because an
+     older save does not record when it was given. */
   function choice() {
     var c = get();
-    return c === 'accepted' ? 'accepted:' + FIRST_SETUP : c;
+    if (c === 'declined') return 'declined';
+    if (c === 'accepted') c = 'accepted:' + FIRST_SETUP;
+    var p = (c || '').split(':');
+    if (p[0] !== 'accepted' || !p[1]) return 'none';
+    if (p[1] !== SETUP) return 'changed';
+    return ended(p[2] || p[1]) ? 'ended' : 'accepted';
   }
 
   /* Withdrawing consent also removes the cookies Google Analytics has set. */
@@ -153,21 +178,22 @@
     };
   }
 
-  function show(changed) {
+  function show(why) {
     css();
     var b = document.createElement('div');
     b.id = 'cg-banner';
     b.setAttribute('role', 'dialog');
     b.setAttribute('aria-label', 'Analytics consent');
     b.innerHTML =
-      '<p>' + (changed ? 'The analytics here have changed since you accepted them, so they stay off until you choose again. ' : '') +
+      '<p>' + (why === 'changed' ? 'The analytics here have changed since you accepted them, so they stay off until you choose again. ' :
+               why === 'ended' ? 'Your previous analytics choice has expired. Analytics are off until you choose again. ' : '') +
       'This site uses Google Analytics to see which pages are read, and only if you accept. It sets cookies. <a href="/legal/#s5">What is collected</a></p>' +
       '<button type="button" class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
       '<button type="button" class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
     document.body.appendChild(b);
     var release = reserveSpace(b);
     document.getElementById('cg-accept').addEventListener('click', function () {
-      set('accepted:' + SETUP); loadAll(); release(); b.remove();
+      set('accepted:' + SETUP + ':' + today()); loadAll(); release(); b.remove();
     });
     document.getElementById('cg-decline').addEventListener('click', function () {
       set('declined'); clearGaCookies(); release(); b.remove();
@@ -179,18 +205,22 @@
     try { localStorage.removeItem(STORE); } catch (e) {}
     clearGaCookies();
     /* Nothing was loaded on a protected page, so there is nothing to reload away: ask here. */
-    if (QUIET) { if (!document.getElementById('cg-banner')) show(false); return; }
+    if (QUIET) { if (!document.getElementById('cg-banner')) show('none'); return; }
     location.reload();
   };
 
   /* ── init ── */
   var c = choice();
-  if (c === 'accepted:' + SETUP) { loadAll(); }
-  else if (c !== 'declined' && !QUIET) {
-    /* No choice yet, or an acceptance given for an earlier setup: ask, and load nothing meanwhile */
-    var changed = !!c && c.indexOf('accepted:') === 0;
-    var ask = function () { show(changed); };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ask);
-    else ask();
+  if (c === 'accepted') { loadAll(); }
+  else if (c !== 'declined') {
+    /* No choice yet, an acceptance given for an earlier setup, or one that has run its 12 months:
+       load nothing, and ask unless this page never asks. An acceptance that has ended no longer
+       covers the cookies it allowed, so they go now. */
+    if (c === 'ended') clearGaCookies();
+    if (!QUIET) {
+      var ask = function () { show(c); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ask);
+      else ask();
+    }
   }
 })();
