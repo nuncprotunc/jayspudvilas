@@ -393,9 +393,10 @@ def check(site, lock, base, args, say):
                     bad.append(f"{name}: the page gives no date for version {w.get('version')}, so {rel} cannot be dated.")
                 elif rec.get("dated") != day:
                     bad.append(f"{rel} is dated {rec.get('dated')} inside the file. Version {w.get('version')} is dated {day} on its page.")
-                if set(rec.get("machine_fonts", [])) - set(site.pin.get("machine_fonts", [])):
-                    bad.append(f"{rel} uses a font from the machine that built it ({', '.join(rec['machine_fonts'])}). "
-                               f"Only {', '.join(site.pin.get('machine_fonts', [])) or 'the site’s own fonts'} may be used.")
+                stray = sorted(set(rec.get("machine_fonts", [])) - set(site.pin.get("build_fonts", [])))
+                if stray:
+                    bad.append(f"{rel} uses a font from the machine that built it ({', '.join(stray)}). "
+                               "A build may use the site's own fonts and the ones in scripts/pdf-fonts, and no others.")
 
     # rulings must be whole
     for r in lock.get("rulings", []):

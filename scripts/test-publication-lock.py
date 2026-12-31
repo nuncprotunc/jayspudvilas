@@ -64,7 +64,7 @@ def make(root):
     (root / "scripts").mkdir(parents=True)
     (root / "CNAME").write_text("lightkey.org\n")
     (root / "versions.json").write_text(json.dumps(reg))
-    (root / "scripts" / "pdf-build.json").write_text(json.dumps({"producer": PIN, "builds": ["print/", "position/"], "machine_fonts": ["Helvetica"]}))
+    (root / "scripts" / "pdf-build.json").write_text(json.dumps({"producer": PIN, "builds": ["print/", "position/"], "build_fonts": ["Helvetica"]}))
     for key, label, words in (("guide", "Version", "Apply within 28 days."), ("sheet", "Alpha", "Ask for more time.")):
         (root / key).mkdir()
         it = reg["items"][key]
@@ -468,9 +468,9 @@ def _(root, lock, base):
 @case("the pinned browser is read from main, so a pull request cannot repin its way to a pass", "not the pinned browser")
 def _(root, lock, base):
     (root / "print" / "sheet" / "vic.pdf").write_bytes(pdf("Ask for more time.", by="Skia/PDF m159"))
-    (root / "scripts" / "pdf-build.json").write_text(json.dumps({"producer": "Skia/PDF m159", "builds": ["print/", "position/"], "machine_fonts": ["Helvetica"]}))
+    (root / "scripts" / "pdf-build.json").write_text(json.dumps({"producer": "Skia/PDF m159", "builds": ["print/", "position/"], "build_fonts": ["Helvetica"]}))
     main_pin = root.parent / "main-pin.json"
-    main_pin.write_text(json.dumps({"producer": PIN, "builds": ["print/", "position/"], "machine_fonts": ["Helvetica"]}))
+    main_pin.write_text(json.dumps({"producer": PIN, "builds": ["print/", "position/"], "build_fonts": ["Helvetica"]}))
     return run(root, relock(root, lock, "sheet"), base, ["--offline", "--pin", str(main_pin)])
 
 
