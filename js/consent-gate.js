@@ -7,6 +7,13 @@
   var GA_ID = 'G-MPQ6XEHTJM';
   var STORE = 'analytics_consent';
 
+  /* A page that never loads analytics does not ask about them either. School
+     students may use the Court Observation Tool, and a wrong address lands on
+     the page-not-found page: neither should open with a question about
+     analytics. Cookie Settings still asks, on any page. The pages are listed
+     in privacy-protected.json. */
+  var QUIET = document.documentElement.hasAttribute('data-js-no-analytics');
+
   /* The analytics setup a visitor is asked about: Google Analytics 4, as the
      legal page describes it. Change this date only when
      the analytics expand: a new service, more data, a new purpose or a longer
@@ -88,8 +95,8 @@
   }
 
   function loadAll() {
-    // The page-not-found page never loads analytics: a mistyped or old address can hold something private.
-    if (document.documentElement.hasAttribute('data-js-no-analytics')) return;
+    // Protected pages never load analytics, whatever was chosen.
+    if (QUIET) return;
     loadGA();
   }
 
@@ -171,13 +178,15 @@
   window.resetAnalyticsConsent = function () {
     try { localStorage.removeItem(STORE); } catch (e) {}
     clearGaCookies();
+    /* Nothing was loaded on a protected page, so there is nothing to reload away: ask here. */
+    if (QUIET) { if (!document.getElementById('cg-banner')) show(false); return; }
     location.reload();
   };
 
   /* ── init ── */
   var c = choice();
   if (c === 'accepted:' + SETUP) { loadAll(); }
-  else if (c !== 'declined') {
+  else if (c !== 'declined' && !QUIET) {
     /* No choice yet, or an acceptance given for an earlier setup: ask, and load nothing meanwhile */
     var changed = !!c && c.indexOf('accepted:') === 0;
     var ask = function () { show(changed); };
