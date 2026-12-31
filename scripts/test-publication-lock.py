@@ -146,7 +146,7 @@ def _(root, lock, base):
     return run(root, lock, base, ["--offline"])
 
 
-@case("a deposited PDF and the lock are changed together, at the same version", "is not one of the files in Zenodo record 101")
+@case("a deposited PDF and the lock are changed together, at the same version", "this file has changed at the same version")
 def _(root, lock, base):
     (root / "position" / "guide.pdf").write_bytes(pdf("Apply within 14 days.", by="Skia/PDF m158", day="20261206"))
     return run(root, relock(root, lock, "guide"), base, ["--offline"])
@@ -403,6 +403,22 @@ def _(root, lock, base):
     return (1 if code == 0 else 0), out   # it must pass, and its note must say so
 
 
+@case("a fresh build of a deposited PDF breaks a hyphenated word across two lines: the same words", "set out differently")
+def _(root, lock, base):
+    (root / "position" / "guide.pdf").write_bytes(pdf("Apply within 28 days if it was over-applied.", by="Skia/PDF m158", day="20261206"))
+    page = root / "guide" / "index.html"
+    page.write_text(page.read_text().replace("28 days.", "28 days if it was over-applied."))
+    site = pl.Site(root)
+    md5 = hashlib.md5((root / "position" / "guide.pdf").read_bytes()).hexdigest()
+    lock["works"]["guide"] = pl.entry(site, "guide", site.items["guide"], None,
+                                      {"version": "1.0", "record": "101", "published": "2026-12-06", "files": {"Guide_v1.0.pdf": md5}})
+    shutil.copytree(root / "print", root.parent / "built" / "print")
+    (root.parent / "built" / "position").mkdir(parents=True, exist_ok=True)
+    (root.parent / "built" / "position" / "guide.pdf").write_bytes(pdf("Apply within 28 days if it was overapplied."))
+    code, out = run(root, lock, copy.deepcopy(lock), ["--offline", "--built", str(root.parent / "built")])
+    return (1 if code == 0 else 0), out   # it must pass, and its note must say so
+
+
 @case("a fresh build of a deposited PDF prints different words", "the page no longer prints its words")
 def _(root, lock, base):
     shutil.copytree(root / "print", root.parent / "built" / "print")
@@ -428,6 +444,34 @@ def _(root, lock, base):
     after = json.loads((root / "publication-lock.json").read_text())
     assert after["works"]["guide"] == lock["works"]["guide"], "the deposited entry was changed"
     return code, out.getvalue()
+
+
+@case("--take copies GitHub's build over a PDF that is not on Zenodo yet, and leaves a deposited one alone", None)
+def _(root, lock, base):
+    (root / "publication-lock.json").write_text(json.dumps(lock))
+    (root / "base-lock.json").write_text(json.dumps(base))
+    built = root.parent / "built"
+    (built / "print" / "sheet").mkdir(parents=True)
+    (built / "position").mkdir()
+    (built / "print" / "sheet" / "vic.pdf").write_bytes(pdf("Ask for more time, please."))
+    (built / "position" / "guide.pdf").write_bytes(pdf("Apply within 28 days.", day="20261231"))
+    kept = (root / "position" / "guide.pdf").read_bytes()
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = pl.main(["--root", str(root), "--base", str(root / "base-lock.json"), "--take", str(built)])
+    assert (root / "position" / "guide.pdf").read_bytes() == kept, "a deposited PDF was overwritten"
+    assert (root / "print" / "sheet" / "vic.pdf").read_bytes() == (built / "print" / "sheet" / "vic.pdf").read_bytes(), "the new sheet was not taken"
+    assert "Took 1 PDFs" in out.getvalue() and "Left 1 alone" in out.getvalue(), out.getvalue()
+    return code, out.getvalue()
+
+
+@case("the pinned browser is read from main, so a pull request cannot repin its way to a pass", "not the pinned browser")
+def _(root, lock, base):
+    (root / "print" / "sheet" / "vic.pdf").write_bytes(pdf("Ask for more time.", by="Skia/PDF m159"))
+    (root / "scripts" / "pdf-build.json").write_text(json.dumps({"producer": "Skia/PDF m159", "builds": ["print/", "position/"], "machine_fonts": ["Helvetica"]}))
+    main_pin = root.parent / "main-pin.json"
+    main_pin.write_text(json.dumps({"producer": PIN, "builds": ["print/", "position/"], "machine_fonts": ["Helvetica"]}))
+    return run(root, relock(root, lock, "sheet"), base, ["--offline", "--pin", str(main_pin)])
 
 
 def main():

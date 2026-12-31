@@ -38,6 +38,9 @@ Usage:
   python3 scripts/publication-lock.py --online        also ask Zenodo about every work
   python3 scripts/publication-lock.py --write         record this site's files and words as they are
                                                       now. Refuses to change a deposited work.
+  python3 scripts/publication-lock.py --take DIR      copy GitHub's build (the unzipped "built-pdfs"
+                                                      folder) over every PDF that is not on Zenodo
+                                                      yet, leave deposited PDFs alone, then --write
   python3 scripts/publication-lock.py --deposited     after a Zenodo deposit: read Zenodo and mark
                                                       each work whose files it now holds
   python3 scripts/publication-lock.py --rule WORK --note "why"
@@ -49,6 +52,11 @@ Options:
   --base REF|FILE   the lock to compare with (default: the copy on origin/main)
   --offline         never use the network (rule 6 then fails if a claim has changed)
   --root DIR        check the site in DIR with this copy of the script
+  --pin FILE        read the pinned browser from FILE, not from the site being checked
+
+On a pull request GitHub runs the check twice: the copy in the pull request, and the copy already on
+main with main's pin (.github/workflows/publication-lock.yml). So a pull request cannot pass by
+loosening the check that marks it. To change the check itself, send that change alone.
 The same file on glasscase.org, lightkey.org and jayspudvilas.com. Added 31 December 2026.
 """
 import argparse
@@ -57,8 +65,10 @@ import glob
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -153,14 +163,14 @@ def visible(text):
 # ---------------------------------------------------------------- this site
 
 class Site:
-    def __init__(self, root):
+    def __init__(self, root, pin=None):
         self.root = Path(root).resolve()
         cname = self.root / "CNAME"
         self.name = HOSTS.get(cname.read_text(encoding="utf-8").strip()) if cname.is_file() else None
         if not self.name:
             sys.exit(f"{self.root} is not one of the three sites (its CNAME file does not say so), so nothing was checked.")
         self.reg = load(self.root / "versions.json")
-        pin = self.root / "scripts" / "pdf-build.json"
+        pin = Path(pin) if pin else self.root / "scripts" / "pdf-build.json"
         self.pin = load(pin) if pin.is_file() else {}
         self.items = {k: it for k, it in self.reg["items"].items() if it["home"].partition(":")[0] == self.name}
 
@@ -226,20 +236,39 @@ def facts(path):
     return out
 
 
+HYPHENS = str.maketrans("", "", "-\u00ad\u2010\u2011")
+
+
+class Words:
+    """The words in a PDF, read two ways, because a PDF holds letters at places on a sheet and not
+    words. count: how many times each word appears, wherever it sits (so a sheet set out differently
+    still matches). run: every letter in the order the file holds them, with spaces and hyphens taken
+    out (so a word a line break cut in two, or a reader split, still matches). Two PDFs have the same
+    words if either reading matches. A changed word or number fails both."""
+
+    def __init__(self, path):
+        a = subprocess.run(["pdftotext", str(path), "-"], capture_output=True, text=True)
+        b = subprocess.run(["pdftotext", "-raw", str(path), "-"], capture_output=True, text=True)
+        self.ok = a.returncode == 0 and b.returncode == 0
+        self.count = Counter(w.translate(HYPHENS) for w in a.stdout.split()) if self.ok else Counter()
+        self.run = "".join(b.stdout.split()).translate(HYPHENS) if self.ok else ""
+
+    def same(self, other):
+        return self.ok and other.ok and (self.count == other.count or self.run == other.run)
+
+
 def pdf_words(path):
-    """Every word in a PDF, as a count of each. Line breaks and the order on the sheet do not matter."""
-    r = subprocess.run(["pdftotext", str(path), "-"], capture_output=True, text=True)
-    if r.returncode:
-        return None
-    return Counter(r.stdout.split())
+    return Words(path)
 
 
 # ---------------------------------------------------------------- Zenodo's public record
 
-def fetch(url, tries=3):
+def fetch(url, tries=4):
     """One page of a public record. A slow answer is asked for again, then reported, never guessed."""
     err = None
-    for _ in range(tries):
+    for n in range(tries):
+        if n:
+            time.sleep(5 * n)
         req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": AGENT})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -491,14 +520,14 @@ def check(site, lock, base, args, say):
                         a, b = pdf_words(fresh), pdf_words(here)
                         bad.append(f"{rel} is not the file a fresh build gives"
                                    + (" (the words are the same, so the difference is in how it is set out or in what built it)"
-                                      if a is not None and a == b else " (the words differ too)")
+                                      if a.same(b) else " (the words differ too)")
                                    + ". Take the PDFs from GitHub's build and run --write.")
                 else:
                     a, b = pdf_words(fresh), pdf_words(here)
-                    if a is None or b is None:
+                    if not a.ok or not b.ok:
                         bad.append(f"{rel}: could not read the words in the PDFs (needs pdftotext, from poppler-utils).")
-                    elif a != b:
-                        gone, new = list((b - a).elements())[:6], list((a - b).elements())[:6]
+                    elif not a.same(b):
+                        gone, new = list((b.count - a.count).elements())[:6], list((a.count - b.count).elements())[:6]
                         bad.append(f"{rel} is on Zenodo, and the page no longer prints its words. In the deposited PDF only: "
                                    f"{' '.join(gone) or 'nothing'}. In a fresh build only: {' '.join(new) or 'nothing'}. "
                                    "Give the work a new version number.")
@@ -622,6 +651,8 @@ def main(argv=None, zenodo=zenodo_versions):
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--online", action="store_true")
     ap.add_argument("--built")
+    ap.add_argument("--take")
+    ap.add_argument("--pin")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--deposited", action="store_true")
     ap.add_argument("--ledger")
@@ -630,7 +661,7 @@ def main(argv=None, zenodo=zenodo_versions):
     ap.add_argument("--by", default="Jay")
     args = ap.parse_args(argv)
     args.zenodo = zenodo
-    site = Site(args.root)
+    site = Site(args.root, args.pin)
     path = site.root / "publication-lock.json"
     try:
         lock = load(path) if path.is_file() else {}
@@ -639,7 +670,21 @@ def main(argv=None, zenodo=zenodo_versions):
         return 1
     base = base_lock(site, args)
 
-    if args.write or args.deposited or args.rule:
+    if args.take:
+        taken, left = 0, 0
+        for key, it in site.items.items():
+            z = (lock.get("works", {}).get(key) or {}).get("zenodo") or {}
+            for rel in site.files(it):
+                fresh = Path(args.take) / rel
+                if not site.built_here(rel) or not fresh.is_file():
+                    continue
+                if vnum(z.get("version")) == vnum(it["version"]):
+                    left += 1          # this version is on Zenodo: the file stays as deposited
+                elif fresh.read_bytes() != (site.root / rel).read_bytes():
+                    shutil.copyfile(fresh, site.root / rel)
+                    taken += 1
+        print(f"Took {taken} PDFs from {args.take}. Left {left} alone: their versions are on Zenodo.")
+    if args.write or args.deposited or args.rule or args.take:
         if args.rule:
             new, refused = rule(site, lock, base, args), []
         else:
