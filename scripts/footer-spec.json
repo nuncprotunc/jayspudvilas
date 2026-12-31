@@ -1,0 +1,126 @@
+{
+ "about": "The footer design GlassCase, LightKey and jayspudvilas.com share. This file is the same in all three repositories. scripts/check-footer.js reads it.",
+ "block_sha256": "a9e9ebca509d0cef1fbc7cfec7770239f4807b96270189ea147ca23063f98547",
+ "widths": [
+  1280,
+  820,
+  390
+ ],
+ "parts": [
+  "stripe",
+  "site-footer__inner",
+  "site-footer__top",
+  "site-footer__title",
+  "site-footer__email",
+  "site-footer__tagline",
+  "site-footer__wcag",
+  "site-footer__wcag-badge",
+  "site-footer__cols",
+  "site-footer__col",
+  "family",
+  "site-footer__totop",
+  "site-footer__bottom",
+  "site-footer__copyright",
+  "site-footer__legal"
+ ],
+ "styles": {
+  "1280": {
+   "title_size": "51.2px 51.2px",
+   "email": "21px 400 33.6px",
+   "tagline": "15px 400 24px",
+   "statement_link": "14px 400 22.4px",
+   "column_heading": "20px 600 24px pad 0px margin 6px",
+   "link": "16px 400 25.6px",
+   "family_label": "15px 600 24px",
+   "family_link": "19px 700 30.4px",
+   "back_to_top": "14px 600 22.4px",
+   "copyright": "13px 400 20.8px",
+   "legal": "13px 400 20.8px",
+   "inner_padding": "68px 36px 48px",
+   "inner_max": "1296px",
+   "top_gap": "40px 56px",
+   "columns_gap": "28px 48px",
+   "family_spacing": "44px 22px 14px 36px",
+   "bottom_margin": "20px",
+   "stripe": "12px"
+  },
+  "820": {
+   "title_size": "34px 34px",
+   "email": "18px 400 28.8px",
+   "tagline": "15px 400 24px",
+   "statement_link": "14px 400 22.4px",
+   "column_heading": "20px 600 24px pad 0px margin 6px",
+   "link": "16px 400 25.6px",
+   "family_label": "15px 600 24px",
+   "family_link": "19px 700 30.4px",
+   "back_to_top": "14px 600 22.4px",
+   "copyright": "13px 400 20.8px",
+   "legal": "13px 400 20.8px",
+   "inner_padding": "49.2px 36px 32.8px",
+   "inner_max": "1296px",
+   "top_gap": "40px 56px",
+   "columns_gap": "28px 48px",
+   "family_spacing": "44px 22px 14px 36px",
+   "bottom_margin": "20px",
+   "stripe": "12px"
+  },
+  "390": {
+   "title_size": "34px 34px",
+   "email": "18px 400 28.8px",
+   "tagline": "15px 400 24px",
+   "statement_link": "14px 400 22.4px",
+   "column_heading": "20px 600 24px pad 0px margin 6px",
+   "link": "16px 400 25.6px",
+   "family_label": "15px 600 24px",
+   "family_link": "16px 700 18.4px",
+   "back_to_top": "14px 600 22.4px",
+   "copyright": "13px 400 20.8px",
+   "legal": "13px 400 20.8px",
+   "inner_padding": "48px 36px 20px",
+   "inner_max": "1296px",
+   "top_gap": "40px 56px",
+   "columns_gap": "24px 20px",
+   "family_spacing": "44px 22px 10px 8px",
+   "bottom_margin": "20px",
+   "stripe": "12px"
+  }
+ },
+ "notice": {
+  "gap_px": 32,
+  "font_size": "14px"
+ },
+ "sites": {
+  "lightkey.org": {
+   "mount": "lk-footer",
+   "theme_key": "lightkey-theme",
+   "title_weight": "600",
+   "copyright": "© 2026–2027 Jay Spudvilas. LightKey is a GlassCase initiative, built in Australia.",
+   "legal": "Information only, not legal advice. GlassCase® is a registered trade mark : the GlassCase record on IP Australia of Jayden Spudvilas-Powell.",
+   "prints": true,
+   "noFooter": {},
+   "notPages": []
+  },
+  "jayspudvilas.com": {
+   "mount": "js-footer",
+   "theme_key": "js-theme",
+   "title_weight": "800",
+   "copyright": "© 2014–2027 Jay Spudvilas. Built in Australia.",
+   "legal": "Information only, not legal advice. GlassCase® is a registered trade mark : the GlassCase record on IP Australia of Jayden Spudvilas-Powell.",
+   "prints": true,
+   "noFooter": {},
+   "notPages": []
+  },
+  "glasscase.org": {
+   "mount": "shared-footer",
+   "theme_key": "glasscase-theme",
+   "title_weight": "800",
+   "copyright": "© 2025–2027 Jay Spudvilas. Built in Australia.",
+   "legal": "Information only, not legal advice. GlassCase® is a registered trade mark : the GlassCase record on IP Australia of Jayden Spudvilas-Powell.",
+   "prints": true,
+   "noFooter": {
+    "/redaction-logic-visualiser": "A full-screen tool with no site header or footer of its own."
+   },
+   "notPages": []
+  }
+ }
+}

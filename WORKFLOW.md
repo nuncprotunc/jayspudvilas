@@ -286,3 +286,14 @@ On 21 December 2026 `check-reading.py` found eight sections above year 9 with no
 - **Search titles say what the page covers.** The `<title>` is written for someone who has never heard of the site. The heading on the page keeps its formal name, edition and version.
 
 - Status wording: never "Not yet a 1.0". A tool or guide that is not final says "An early version" in its Status row, then its limits in plain words.
+
+## The footer
+
+One footer design is shared by GlassCase, LightKey and jayspudvilas.com. Each site keeps its own colours, fonts, mark, links, heading weight and copyright start year. Sizes, small-text weights, spacing, alignment and layout are the same.
+
+- The footer is built in one place per site, `js/components.js`. A page has only the empty element the script fills. Never write a footer into a page.
+- The shared styles are the `footer-family` block at the end of `css/style.css`. It is the same, character for character, in all three repositories. Change it in all three together, then update `block_sha256` in `scripts/footer-spec.json`.
+- `scripts/footer-spec.json` is also the same in all three. It holds the sizes and spacing, and each site's copyright and legal lines.
+- A notice or licence that belongs to one page goes in `<footer class="page-notice" role="group" aria-label="Notice and licence for this page">`, directly before the footer's empty element. Its words stay in the page, so the release checks still read them.
+- `node scripts/check-footer.js --self-test` opens every page in both themes at 1280, 820 and 390 pixels and fails if the footer changes shape between pages, drifts from the spec, or is written by hand. It runs on every pull request.
+- The link for the current page has a thicker underline. It is not bold: bold text is wider, and on 1 January 2027 that width pushed LightKey's link columns under "Get in touch" on some pages.
