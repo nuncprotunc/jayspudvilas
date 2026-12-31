@@ -148,7 +148,7 @@ const JS_SITE = {
           <a class="site-footer__totop" href="#top">Back to top<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 9 V1.5 M1.5 5 L5 1.5 L8.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
         <div class="site-footer__bottom">
-          <p>&copy; 2014&ndash;2026 Jay Spudvilas. Built in Australia.</p>
+          <p>&copy; 2014&ndash;2027 Jay Spudvilas. Built in Australia.</p>
           <p>Information only, not legal advice. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
         </div>
       </div>
