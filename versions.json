@@ -133,7 +133,7 @@
     },
     "going-to-tribunal": {
       "name": "Going to a Tribunal",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "style": "alpha",
       "doi": "10.5281/zenodo.24929564",
       "home": "lightkey:pathways/going-to-a-tribunal/index.html",
@@ -143,7 +143,7 @@
       "title": "Going to a Tribunal: A LightKey Legal Pathway",
       "apa_title": "Going to a tribunal: A LightKey legal pathway",
       "type": "Guide",
-      "year": "2026",
+      "year": "2027",
       "released": "2026-12-07",
       "url": "https://lightkey.org/pathways/going-to-a-tribunal/",
       "legal_advice_note": true,
