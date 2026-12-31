@@ -1,7 +1,8 @@
 // Proves how long a saved analytics choice counts, in a real browser.
 //
 // An acceptance lasts 12 months from the day it was given. After that nothing loads, the cookies
-// Google Analytics set are removed, and the banner asks again and says why. A decline has no end.
+// Google Analytics set are removed, and the banner asks again and says the earlier choice has expired.
+// It never says how long ago that choice was made: an older save carries no day. A decline has no end.
 // A page that never loads analytics does not ask at all, whatever is saved.
 //
 // Every date below is worked out from today, so the check does not go stale. The one case that
@@ -70,8 +71,8 @@ function serve() {
     await ctx.close();
   }
 
-  const YES = { loads: true, banner: false, cookie: true }, AGAIN = { loads: false, banner: true, says: '12 months ago or more', cookie: false };
-  await check('nothing saved', null, '/', { loads: false, banner: true, notSays: '12 months' });
+  const YES = { loads: true, banner: false, cookie: true }, AGAIN = { loads: false, banner: true, says: 'Your previous analytics choice has expired. Analytics are off until you choose again.', notSays: 'ago', cookie: false };
+  await check('nothing saved', null, '/', { loads: false, banner: true, notSays: 'has expired' });
   await check('declined', 'declined', '/', { loads: false, banner: false, kept: 'declined' });
   await check('accepted just now, on the banner', null, '/', { loads: true, banner: false, kept: new RegExp(`^accepted:${SETUP}:${day(now)}$`) }, p => p.locator('#cg-accept').click({ timeout: 3000 }).catch(() => {}));
   await check('accepted 11 months ago', `accepted:${SETUP}:${monthsAgo(11)}`, '/', YES);
@@ -81,7 +82,7 @@ function serve() {
   await check('accepted 13 months ago, then declined', `accepted:${SETUP}:${monthsAgo(13)}`, '/', { loads: false, banner: false, kept: 'declined', cookie: false }, p => p.locator('#cg-decline').click({ timeout: 3000 }).catch(() => {}));
   await check('accepted on a day still to come', `accepted:${SETUP}:${tomorrow}`, '/', AGAIN);
   await check('accepted with something that is not a day', `accepted:${SETUP}:soon`, '/', AGAIN);
-  await check('accepted for an earlier set-up', `accepted:2001-01-01:${day(now)}`, '/', { loads: false, banner: true, says: 'have changed', notSays: '12 months' });
+  await check('accepted for an earlier set-up', `accepted:2001-01-01:${day(now)}`, '/', { loads: false, banner: true, says: 'have changed', notSays: 'has expired' });
   await check('accepted before days were saved', `accepted:${SETUP}`, '/', setupEnded ? AGAIN : YES);
   await check('declined long ago stays declined', 'declined', '/', { loads: false, banner: false, kept: 'declined' });
   for (const rel of Object.keys(reg.pages)) {

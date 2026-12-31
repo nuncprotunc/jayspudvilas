@@ -49,7 +49,10 @@
      sooner than 12 months and never later. A plain 'accepted' is older still,
      made for the first setup.
      Returns 'accepted', 'declined', 'changed' (accepted for an earlier setup),
-     'ended' (accepted 12 months ago or more) or 'none'. */
+     'ended' (its 12 months have run, counted from the day saved or, for an
+     older save with no day, from the setup date) or 'none'. The banner then
+     says the choice has expired and names no length of time, because an
+     older save does not record when it was given. */
   function choice() {
     var c = get();
     if (c === 'declined') return 'declined';
@@ -183,7 +186,7 @@
     b.setAttribute('aria-label', 'Analytics consent');
     b.innerHTML =
       '<p>' + (why === 'changed' ? 'The analytics here have changed since you accepted them, so they stay off until you choose again. ' :
-               why === 'ended' ? 'You accepted analytics here 12 months ago or more, so they are off until you choose again. ' : '') +
+               why === 'ended' ? 'Your previous analytics choice has expired. Analytics are off until you choose again. ' : '') +
       'This site uses Google Analytics to see which pages are read, and only if you accept. It sets cookies. <a href="/legal/#s5">What is collected</a></p>' +
       '<button type="button" class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
       '<button type="button" class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
