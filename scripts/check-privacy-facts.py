@@ -25,6 +25,11 @@ Usage:  python3 scripts/check-privacy-facts.py
    until the reader clears or deletes it, unless the same sentence says the browser can remove it too.
    Entries already published in the history are left as they were written.
 
+7. The yearly complaints report. Where the notice promises a report each January on complaints from the
+   year before, each year that has ended, from 2026, has its own line under that promise, marked
+   data-complaints-year, newest first. The line for the year just ended may wait until 31 January. A line
+   for a year that has not ended fails. The check cannot tell whether a count is right: a person supplies it.
+
 It reads files only. It does not open a browser or touch anyone's saved data.
 scripts/check-protected-pages.js opens each protected page in a browser and watches what it sends.
 """
@@ -157,6 +162,27 @@ for q in sorted(ROOT.rglob('*.html')):
     for m in re.finditer(r'[^.!?]*\b(?:until you (?:clear|delete|remove) (?:it|them)|stays? until you)\b[^.!?]*[.!?]', plain):
         if not re.search(r'browser (?:can|may|removes?)', m.group(0)):
             problems.append(f'{rel} promises that something saved in the browser stays until the reader clears it: "{m.group(0).strip()[:110]}". A browser can remove it too. Say so in the same sentence.')
+# 7. The yearly complaints report the notice promises (2 January 2027). --today YYYY-MM-DD is for the self-test.
+import datetime as _dt
+from zoneinfo import ZoneInfo as _Zone
+_legal = LEGAL.read_text(encoding='utf-8', errors='ignore'); _where = LEGAL.relative_to(ROOT).as_posix()
+_promise = _legal.find('data-shared="complaints-record"')
+if _promise >= 0:
+    _today = (_dt.date.fromisoformat(sys.argv[sys.argv.index('--today') + 1]) if '--today' in sys.argv
+              else _dt.datetime.now(_Zone('Australia/Melbourne')).date())
+    _shown = [(int(m.group(1)), m.start()) for m in re.finditer(r'data-complaints-year="(\d{4})"', _legal)]
+    _years = [y for y, _ in _shown]; _ended = _today.year - 1
+    for y in range(2026, _ended + 1):
+        if y in _years: continue
+        if y == _ended and _today.month == 1:
+            print(f'Note: the complaints report for {y} is due by 31 January {_today.year}. The notice promises it.')
+        else:
+            problems.append(f'{_where}: the notice promises a complaints report each January, and the report for {y} is not there. Add <p data-complaints-year="{y}"> under the promise in "How to complain", saying how many complaints there were, what they concerned and what changed, or that there were none. Leave out names and identifying details.')
+    for y, at in _shown:
+        if y > _ended: problems.append(f'{_where} reports on complaints for {y}, a year that has not ended. A report covers a whole year, so it waits until January {y + 1}.')
+        if at < _promise: problems.append(f'{_where}: the complaints report for {y} sits above the promise it answers. Put it under the paragraph that says a report comes each January.')
+    if len(set(_years)) != len(_years): problems.append(f'{_where} has more than one complaints report for the same year.')
+    elif _years != sorted(_years, reverse=True): problems.append(f'{_where}: the complaints reports are not newest first.')
 if problems:
     print('Privacy facts: %d problem(s).\n' % len(problems) + '\n'.join('  ' + p for p in problems)); sys.exit(1)
 print(f'Privacy facts passed: {len(listed)} saved items in the notice match the code ({len([1 for s,_ in listed if s=="cookie"])} cookies, {len([1 for s,_ in listed if s!="cookie"])} storage items), and the cookie lifetime in the notice is the one the consent script sets.')

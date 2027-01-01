@@ -51,6 +51,20 @@ def case(name, change, check, want):
 case('the site as it is passes the privacy check', lambda: None, facts, None)
 case('the site as it is passes the security-policy check', lambda: None, csp_check, None)
 
+# The yearly complaints report (2 January 2027): the check runs as if on the day given
+NOTICE = 'legal.html' if (ROOT / 'legal.html').exists() else 'legal/index.html'
+REPORT = re.compile(r'[ \t]*<p data-complaints-year="2026">.*?</p>\n?', re.S)
+def facts_on(day): return lambda: run('python3', 'scripts/check-privacy-facts.py', '--base-register', str(BASE), '--today', day)
+def no_report(): edit(NOTICE, lambda t: REPORT.sub('', t, count=1))
+def next_year_early(): edit(NOTICE, lambda t: t.replace('data-complaints-year="2026"', 'data-complaints-year="2027"', 1))
+def oldest_first(): edit(NOTICE, lambda t: REPORT.sub(lambda m: m.group(0) + m.group(0).replace('2026', '2027'), t, count=1))
+case('the complaints report for 2026 taken off the notice, the day after it was due', no_report, facts_on('2027-02-01'), 'the report for 2026 is not there')
+case('the same on the last day of January, when it is not yet late', no_report, facts_on('2027-01-31'), None)
+case('a year on, with no report for 2027', lambda: None, facts_on('2028-02-01'), 'the report for 2027 is not there')
+case('a report on a year that has not ended', next_year_early, facts_on('2027-01-02'), 'a year that has not ended')
+case('two reports with the older one first', oldest_first, facts_on('2028-03-01'), 'not newest first')
+case('the notice as it is, on the day the 2026 report was due', lambda: None, facts_on('2027-01-31'), None)
+
 def review_case():
     edit(TARGET, unmark); run('python3', 'scripts/csp.py')                       # take the mark off, rebuild the policy with the site's own script
     def still_shut():                                                           # the rebuilt page must still shut Google out and send no referrer
