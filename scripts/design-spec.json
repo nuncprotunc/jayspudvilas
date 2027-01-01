@@ -1,0 +1,43 @@
+{
+ "about": "The proportions GlassCase, LightKey and jayspudvilas.com share outside the footer. This file is the same in all three repositories. scripts/check-design.js reads it.",
+ "widths": [
+  1440,
+  1280,
+  1024,
+  768,
+  430,
+  390,
+  375,
+  320
+ ],
+ "header": {
+  "wide_from": 1280,
+  "wide": 74.5,
+  "narrow": 72
+ },
+ "title_lines_up_to": 768,
+ "min_text_px": 12,
+ "large_button": [
+  "50px tall, 28px at the sides",
+  "44px tall, 20px at the sides",
+  "50px tall, 16px at the sides"
+ ],
+ "sites": {
+  "lightkey.org": {
+   "theme_key": "lightkey-theme"
+  },
+  "jayspudvilas.com": {
+   "theme_key": "js-theme"
+  },
+  "glasscase.org": {
+   "theme_key": "glasscase-theme",
+   "no_header": [
+    "/redaction-logic-visualiser"
+   ],
+   "small_text": {
+    "/redaction-logic-visualiser": 11
+   }
+  }
+ },
+ "large_button_note": "The third size is a full-width button in a narrow column (the two beside the photo on jayspudvilas.com's home page on a phone)."
+}

@@ -286,3 +286,29 @@ On 21 December 2026 `check-reading.py` found eight sections above year 9 with no
 - **Search titles say what the page covers.** The `<title>` is written for someone who has never heard of the site. The heading on the page keeps its formal name, edition and version.
 
 - Status wording: never "Not yet a 1.0". A tool or guide that is not final says "An early version" in its Status row, then its limits in plain words.
+
+## The footer
+
+One footer design is shared by GlassCase, LightKey and jayspudvilas.com. Each site keeps its own colours, fonts, mark, links, heading weight and copyright start year. Sizes, small-text weights, spacing, alignment and layout are the same.
+
+- The footer is built in one place per site, `js/components.js`. A page has only the empty element the script fills. Never write a footer into a page.
+- The shared styles are the `footer-family` block at the end of `css/style.css`. It is the same, character for character, in all three repositories. Change it in all three together, then update `block_sha256` in `scripts/footer-spec.json`.
+- `scripts/footer-spec.json` is also the same in all three. It holds the sizes and spacing, and each site's copyright and legal lines.
+- A notice or licence that belongs to one page goes in `<footer class="page-notice" role="group" aria-label="Notice and licence for this page">`, directly before the footer's empty element. Its words stay in the page, so the release checks still read them.
+- A licence is stated once. Where the page's own details already give it (the Licence row on a GlassCase tool page), the strip holds only the notice and is labelled `Notice for this page`.
+- `node scripts/check-footer.js --self-test` opens every page at 1440, 1280, 1024, 768, 430, 390, 375 and 320 pixels (and in the dark theme at three of them) and fails if the footer changes shape between pages, drifts from the spec, or is written by hand. It runs on every pull request.
+- The mark takes the same 76px square on every site, so "Get in touch" and the lines under it start at the same height. A site may scale its own drawing with `--footer-mark-scale` on `.site-footer`; that moves nothing.
+- Between the phone layout and 1280px a column of links is at most 240px wide and long names wrap evenly. Without that, one long name squeezes all three columns.
+- The link for the current page has a thicker underline. It is not bold: bold text is wider, and on 1 January 2027 that width pushed LightKey's link columns under "Get in touch" on some pages.
+
+## The shared design outside the footer
+
+The three sites keep their own colours, fonts and marks, and share proportions. `node scripts/check-design.js --self-test` holds the ones that had drifted. It opens every page at the same eight widths and fails if:
+
+- the header is not 74.5px tall from 1280px and 72px below it;
+- on a phone or tablet the page title does not start at the header's left edge;
+- a page scrolls sideways;
+- any text is set under 12px;
+- a main button is not one of the shared sizes (50px tall with 28px at the sides, or 44px with 20px).
+
+`scripts/check-design.js` and `scripts/design-spec.json` are the same in all three repositories. An exception goes in the spec with the page it applies to, never in the check. A pass is a pass of these measures. It does not show that a page looks good: look at the page.
