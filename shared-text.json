@@ -1,5 +1,5 @@
 {
-  "about": "Wording shared by the privacy sections of glasscase.org, lightkey.org and jayspudvilas.com. The copy in the GlassCase repo is the master; each site keeps an identical copy. Each block fills every element marked data-shared=\"KEY\" on a site, with {We}, {we}, {us}, {our}, {Our}, {Site}, {host}, {email}, {project}, {ours}, {report}, {from_line}, {reader}, {decides}, {reads} and {extra} set from that site's line below. Change a block here, copy the file to the other two sites and run python3 scripts/publish-text.py --write on all three. Paragraphs that differ between the sites are not marked and are edited on each page.",
+  "about": "Wording shared by the privacy sections of glasscase.org, lightkey.org and jayspudvilas.com. The copy in the GlassCase repo is the master; each site keeps an identical copy. Each block fills every element marked data-shared=\"KEY\" on a site, with {We}, {we}, {us}, {our}, {Our}, {Site}, {host}, {email}, {project}, {ours}, {report}, {from_line}, {reader}, {decides}, {reads}, {gmail_copy} and {extra} set from that site's line below. Change a block here, copy the file to the other two sites and run python3 scripts/publish-text.py --write on all three. Paragraphs that differ between the sites are not marked and are edited on each page.",
   "sites": {
     "glasscase": {
       "We": "We",
@@ -13,6 +13,7 @@
       "project": "this project",
       "ours": "ours",
       "decides": "A person decides what we send.",
+      "gmail_copy": "A copy also goes to the personal Gmail account of Jayden Spudvilas-Powell, who runs GlassCase and reads it there.",
       "reads": "a person reads",
       "extra": "",
       "report": "research@glasscase.org",
@@ -31,6 +32,7 @@
       "project": "this project",
       "ours": "ours",
       "decides": "A person decides what we send.",
+      "gmail_copy": "A copy also goes to the personal Gmail account of Jayden Spudvilas-Powell, who runs LightKey and reads it there.",
       "reads": "a person reads",
       "report": "research@glasscase.org",
       "extra": " The lightkey.org address itself sends no email, so services are told to refuse anything that claims to come from it.",
@@ -49,6 +51,7 @@
       "project": "me",
       "ours": "mine",
       "decides": "I decide what I send.",
+      "gmail_copy": "A copy also goes to my personal Gmail account, where I read it.",
       "reads": "I read",
       "extra": "",
       "report": "jay@jayspudvilas.com",
@@ -84,6 +87,7 @@
     "young-code": "For parents, guardians and teachers: Australia&rsquo;s <a href=\"https://www.legislation.gov.au/F2026L01709\" target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"new-tab-note\" title=\"Opens in a new tab.\"><em>Privacy (Children&rsquo;s Online Privacy) Code 2026</em> (Cth)</a> starts on 10 December 2027. It applies only to those the <em>Privacy Act</em> covers. For the reasons given above, {we} do not think that Act covers {Site}, so {we} do not think the Code will either. {We} have used it as a guide all the same. That is {our} choice. It is not a claim that this site meets the Code.",
     "changes-notice": "If {we} plan to collect more personal information, use it for a new purpose, share it more widely or keep it for longer, {we} will post a notice on the affected pages at least 30 days before the change takes effect. {We} will explain what is changing, when it starts and what choices you have.",
     "changes-limits": "If a change goes beyond the analytics choice you previously made, the changed analytics will stay off unless you accept them. Corrections and changes that reduce data collection can take effect immediately. If {we} need to act sooner to protect people or comply with the law, {we} will explain the change as soon as {we} can lawfully do so.",
+    "email-held": "Google handles and stores your email for {us} under its Google Workspace terms. {gmail_copy} Google runs that account under its own terms and privacy policy, not its Workspace terms. {We} keep both copies for up to 24 months, or longer only if {our} work with you or the law requires it. On request, {we} will show you, correct, delete or de-identify your information in both mailboxes. To de-identify it is to remove the details that show it is about you. If {we} need to keep anything for those reasons, {we} will tell you what and why.",
     "email-ai": "If you email {us}, {we} may use AI tools to help read, organise or draft a reply to your message. {decides} If you would prefer {us} to handle your correspondence without AI, tell {us} and {we} will respect your choice. It applies from when {reads} your request. Google’s own automatic filters, such as its spam filter, still run on all email.",
     "email-from-us": "<b>Emails from {us}.</b> {from_line} {We} never ask for a password, a payment, bank or card details, or ID, and {we} do not act for anyone in a legal case. If an email that looks like it is from {us} asks for any of these, or you are not sure it is real, do not click its links or reply to it. Forward it to <a href=\"mailto:{report}\">{report}</a>.",
     "email-checks": "{Our} email uses three checks to help spot fakes. One lists the computers (servers) allowed to send {our} mail. Another adds a digital signature so the receiving service can tell it came from {us} and has not changed. The third asks the service to send messages that fail both checks to spam. Gmail, Outlook and most large services follow this request. Each service decides for itself. Some send {us} reports showing which servers sent mail in {our} name and which checks passed. These reports can miss attempts.{extra} Some smaller services ignore these checks, and none can stop someone using an address that looks like {ours}.",
