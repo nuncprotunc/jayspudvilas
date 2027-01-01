@@ -1,6 +1,6 @@
 {
  "about": "The footer design GlassCase, LightKey and jayspudvilas.com share. This file is the same in all three repositories. scripts/check-footer.js reads it.",
- "block_sha256": "7b85d6b6e21335dc82b8615221f969d0845a180bccfe359e6cc40360151fca48",
+ "block_sha256": "d0b266159856d594d4599ffcc9bcc265b98bc9d10a1322e5095f21e54a8ecba1",
  "widths": [
   1440,
   1280,

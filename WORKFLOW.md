@@ -295,6 +295,7 @@ One footer design is shared by GlassCase, LightKey and jayspudvilas.com. Each si
 - The shared styles are the `footer-family` block at the end of `css/style.css`. It is the same, character for character, in all three repositories. Change it in all three together, then update `block_sha256` in `scripts/footer-spec.json`.
 - `scripts/footer-spec.json` is also the same in all three. It holds the sizes and spacing, and each site's copyright and legal lines.
 - A notice or licence that belongs to one page goes in `<footer class="page-notice" role="group" aria-label="Notice and licence for this page">`, directly before the footer's empty element. Its words stay in the page, so the release checks still read them.
+- A licence is stated once. Where the page's own details already give it (the Licence row on a GlassCase tool page), the strip holds only the notice and is labelled `Notice for this page`.
 - `node scripts/check-footer.js --self-test` opens every page at 1440, 1280, 1024, 768, 430, 390, 375 and 320 pixels (and in the dark theme at three of them) and fails if the footer changes shape between pages, drifts from the spec, or is written by hand. It runs on every pull request.
 - The mark takes the same 76px square on every site, so "Get in touch" and the lines under it start at the same height. A site may scale its own drawing with `--footer-mark-scale` on `.site-footer`; that moves nothing.
 - Between the phone layout and 1280px a column of links is at most 240px wide and long names wrap evenly. Without that, one long name squeezes all three columns.

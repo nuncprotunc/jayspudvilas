@@ -1497,7 +1497,6 @@ figure.cur-anatomy { padding: 0; }
   .cite__text { grid-column: 1 / -1; grid-row: 2; }
 }
 
-.work-end-note { max-width: var(--max); margin: 56px auto 0; padding-inline: var(--gutter); font-size: 19px; font-weight: 500; }
 
 /* 7b. Court Observation Tool (/work/court-observation/) -------------------
    The two templates are forms drawn as the printed sheets: a ruled page on a
@@ -3091,7 +3090,7 @@ a[href^="tel:"], .nb { white-space: nowrap; }
    and lined up with it. It stays in the page's own markup, so it stays part of the page's words. */
 .page-notice { max-width: var(--max); margin: clamp(48px, 6vw, 72px) auto 0; padding: 0 var(--gutter); }
 .page-notice__inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding: 18px 0 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.6; color: var(--text-soft); }
-.page-notice__inner p { margin: 0; max-width: 80ch; font-size: inherit; line-height: inherit; color: inherit; }
+.page-notice__inner p { margin: 0; max-width: 80ch; font-size: inherit; line-height: inherit; color: inherit; text-wrap: balance; }  /* even lines, so a notice never ends on one or two stray words */
 .page-notice__licence { font-weight: 600; }
 .page-notice__inner a { display: inline-block; min-height: 24px; }
 .page-notice strong { color: var(--text); font-weight: 700; }
