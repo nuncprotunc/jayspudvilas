@@ -1,0 +1,62 @@
+{
+ "about": "The publication lock for this site, kept by scripts/publication-lock.py (read its first lines for the rules). works: each work's version, state, the words on its pages (a checksum) and its published files. 'deposited' means Zenodo holds this version and these exact files. 'ahead' means the site is newer than Zenodo. kept: files that never change, such as a submission as it was lodged. other: published files that belong to no work. rulings: decisions that a change of words needed no new version. open: what is known and not settled. Anyone can check a download against the sha256 given here.",
+ "works": {
+  "court-observation-tool": {
+   "name": "Court Observation Tool",
+   "version": "1.1",
+   "state": "deposited",
+   "zenodo": {
+    "version": "1.1",
+    "record": "24894283",
+    "published": "2026-12-06",
+    "files": {
+     "observation-template.pdf": "e63de5afa3dea80682284649284bb615",
+     "README.txt": "018916d2e006b56cc494de11aef42e5c",
+     "single-focus-template.pdf": "03850403dbafe4f82f0de46ec9c0af09",
+     "court-observation-templates.pdf": "2bf276cab11a816d2f80087b76f60671",
+     "court-observation-guide.pdf": "ca58ea94e8159378cde4b640b1d4e98b"
+    }
+   },
+   "words": "7f35e51420c8de5c7b493ceb4f3bd73e90264b8a14912a01db243f36c36ce6da",
+   "files": {
+    "work/court-observation/court-observation-templates.pdf": {
+     "sha256": "a53f8a4cd6ae0b837cf0f5c86ae80adeff4fb46347560fe9bba4a0ac0679cd84",
+     "md5": "2bf276cab11a816d2f80087b76f60671",
+     "pages": 2,
+     "by": "Skia/PDF m158",
+     "dated": "2026-12-06"
+    },
+    "work/court-observation/observation-template.pdf": {
+     "sha256": "8f1379eb0f44a89de07a09ec4e7291934a7d24c4083d9a6279833f6ec1e9b5b7",
+     "md5": "e63de5afa3dea80682284649284bb615",
+     "pages": 1,
+     "by": "Skia/PDF m158",
+     "dated": "2026-12-06"
+    },
+    "work/court-observation/single-focus-template.pdf": {
+     "sha256": "412c3a06caccca27ba3a16184fa00091386e96bd48c96773471fdac8e78588e5",
+     "md5": "03850403dbafe4f82f0de46ec9c0af09",
+     "pages": 1,
+     "by": "Skia/PDF m158",
+     "dated": "2026-12-06"
+    }
+   }
+  }
+ },
+ "kept": {},
+ "other": {
+  "cv/jayden-spudvilas-powell-cv.pdf": {
+   "sha256": "d59a6a9458ccd757b8ebbf2d84178dde13d719e620983ab8c11e66ef1eddce37",
+   "md5": "a561aba5636a3b5654e4ad318ddd9c57",
+   "pages": 2,
+   "by": "Skia/PDF m158",
+   "dated": "2026-12-24"
+  }
+ },
+ "rulings": [],
+ "open": [
+  "Court Observation Tool v1.1: the words on its page changed after it went on Zenodo (6 December 2026), and no ruling is on record. The three template PDFs here are still byte for byte the files on Zenodo. On the page, the worked example now cites the Commonwealth Law Reports, a fold for Legal Studies students was added, and the details card was reset. This lock starts from the words as they stood on 31 December 2026.",
+  "No builder for the CV or the three template PDFs is kept in this repository. They are held by checksum and cannot be rebuilt by GitHub.",
+  "court-observation-guide.pdf is on Zenodo (record 24894283) and is not in this repository, so it is not compared."
+ ]
+}

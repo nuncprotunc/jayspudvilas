@@ -1,0 +1,62 @@
+name: Publication lock
+
+# Two things a pull request cannot do for itself.
+#
+# 1. On a pull request: the lock is checked by the copy of the check that is already on main, with
+#    main's pinned browser, against the lock on main. The pull request's own files are read and never
+#    run. So a pull request cannot pass by loosening the check that marks it. (The copy inside the
+#    pull request runs too, in Checks.) To change the check itself, send that change alone.
+# 2. Once a week: every work is compared with Zenodo's public record. It fails if Zenodo holds a
+#    version the lock does not name, or files the lock does not list.
+#
+# It reads public records only, holds no keys and changes nothing.
+on:
+  pull_request_target:
+  schedule:
+    - cron: '23 20 * * 0'   # Monday morning in Melbourne
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  marked-by-main:
+    name: The lock holds when main's copy of the check marks it
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: The check, from the branch this pull request is going into
+        uses: actions/checkout@v4
+        with:
+          path: main
+          persist-credentials: false
+      - name: The pull request's files, to be read and never run
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Nothing published has changed without a new version
+        run: |
+          if [ ! -f main/scripts/publication-lock.py ]; then
+            echo "The branch this is going into has no publication lock yet, so there is no earlier copy of the check to mark it."
+          else
+            pin=""
+            if [ -f main/scripts/pdf-build.json ]; then pin="--pin main/scripts/pdf-build.json"; fi
+            python3 main/scripts/publication-lock.py --root pr --base main/publication-lock.json $pin
+          fi
+
+  zenodo:
+    name: Zenodo holds what the lock says it holds
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare every work with Zenodo's public record
+        run: python3 scripts/publication-lock.py --online

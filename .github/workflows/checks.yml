@@ -44,6 +44,12 @@ jobs:
         run: python3 scripts/check-link-targets.py
       - name: Wording the three sites share matches its master copy
         run: python3 scripts/publish-text.py
+      - name: Install the tool that reads the words in a PDF
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Nothing published has changed without a new version, and a new claim about Zenodo is checked with Zenodo
+        run: python3 scripts/publication-lock.py
+      - name: The publication lock fails on every way of changing a published file
+        run: python3 scripts/test-publication-lock.py
       - name: Jay is the author of every new commit
         run: python3 scripts/check-authors.py
       - name: The author check fails on every wrong form
