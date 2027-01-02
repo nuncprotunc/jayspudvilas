@@ -31,21 +31,99 @@
   }
   entries.forEach(function (e) { e.setAttribute('data-text', norm(e.textContent)); });
 
+  /* Finding a term from the word a reader met.
+   *
+   * A reader types the word as the page used it: "served", "waived", "appeals". The entry is
+   * filed under "Service of documents", "Fee waiver" and "Appeal". So a search looks for the
+   * term in this order and shows the first kind that finds anything:
+   *
+   *   5  the whole search is the term, or another word for it, in any of its forms
+   *   4  the search is a whole word of the term or of another word for it
+   *   3  the search starts a word of the term (someone still typing)
+   *   2  the letters sit somewhere inside the term
+   *   1  the letters sit somewhere in the definition
+   *
+   * When a 5 is found, the 4s show with it (Appeal, then Court of Appeal) and the rest stay
+   * hidden, so "serve" no longer brings up Server and "filing" no longer brings up Profiling.
+   *
+   * "Another word for it" comes from data-also on the term. scripts/glossary-add.py writes that
+   * from vocabulary.json, the same list the word check reads, so there is one list and not two.
+   * forms() follows forms() in scripts/check-vocabulary.py: keep the two in step.
+   */
+  var ENDS = [['ies', 'y'], ['ied', 'y'], ['es', ''], ['s', ''], ['ed', ''], ['ed', 'e'], ['d', ''],
+              ['ing', ''], ['ing', 'e'], ['ly', ''], ['ally', '']];
+  function forms(w) {
+    var out = [w];
+    ENDS.forEach(function (p) {
+      var end = p[0];
+      if (w.length - end.length >= 3 && w.slice(-end.length) === end) {
+        var stem = w.slice(0, w.length - end.length) + p[1];
+        out.push(stem);
+        if (stem.length > 3 && stem.charAt(stem.length - 1) === stem.charAt(stem.length - 2)) out.push(stem.slice(0, -1));
+      }
+    });
+    return out;
+  }
+  // A run of words in each form its first or last word may take: "interim orders" -> "interim order"
+  function shapes(s) {
+    var w = s.split(' '), out = [s];
+    if (!w.length) return out;
+    forms(w[w.length - 1]).forEach(function (f) { out.push(w.slice(0, -1).concat(f).join(' ')); });
+    if (w.length > 1) forms(w[0]).forEach(function (f) { out.push([f].concat(w.slice(1)).join(' ')); });
+    return out;
+  }
+  function meet(a, b) { for (var i = 0; i < a.length; i++) if (b.indexOf(a[i]) !== -1) return true; return false; }
+  function bare(t) { return t.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''); }
+
+  var index = entries.map(function (e) {
+    var dt = e.querySelector('dt');
+    var term = norm(dt ? dt.textContent : '').trim();
+    var keys = [term];
+    var plain = term.replace(/\s*\([^)]*\)/g, '').trim();          // "Exemption (FOI)" is also found as "exemption"
+    if (plain && plain !== term) keys.push(plain);
+    ((dt && dt.getAttribute('data-also')) || '').split('|').forEach(function (a) {
+      a = norm(a).trim();
+      if (a && keys.indexOf(a) === -1) keys.push(a);
+    });
+    var words = [];
+    keys.forEach(function (k) { k.split(' ').forEach(function (t) { t = bare(t); if (t && words.indexOf(t) === -1) words.push(t); }); });
+    return {
+      el: e, term: term, keys: keys, text: e.getAttribute('data-text'),
+      keyShapes: keys.map(shapes), wordForms: words.map(forms)
+    };
+  });
+
+  function rank(x, q, qShapes, qForms, one) {
+    var i;
+    for (i = 0; i < x.keys.length; i++) if (meet(qShapes, x.keyShapes[i])) return 5;
+    if (one) { for (i = 0; i < x.wordForms.length; i++) if (meet(qForms, x.wordForms[i])) return 4; }
+    else { for (i = 0; i < x.keys.length; i++) if (qShapes.some(function (s) { return (' ' + x.keys[i] + ' ').indexOf(' ' + s + ' ') !== -1; })) return 4; }
+    for (i = 0; i < x.keys.length; i++) if ((' ' + x.keys[i]).indexOf(' ' + q) !== -1) return 3;
+    for (i = 0; i < x.keys.length; i++) if (x.keys[i].indexOf(q) !== -1) return 2;
+    return x.text.indexOf(q) !== -1 ? 1 : 0;
+  }
+
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
   function apply() {
     var raw = input.value.trim();
     var q = norm(raw).trim();
-    var shown = 0;
-    entries.forEach(function (e) {
-      var ok = q ? e.getAttribute('data-text').indexOf(q) !== -1
-                 : (!letter || e.getAttribute('data-letter') === letter);
-      e.hidden = !ok;
+    var shown = 0, best = 0, floor = 0, ranks = null;
+    if (q) {
+      var one = q.indexOf(' ') === -1, qShapes = shapes(q), qForms = forms(bare(q) || q);
+      ranks = index.map(function (x) { var r = rank(x, q, qShapes, qForms, one); if (r > best) best = r; return r; });
+      floor = best === 5 ? 4 : best >= 3 ? 3 : best;      // a whole-term match brings its whole-word matches; nothing weaker rides along
+    }
+    index.forEach(function (x, i) {
+      var ok = q ? (best > 0 && ranks[i] >= floor)
+                 : (!letter || x.el.getAttribute('data-letter') === letter);
+      x.el.hidden = !ok;
       if (ok) shown++;
     });
     sections.forEach(function (s) { s.hidden = !s.querySelector('.gloss > div:not([hidden])'); });
     if (empty) empty.hidden = shown !== 0;
-    if (q) count.textContent = plural(shown, 'term matches', 'terms match') + ' “' + raw + '”';
+    if (q && best === 1) count.textContent = plural(shown, 'definition mentions', 'definitions mention') + ' “' + raw + '”';
+    else if (q) count.textContent = plural(shown, 'term matches', 'terms match') + ' “' + raw + '”';
     else if (letter) count.textContent = plural(shown, 'term starts', 'terms start') + ' with ' + letter;
     else count.textContent = 'Showing all ' + total + ' terms';
     try {
@@ -93,6 +171,12 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#g-"]') : null;
     if (a && (input.value || letter)) { input.value = ''; setLetter(''); apply(); }
+  });
+
+  // The same when the address changes to a definition that a search or a letter is hiding
+  window.addEventListener('hashchange', function () {
+    var t = /^#g-/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+    if (t && t.closest('[hidden]')) { input.value = ''; setLetter(''); apply(); t.scrollIntoView({ block: 'start' }); }
   });
 
   // Start from the address: a link to one definition wins over any saved filter

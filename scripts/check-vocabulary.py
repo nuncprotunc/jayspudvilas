@@ -48,6 +48,14 @@ THE GLOSSARY ITSELF
   meanings. No entry only points to another entry that only points back. Every link to a
   glossary entry, from any page, lands on an entry. The list search engines read (JSON-LD)
   has the same terms as the page.
+
+THE SEARCH
+  A definition a reader cannot find is not a mechanism. page-text.js types into the real search
+  box every word and phrase this register sends to an entry, and every other form of a term that
+  a page uses (appeals, dismissed, filing), and this check fails unless the entry they need is
+  showing. The entry's other search words (data-also on the page) must be the ones this register
+  lists: scripts/glossary-add.py --sync writes them, so there is one list. An "entry" may be a
+  list when one word has two meanings on the site ("serve": a document, and a web page).
 """
 import collections, html, json, re, subprocess, sys
 from pathlib import Path
@@ -105,6 +113,11 @@ problems, notes = [], []
 use = collections.defaultdict(lambda: {'n': 0, 'pages': set(), 'mid': 0, 'cap': 0, 'eg': ''})
 caps = collections.defaultdict(lambda: {'n': 0, 'pages': set(), 'eg': ''})
 pagetext = {}
+anywhere = {}       # every word on any page, whatever the scope of the word check: word -> the first page that has it
+for page, v in data['pages'].items():
+    for raw in [b['prose'] for b in v['blocks'] if not b.get('cite')] + [n['text'] for n in v['names']]:
+        for m in WORD.finditer(URL.sub(' ', raw)):
+            for part in m.group(0).replace('’', "'").split('-'): anywhere.setdefault(part.strip("'").lower(), page)
 for page, v in data['pages'].items():
     chunks = [b['prose'] for b in v['blocks'] if not b.get('cite')] + [n['text'] for n in v['names']]
     pagetext[page] = ' \n '.join(b['text'] for b in v['blocks']) + ' \n ' + ' \n '.join(n['text'] for n in v['names'])
@@ -134,8 +147,9 @@ def near_ok(spec, pages, label):
         low = pagetext[p].lower()
         if not any(n.lower() in low for n in wanted): problems.append(f'{label}: the explanation "{wanted[0]}" is no longer on {p}')
 def entry_ok(spec, label):
-    e = spec.get('entry', '')
-    if e not in ids: problems.append(f'{label}: vocabulary.json sends it to the glossary entry "{e}", which does not exist')
+    to = spec.get('entry', ''); to = to if isinstance(to, list) else [to]
+    for e in to:
+        if e not in ids: problems.append(f'{label}: vocabulary.json sends it to the glossary entry "{e}", which does not exist')
 def decided(spec, pages, label):
     c = spec.get('class')
     if c == 'A': near_ok(spec, pages, label)
@@ -211,9 +225,33 @@ for e in entries:
             t = by_id.get(l)
             if t and pointer(t): problems.append(f'glossary: "{e["term"]}" only points to "{t["term"]}", which only points on again. Neither explains the term')
 for u in G.get('unreachable', []): problems.append(f'glossary: "{u["term"]}" cannot be reached by {u["how"]}')
+# The search, typed with the words the pages use
+term_of = {e['id']: e['term'] for e in entries}
+tried = G.get('searches')
+if entries and G.get('search') and tried is None: notes.append('this text was saved before the search was tested with the words the pages use. Run without --from to test it')
+for t in tried or []:
+    for gid in t['missing']:
+        got = ', '.join(term_of.get(i, i) for i in t['shown']) + (' and more' if t['n'] > len(t['shown']) else '')
+        problems.append(f'glossary search: typing "{t["q"]}" does not bring up "{term_of.get(gid, gid)}" ({t["why"]}). It shows {got or "nothing"}. Send the word to the entry in vocabulary.json and run python3 scripts/glossary-add.py --sync')
+# The entry's other search words are the register's, word for word
+def register_also():
+    out = {}
+    for group in (WORDS, PHRASES):
+        for name, spec in group.items():
+            if spec.get('class') != 'B': continue
+            to = spec.get('entry'); to = to if isinstance(to, list) else [to]
+            for gid in to:
+                for w in [name] + spec.get('also', []):
+                    if w not in out.setdefault(gid, []): out[gid].append(w)
+    return out
 if entries and not G.get('search'): notes.append('the glossary page has no search box, so reaching entries by search was not tested')
 gfile = next((f for f in (ROOT / 'glossary' / 'index.html', ROOT / 'glossary.html') if f.exists()), None)
 if gfile:
+    want_also = register_also()
+    for gid, attrs, term in re.findall(r'<dt id="([^"]+)"([^>]*)>(.*?)</dt>', gfile.read_text(encoding='utf-8'), re.S):
+        m = re.search(r'data-also="([^"]*)"', attrs); have = html.unescape(m.group(1)).split('|') if m else []
+        want = [w for w in want_also.get(gid, []) if w.casefold() != plain(re.sub(r'<[^>]+>', '', term)).casefold()]
+        if have != want: problems.append(f'glossary: the other search words for "{plain(re.sub(r"<[^>]+>", "", term))}" are {have or "none"} on the page and {want or "none"} in vocabulary.json. Run python3 scripts/glossary-add.py --sync')
     m = re.search(r'"hasDefinedTerm"\s*:\s*(\[.*?\])\s*\}', gfile.read_text(encoding='utf-8'), re.S)
     if m:
         try:
@@ -233,7 +271,11 @@ for page, v in data['pages'].items():
         if not a['title']: problems.append(f'{page}: <abbr>{a["text"]}</abbr> has no expansion')
 used = set(use) | set(caps)
 for w in WORDS:
-    if w not in used and not any(f in used for f in forms(w.lower())) and not any(w in forms(x) for x in used): notes.append(f'"{w}" is in vocabulary.json but no page uses it now')
+    if w not in used and not any(f in used for f in forms(w.lower())) and not any(w in forms(x) for x in used):
+        # "No page uses it" is only true of the whole site. Where the word check covers some pages (scope), say which is meant
+        where = next((anywhere[f] for f in [w.lower()] + forms(w.lower()) if f in anywhere), None) or next((p for x, p in anywhere.items() if w.lower() in forms(x)), None)
+        if where: notes.append(f'"{w}" is in vocabulary.json and is still on the site ({where}), outside the pages whose words are checked. Keep it')
+        else: notes.append(f'"{w}" is in vocabulary.json but no page uses it now')
 
 if draft:
     out = {w: {'class': 'C', 'n': u['n'], 'pages': sorted(u['pages'])[:4], 'eg': u['eg']} for w, u in new}
@@ -260,5 +302,6 @@ by = collections.Counter(r[1] for r in rows)
 print(f'Vocabulary check passed: {len(data["pages"])} pages, {len(use)} different words, {len(caps)} abbreviations in capitals, {len(entries)} glossary entries. '
       f'Every unusual word and abbreviation is in the glossary ({by["B"]}), explained where it is used ({by["A"]}), pinned to one meaning ({by["D"]}) or recorded as ordinary with a reason ({by["E"]}). '
       'Every glossary entry can be reached by search and by letter, and every glossary link lands on an entry. '
+      + (f'Typed into the search box, {len(tried)} words and phrases the pages use each bring up the entry a reader needs. ' if tried else '')
       + (f'Words were checked on {len(SCOPE)} page{"s" if len(SCOPE) != 1 else ""} only ({", ".join(SCOPE)}), as vocabulary.json sets out; abbreviations on every page. ' if SCOPE is not None else '')
       + 'This shows a meaning can be found. It does not show the meaning is easy to understand: a person judges that.')
