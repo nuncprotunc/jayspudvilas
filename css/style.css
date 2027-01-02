@@ -2467,6 +2467,31 @@ figure.cur-anatomy { padding: 0; }
   .legal-section > *, .legal-section-num { grid-column: 1; grid-row: auto; }
   .legal-section-num { width: 52px; height: 52px; margin-bottom: 16px; font-size: 30px; }
 }
+/* legal-rows:start */
+/* Narrow screens (2 January 2027). "On this page" listed the section headings, and the
+   sections below it list them again. Side by side on a wide screen that costs nothing.
+   Stacked, a reader scrolled past the same headings twice, so the list is not shown once
+   the page is one column. Each section is then one compact row: number, heading, plus
+   sign. The number sits over the start of the row and lets a tap through, so the whole
+   row opens the section. Screen only: the printed page is unchanged. */
+@media screen and (max-width: 1000px) {
+  .legal-toc { display: none; }
+}
+@media screen and (min-width: 701px) and (max-width: 1000px) {
+  .legal-section { margin-top: 20px; padding-top: 20px; }
+  .legal-card > .legal-section:first-child { margin-top: 36px; }
+}
+@media screen and (max-width: 700px) {
+  .legal-section { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; margin-top: 0; padding-top: 0; }
+  .legal-card > .legal-section:first-child { margin-top: 28px; }
+  .legal-section > .legal-section-num { grid-column: 1; grid-row: 1; align-self: start; position: relative; z-index: 1; width: 44px; height: 44px; font-size: 26px; margin: 14px 0 0; pointer-events: none; }
+  .legal-section > .legal-fold { grid-column: 1 / -1; grid-row: 1; min-width: 0; }
+  .legal-fold > summary { min-height: 72px; padding: 10px 0 10px 58px; gap: 12px; }
+  .legal-fold > summary h2 { font-size: 24px; line-height: 1.14; }
+  .legal-fold[open] { padding-bottom: 28px; }
+  .legal-fold[open] > summary { margin-bottom: 8px; }
+}
+/* legal-rows:end */
 
 /* 11. 404 ----------------------------------------------------------------- */
 

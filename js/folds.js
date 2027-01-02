@@ -88,6 +88,16 @@
     if (wasClosed) target.scrollIntoView();
   }
   window.addEventListener('hashchange', reveal);
+  // A link to the fragment already in the address changes nothing, so no hashchange fires.
+  // Someone who followed "Section 5", closed it by hand and chose the same link again was
+  // left looking at a closed section. Open it from the click as well.
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !a.hash || a.hash !== location.hash) return;
+    if (a.pathname !== location.pathname || a.search !== location.search || a.host !== location.host) return;
+    reveal();
+  });
   if (location.hash) reveal();
 })();
 

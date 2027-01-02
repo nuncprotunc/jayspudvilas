@@ -95,3 +95,5 @@ jobs:
         run: node scripts/check-footer.js --self-test
       - name: The header, page margins, text sizes and buttons follow the three sites' shared design
         run: node scripts/check-design.js --self-test
+      - name: The legal page shows its sections once on a narrow screen, and a link reopens a closed section
+        run: node scripts/check-legal-rows.js --self-test
