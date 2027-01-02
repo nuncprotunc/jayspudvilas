@@ -1,0 +1,185 @@
+{
+ "about": "What a reader might type into the glossary search, and the entry that must come first. Kept by hand and apart from vocabulary.json, which supplies the search words: a test built only from that file cannot notice a word it lacks. Read by scripts/page-text.js and reported by scripts/check-vocabulary.py. q is typed into the real search box. first is the id that must lead. also lists ids that must show too. page is one page that uses the words (phrase, if the words on the page differ from q); the check fails if the page stops using them. variant marks a form no page uses. none means the search must find nothing. Started on 2 January 2027 from an outside review's 86 searches.",
+ "cases": [
+  {
+   "q": "the bench",
+   "first": "g-bench",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "bench",
+   "first": "g-bench",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "counsel",
+   "first": "g-counsel",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "leave",
+   "first": "g-leave-court",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "leave to appeal",
+   "first": "g-leave-court",
+   "variant": true
+  },
+  {
+   "q": "judgment",
+   "first": "g-judgment",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "statutory interpretation",
+   "first": "g-statutory-interpretation",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "matter",
+   "first": "g-matter",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "mention",
+   "first": "g-mention",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "directions",
+   "first": "g-directions-hearing",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "directions hearing",
+   "first": "g-directions-hearing",
+   "variant": true
+  },
+  {
+   "q": "FOI requests",
+   "first": "g-foi-request",
+   "page": "/"
+  },
+  {
+   "q": "FOI request",
+   "first": "g-foi-request",
+   "page": "/"
+  },
+  {
+   "q": "freedom of information request",
+   "first": "g-foi-request",
+   "variant": true
+  },
+  {
+   "q": "request",
+   "first": "g-foi-request",
+   "also": [
+    "g-request"
+   ],
+   "page": "/"
+  },
+  {
+   "q": "appeal",
+   "first": "g-appeal",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "submissions",
+   "first": "g-submission",
+   "page": "/"
+  },
+  {
+   "q": "overruled",
+   "first": "g-overrule",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "cohens d",
+   "first": "g-cohens-d",
+   "variant": true
+  },
+  {
+   "q": "hedges g",
+   "first": "g-hedges-g",
+   "variant": true
+  },
+  {
+   "q": "statutorily",
+   "first": "g-statutory",
+   "page": "/work/court-observation/"
+  },
+  {
+   "q": "IP",
+   "first": "g-ip-address",
+   "page": "/legal/"
+  },
+  {
+   "q": "jurisdiction",
+   "first": "g-jurisdiction",
+   "also": [
+    "g-jurisdiction-place"
+   ],
+   "page": "/legal/"
+  },
+  {
+   "q": "Act",
+   "first": "g-act",
+   "also": [
+    "g-act-territory"
+   ],
+   "variant": true
+  },
+  {
+   "q": "ACT",
+   "first": "g-act-territory",
+   "also": [
+    "g-act"
+   ],
+   "variant": true
+  },
+  {
+   "q": "Cookie",
+   "first": "g-cookie",
+   "also": [
+    "g-consent-cookies"
+   ],
+   "page": "/legal/"
+  },
+  {
+   "q": "Privacy Principles",
+   "first": "g-privacy-principles",
+   "also": [
+    "g-information-privacy-principles"
+   ],
+   "variant": true
+  },
+  {
+   "q": "Unplugged",
+   "first": "g-unplugged",
+   "also": [
+    "g-cs-unplugged"
+   ],
+   "variant": true
+  },
+  {
+   "q": "pp.",
+   "first": "g-pp",
+   "variant": true
+  },
+  {
+   "q": "et al.",
+   "first": "g-et-al",
+   "variant": true
+  },
+  {
+   "q": "CC BY 4.0",
+   "first": "g-cc-by-4-0",
+   "page": "/legal/"
+  },
+  {
+   "q": "qqzzxx",
+   "none": true
+  }
+ ]
+}

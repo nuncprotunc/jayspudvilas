@@ -96,17 +96,22 @@ function read() {
 async function glossary(page) {
   // Is each entry reachable through the search box and through its letter?
   return page.evaluate(async () => {
-    const input = document.getElementById('gloss-q'); const out = { search: !!input, entries: [], unreachable: [], letters: [] };
+    const input = document.getElementById('gloss-q'); const out = { search: !!input, entries: [], unreachable: [], letters: [], notFirst: [] };
+    const top = () => [...document.querySelectorAll('.gloss > div')].find(d => !d.hidden && !d.closest('[hidden]'));
+    const name = d => d ? ((d.querySelector('dt') || {}).textContent || '').replace(/\s+/g, ' ').trim() : 'nothing';
     const entries = [...document.querySelectorAll('.gloss > div')];
     const fire = v => { input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); };
     const buttons = new Map([...document.querySelectorAll('.gloss-az button[data-letter]')].map(b => [b.getAttribute('data-letter'), b]));
     for (const e of entries) {
       const dt = e.querySelector('dt'), dd = e.querySelector('dd'); if (!dt) continue;
       const term = dt.textContent.replace(/\s+/g, ' ').trim(), letter = e.getAttribute('data-letter') || '';
-      const rec = { id: dt.id || '', term, letter, also: (dt.getAttribute('data-also') || '').split('|').filter(Boolean), section: (e.closest('section') || {}).id || '', text: dd ? dd.textContent.replace(/\s+/g, ' ').trim() : '', links: dd ? [...dd.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)) : [] };
+      const rec = { id: dt.id || '', term, letter, also: (dt.getAttribute('data-also') || '').split('|').filter(Boolean), after: (dt.getAttribute('data-after') || '').split('|').filter(Boolean), section: (e.closest('section') || {}).id || '', text: dd ? dd.textContent.replace(/\s+/g, ' ').trim() : '', links: dd ? [...dd.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)) : [] };
       out.entries.push(rec);
       if (input) {
         fire(term); if (e.hidden) out.unreachable.push({ term, how: 'typing its name in the search box' });
+        else if (top() !== e) out.notFirst.push({ q: term, term, got: name(top()) });   // the heading a reader typed leads the results
+        // and so does a word or phrase copied with the full stop that ended its sentence
+        fire(term + '.'); if (top() !== e) out.notFirst.push({ q: term + '.', term, got: name(top()) });
         fire('');
         const b = buttons.get(letter);
         if (!b) out.unreachable.push({ term, how: 'the A to Z row has no button for ' + (letter || 'its letter') });
@@ -114,6 +119,9 @@ async function glossary(page) {
       }
     }
     out.letters = [...buttons.keys()].filter(Boolean);
+    // A search moves its results into one list. Cleared, every entry must be back where it was
+    const now = [...document.querySelectorAll('.gloss > div')];
+    out.order = now.length === entries.length && now.every((d, i) => d === entries[i]) ? 'kept' : 'changed';
     return out;
   });
 }
@@ -164,6 +172,55 @@ async function searches(ctx, base, out) {
   return results;
 }
 
+// A table kept by hand, apart from vocabulary.json: what a reader might type, and the entry that must lead.
+// The search words come from vocabulary.json, so a test built only from that file cannot see a word it lacks.
+async function cases(ctx, base, out) {
+  const file = path.join(ROOT, 'glossary-cases.json');
+  if (!fs.existsSync(file)) return null;
+  const list = JSON.parse(fs.readFileSync(file, 'utf8')).cases || [];
+  const text = pg => { const v = out.pages[pg]; return v ? (v.blocks.map(b => b.text).join(' \n ') + ' \n ' + v.names.map(n => n.text).join(' \n ')).replace(/\s+/g, ' ') : null; };
+  const page = await ctx.newPage();
+  await page.goto(base + out.glossary.page, { waitUntil: 'load' });
+  await page.waitForTimeout(250);
+  const results = [];
+  for (const c of list) {
+    await page.fill('#gloss-q', c.q);
+    const shown = await page.evaluate(() => [...document.querySelectorAll('.gloss > div')].filter(d => !d.hidden && !d.closest('[hidden]')).map(d => (d.querySelector('dt') || {}).id || ''));
+    const wrong = [];
+    if (c.none) { if (shown.length) wrong.push('should find nothing'); }
+    else {
+      if (c.first && shown[0] !== c.first) wrong.push('first');
+      for (const id of c.also || []) if (!shown.includes(id)) wrong.push('missing ' + id);
+      for (const id of c.not || []) if (shown.includes(id)) wrong.push('unwanted ' + id);
+      if (c.only && shown.length !== 1 + (c.also || []).length) wrong.push('only');
+    }
+    let onPage = null;
+    if (c.page) { const t = text(c.page); onPage = t !== null && t.toLowerCase().includes((c.phrase || c.q).toLowerCase()); }
+    results.push({ q: c.q, first: c.first || null, also: c.also || [], page: c.page || null, onPage, shown: shown.slice(0, 8), n: shown.length, wrong });
+  }
+  await page.close();
+  return results;
+}
+
+// A link to one entry and a search must not fight. Typing a search drops the old link from the address, so a
+// copied or reloaded address does not jump back to it. Following a link to an entry the search is hiding shows it.
+async function fragment(ctx, base, out) {
+  const ids = out.glossary.entries.map(e => e.id).filter(Boolean);
+  if (ids.length < 2) return null;
+  const a = ids[0], b = ids[ids.length - 1], word = out.glossary.entries[0].term;
+  const page = await ctx.newPage();
+  await page.goto(base + out.glossary.page + '#' + b, { waitUntil: 'load' });
+  await page.waitForTimeout(250);
+  await page.fill('#gloss-q', word);
+  const stale = await page.evaluate(() => location.hash);
+  await page.evaluate(id => { location.hash = '#' + id; }, b);
+  await page.waitForTimeout(150);
+  const seen = await page.evaluate(id => { const t = document.getElementById(id); return !!t && !t.closest('[hidden]') && !(t.parentNode && t.parentNode.hidden); }, b);
+  const typed = await page.evaluate(() => document.getElementById('gloss-q').value);
+  await page.close();
+  return { word, a, b, stale, seen, typed };
+}
+
 (async () => {
   const server = http.createServer((req, res) => { const f = fileFor(req.url); if (!f) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -181,6 +238,8 @@ async function searches(ctx, base, out) {
     await page.close();
   }
   if (out.glossary && out.glossary.search) out.glossary.searches = await searches(ctx, base, out);
+  if (out.glossary && out.glossary.search) out.glossary.cases = await cases(ctx, base, out);
+  if (out.glossary && out.glossary.search) out.glossary.fragment = await fragment(ctx, base, out);
   await browser.close(); server.close();
   process.stdout.write(JSON.stringify(out));
 })().catch(e => { console.error(e); process.exit(2); });

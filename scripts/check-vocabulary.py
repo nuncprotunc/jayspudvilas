@@ -233,25 +233,51 @@ for t in tried or []:
     for gid in t['missing']:
         got = ', '.join(term_of.get(i, i) for i in t['shown']) + (' and more' if t['n'] > len(t['shown']) else '')
         problems.append(f'glossary search: typing "{t["q"]}" does not bring up "{term_of.get(gid, gid)}" ({t["why"]}). It shows {got or "nothing"}. Send the word to the entry in vocabulary.json and run python3 scripts/glossary-add.py --sync')
+# The heading a reader typed leads the results, with or without the full stop that ended its sentence
+for t in G.get('notFirst', []):
+    how = 'typed with a full stop' if t['q'] != t['term'] else 'typed as its heading'
+    problems.append(f'glossary search: "{t["term"]}", {how}, does not come first. "{t["got"]}" comes first. Results must show in the order the search scores them (js/glossary.js)')
+if G.get('order') == 'changed': problems.append('glossary search: after a search is cleared, the entries are not back in their own order. The two lists must read A to Z again (home() in js/glossary.js)')
+fr = G.get('fragment')
+if fr:
+    if fr['stale']: problems.append(f'glossary search: with the address at {fr["stale"]}, typing a search leaves that link in the address. A copied or reloaded address would jump back to it (apply() in js/glossary.js)')
+    if not fr['seen']: problems.append(f'glossary search: during a search, a link to #{fr["b"]} does not show that entry. A link to a definition must clear the search')
+# The table kept by hand: what a reader might type and the entry that must lead
+tested = G.get('cases')
+if tested is None and (ROOT / 'glossary-cases.json').exists() and G.get('search'): notes.append('this text was saved before glossary-cases.json was tested. Run without --from to test it')
+for t in tested or []:
+    got = ', '.join(term_of.get(i, i) for i in t['shown']) + (' and more' if t['n'] > len(t['shown']) else '')
+    for w in t['wrong']:
+        if w == 'first': problems.append(f'glossary case: typing "{t["q"]}" must bring up "{term_of.get(t["first"], t["first"])}" first. It shows {got or "nothing"} (glossary-cases.json)')
+        elif w.startswith('missing '): problems.append(f'glossary case: typing "{t["q"]}" must also show "{term_of.get(w[8:], w[8:])}". It shows {got or "nothing"} (glossary-cases.json)')
+        elif w.startswith('unwanted '): problems.append(f'glossary case: typing "{t["q"]}" must not show "{term_of.get(w[9:], w[9:])}". It shows {got} (glossary-cases.json)')
+        elif w == 'only': problems.append(f'glossary case: typing "{t["q"]}" must show only what the table lists. It shows {got} (glossary-cases.json)')
+        else: problems.append(f'glossary case: typing "{t["q"]}" should find nothing. It shows {got} (glossary-cases.json)')
+    if t['page'] and t['onPage'] is False: problems.append(f'glossary case: {t["page"]} no longer has the words "{t["q"]}". Point the case at a page that has them, or mark it "variant" (glossary-cases.json)')
+    for i in [t['first']] + t['also']:
+        if i and i not in ids: problems.append(f'glossary case: "{t["q"]}" names the entry {i}, which does not exist (glossary-cases.json)')
 # The entry's other search words are the register's, word for word
 def register_also():
-    out = {}
+    out, after = {}, {}
     for group in (WORDS, PHRASES):
         for name, spec in group.items():
             if spec.get('class') != 'B': continue
             to = spec.get('entry'); to = to if isinstance(to, list) else [to]
-            for gid in to:
+            for n, gid in enumerate(to):
                 for w in [name] + spec.get('also', []):
                     if w not in out.setdefault(gid, []): out[gid].append(w)
-    return out
+                    if n and w not in after.setdefault(gid, []): after[gid].append(w)
+    return out, after
 if entries and not G.get('search'): notes.append('the glossary page has no search box, so reaching entries by search was not tested')
 gfile = next((f for f in (ROOT / 'glossary' / 'index.html', ROOT / 'glossary.html') if f.exists()), None)
 if gfile:
-    want_also = register_also()
+    want_also, want_after = register_also()
     for gid, attrs, term in re.findall(r'<dt id="([^"]+)"([^>]*)>(.*?)</dt>', gfile.read_text(encoding='utf-8'), re.S):
         m = re.search(r'data-also="([^"]*)"', attrs); have = html.unescape(m.group(1)).split('|') if m else []
         want = [w for w in want_also.get(gid, []) if w.casefold() != plain(re.sub(r'<[^>]+>', '', term)).casefold()]
         if have != want: problems.append(f'glossary: the other search words for "{plain(re.sub(r"<[^>]+>", "", term))}" are {have or "none"} on the page and {want or "none"} in vocabulary.json. Run python3 scripts/glossary-add.py --sync')
+        m = re.search(r'data-after="([^"]*)"', attrs); have = html.unescape(m.group(1)).split('|') if m else []
+        if have != want_after.get(gid, []): problems.append(f'glossary: "{plain(re.sub(r"<[^>]+>", "", term))}" is marked as a second meaning of {have or "nothing"} on the page and of {want_after.get(gid) or "nothing"} in vocabulary.json. Run python3 scripts/glossary-add.py --sync')
     m = re.search(r'"hasDefinedTerm"\s*:\s*(\[.*?\])\s*\}', gfile.read_text(encoding='utf-8'), re.S)
     if m:
         try:
@@ -303,5 +329,6 @@ print(f'Vocabulary check passed: {len(data["pages"])} pages, {len(use)} differen
       f'Every unusual word and abbreviation is in the glossary ({by["B"]}), explained where it is used ({by["A"]}), pinned to one meaning ({by["D"]}) or recorded as ordinary with a reason ({by["E"]}). '
       'Every glossary entry can be reached by search and by letter, and every glossary link lands on an entry. '
       + (f'Typed into the search box, {len(tried)} words and phrases the pages use each bring up the entry a reader needs. ' if tried else '')
+      + (f'Every heading comes first when it is typed, with or without a full stop after it. The {len(tested)} searches kept by hand in glossary-cases.json each lead with their entry. ' if tested else '')
       + (f'Words were checked on {len(SCOPE)} page{"s" if len(SCOPE) != 1 else ""} only ({", ".join(SCOPE)}), as vocabulary.json sets out; abbreviations on every page. ' if SCOPE is not None else '')
       + 'This shows a meaning can be found. It does not show the meaning is easy to understand: a person judges that.')
