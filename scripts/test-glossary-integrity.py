@@ -8,6 +8,10 @@ every term. And the page shows when it last changed, with an entry for each chan
 30 December 2026 found definitions whose search-engine copy had lost a later condition, and no date or
 history on any glossary. A case counts as caught only when the check gives the reason it was written for.
 Nothing here changes the site: every case runs on a copy in a temporary folder or on the page's text.
+
+A third promise was added on 2 January 2027, after an outside review typed 132 words the pages use into
+the search and 34 found nothing. The search must bring up the entry for the word a reader met (waived,
+served, appeals), and the entry's other search words must be the ones vocabulary.json lists.
 """
 import importlib.util, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -28,7 +32,22 @@ def case(name, new_text, want, check=vocabulary):
 m = re.search(r'("hasDefinedTerm"\s*:\s*)(\[.*?\])(\s*\})', ORIGINAL, re.S); terms = json.loads(m.group(2))
 long = next(t for t in terms if t['description'].count('. ') >= 1)                      # a definition with more than one sentence
 def with_terms(ts): return ORIGINAL[:m.start(2)] + json.dumps(ts, ensure_ascii=False) + ORIGINAL[m.end(2):]
+def case_file(name, rel, change, want):
+    """Change another file of the copy, run the check, expect it to fail for `want`, then put the file back."""
+    f = SITE / rel; keep = f.read_text(encoding='utf-8'); new = change(keep)
+    assert new != keep, f'the test could not change {rel}'
+    f.write_text(new, encoding='utf-8')
+    try:
+        code, out = vocabulary(); ok = code != 0 and want in out
+        results.append((ok, name, '' if ok else out.strip()[-300:]))
+    finally: f.write_text(keep, encoding='utf-8')
 case('the glossary as it is', ORIGINAL, None)
+# the search: found by the word a reader met, not only by the letters of the term
+case('the other search words are taken off one entry', re.sub(r' data-also="[^"]*"', '', ORIGINAL, count=1), 'other search words for')
+case_file('the search goes back to matching letters only', 'js/glossary.js',
+          lambda t: t.replace('function rank(x, q, qShapes, qForms, one) {', 'function rank(x, q, qShapes, qForms, one) { return x.text.indexOf(q) !== -1 ? 1 : 0;', 1), 'glossary search: typing')
+case_file('the search stops reading the other words for a term', 'js/glossary.js',
+          lambda t: t.replace("getAttribute('data-also')", "getAttribute('data-none')", 1), 'glossary search: typing')
 case(f'the search-engine copy of "{long["name"]}" loses its last sentence', with_terms([dict(t, description=t['description'].split('. ')[0] + '.') if t is long else t for t in terms]), 'one way on the page and another way')
 case('a term is left out of the search-engine copy', with_terms(terms[1:]), 'is on the page but not in the list')
 case('the search-engine copy lists a term the page does not have', with_terms(terms + [{'@type': 'DefinedTerm', 'name': 'Zzz made-up term', 'description': 'Nothing.'}]), 'but not on the page')

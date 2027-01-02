@@ -85,10 +85,6 @@
    "class": "B",
    "entry": "g-conformance"
   },
-  "converge": {
-   "class": "E",
-   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
-  },
   "courtroom": {
    "class": "E",
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
@@ -161,10 +157,6 @@
    "class": "E",
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
   },
-  "incognito": {
-   "class": "A",
-   "near": "Private or incognito windows"
-  },
   "infer": {
    "class": "E",
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
@@ -202,10 +194,6 @@
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
   },
   "mishandled": {
-   "class": "E",
-   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
-  },
-  "misuse": {
    "class": "E",
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
   },
@@ -381,10 +369,6 @@
    "class": "E",
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
   },
-  "specialised": {
-   "class": "E",
-   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
-  },
   "spreadsheet": {
    "class": "E",
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
@@ -402,10 +386,6 @@
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
   },
   "timescale": {
-   "class": "E",
-   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
-  },
-  "tiredness": {
    "class": "E",
    "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
   },
@@ -460,6 +440,10 @@
   "worksheet": {
    "class": "E",
    "why": "ordinary: a page you fill in step by step"
+  },
+  "discretionary": {
+   "class": "B",
+   "entry": "g-discretion"
   }
  },
  "names": [
@@ -567,14 +551,6 @@
    "class": "B",
    "entry": "g-warranty"
   },
-  "aggregate reports": {
-   "class": "A",
-   "near": "add everyone’s visits together"
-  },
-  "re-identify": {
-   "class": "A",
-   "near": "work out who a visitor is"
-  },
   "de-identify": {
    "class": "A",
    "near": "remove the details that show it is about you"
@@ -595,10 +571,6 @@
    "class": "A",
    "near": "Other courts may also hear them"
   },
-  "cognitive fatigue": {
-   "class": "B",
-   "entry": "g-cognitive-fatigue"
-  },
   "consumer guarantee": {
    "class": "B",
    "entry": "g-consumer-guarantee"
@@ -618,17 +590,9 @@
    "class": "B",
    "entry": "g-page-address"
   },
-  "browser history": {
-   "class": "B",
-   "entry": "g-browser-history"
-  },
   "referrer": {
    "class": "B",
    "entry": "g-referrer"
-  },
-  "self-hosted": {
-   "class": "B",
-   "entry": "g-self-hosted"
   },
   "JavaScript": {
    "class": "B",
@@ -660,13 +624,32 @@
     "/legal/"
    ]
   },
-  "different property": {
-   "class": "A",
-   "near": "each separate collection of data"
-  },
   "internal review": {
    "class": "B",
    "entry": "g-internal-review"
+  },
+  "track you across sites": {
+   "class": "B",
+   "entry": "g-cross-site-tracking"
+  },
+  "which site you came from": {
+   "class": "B",
+   "entry": "g-referrer"
+  },
+  "cognitive": {
+   "class": "B",
+   "entry": "g-cognition"
+  },
+  "statute": {
+   "class": "B",
+   "entry": "g-statutory"
+  },
+  "serve": {
+   "class": "B",
+   "entry": "g-server",
+   "also": [
+    "served"
+   ]
   }
  },
  "senses": {

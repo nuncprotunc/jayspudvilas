@@ -18,6 +18,12 @@
 
   On the glossary page it then tests the search for real: it types each term into the search
   box and checks that the term's own entry is showing, and presses each letter that has an entry.
+
+  Last, it types into the same box the words the pages themselves use, and records which entries
+  show. Two kinds of word are tried. Every word and phrase vocabulary.json sends to an entry
+  (waived -> Fee waiver), where a page uses it. And every other form of a term, or of another
+  word for it, that a page uses (appeals, dismissed, filing). check-vocabulary.py fails when the
+  entry the reader needs is not among those showing. That an entry exists is not enough.
 */
 const http = require('http'), fs = require('fs'), path = require('path');
 let chromium;
@@ -97,7 +103,7 @@ async function glossary(page) {
     for (const e of entries) {
       const dt = e.querySelector('dt'), dd = e.querySelector('dd'); if (!dt) continue;
       const term = dt.textContent.replace(/\s+/g, ' ').trim(), letter = e.getAttribute('data-letter') || '';
-      const rec = { id: dt.id || '', term, letter, section: (e.closest('section') || {}).id || '', text: dd ? dd.textContent.replace(/\s+/g, ' ').trim() : '', links: dd ? [...dd.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)) : [] };
+      const rec = { id: dt.id || '', term, letter, also: (dt.getAttribute('data-also') || '').split('|').filter(Boolean), section: (e.closest('section') || {}).id || '', text: dd ? dd.textContent.replace(/\s+/g, ' ').trim() : '', links: dd ? [...dd.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)) : [] };
       out.entries.push(rec);
       if (input) {
         fire(term); if (e.hidden) out.unreachable.push({ term, how: 'typing its name in the search box' });
@@ -110,6 +116,52 @@ async function glossary(page) {
     out.letters = [...buttons.keys()].filter(Boolean);
     return out;
   });
+}
+
+// The other forms an English word is written in: appeal -> appeals, appealed, appealing
+function endings(w) {
+  const out = new Set([w + 's', w + 'ed', w + 'ing']);
+  if (/(s|x|z|ch|sh)$/.test(w)) out.add(w + 'es');
+  if (/[^aeiou]y$/.test(w)) { out.add(w.slice(0, -1) + 'ies'); out.add(w.slice(0, -1) + 'ied'); }
+  if (/e$/.test(w)) { out.add(w + 'd'); out.add(w.slice(0, -1) + 'ing'); }
+  return [...out];
+}
+
+async function searches(ctx, base, out) {
+  // What a reader would type, taken from the pages, and the entry each should bring up
+  const regFile = path.join(ROOT, 'vocabulary.json');
+  const reg = fs.existsSync(regFile) ? JSON.parse(fs.readFileSync(regFile, 'utf8')) : {};
+  const gp = out.glossary.page;
+  const corpus = Object.entries(out.pages).filter(([p]) => p !== gp)
+    .map(([, v]) => v.blocks.map(b => b.text).join(' \n ') + ' \n ' + v.names.map(n => n.text).join(' \n ')).join(' \n ');
+  const used = (x, exact) => new RegExp('(?<![A-Za-z0-9])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + '(?![A-Za-z0-9])', exact ? '' : 'i').test(corpus);
+  const tests = new Map();
+  const add = (q, id, why) => { if (!tests.has(q)) tests.set(q, { q, want: [], why }); const t = tests.get(q); if (!t.want.includes(id)) t.want.push(id); };
+  for (const group of ['words', 'phrases']) for (const [name, spec] of Object.entries(reg[group] || {})) {
+    if (spec.class !== 'B' || !spec.entry) continue;
+    for (const gid of [].concat(spec.entry)) for (const w of [name].concat(spec.also || [])) if (used(w)) add(w, gid, 'vocabulary.json sends it to this entry');
+  }
+  for (const e of out.glossary.entries) {
+    for (const name of [e.term.replace(/\s*\([^)]*\)/g, '').trim()].concat(e.also || [])) {
+      if (!name || /,| and /.test(name)) continue;            // "A, AA and AAA" is a list, not one word with endings
+      const caps = /^[A-Z0-9&.\-]+$/.test(name), words = name.split(/\s+/), last = words[words.length - 1];
+      for (const v of (caps ? [last + 's'] : endings(last))) {
+        const q = words.slice(0, -1).concat(v).join(' ');
+        if (used(q, caps)) add(q, e.id, 'a page uses this form of the term');
+      }
+    }
+  }
+  const page = await ctx.newPage();
+  await page.goto(base + gp, { waitUntil: 'load' });
+  await page.waitForTimeout(250);
+  const results = [];
+  for (const t of tests.values()) {
+    await page.fill('#gloss-q', t.q);                           // typed into the real box, as a reader would
+    const shown = await page.evaluate(() => [...document.querySelectorAll('.gloss > div')].filter(d => !d.hidden && !d.closest('[hidden]')).map(d => (d.querySelector('dt') || {}).id || ''));
+    results.push({ q: t.q, why: t.why, want: t.want, missing: t.want.filter(id => !shown.includes(id)), shown: shown.slice(0, 6), n: shown.length });
+  }
+  await page.close();
+  return results;
 }
 
 (async () => {
@@ -128,6 +180,7 @@ async function glossary(page) {
     if (/^\/glossary/.test(pg)) out.glossary = Object.assign({ page: pg }, await glossary(page));
     await page.close();
   }
+  if (out.glossary && out.glossary.search) out.glossary.searches = await searches(ctx, base, out);
   await browser.close(); server.close();
   process.stdout.write(JSON.stringify(out));
 })().catch(e => { console.error(e); process.exit(2); });

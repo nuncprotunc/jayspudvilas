@@ -19,6 +19,11 @@ changes.json is a list. Each item is one of:
 After the changes it rebuilds the list that search engines read (JSON-LD) from the page, puts
 the right number in "Showing all N terms", and adds a letter to the A to Z row when a new entry
 starts with a letter the row did not have. Then run check-vocabulary.py, which tests the result.
+
+It also writes each entry's other search words (data-also on the term) from vocabulary.json: every
+word and phrase the register sends to that entry, with its "also" forms. The glossary search reads
+them, so a reader who types "waived" finds Fee waiver. They are never typed into the page by hand:
+change vocabulary.json and run this tool (--sync is enough).
 """
 import html, json, re, sys
 from pathlib import Path
@@ -85,6 +90,31 @@ if row:
     if have != need:
         src = src[:row.start(2)] + ''.join(f'{pad}<button type="button" data-letter="{c}" aria-pressed="false">{c}</button>\n' for c in need) + src[row.end(2):]
         done.append('A to Z row now ' + ''.join(need))
+
+# Other search words: from the register, so the search and the word check read one list
+def also_from_register():
+    """id -> the words and phrases vocabulary.json sends to that entry, in the order they are listed."""
+    reg_file = ROOT / 'vocabulary.json'
+    reg = json.loads(reg_file.read_text(encoding='utf-8')) if reg_file.exists() else {}
+    out = {}
+    for group in ('words', 'phrases'):
+        for name, spec in reg.get(group, {}).items():
+            if spec.get('class') != 'B': continue
+            to = spec.get('entry'); to = to if isinstance(to, list) else [to]
+            for gid in to:
+                for w in [name] + spec.get('also', []):
+                    if w not in out.setdefault(gid, []): out[gid].append(w)
+    return out
+ALSO = also_from_register()
+def with_also(m):
+    gid = m.group(2); words = [w for w in ALSO.get(gid, []) if w.casefold() != plain(m.group(4)).casefold()]
+    attr = f' data-also="{html.escape("|".join(words), quote=True)}"' if words else ''
+    return f'{m.group(1)}<dt id="{gid}"{attr}>{m.group(4)}</dt>'
+before_also = src
+src = re.sub(r'(<div data-letter="[^"]*">)<dt id="([^"]+)"([^>]*)>(.*?)</dt>', with_also, src, flags=re.S)
+if src != before_also: done.append('search words rewritten from vocabulary.json')
+for gid in ALSO:
+    if gid not in ids: sys.exit(f'vocabulary.json sends a word to {gid}, which is not an entry.')
 
 print(f'{PAGE.relative_to(ROOT)}: {len(entries)} entries. ' + ('; '.join(done) if done else 'list and count rebuilt'))
 if not CHECK: PAGE.write_text(src, encoding='utf-8')
