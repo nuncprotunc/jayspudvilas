@@ -650,6 +650,10 @@
    "also": [
     "served"
    ]
+  },
+  "directions": {
+   "class": "B",
+   "entry": "g-directions-hearing"
   }
  },
  "senses": {
