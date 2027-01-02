@@ -12,6 +12,11 @@ Nothing here changes the site: every case runs on a copy in a temporary folder o
 A third promise was added on 2 January 2027, after an outside review typed 132 words the pages use into
 the search and 34 found nothing. The search must bring up the entry for the word a reader met (waived,
 served, appeals), and the entry's other search words must be the ones vocabulary.json lists.
+
+A fourth followed the same day, after the same reviewer found that the right entry could sit sixth on
+the screen and that a word with two meanings (correction, consent, serve) showed only one. The heading
+a reader typed must come first, with or without the full stop that ended its sentence, and the cases in
+glossary-cases.json, a table kept by hand and apart from vocabulary.json, must each lead with their entry.
 """
 import importlib.util, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -45,9 +50,23 @@ case('the glossary as it is', ORIGINAL, None)
 # the search: found by the word a reader met, not only by the letters of the term
 case('the other search words are taken off one entry', re.sub(r' data-also="[^"]*"', '', ORIGINAL, count=1), 'other search words for')
 case_file('the search goes back to matching letters only', 'js/glossary.js',
-          lambda t: t.replace('function rank(x, q, qShapes, qForms, one) {', 'function rank(x, q, qShapes, qForms, one) { return x.text.indexOf(q) !== -1 ? 1 : 0;', 1), 'glossary search: typing')
+          lambda t: t.replace('function rank(x, Q) {', 'function rank(x, Q) { return x.text.indexOf(Q.q) !== -1 ? 1 : 0;', 1), 'glossary search: typing')
 case_file('the search stops reading the other words for a term', 'js/glossary.js',
-          lambda t: t.replace("getAttribute('data-also')", "getAttribute('data-none')", 1), 'glossary search: typing')
+          lambda t: t.replace("list(dt, 'data-also')", "list(dt, 'data-none')", 1), 'glossary search: typing')
+# the order: the heading a reader typed comes first, and a word with two meanings leads with the one readers here need
+case_file('results are left in page order, so a wrong answer can sit above the right one', 'js/glossary.js',
+          lambda t: t.replace('picks.sort(function (a, b) { return ranks[b] - ranks[a] || a - b; });', '', 1), 'does not come first')
+case_file('a phrase copied with its full stop is no longer tidied', 'js/glossary.js',
+          lambda t: t.replace('var t = tidy(typed)', 'var t = typed', 1), 'typed with a full stop')
+case_file('the search stops reading which meaning comes second', 'js/glossary.js',
+          lambda t: t.replace("list(dt, 'data-after')", "list(dt, 'data-none')", 1), 'glossary case: typing')
+case_file('a cleared search leaves the entries where the search put them', 'js/glossary.js',
+          lambda t: t.replace("index.forEach(function (x) { x.home.appendChild(x.el); });", "", 1), 'are not back in their own order')
+case_file('an old link to an entry stays in the address during a search', 'js/glossary.js',
+          lambda t: t.replace("var hash = (q || letter) && /^#g-/.test(location.hash) ? '' : location.hash;", "var hash = location.hash;", 1), 'leaves that link in the address')
+case('the second-meaning marks are taken off the page', re.sub(r' data-after="[^"]*"', '', ORIGINAL), 'is marked as a second meaning')
+case_file('the hand-kept table names an entry that is not there', 'glossary-cases.json',
+          lambda t: t.replace('"first": "g-', '"first": "g-not-an-entry-', 1), 'which does not exist')
 case(f'the search-engine copy of "{long["name"]}" loses its last sentence', with_terms([dict(t, description=t['description'].split('. ')[0] + '.') if t is long else t for t in terms]), 'one way on the page and another way')
 case('a term is left out of the search-engine copy', with_terms(terms[1:]), 'is on the page but not in the list')
 case('the search-engine copy lists a term the page does not have', with_terms(terms + [{'@type': 'DefinedTerm', 'name': 'Zzz made-up term', 'description': 'Nothing.'}]), 'but not on the page')

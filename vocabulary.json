@@ -654,6 +654,37 @@
   "directions": {
    "class": "B",
    "entry": "g-directions-hearing"
+  },
+  "request": {
+   "class": "B",
+   "entry": [
+    "g-foi-request",
+    "g-request"
+   ],
+   "also": [
+    "requests"
+   ]
+  },
+  "freedom of information request": {
+   "class": "B",
+   "entry": "g-foi-request",
+   "also": [
+    "freedom of information requests"
+   ]
+  },
+  "jurisdiction": {
+   "class": "B",
+   "entry": [
+    "g-jurisdiction",
+    "g-jurisdiction-place"
+   ],
+   "also": [
+    "jurisdictions"
+   ]
+  },
+  "leave to appeal": {
+   "class": "B",
+   "entry": "g-leave-court"
   }
  },
  "senses": {

@@ -23,7 +23,8 @@ starts with a letter the row did not have. Then run check-vocabulary.py, which t
 It also writes each entry's other search words (data-also on the term) from vocabulary.json: every
 word and phrase the register sends to that entry, with its "also" forms. The glossary search reads
 them, so a reader who types "waived" finds Fee waiver. They are never typed into the page by hand:
-change vocabulary.json and run this tool (--sync is enough).
+change vocabulary.json and run this tool (--sync is enough). A word sent to a list of entries has
+more than one meaning: the first entry shows first, and the others carry the word in data-after.
 """
 import html, json, re, sys
 from pathlib import Path
@@ -93,22 +94,27 @@ if row:
 
 # Other search words: from the register, so the search and the word check read one list
 def also_from_register():
-    """id -> the words and phrases vocabulary.json sends to that entry, in the order they are listed."""
+    """id -> the words and phrases vocabulary.json sends to that entry, in the order they are listed.
+    Where a word goes to more than one entry it has more than one meaning (correction, consent, serve).
+    The first entry listed is the meaning most readers of this site need. Every later entry gets the
+    word in `after` as well, and the search shows it below the first."""
     reg_file = ROOT / 'vocabulary.json'
     reg = json.loads(reg_file.read_text(encoding='utf-8')) if reg_file.exists() else {}
-    out = {}
+    out, after = {}, {}
     for group in ('words', 'phrases'):
         for name, spec in reg.get(group, {}).items():
             if spec.get('class') != 'B': continue
             to = spec.get('entry'); to = to if isinstance(to, list) else [to]
-            for gid in to:
+            for n, gid in enumerate(to):
                 for w in [name] + spec.get('also', []):
                     if w not in out.setdefault(gid, []): out[gid].append(w)
-    return out
-ALSO = also_from_register()
+                    if n and w not in after.setdefault(gid, []): after[gid].append(w)
+    return out, after
+ALSO, AFTER = also_from_register()
 def with_also(m):
     gid = m.group(2); words = [w for w in ALSO.get(gid, []) if w.casefold() != plain(m.group(4)).casefold()]
     attr = f' data-also="{html.escape("|".join(words), quote=True)}"' if words else ''
+    if AFTER.get(gid): attr += f' data-after="{html.escape("|".join(AFTER[gid]), quote=True)}"'
     return f'{m.group(1)}<dt id="{gid}"{attr}>{m.group(4)}</dt>'
 before_also = src
 src = re.sub(r'(<div data-letter="[^"]*">)<dt id="([^"]+)"([^>]*)>(.*?)</dt>', with_also, src, flags=re.S)
